@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
-import type { NavCopy } from "@/content/types";
+import type { NavCopy, NavItemCopy, SiteCopy } from "@/content/types";
 import { localeHref } from "@/lib/i18n/href";
 import type { Locale } from "@/lib/i18n/locales";
-import { Icon } from "@/components/ui";
+import { Chip, Icon } from "@/components/ui";
 import { LangSwitch } from "./LangSwitch";
 
 /*
@@ -36,7 +36,17 @@ import { LangSwitch } from "./LangSwitch";
  */
 const row = (i: number) => ({ "--i": Math.min(i, 9) }) as CSSProperties;
 
-export function MobileNav({ copy, locale }: { copy: NavCopy; locale: Locale }) {
+/** One menu row: the title, and a chip when it names an unshipped feature. */
+function RowLink({ row, locale, chips }: { row: NonNullable<NavItemCopy["groups"]>[number]["items"][number]; locale: Locale; chips?: SiteCopy["chips"] }) {
+  return (
+    <Link href={localeHref(locale, row.href)} className="flex items-center gap-2 py-2 text-[length:var(--fs-ui)] text-[var(--text)]">
+      <span className="mk-bidi">{row.title}</span>
+      {row.feature && chips ? <Chip feature={row.feature} chips={chips} /> : null}
+    </Link>
+  );
+}
+
+export function MobileNav({ copy, chips, locale }: { copy: NavCopy; chips?: SiteCopy["chips"]; locale: Locale }) {
   const [open, setOpen] = useState(false);
   const [panelTop, setPanelTop] = useState<number | null>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -201,7 +211,28 @@ export function MobileNav({ copy, locale }: { copy: NavCopy; locale: Locale }) {
                         </Link>
                       ) : null}
 
-                      {item.groups?.map((group) => (
+                      {item.featured ? (
+                        <Link
+                          href={localeHref(locale, item.featured.href)}
+                          className="mk-nav-feature-sm mb-3 block"
+                        >
+                          <span className="mk-bidi block text-[length:var(--fs-ui)] font-medium text-[var(--text)]">{item.featured.title}</span>
+                          <span className="mk-bidi block text-[length:var(--fs-eyebrow)] text-[var(--text-muted)]">{item.featured.line}</span>
+                        </Link>
+                      ) : null}
+
+                      {/* One group (Solutions, v5): its rows, with no second fold. */}
+                      {item.groups?.length === 1 ? (
+                        <ul className="border-t border-[var(--hairline)] pt-1">
+                          {item.groups[0].items.map((row) => (
+                            <li key={row.title}>
+                              <RowLink row={row} locale={locale} chips={chips} />
+                            </li>
+                          ))}
+                        </ul>
+                      ) : null}
+
+                      {(item.groups?.length ?? 0) > 1 ? item.groups?.map((group) => (
                         <details key={group.heading} className="group/g border-t border-[var(--hairline)]">
                           <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-3">
                             <span className="mk-bidi text-[length:var(--fs-ui)] font-medium text-[var(--text-muted)]">
@@ -215,14 +246,9 @@ export function MobileNav({ copy, locale }: { copy: NavCopy; locale: Locale }) {
                           </summary>
 
                           <ul className="mk-nav-fold pb-3">
-                            {group.items.map((solution) => (
-                              <li key={solution.title}>
-                                <Link
-                                  href={localeHref(locale, solution.href)}
-                                  className="mk-bidi block py-2 text-[length:var(--fs-ui)] text-[var(--text)]"
-                                >
-                                  {solution.title}
-                                </Link>
+                            {group.items.map((row) => (
+                              <li key={row.title}>
+                                <RowLink row={row} locale={locale} chips={chips} />
                               </li>
                             ))}
                             {group.more ? (
@@ -237,7 +263,7 @@ export function MobileNav({ copy, locale }: { copy: NavCopy; locale: Locale }) {
                             ) : null}
                           </ul>
                         </details>
-                      ))}
+                      )) : null}
 
                       {item.links?.length ? (
                         <ul className="border-t border-[var(--hairline)] pt-2">

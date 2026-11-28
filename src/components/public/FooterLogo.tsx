@@ -72,7 +72,7 @@ export function FooterLogo({ locale }: { locale: Locale }) {
     <Link
       href={localeHref(locale, "/")}
       aria-label="Markyos"
-      className="col-span-2 flex items-start"
+      className="col-span-2 flex items-start sm:col-span-3 lg:col-span-2"
       onPointerDown={(e) => {
         down.current = { x: e.clientX, y: e.clientY };
       }}

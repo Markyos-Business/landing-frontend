@@ -93,7 +93,7 @@ export default async function RootLayout({
          */}
         {offer ? <AnnouncementBar copy={offer} locale={lang} /> : null}
 
-        <Header copy={copy.nav} locale={lang} />
+        <Header copy={copy.nav} chips={copy.chips} locale={lang} />
 
         <main id="main">{children}</main>
 

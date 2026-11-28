@@ -83,209 +83,71 @@ export const overrides: DeepPartial<SiteCopy> = {
    * which is where those four already had approved Arabic.
    */
   nav: {
+    /*
+     * v5 §1.1 to §1.3. Solutions is one row per audience; Platform is three
+     * stage columns and the Brand Brain card. Pages that don't exist yet
+     * (/platform/brand-brain and the per-module pages of Part B) point at
+     * their nearest live page until they ship.
+     */
+    tagline: "علامتك في بيتها، بلغتيها.",
     items: [
       {
         label: "الحلول",
         href: "/solutions",
-        // الشريط الجانبي. سطر معتمد من §11 حرفياً — وهو يسمّي الأعمدة الثلاثة
-        // تحته بالترتيب: الاستوديوهات تبني، والتسليم يسلّم، والشركات تُبقي
-        // العلامة حيّة. «كل الحلول» هو نص التذييل نفسه، لا تسمية جديدة.
-        intro: {
-          title: "ابنِ الهوية. سلّمها. وأبقِها حيّة.",
-          more: { label: "كل الحلول", href: "/solutions" },
-        },
-        groups: [
-          {
-            heading: "للاستوديوهات والوكالات",
-            line: "أدِر كل مشاريع عملائك وفريقك من مكان واحد.",
-            items: [
-              {
-                title: "كل مشروع في مكان واحد",
-                line: "من أول استبيان حتى التسليم، وكل مشاريعك في لوحة واحدة حسب مرحلتها.",
-                href: "/solutions/client-projects",
-              },
-              {
-                title: "استبيان وتحليل ذكي",
-                line: "استبيانات باللغتين، وتقرير يكشف تناقضات العميل والأسئلة الناقصة.",
-                href: "/solutions/discovery",
-              },
-              {
-                title: "مواقع دليل تبني نفسها",
-                line: "اسحب الملفات النهائية، واختر تصميماً، ويُبنى موقع الدليل ببضع نقرات.",
-                href: "/solutions/guideline-sites",
-              },
-              {
-                title: "تسليم يملكه عميلك",
-                line: "سلّم عميلك مركزاً حيّاً يحمل اسمه، لا ملفاً مضغوطاً.",
-                href: "/solutions/client-handoff",
-              },
-            ],
-            more: { label: "كل ما يخص الاستوديوهات", href: "/solutions/studios" },
-          },
-          {
-            heading: "للمصممين المستقلين",
-            line: "اظهر كفريق كامل، حتى لو كنت تعمل وحدك.",
-            items: [
-              {
-                title: "قراءة استراتيجية لكل عميل",
-                line: "تحليل ذكي لإجابات عميلك، والتحليل الأول في كل مشروع مجاني.",
-                href: "/solutions/discovery#analysis",
-              },
-              {
-                title: "دليل هوية دون أن تبنيه",
-                line: "ملفاتك النهائية تتحول إلى موقع دليل كامل، دون ساعات من التنسيق.",
-                href: "/solutions/guideline-sites",
-              },
-              {
-                title: "تسليم يليق بعملك",
-                line: "بدلاً من ملف PDF، يتسلّم عميلك مركز علامة حيّاً باسمه.",
-                href: "/solutions/client-handoff",
-              },
-              {
-                title: "استبيان يبدو احترافياً",
-                line: "أسئلة كتبها استراتيجي، بالعربية والإنجليزية، ودون حساب للعميل.",
-                href: "/solutions/discovery#forms",
-              },
-            ],
-            more: { label: "كل ما يخص المستقلين", href: "/solutions/freelancers" },
-          },
-          {
-            heading: "للشركات",
-            line: "شركتك كلها على هوية واحدة، باللغتين.",
-            items: [
-              {
-                title: "بيت واحد لعلامتك",
-                line: "الأصول ودليل الهوية والاستراتيجية في مركز واحد، محدّث دائماً.",
-                href: "/solutions/brand-hub",
-              },
-              {
-                title: "مدقّق النبرة",
-                line: "اعرف خلال ثوانٍ إن كان النص يتحدث بصوت علامتك، بالعربية والإنجليزية.",
-                href: "/solutions/tone-checker",
-              },
-              {
-                title: "الشركة كلها، باشتراك واحد",
-                line: "مشاهدون بلا حدود في الخطط المدفوعة، وروابط آمنة لوكالاتك وشركائك.",
-                href: "/solutions/company-rollout",
-              },
-              {
-                title: "صوت واحد باللغتين",
-                line: "سمات صوتك، ومستوى العربية لكل قناة، وترجمة معتمدة لكل مصطلح.",
-                href: "/solutions/brand-voice",
-              },
-            ],
-            more: { label: "كل ما يخص الشركات", href: "/solutions/companies" },
-          },
-        ],
-        strip: [
-          { label: "بُنيت بالعربية، لا تُرجمت إليها.", href: "/platform/arabic" },
-          { label: "كيف يعمل التسليم؟", href: "/solutions/client-handoff#how" },
-          { label: "محتار؟ ساعدني أختار", href: "/solutions" },
-        ],
-      },
-      /*
-       * «المنصة ▾» — the second mega menu, added at v2.2.
-       *
-       * Built from §1.6 of the Arabic deck rather than translated from the
-       * English menu: the nine module names and their «بديل عن» lines are
-       * already transcreated there. The whole `items` array is given because
-       * deepMerge replaces arrays rather than merging them element-wise —
-       * see src/lib/i18n/merge.ts.
-       */
-      {
-        label: "المنصة",
-        href: "/platform",
-        // سطر معتمد من §11 حرفياً. «كل المزايا» انتقل إلى هنا من `strip`:
-        // كان الرابط الوحيد هناك الذي يفتح القائمة كلها لا باباً جانبياً،
-        // والشريط هو المكان الذي يبحث فيه الزائر عنه. ولا يتكرر تحته.
-        intro: {
-          title: "علامتك تستحق بيتاً أفضل من ملف PDF.",
-          more: { label: "كل المزايا", href: "/platform" },
-        },
-        // مراحل، لا جمهور، فلا تُعنون القائمة أعمدتها على سطح المكتب —
-        // انظر `grouping` في content/types.ts.
         grouping: "stage",
         groups: [
           {
-            heading: "اصنع",
-            line: "الاكتشاف، والاستراتيجية، والإلهام، والملفات، والدليل.",
+            heading: "الحلول",
+            line: "",
             items: [
-              {
-                title: "استبيان الاكتشاف",
-                line: "بديل عن Google Forms وTypeform",
-                href: "/solutions/discovery",
-              },
-              {
-                title: "مركز الاستراتيجية",
-                line: "بديل عن ملفات Word والعروض التقديمية",
-                href: "/platform",
-              },
-              {
-                title: "لوحات الإلهام",
-                line: "بديل عن Milanote وPinterest",
-                href: "/platform",
-              },
-              {
-                title: "مركز الأصول",
-                line: "بديل عن Google Drive وDropbox",
-                href: "/platform",
-              },
-              {
-                title: "موقع دليل الهوية",
-                line: "بديل عن دليل PDF وGuidelines.site",
-                href: "/solutions/guideline-sites",
-              },
-              {
-                title: "لوحة الاستوديو",
-                line: "بديل عن جداول المتابعة وTrello",
-                href: "/solutions/client-projects",
-              },
+              { title: "الاستوديوهات والوكالات", line: "كل مشاريعك، وفريقك، في مكان واحد.", href: "/solutions/studios" },
+              { title: "المصممون المستقلون", line: "اعمل وحدك. واظهر بحجم فريق.", href: "/solutions/freelancers" },
+              { title: "الشركات", line: "على الهوية، في الوقت، وباللغتين.", href: "/solutions/companies" },
+            ],
+          },
+        ],
+      },
+      {
+        label: "المنصة",
+        href: "/platform",
+        featured: { title: "عقل العلامة", line: "المحرك خلف كل ميزة.", href: "/platform" },
+        groups: [
+          {
+            heading: "اكتشف وفكّر",
+            line: "",
+            items: [
+              { title: "استبيان الاكتشاف", href: "/solutions/discovery#forms" },
+              { title: "التحليل الذكي", href: "/solutions/discovery#analysis" },
+              { title: "مركز الاستراتيجية", href: "/platform" },
+              { title: "لوحات الإلهام", href: "/platform", feature: "moodboard" },
             ],
           },
           {
-            heading: "سلّم",
-            line: "تنتقل ملكية العلامة كاملة إلى صاحبها.",
+            heading: "ابنِ وسلّم",
+            line: "",
             items: [
-              {
-                title: "التسليم",
-                line: "بديل عن الملف المضغوط ورسالة الوداع",
-                href: "/solutions/client-handoff",
-              },
+              { title: "مركز الأصول", href: "/solutions/brand-hub" },
+              { title: "موقع الدليل", href: "/solutions/guideline-sites" },
+              { title: "لوحة الاستوديو", href: "/solutions/client-projects" },
+              { title: "التسليم", href: "/solutions/client-handoff" },
+              { title: "صانع الموك اب", href: "/platform" },
             ],
           },
           {
             heading: "أدِر",
-            line: "الصوت، ومراجعة المحتوى، والموظفون، والشركاء.",
+            line: "",
             items: [
-              {
-                title: "صوت العلامة ومدقّق النبرة",
-                line: "بديل عن Grammarly وWriter",
-                href: "/solutions/brand-voice",
-              },
-              {
-                title: "الشركة كلها",
-                line: "بديل عن المجلدات المشتركة ورسائل «أين الشعار؟»",
-                href: "/solutions/company-rollout",
-              },
+              { title: "صوت العلامة", href: "/solutions/brand-voice" },
+              { title: "مدقّق النبرة", href: "/solutions/tone-checker" },
+              { title: "استبيان القيادة", href: "/solutions/leadership-alignment" },
+              { title: "المشاهدون والمشاركة", href: "/solutions/company-rollout" },
             ],
           },
         ],
-        strip: [
-          { label: "بُنيت بالعربية، لا تُرجمت إليها.", href: "/platform/arabic" },
-          { label: "عقل العلامة", href: "/platform" },
-        ],
       },
+      { label: "عقل العلامة", href: "/platform" },
       { label: "الأسعار", href: "/pricing" },
-      {
-        label: "الموارد",
-        href: "/resources",
-        links: [
-          { label: "المدونة", href: "/blog" },
-          { label: "الأدلة", href: "/guides" },
-          { label: "مركز المساعدة", href: "/help" },
-          { label: "المقارنات", href: "/compare" },
-        ],
-      },
+      { label: "الموارد", href: "/resources" },
     ],
     login: "تسجيل الدخول",
     startFree: "ابدأ مجاناً",
@@ -295,6 +157,7 @@ export const overrides: DeepPartial<SiteCopy> = {
   },
 
   footer: {
+    // v5 §1.4: five columns, Legal among them.
     columns: [
       {
         heading: "المنتج",
@@ -303,16 +166,14 @@ export const overrides: DeepPartial<SiteCopy> = {
           { label: "عقل العلامة", href: "/platform" },
           { label: "الأسعار", href: "/pricing" },
           { label: "خريطة الطريق", href: "/roadmap" },
-          { label: "ما الجديد", href: "/whats-new" },
         ],
       },
       {
         heading: "لمن",
         links: [
-          { label: "الاستوديوهات والوكالات", href: "/solutions/studios" },
-          { label: "المصممون المستقلون", href: "/solutions/freelancers" },
+          { label: "الاستوديوهات", href: "/solutions/studios" },
+          { label: "المستقلون", href: "/solutions/freelancers" },
           { label: "الشركات", href: "/solutions/companies" },
-          { label: "كل الحلول", href: "/solutions" },
         ],
       },
       {
@@ -329,17 +190,20 @@ export const overrides: DeepPartial<SiteCopy> = {
         links: [
           { label: "من نحن", href: "/about" },
           { label: "تواصل معنا", href: "/contact" },
-          { label: "بُنيت بالعربية", href: "/platform/arabic" },
+        ],
+      },
+      {
+        heading: "قانوني",
+        links: [
+          { label: "الخصوصية", href: "/privacy" },
+          { label: "الشروط", href: "/terms" },
+          { label: "الأمان", href: "/security" },
+          { label: "ملفات الارتباط", href: "/cookies" },
         ],
       },
     ],
-    line: "ماركيوس. كل الأصول. كل الإرشادات. بالاتجاهين.",
-    legal: [
-      { label: "الخصوصية", href: "/privacy" },
-      { label: "الشروط", href: "/terms" },
-      { label: "الأمان", href: "/security" },
-      { label: "ملفات تعريف الارتباط", href: "/cookies" },
-    ],
+    line: "ماركيوس. علامتك في بيتها، بلغتيها.",
+    legal: [],
   },
 
   announcement: {

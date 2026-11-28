@@ -44,6 +44,16 @@ export function LangSwitch({
     <Link
       href={swapLocaleInPath(pathname, other)}
       hrefLang={other}
+      /*
+       * No prefetch. From an English page this link is the one unprefixed
+       * Arabic path (`/about`), which the proxy rewrites onto `/ar/about`.
+       * Once the router has learned `/en` as the `[lang]` segment it can
+       * predict `/about` as `[lang]=about` without asking for its tree; the
+       * server disagrees, answers 307 to the same URL, and the prefetch
+       * loops (5,099 requests in one measured page load). Switching
+       * language is a deliberate click, so it can wait for it.
+       */
+      prefetch={false}
       // The visible text is the language's endonym, which is the clearest
       // label there is — but it does not say what the control *does*, so the
       // accessible name adds that. Both are read; the title serves a mouse.

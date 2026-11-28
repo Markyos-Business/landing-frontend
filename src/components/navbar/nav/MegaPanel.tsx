@@ -1,11 +1,12 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { localeHref } from "@/lib/i18n/href";
+import { Chip } from "@/components/ui";
 import type { PanelProps } from "./types";
 
 /* ── The Solutions and Platform mega menus ───────────────────────────────── */
 
-export function MegaPanel({ id, hidden, item, locale, panelRef }: PanelProps) {
+export function MegaPanel({ id, hidden, item, locale, panelRef, chips }: PanelProps) {
   const groups = item.groups ?? [];
   /*
    * Solutions labels its columns and Platform does not, and the difference
@@ -35,7 +36,7 @@ export function MegaPanel({ id, hidden, item, locale, panelRef }: PanelProps) {
          * ask the visitor to pick a column first. Both strings are approved
          * copy used verbatim — see the note on `NavIntro` in content/types.ts.
          */}
-        {item.intro ? (
+        {item.intro && !item.featured ? (
           <div className="mk-nav-rail">
             <p className="mk-nav-rail-title mk-bidi">{item.intro.title}</p>
             <Link href={localeHref(locale, item.intro.more.href)} className="mk-nav-rail-link">
@@ -67,8 +68,11 @@ export function MegaPanel({ id, hidden, item, locale, panelRef }: PanelProps) {
                 {group.items.map((solution) => (
                   <li key={solution.title}>
                     <Link href={localeHref(locale, solution.href)} className="mk-nav-row">
-                      <span className="mk-nav-row-title mk-bidi">{solution.title}</span>
-                      <span className="mk-nav-row-line mk-bidi">{solution.line}</span>
+                      <span className="mk-nav-row-title">
+                        <span className="mk-bidi">{solution.title}</span>
+                        {solution.feature && chips ? <Chip feature={solution.feature} chips={chips} /> : null}
+                      </span>
+                      {solution.line ? <span className="mk-nav-row-line mk-bidi">{solution.line}</span> : null}
                     </Link>
                   </li>
                 ))}
@@ -84,6 +88,14 @@ export function MegaPanel({ id, hidden, item, locale, panelRef }: PanelProps) {
             </div>
           ))}
         </div>
+
+        {/* v5 §1.3: the featured card, full height beside the columns. */}
+        {item.featured ? (
+          <Link href={localeHref(locale, item.featured.href)} className="mk-nav-feature">
+            <span className="mk-nav-feature-title mk-bidi">{item.featured.title}</span>
+            <span className="mk-nav-feature-line mk-bidi">{item.featured.line}</span>
+          </Link>
+        ) : null}
       </div>
     </div>
   );

@@ -43,233 +43,70 @@ export const copy: SiteCopy = {
 
   nav: {
     /*
-     * Four items plus a button, from markyos_solutions_menu.md §1.1.
-     *
-     * "For studios" and "For companies" were two of five flat links; they are
-     * now two of three columns inside Solutions, which also has room for
-     * freelancers. The visitor's first question is still "is this for me?",
-     * and Solutions sits first because that is what answers it — the dropdown
-     * just answers it in more detail than a link could.
+     * v5 §1.1 to §1.3. Solutions is one row per audience; Platform is three
+     * stage columns and the Brand Brain card. Pages that don't exist yet
+     * (/platform/brand-brain and the per-module pages of Part B) point at
+     * their nearest live page until they ship.
      */
+    tagline: "At home in both languages.",
     items: [
       {
         label: "Solutions",
         href: "/solutions",
-        // The rail. Approved key line, §11, verbatim — and it happens to name
-        // the three columns under it in order: studios build, the handoff
-        // hands over, companies keep it alive.
-        intro: {
-          title: "Build the brand. Hand it over. Keep it alive.",
-          more: { label: "All solutions", href: "/solutions" },
-        },
-        groups: [
-          {
-            heading: "Studios and agencies",
-            line: "Run every client project, and your team, from one place.",
-            items: [
-              {
-                title: "Every project, one place",
-                line: "From the first brief to the handoff, with every project on one board by stage.",
-                href: "/solutions/client-projects",
-              },
-              {
-                title: "Discovery and AI analysis",
-                line: "Bilingual briefs, and a report that finds the contradictions and the missing questions.",
-                href: "/solutions/discovery",
-              },
-              {
-                title: "Guideline sites that build themselves",
-                line: "Drop the final files, pick a look, and the site is built in a few clicks.",
-                href: "/solutions/guideline-sites",
-              },
-              {
-                title: "A handoff your client owns",
-                line: "Hand over a live hub with their name on it, not a zip file.",
-                href: "/solutions/client-handoff",
-              },
-            ],
-            more: { label: "See everything for studios", href: "/solutions/studios" },
-          },
-          {
-            heading: "Freelance designers",
-            line: "Show up like a full team, even when it's just you.",
-            items: [
-              {
-                title: "A strategist's read on every client",
-                line: "An AI read on your client's answers. The first one in every project is free.",
-                href: "/solutions/discovery#analysis",
-              },
-              {
-                title: "Guidelines without building them",
-                line: "Your final files become a full guideline site, without hours of layout.",
-                href: "/solutions/guideline-sites",
-              },
-              {
-                title: "A handoff that matches your work",
-                line: "Instead of a PDF, your client gets a live brand hub with their name on it.",
-                href: "/solutions/client-handoff",
-              },
-              {
-                title: "A brief that looks professional",
-                line: "Questions written by a strategist, in Arabic and English, with no client account needed.",
-                href: "/solutions/discovery#forms",
-              },
-            ],
-            more: { label: "See everything for freelancers", href: "/solutions/freelancers" },
-          },
-          {
-            heading: "Companies",
-            line: "Your whole company on brand, in both languages.",
-            items: [
-              {
-                title: "One home for your brand",
-                line: "Assets, guidelines and strategy in one hub, always up to date.",
-                href: "/solutions/brand-hub",
-              },
-              {
-                title: "Tone-of-voice checker",
-                line: "Know in seconds if a text sounds like you, in Arabic and English.",
-                href: "/solutions/tone-checker",
-              },
-              {
-                title: "The whole company, one plan",
-                line: "Unlimited viewers on paid plans, and safe links for your agencies and partners.",
-                href: "/solutions/company-rollout",
-              },
-              {
-                title: "One voice, both languages",
-                line: "Your voice traits, the Arabic register for each channel, and an approved translation for every key term.",
-                href: "/solutions/brand-voice",
-              },
-            ],
-            more: { label: "See everything for companies", href: "/solutions/companies" },
-          },
-        ],
-        strip: [
-          { label: "Built in Arabic, not translated into it.", href: "/platform/arabic" },
-          { label: "How does handoff work?", href: "/solutions/client-handoff#how" },
-          { label: "Not sure? Help me choose", href: "/solutions" },
-        ],
-      },
-      /*
-       * Platform, as a second mega menu — v2.2.
-       *
-       * It was a flat link to /platform. The copy deck's v2.2 change gives
-       * every module a feature page of its own and the header a second
-       * dropdown to reach them by, on the principle that Solutions is
-       * organised by *audience* and Platform by *feature*: a visitor who
-       * knows they want a guideline site should not have to decide whether
-       * they are a studio or a company first.
-       *
-       * The menu's own spec is in markyos_pages_ar_6_features.md §0.2, which
-       * is not in this repo. This is built from the one source that is —
-       * §1.6 of the homepage deck — so the three columns are the three
-       * stages, the nine items are the nine modules in their numbered order,
-       * and each line is that module's "replaces", which is the shortest
-       * true description of a feature anybody scanning a menu can use.
-       *
-       * No `more` link per column: a stage is not a destination, and three
-       * links all pointing at /platform would be the same link three times.
-       * The one overview link is in `strip`.
-       */
-      {
-        label: "Platform",
-        href: "/platform",
-        // Approved key line, §11, verbatim. "All the features" moved up here
-        // out of `strip`: it was the one link in that strip that was a way
-        // into the whole menu rather than a side door, and the rail is where
-        // a visitor looks for that. It is not repeated below.
-        intro: {
-          title: "Your brand deserves a better home than a PDF.",
-          more: { label: "All the features", href: "/platform" },
-        },
-        // Stages, not audiences, so the desktop panel does not label the
-        // columns — see `grouping` in content/types.ts.
         grouping: "stage",
         groups: [
           {
-            heading: "Create",
-            line: "Discovery, strategy, inspiration, files and the guideline.",
+            heading: "Solutions",
+            line: "",
             items: [
-              {
-                title: "The discovery form",
-                line: "Replaces Google Forms and Typeform",
-                href: "/solutions/discovery",
-              },
-              {
-                title: "The strategy hub",
-                line: "Replaces Word files and decks",
-                href: "/platform",
-              },
-              {
-                title: "Moodboards",
-                line: "Replaces Milanote and Pinterest",
-                href: "/platform",
-              },
-              {
-                title: "The asset hub",
-                line: "Replaces Google Drive and Dropbox",
-                href: "/platform",
-              },
-              {
-                title: "The guideline site",
-                line: "Replaces a PDF guideline and Guidelines.site",
-                href: "/solutions/guideline-sites",
-              },
-              {
-                title: "The studio board",
-                line: "Replaces tracking spreadsheets and Trello",
-                href: "/solutions/client-projects",
-              },
+              { title: "Studios and agencies", line: "Every project, and your team, in one place.", href: "/solutions/studios" },
+              { title: "Freelance designers", line: "Work alone. Show up as a team.", href: "/solutions/freelancers" },
+              { title: "Companies", line: "On brand. On time. In both languages.", href: "/solutions/companies" },
             ],
           },
-          {
-            heading: "Hand over",
-            line: "Ownership of the whole brand moves to the person who owns it.",
-            items: [
-              {
-                title: "Handoff",
-                line: "Replaces the zip file and the goodbye email",
-                href: "/solutions/client-handoff",
-              },
-            ],
-          },
-          {
-            heading: "Manage",
-            line: "Voice, content review, employees and partners.",
-            items: [
-              {
-                title: "Brand voice and the tone checker",
-                line: "Replaces Grammarly and Writer",
-                href: "/solutions/brand-voice",
-              },
-              {
-                title: "The whole company",
-                line: "Replaces shared folders and “where's the logo?”",
-                href: "/solutions/company-rollout",
-              },
-            ],
-          },
-        ],
-        strip: [
-          { label: "Built in Arabic, not translated into it.", href: "/platform/arabic" },
-          { label: "Brand Brain", href: "/platform" },
         ],
       },
-      { label: "Pricing", href: "/pricing" },
       {
-        // A plain list, not a mega menu. The menu spec does not give Resources
-        // one, and these four are the footer's Resources column — approved
-        // labels, with no invented descriptions written under them.
-        label: "Resources",
-        href: "/resources",
-        links: [
-          { label: "Blog", href: "/blog" },
-          { label: "Guides", href: "/guides" },
-          { label: "Help Center", href: "/help" },
-          { label: "Compare", href: "/compare" },
+        label: "Platform",
+        href: "/platform",
+        featured: { title: "Brand Brain", line: "The engine behind every feature.", href: "/platform" },
+        groups: [
+          {
+            heading: "Discover and think",
+            line: "",
+            items: [
+              { title: "Discovery forms", href: "/solutions/discovery#forms" },
+              { title: "AI brief analysis", href: "/solutions/discovery#analysis" },
+              { title: "Strategy hub", href: "/platform" },
+              { title: "Moodboards", href: "/platform", feature: "moodboard" },
+            ],
+          },
+          {
+            heading: "Build and deliver",
+            line: "",
+            items: [
+              { title: "Asset library", href: "/solutions/brand-hub" },
+              { title: "Guideline site", href: "/solutions/guideline-sites" },
+              { title: "Studio board", href: "/solutions/client-projects" },
+              { title: "Handoff", href: "/solutions/client-handoff" },
+              { title: "Mockup builder", href: "/platform" },
+            ],
+          },
+          {
+            heading: "Run",
+            line: "",
+            items: [
+              { title: "Brand voice", href: "/solutions/brand-voice" },
+              { title: "Tone checker", href: "/solutions/tone-checker" },
+              { title: "Leadership alignment", href: "/solutions/leadership-alignment" },
+              { title: "Viewers and sharing", href: "/solutions/company-rollout" },
+            ],
+          },
         ],
       },
+      { label: "Brand Brain", href: "/platform" },
+      { label: "Pricing", href: "/pricing" },
+      { label: "Resources", href: "/resources" },
     ],
     login: "Log in",
     startFree: "Start free",
@@ -279,29 +116,23 @@ export const copy: SiteCopy = {
   },
 
   footer: {
+    // v5 §1.4: five columns, Legal among them.
     columns: [
       {
         heading: "Product",
         links: [
-          { label: "All the features", href: "/platform" },
+          { label: "All features", href: "/platform" },
           { label: "Brand Brain", href: "/platform" },
           { label: "Pricing", href: "/pricing" },
           { label: "Roadmap", href: "/roadmap" },
-          { label: "What's new", href: "/whats-new" },
         ],
       },
       {
         heading: "For",
         links: [
-          { label: "Studios and agencies", href: "/solutions/studios" },
-          // Freelancers have a page of their own now rather than sharing the
-          // studios one, because the menu gives them a column of their own.
-          { label: "Freelance designers", href: "/solutions/freelancers" },
+          { label: "Studios", href: "/solutions/studios" },
+          { label: "Freelancers", href: "/solutions/freelancers" },
           { label: "Companies", href: "/solutions/companies" },
-          // "Marketing teams" pointed at /solutions/companies too. Two labels
-          // for one page is a dead-looking link the second time somebody
-          // clicks it, so the slot goes to the hub instead.
-          { label: "All solutions", href: "/solutions" },
         ],
       },
       {
@@ -309,7 +140,7 @@ export const copy: SiteCopy = {
         links: [
           { label: "Blog", href: "/blog" },
           { label: "Guides", href: "/guides" },
-          { label: "Help Center", href: "/help" },
+          { label: "Help centre", href: "/help" },
           { label: "Compare", href: "/compare" },
         ],
       },
@@ -318,17 +149,20 @@ export const copy: SiteCopy = {
         links: [
           { label: "About", href: "/about" },
           { label: "Contact", href: "/contact" },
-          { label: "Built in Arabic", href: "/platform/arabic" },
+        ],
+      },
+      {
+        heading: "Legal",
+        links: [
+          { label: "Privacy", href: "/privacy" },
+          { label: "Terms", href: "/terms" },
+          { label: "Security", href: "/security" },
+          { label: "Cookies", href: "/cookies" },
         ],
       },
     ],
     line: "Markyos. At home in both languages.",
-    legal: [
-      { label: "Privacy", href: "/privacy" },
-      { label: "Terms", href: "/terms" },
-      { label: "Security", href: "/security" },
-      { label: "Cookies", href: "/cookies" },
-    ],
+    legal: [],
   },
 
   announcement: {
