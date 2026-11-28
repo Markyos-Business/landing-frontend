@@ -1,5 +1,5 @@
 import type { SiteCopy } from "@/content/types";
-import { chipFor, type FeatureId } from "@/lib/status";
+import { chipFor, type ChipKey, type FeatureId } from "@/lib/status";
 
 /*
  * The status chip.
@@ -31,17 +31,31 @@ import { chipFor, type FeatureId } from "@/lib/status";
  * is exactly the small secondary text the floor exists for.
  */
 
+/*
+ * Two ways to use it:
+ *
+ *   <Chip feature="moodboard" chips={chips} />  asks status.ts, as above.
+ *   <Chip chips={chips} />                      always "Coming soon", for a
+ *                                              thing the copy itself marks
+ *                                              [CHIP: Coming soon] and that
+ *                                              has no row in status.ts (a
+ *                                              plan, a price cell).
+ */
 export function Chip({
   feature,
+  status = "comingSoon",
   chips,
   className = "",
 }: {
-  feature: FeatureId;
+  /** Ask status.ts; renders nothing once the feature ships. */
+  feature?: FeatureId;
+  /** The label when no `feature` is named. */
+  status?: ChipKey;
   /** Chip labels for the locale being rendered. */
   chips: SiteCopy["chips"];
   className?: string;
 }) {
-  const key = chipFor(feature);
+  const key = feature ? chipFor(feature) : status;
   if (!key) return null;
 
   return (

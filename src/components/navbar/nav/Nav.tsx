@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { NavItemCopy } from "@/content/types";
+import type { NavItemCopy, SiteCopy } from "@/content/types";
 import { localeHref } from "@/lib/i18n/href";
 import type { Locale } from "@/lib/i18n/locales";
 import { Icon } from "@/components/ui";
@@ -53,7 +53,7 @@ import { ListPanel } from "./ListPanel";
  * would simply be unlit.
  */
 
-export function Nav({ items, locale }: { items: NavItemCopy[]; locale: Locale }) {
+export function Nav({ items, chips, locale }: { items: NavItemCopy[]; chips: SiteCopy["chips"]; locale: Locale }) {
   const {
     open,
     rootRef,
@@ -161,6 +161,7 @@ export function Nav({ items, locale }: { items: NavItemCopy[]; locale: Locale })
                 id={panelId}
                 hidden={!isOpen}
                 item={item}
+                chips={chips}
                 locale={locale}
                 panelRef={(node) => {
                   panels.current[i] = node;

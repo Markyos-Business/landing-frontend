@@ -52,7 +52,7 @@ export function Footer({ copy, locale }: { copy: FooterCopy; locale: Locale }) {
          * the four link columns 143px each: still wider than the 148px they
          * get on a phone, where every label already fits.
          */}
-        <div className="mk-seq mk-seq-end grid grid-cols-2 gap-x-6 gap-y-9 sm:gap-10 lg:grid-cols-6">
+        <div className="mk-seq mk-seq-end grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-3 sm:gap-10 lg:grid-cols-7">
           {/*
            * The mark spans the row rather than sitting in half of it with an
            * empty half beside it. One column again at `lg`, where it is the
@@ -108,6 +108,7 @@ export function Footer({ copy, locale }: { copy: FooterCopy; locale: Locale }) {
               2.5.8 with a mouse too — `.mk-tap` only grows the hit area on a
               coarse pointer, and at 16px tall with a 20px gap these were the
               page's only remaining target failure at desktop. */}
+          {copy.legal?.length ? (
           <ul className="flex flex-wrap gap-x-6 gap-y-1">
             {copy.legal.map((link) => (
               <li key={link.href}>
@@ -120,6 +121,7 @@ export function Footer({ copy, locale }: { copy: FooterCopy; locale: Locale }) {
               </li>
             ))}
           </ul>
+          ) : null}
         </div>
       </div>
     </footer>

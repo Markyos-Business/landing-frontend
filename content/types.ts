@@ -70,7 +70,14 @@ export type NavGroup = {
    * Everything else lives on the audience page. A menu that lists everything
    * is a sitemap, and a sitemap does not answer "is this for me?".
    */
-  items: { title: string; line: string; href: string }[];
+  items: {
+    title: string;
+    /** Optional since v5: the Platform menu names its modules without a line. */
+    line?: string;
+    href: string;
+    /** A feature this row names; its status chip (Coming soon) renders beside it. */
+    feature?: import("@/lib/status").FeatureId;
+  }[];
   /**
    * "See everything for studios →".
    *
@@ -138,6 +145,12 @@ export type NavItemCopy = {
   /** The rail at the start edge of a mega menu. Mega menus only. */
   intro?: NavIntro;
   /**
+   * The featured card, full height beside the columns (v5 §1.3: Brand Brain,
+   * the engine behind every feature). Mega menus only. When present it takes
+   * the rail's place.
+   */
+  featured?: { title: string; line: string; href: string };
+  /**
    * The strip of links along the bottom of a menu.
    *
    * Phone menu only since 5 Nov 2026 — the desktop mega panel's floor strip
@@ -149,6 +162,8 @@ export type NavItemCopy = {
 
 export type NavCopy = {
   items: NavItemCopy[];
+  /** The line beside the logo (v5 §1.1). Hidden below 810px. */
+  tagline: string;
   login: string;
   startFree: string;
   /** Accessible name for the language switcher. */
@@ -171,7 +186,8 @@ export type FooterCopy = {
   columns: { heading: string; links: { label: string; href: string }[] }[];
   /** The closing line: "Markyos. Every asset. Every instruction. Both directions." */
   line: string;
-  legal: { label: string; href: string }[];
+  /** A row of links beside the closing line. Empty since v5, where Legal is a column. */
+  legal?: { label: string; href: string }[];
 };
 
 export type AnnouncementCopy = {
