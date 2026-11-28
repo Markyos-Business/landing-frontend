@@ -60,7 +60,6 @@ import { isAppHandoff, localeHref } from "@/lib/i18n/href";
  * `--text-faint` is the one step below, for meta and column heads.
  */
 export const INK = "var(--text)";
-export const INK_72 = "var(--text-secondary)";
 export const INK_64 = "var(--text-muted)";
 export const INK_62 = "var(--text-muted)";
 export const INK_55 = "var(--text-muted)";
@@ -99,7 +98,6 @@ export const BLUE_DEEP = "#0055FF";
 export const BLUE_INK = "var(--mk-blue-ink)";
 
 /* The grounds. */
-export const CANVAS = "var(--canvas)";
 export const PANEL = "var(--surface-2)";
 export const TRACK = "var(--track)";
 

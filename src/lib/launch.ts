@@ -36,9 +36,6 @@ export type LaunchPhase = "beta" | "public";
 export const LAUNCH_PHASE: LaunchPhase =
   process.env.NEXT_PUBLIC_LAUNCH_PHASE === "beta" ? "beta" : "public";
 
-/** Mon 15 Feb 2027 — public launch, per roadmap Rev 3.2. */
-export const PUBLIC_LAUNCH_DATE = "2027-02-15";
-
 export const isBeta = LAUNCH_PHASE === "beta";
 
 /*

@@ -76,19 +76,3 @@ export function CardTitle({
     </Tag>
   );
 }
-
-/**
- * A panel recessed into a card.
- *
- * Drops to the canvas colour rather than lifting — inside an already-raised
- * surface that is the only direction left that still reads. See `.mk-inset`.
- */
-export function Inset({
-  children,
-  className = "",
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
-  return <div className={`mk-inset ${className}`}>{children}</div>;
-}

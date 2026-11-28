@@ -136,7 +136,6 @@ export const ContactSchema = z.object({
 });
 
 export type ContactRequest = z.input<typeof ContactSchema>;
-export type ContactMessage = z.output<typeof ContactSchema>;
 
 /**
  * The address shown when a message could not be handed to the platform, so
