@@ -84,7 +84,7 @@ const resources: PageDoc = {
       body: [
         "كيف تكتب استبيان اكتشاف يكشف ما لا يقوله العميل. ومعه 40 سؤالاً جاهزاً بالعربية والإنجليزية.",
       ],
-      cta: { label: "اقرأ الدليل", href: "/solutions/discovery" },
+      cta: { label: "اقرأ الدليل", href: "/platform/discovery-forms" },
     },
     {
       kind: "signup",

@@ -27,11 +27,14 @@ BTN_EN = re.compile(r"\*\*\[Button: ([^\]]+)\]\*\*")
 LINK_AR = re.compile(r"\*\*\[رابط: ([^\]]+)\]\*\*")
 LINK_EN = re.compile(r"\*\*\[Link: ([^\]]+)\]\*\*")
 PATH = re.compile(r"`(/[^`\s]*)`")
+# An inline team note inside a sentence or a cell: «… لكل قناة إعدادها. [CONFIRM]».
+INLINE_NOTE = re.compile(r"\s*\[(CONFIRM|PLACEHOLDER|Note)[^\]]*\]")
 CHIP = re.compile(r"(`\[CHIP: Coming soon\]`|\*\*\[شارة: قريباً\]\*\*)\s*")
 
 
 def clean(text):
     """Strip markdown emphasis and the bracket syntax, keep the words."""
+    text = INLINE_NOTE.sub("", text)
     text = BTN_AR.sub("", text)
     text = BTN_EN.sub("", text)
     text = LINK_AR.sub("", text)
@@ -64,7 +67,7 @@ def quote_item(ar_line, en_line):
 def table_rows(lines):
     rows = []
     for line in lines:
-        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        cells = [INLINE_NOTE.sub("", c).strip() for c in line.strip().strip("|").split("|")]
         if all(re.fullmatch(r":?-{2,}:?", c) for c in cells if c):
             continue
         rows.append(cells)

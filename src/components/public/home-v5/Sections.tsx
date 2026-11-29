@@ -141,7 +141,7 @@ export function BrandBrain({ copy, locale }: { copy: BrainCopy; locale: Locale }
         <p className="mk-h3 mk-page-dir mt-10">{copy.closing}</p>
         <p className="mk-bidi mt-4 max-w-3xl text-[var(--text-muted)]">{copy.limits}</p>
         <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
-          <Link href={localeHref(locale, "/platform")} className="mk-btn mk-outline">
+          <Link href={localeHref(locale, "/platform/brand-brain")} className="mk-btn mk-outline">
             <span className="mk-bidi">{copy.button}</span>
           </Link>
           <p className="mk-bidi text-[length:var(--fs-ui)] text-[var(--text-muted)]">{copy.connector}</p>

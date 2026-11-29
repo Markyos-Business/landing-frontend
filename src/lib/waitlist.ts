@@ -2,7 +2,8 @@ import { z } from "zod";
 import { LOCALES } from "./i18n/locales";
 
 /** Public signup lists. Beta applicants use the existing studio/company fork. */
-export const SIGNUP_TOPICS = ["newsletter", "contact"] as const;
+// "moodboards": the "Tell me when it's ready" list on /platform/moodboards.
+export const SIGNUP_TOPICS = ["newsletter", "contact", "moodboards"] as const;
 export type SignupTopic = (typeof SIGNUP_TOPICS)[number];
 
 const signup = z.object({

@@ -112,7 +112,7 @@ export function LinkedCards({
 }
 
 /** "Brand Brain with you" / "Brand Brain here": the engine, on this page. */
-export function BrainBlock({ title, body, link, locale }: { title: string; body: string; link?: L; locale: Locale }) {
+export function BrainBlock({ title, body, link, locale, chip }: { title: string; body: string; link?: L; locale: Locale; chip?: ReactNode }) {
   return (
     <section className="mk-section pt-0" aria-label={title}>
       <div className="mk-container">
@@ -120,7 +120,10 @@ export function BrainBlock({ title, body, link, locale }: { title: string; body:
           <Mark size={32} className="flex-none" />
           <div>
             <p className="mk-h3 mk-bidi">{title}</p>
-            <p className="mk-bidi mt-2 text-[var(--text-muted)]">{body}</p>
+            <p className="mk-bidi mt-2 text-[var(--text-muted)]">
+              {chip ? <span className="me-2">{chip}</span> : null}
+              {body}
+            </p>
             {link ? (
               <Link href={localeHref(locale, link.href)} className="mk-v5-link mt-3 inline-block">
                 {link.label}

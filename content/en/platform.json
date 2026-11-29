@@ -1,0 +1,958 @@
+{
+  "hub": {
+    "meta": {
+      "title": "Platform · Every Markyos Feature",
+      "description": "Forms, strategy, boards, files, guidelines, handoff, voice, and an AI that knows your brand. One platform, two languages."
+    },
+    "hero": {
+      "eyebrow": "Every asset. Every instruction. Both directions.",
+      "headline": "Create. Deliver. Run.",
+      "sub": "Everything a brand needs, in one platform, and every part feeds the next. At its heart: Brand Brain."
+    },
+    "brain": {
+      "title": "The engine behind every feature.",
+      "body": "Brand Brain is the AI inside Markyos. It reads your whole brand, and works inside seven features on this list: the analysis, the strategy, the guideline copy, mockups, leadership alignment, the tone checker and Ask the Brand.",
+      "link": {
+        "label": "How Brand Brain works",
+        "href": "/platform/brand-brain"
+      }
+    },
+    "columns": [
+      {
+        "title": "Create",
+        "items": [
+          {
+            "title": "Discovery forms",
+            "text": "Better questions, from one link.",
+            "href": "/platform/discovery-forms"
+          },
+          {
+            "title": "AI brief analysis",
+            "text": "What your client said, and didn't.",
+            "href": "/platform/brief-analysis",
+            "brain": true
+          },
+          {
+            "title": "Strategy hub",
+            "text": "Strategy you use, not file.",
+            "href": "/platform/strategy-hub",
+            "brain": true
+          },
+          {
+            "title": "Moodboards",
+            "text": "From reference to decision.",
+            "href": "/platform/moodboards",
+            "soon": true
+          },
+          {
+            "title": "Asset library",
+            "text": "One right version of every file.",
+            "href": "/platform/asset-library"
+          },
+          {
+            "title": "Guideline site",
+            "text": "A guide people actually open.",
+            "href": "/platform/guideline-sites",
+            "brain": true
+          },
+          {
+            "title": "Mockup builder",
+            "text": "See it before you print it.",
+            "href": "/platform/mockups",
+            "brain": true
+          }
+        ]
+      },
+      {
+        "title": "Deliver",
+        "items": [
+          {
+            "title": "Studio board",
+            "text": "Every project, at a glance.",
+            "href": "/platform/studio-board"
+          },
+          {
+            "title": "Handoff",
+            "text": "A living brand, for its owner.",
+            "href": "/platform/handoff"
+          }
+        ]
+      },
+      {
+        "title": "Run",
+        "items": [
+          {
+            "title": "Brand voice",
+            "text": "Two languages. One voice.",
+            "href": "/platform/brand-voice"
+          },
+          {
+            "title": "Tone checker",
+            "text": "Your brand, word for word.",
+            "href": "/platform/tone-checker",
+            "brain": true
+          },
+          {
+            "title": "Leadership alignment",
+            "text": "Many views. One brand.",
+            "href": "/platform/leadership-alignment",
+            "brain": true
+          },
+          {
+            "title": "Viewers and sharing",
+            "text": "A few change it. Everyone uses it.",
+            "href": "/platform/team-and-sharing"
+          }
+        ]
+      }
+    ],
+    "principles": {
+      "headline": "Four principles. No exceptions.",
+      "items": [
+        "Arabic isn't a translation.",
+        "The AI suggests. People decide.",
+        "One version of everything.",
+        "Permissions live on the server, not just the screen."
+      ]
+    },
+    "lastCall": [
+      {
+        "label": "I design brands for clients",
+        "href": "/start?type=studio"
+      },
+      {
+        "label": "I run my company's brand",
+        "href": "/start?type=company"
+      }
+    ],
+    "brainTag": "Brand Brain"
+  },
+  "brand-brain": {
+    "meta": {
+      "title": "Brand Brain · The AI That Knows Your Brand",
+      "description": "An AI connected to every part of Markyos: it analyses the brief, drafts the strategy and the guideline copy, and checks every text in your brand's voice, in both languages."
+    },
+    "hero": {
+      "eyebrow": "The engine behind every feature",
+      "headline": "It sees the whole brand. So it sees the cracks.",
+      "sub": "Brand Brain is the AI inside Markyos, and it's connected to every part of it. It reads your brand, not general knowledge, so it notices what everyone else misses, and writes in your voice in both languages.",
+      "button": {
+        "label": "Try your first analysis free",
+        "href": "/start?type=studio"
+      },
+      "link": {
+        "label": "Where it works",
+        "href": "#every-part"
+      }
+    },
+    "everyPart": {
+      "headline": "One brain. At every step.",
+      "parts": [
+        {
+          "where": "Discovery forms",
+          "who": "Studios and freelancers",
+          "text": "Analyses the answers in a ten-part report: contradictions, missing questions, possible directions."
+        },
+        {
+          "where": "Leadership alignment",
+          "who": "Companies",
+          "text": "Compares your leaders' answers, and writes the alignment report."
+        },
+        {
+          "where": "Strategy hub",
+          "who": "Everyone",
+          "text": "Turns the analysis into drafts, and thinks it through with you in the strategy assistant and brainstorm."
+        },
+        {
+          "where": "Guideline site",
+          "who": "Everyone",
+          "text": "Writes the section copy in both languages, from your strategy and your voice."
+        },
+        {
+          "where": "Mockup builder",
+          "who": "Everyone",
+          "text": "Makes the scene; Markyos puts your approved assets on it."
+        },
+        {
+          "where": "Tone checker",
+          "who": "Companies",
+          "text": "Scores every text out of 100 with the reason, and rewrites or translates it in your voice."
+        },
+        {
+          "where": "Ask the Brand",
+          "who": "Companies",
+          "text": "Answers your team from the hub, and names the page the answer came from."
+        },
+        {
+          "where": "Art direction",
+          "who": "Studios",
+          "text": "Reads the moodboard and the strategy, and suggests a visual direction.",
+          "soon": true
+        },
+        {
+          "where": "Reading an old PDF guide",
+          "who": "Everyone",
+          "text": "Reads your old guide, and drafts the hub from it.",
+          "soon": true
+        },
+        {
+          "where": "Brand health",
+          "who": "Companies",
+          "text": "Measures how close your content stays to your voice, month after month.",
+          "soon": true
+        }
+      ],
+      "closing": "What it learns at one step, it reads at the next: the analysis becomes strategy, the strategy becomes a voice, and the voice guides every text after it."
+    },
+    "how": {
+      "headline": "It reads. It notices. It suggests.",
+      "steps": [
+        {
+          "lead": "Reads",
+          "text": "what you've built in Markyos, always the current version. Change a colour or a word, and it knows next time."
+        },
+        {
+          "lead": "Notices",
+          "text": "where the parts don't agree: a client who contradicts themselves, leaders who don't agree, a post that drifted, an Arabic version that says something the English doesn't."
+        },
+        {
+          "lead": "Suggests",
+          "text": "a draft that shows its source, in one queue waiting for your review. You decide."
+        }
+      ]
+    },
+    "agents": {
+      "headline": "One brain. A specialist for every task.",
+      "body": "Behind Brand Brain are AI agents, each chosen for its task: a deep one for analysis, a fast one for checks. So a check comes back in seconds, and an analysis comes back with a strategist's depth. The brain that brings them together knows your whole brand.",
+      "items": [
+        {
+          "name": "Analysis agent",
+          "text": "Thinks deeply, compares answers, writes the analysis and the alignment report."
+        },
+        {
+          "name": "Strategy agent",
+          "text": "Talks it through with you, with your brand's context in front of it."
+        },
+        {
+          "name": "Writing agent",
+          "text": "Writes in your voice: section copy, deep checks, rewrites, translations."
+        },
+        {
+          "name": "Check agent",
+          "text": "Fast, for thousands of checks a month."
+        },
+        {
+          "name": "Ask the Brand agent",
+          "text": "Searches the hub and answers."
+        },
+        {
+          "name": "Image agent",
+          "text": "Makes the mockup scene."
+        }
+      ]
+    },
+    "newExisting": {
+      "headline": "A new brand starts right. An existing one finds itself again.",
+      "rows": [
+        {
+          "lead": "New:",
+          "text": "it reads the client's answers, finds contradictions before design, and writes the first strategy drafts."
+        },
+        {
+          "lead": "Existing:",
+          "text": "it reads your leaders' answers and your content, shows where it drifted, and rewrites it."
+        }
+      ],
+      "exampleLabel": "Illustrative example",
+      "example": "A café in Riyadh calls its brand \"premium\", then says its audience is \"university students\". The report puts the contradiction in front of you, with the question that settles it."
+    },
+    "versus": {
+      "headline": "General AI knows the world. Brand Brain knows your brand.",
+      "columns": [
+        "A general AI tool",
+        "Brand Brain"
+      ],
+      "rows": [
+        [
+          "You explain your brand in every chat.",
+          "It read it before you asked."
+        ],
+        [
+          "It sees only what you give it.",
+          "It sees the whole brand, so it sees where it splits."
+        ],
+        [
+          "It writes in a generic voice.",
+          "It writes in your voice and your terms, in both languages."
+        ],
+        [
+          "It gives you text to copy.",
+          "It gives you a draft in place, showing its source."
+        ]
+      ],
+      "closing": "Your general tools, like ChatGPT and Claude, can read your brand too, through the AI Connector on paid plans. They only read, and they don't run Brand Brain."
+    },
+    "promises": [
+      "Drafts, not decisions.",
+      "Every draft shows its source.",
+      "It never draws a logo.",
+      "Your text isn't kept unless you choose.",
+      "The first analysis on every new project and the first alignment report for every brand are free on every plan."
+    ],
+    "limits": {
+      "text": "Every tool has its own monthly limit on every plan, and if one runs out, the rest keep working.",
+      "link": {
+        "label": "The limits on every plan",
+        "href": "/pricing#limits"
+      }
+    },
+    "faq": [
+      [
+        "Is it ChatGPT?",
+        "No. Markyos picks the right model for each task, but it answers from your brand, not the internet."
+      ],
+      [
+        "Does it change my brand on its own?",
+        "Never. Everything it writes is a draft waiting for your approval."
+      ],
+      [
+        "Does it understand dialects?",
+        "It writes and checks in Standard Arabic, or in a dialect you set for each channel."
+      ]
+    ],
+    "mapLabel": "Brand Brain",
+    "mapColumns": [
+      "Where",
+      "For",
+      "What it does"
+    ]
+  },
+  "arabic": {
+    "meta": {
+      "title": "An Arabic-First Brand Platform · Markyos",
+      "description": "An interface that fully mirrors, logos and type in both scripts, and a voice that understands Arabic register."
+    },
+    "hero": {
+      "headline": "Both directions. One brand.",
+      "sub": "Markyos didn't learn Arabic later. It was built on it, alongside English, as equals.",
+      "button": {
+        "label": "Start free",
+        "href": "/start"
+      }
+    },
+    "proofs": {
+      "headline": "Six proofs. Not one promise.",
+      "items": [
+        {
+          "lead": "The whole interface mirrors.",
+          "text": ""
+        },
+        {
+          "lead": "An Arabic logo and a Latin one,",
+          "text": "each in its own slot."
+        },
+        {
+          "lead": "Type in both scripts,",
+          "text": "side by side."
+        },
+        {
+          "lead": "Written, not translated.",
+          "text": ""
+        },
+        {
+          "lead": "Arabic by register,",
+          "text": "set per channel."
+        },
+        {
+          "lead": "Terms that stay put",
+          "text": "across both languages."
+        }
+      ]
+    },
+    "lastCall": {
+      "headline": "Finally, a platform that doesn't treat Arabic as a guest.",
+      "button": {
+        "label": "Start free",
+        "href": "/start"
+      }
+    },
+    "englishToday": "English today. Arabic when you're ready. Markyos works in English alone, and the day your brand needs Arabic, nothing has to be rebuilt."
+  },
+  "features": {
+    "discovery-forms": {
+      "meta": {
+        "title": "Bilingual Brand Discovery Forms · Markyos",
+        "description": "A bilingual brand brief your client answers from a link, no account needed. The answers become work, not a spreadsheet to copy from."
+      },
+      "hero": {
+        "headline": "Better questions. Clearer answers. A faster start.",
+        "sub": "A bilingual brand brief your client answers from a link, no account needed. The answers become work, not a spreadsheet to copy from.",
+        "button": {
+          "label": "Send your first brief free",
+          "href": "/start?type=studio"
+        }
+      },
+      "steps": [
+        "Pick a template, adjust it.",
+        "Send the link. Your client answers in their language.",
+        "Request the analysis when it's done."
+      ],
+      "inside": [
+        {
+          "text": "Five templates: new brand, rebrand, sub-brand, naming, product launch."
+        },
+        {
+          "text": "A bilingual question library, written by a strategist."
+        },
+        {
+          "text": "Brand questions: personality scales, ranking, image picks, file upload."
+        },
+        {
+          "text": "In your studio's branding, right-to-left automatically in Arabic."
+        },
+        {
+          "text": "Call notes go into the analysis."
+        }
+      ],
+      "plans": "Feeds the analysis and the strategy. Free and unlimited on every plan. On the free plan, the form carries the \"Made with Markyos\" badge.",
+      "brain": {
+        "title": "Brand Brain here",
+        "body": "When the form is complete, it reads every answer and turns it into an analysis and strategy drafts.",
+        "soon": false,
+        "link": {
+          "label": "Brand Brain",
+          "href": "/platform/brand-brain"
+        }
+      }
+    },
+    "brief-analysis": {
+      "meta": {
+        "title": "AI Brand Brief Analysis · Markyos",
+        "description": "A ten-part report that reads the answers like a senior strategist. The first analysis in every project is free."
+      },
+      "hero": {
+        "headline": "What your client said. And what they didn't.",
+        "sub": "A ten-part report that reads the answers like a senior strategist. The first analysis in every project is free.",
+        "button": {
+          "label": "Try your first analysis free",
+          "href": "/start?type=studio"
+        }
+      },
+      "steps": [
+        "The brief is answered.",
+        "You request the analysis. It arrives in minutes.",
+        "You add what helps to the strategy."
+      ],
+      "inside": [
+        {
+          "text": "A snapshot, goals, audience, competitors, personality."
+        },
+        {
+          "text": "Contradictions: \"premium\", then \"cheapest\"."
+        },
+        {
+          "text": "The missing questions, ranked."
+        },
+        {
+          "text": "Two or three directions the brand could take."
+        },
+        {
+          "text": "A share link you can revoke, and PDF export."
+        }
+      ],
+      "plans": "Reads the form and writes drafts into the strategy. The first analysis on every new project is free on every plan. Re-runs: {plans.freelancer.limits.analysisReruns} a month on Freelancer, {plans.studio.limits.analysisReruns} on Studio.",
+      "brain": {
+        "title": "Brand Brain here",
+        "body": "Brand Brain writes this report, and what it finds here it reads in everything it writes next: the strategy, the guideline copy, the voice.",
+        "soon": false,
+        "link": {
+          "label": "Brand Brain",
+          "href": "/platform/brand-brain"
+        }
+      }
+    },
+    "strategy-hub": {
+      "meta": {
+        "title": "A Bilingual Brand Strategy Hub · Markyos",
+        "description": "The brand's foundations in both languages, where the brand lives. They flow into the guide and the voice on their own."
+      },
+      "hero": {
+        "headline": "Strategy you use. Not strategy you file.",
+        "sub": "The brand's foundations in both languages, where the brand lives. They flow into the guide and the voice on their own.",
+        "button": {
+          "label": "Start free",
+          "href": "/start?type=studio"
+        }
+      },
+      "steps": [
+        "Start from the analysis drafts, or a blank page.",
+        "Write each part in both languages.",
+        "It appears in the guide, and grounds the voice."
+      ],
+      "inside": [
+        {
+          "text": "Vision, mission, purpose and values."
+        },
+        {
+          "text": "Positioning and competitors."
+        },
+        {
+          "text": "Audience personas."
+        },
+        {
+          "text": "Voice traits: \"we are this, not that\"."
+        },
+        {
+          "text": "The strategy assistant and brainstorm."
+        }
+      ],
+      "plans": "The hub is on every plan. The strategy assistant is on paid plans: {plans.freelancer.limits.strategyMessages} messages a month on Freelancer, {plans.studio.limits.strategyMessages} on Studio, {plans.company.limits.strategyMessages} per brand on Company.",
+      "brain": {
+        "title": "Brand Brain here",
+        "body": "It turns the analysis into section drafts, thinks it through with you in the strategy assistant, and reads your strategy whenever it writes anything after it.",
+        "soon": false,
+        "link": {
+          "label": "Brand Brain",
+          "href": "/platform/brand-brain"
+        }
+      }
+    },
+    "moodboards": {
+      "meta": {
+        "title": "Moodboards for Brand Designers · Markyos",
+        "description": "Collect references inside the project, and let Markyos pull the colours from your real images."
+      },
+      "hero": {
+        "headline": "From reference to decision.",
+        "sub": "Collect references inside the project, and let Markyos pull the colours from your real images.",
+        "button": {
+          "label": "Tell me when it's ready",
+          "href": "#notify"
+        },
+        "soon": true
+      },
+      "steps": [
+        "Drop images in, sort them into zones.",
+        "Pull colours from the real pixels.",
+        "Show your client the direction."
+      ],
+      "inside": [
+        {
+          "text": "Ready-made zones keep the board readable."
+        },
+        {
+          "text": "Colours from your images, as a draft palette."
+        },
+        {
+          "text": "References stay private, on no public page."
+        },
+        {
+          "text": "Art direction from Brand Brain."
+        }
+      ],
+      "plans": "Limits for each plan are announced when it ships.",
+      "brain": {
+        "title": "Brand Brain here",
+        "body": "Art direction: it reads your board and your strategy, and suggests a visual direction.",
+        "soon": true,
+        "link": {
+          "label": "Brand Brain",
+          "href": "/platform/brand-brain"
+        }
+      }
+    },
+    "asset-library": {
+      "meta": {
+        "title": "Brand Asset Library · Markyos",
+        "description": "Drop in the identity folder, and Markyos sorts the logos, fonts and colours on its own."
+      },
+      "hero": {
+        "headline": "Change it once. It's right every time.",
+        "sub": "Drop in the identity folder, and Markyos sorts the logos, fonts and colours on its own.",
+        "button": {
+          "label": "Start free",
+          "href": "/start?type=studio"
+        }
+      },
+      "steps": [
+        "Drop in the folder or zip.",
+        "Check one screen: \"6 logos, 2 font families, 9 colours\".",
+        "Confirm, and they become approved assets."
+      ],
+      "inside": [
+        {
+          "text": "Slots for the Arabic logo, the Latin logo and the symbol."
+        },
+        {
+          "text": "Fonts in families, with Arabic support detected."
+        },
+        {
+          "text": "Colours with contrast checks."
+        },
+        {
+          "text": "Unlicensed fonts display but don't download."
+        },
+        {
+          "text": "Reading an old PDF guide, and turning it into a hub.",
+          "soon": true
+        }
+      ],
+      "plans": "The guide builds from it, everyone downloads from it. Storage from {plans.free.limits.storageGB} GB free.",
+      "brain": {
+        "title": "Brand Brain here",
+        "body": "It reads only the approved assets, so an old logo never ends up in a mockup or a text.",
+        "soon": false,
+        "link": {
+          "label": "Brand Brain",
+          "href": "/platform/brand-brain"
+        }
+      }
+    },
+    "guideline-sites": {
+      "meta": {
+        "title": "Bilingual Brand Guideline Sites · Markyos",
+        "description": "Pick one of 8 looks, and the guide builds from the project's files, in both languages, in minutes."
+      },
+      "hero": {
+        "headline": "A guide people open. Not a file they forget.",
+        "sub": "Pick one of 8 looks, and the guide builds from the project's files, in both languages, in minutes.",
+        "button": {
+          "label": "Build your first guide free",
+          "href": "/start?type=studio"
+        }
+      },
+      "steps": [
+        "Pick a look.",
+        "The site builds from the project.",
+        "Check it on three screens, publish."
+      ],
+      "inside": [
+        {
+          "text": "8 looks, and 16 sections that build themselves."
+        },
+        {
+          "text": "One guide in two languages; the reader chooses."
+        },
+        {
+          "text": "Change a colour, and every page changes."
+        },
+        {
+          "text": "Publish on your link or domain, or behind a password."
+        },
+        {
+          "text": "Section copy from Brand Brain."
+        }
+      ],
+      "plans": "Two looks on the free plan, with the \"Made with Markyos\" badge. All eight, with no badge, on paid plans. Section copy from Brand Brain: {plans.free.limits.sectionCopy} a month free, {plans.freelancer.limits.sectionCopy} on Freelancer, {plans.studio.limits.sectionCopy} on Studio.",
+      "brain": {
+        "title": "Brand Brain here",
+        "body": "It writes the section copy in both languages from your strategy and your voice, and you review it before you publish.",
+        "soon": false,
+        "link": {
+          "label": "Brand Brain",
+          "href": "/platform/brand-brain"
+        }
+      }
+    },
+    "studio-board": {
+      "meta": {
+        "title": "Brand Project Management · Studio Board · Markyos",
+        "description": "Each project has a path from discovery to handoff, and every project sits on one board, by stage."
+      },
+      "hero": {
+        "headline": "Every project. Every stage. One view.",
+        "sub": "Each project has a path from discovery to handoff, and every project sits on one board, by stage.",
+        "button": {
+          "label": "Start your first project free",
+          "href": "/start?type=studio"
+        }
+      },
+      "inside": [
+        {
+          "text": "Eight steps; skip what you don't need."
+        },
+        {
+          "text": "Roles for your team: owner, editor, viewer."
+        },
+        {
+          "text": "Clients as guests, no account, no limit."
+        },
+        {
+          "text": "Dated sign-off on the core sections."
+        },
+        {
+          "text": "Not a CRM, on purpose."
+        }
+      ],
+      "plans": "Handoff frees the brand's slot. {plans.free.limits.activeBrands} active brand free · {plans.freelancer.limits.activeBrands} on Freelancer · {plans.studio.limits.activeBrands} on Studio, plus {addOns.moreBrands.brands} more for {$addOns.moreBrands.monthly}.",
+      "brain": {
+        "title": "Brand Brain here",
+        "body": "Brand Brain's drafts for every project wait for your review in one queue, so no suggestion gets lost.",
+        "soon": false,
+        "link": {
+          "label": "Brand Brain",
+          "href": "/platform/brand-brain"
+        }
+      }
+    },
+    "handoff": {
+      "meta": {
+        "title": "Brand Handoff · A Live Hub Instead of a PDF · Markyos",
+        "description": "Your client gets a hub with their name on it, opened by their team every day. You keep your role, and earn as they grow."
+      },
+      "hero": {
+        "headline": "Hand over a brand, not a folder.",
+        "sub": "Your client gets a hub with their name on it, opened by their team every day. You keep your role, and earn as they grow.",
+        "button": {
+          "label": "Start your first project free",
+          "href": "/start?type=studio"
+        }
+      },
+      "steps": [
+        "Publish the hub, press \"Hand off\".",
+        "Your client claims it in their company workspace.",
+        "You keep your role, and the slot frees up."
+      ],
+      "reward": {
+        "id": "reward",
+        "headline": "You handed it over. The return keeps coming.",
+        "body": "{reward.percent}% of what your client pays in their first year, as credit on your bill while you're on a paid plan. Handoff is always free, and the hub stays live on the client's free plan.",
+        "rows": [
+          "Four clients on Company = {$derived.reward.c4} a month, more than your Freelancer plan.",
+          "Eight clients = {$derived.reward.c8} a month, your whole Studio plan."
+        ]
+      },
+      "brain": {
+        "title": "Brand Brain here",
+        "body": "When your client takes the hub, they take everything Brand Brain reads with it: the strategy, the voice, the terms. Their team starts where you left off.",
+        "soon": false,
+        "link": {
+          "label": "Brand Brain",
+          "href": "/platform/brand-brain"
+        }
+      }
+    },
+    "brand-voice": {
+      "meta": {
+        "title": "Brand Voice and Term Base, in Two Languages · Markyos",
+        "description": "Write down how your brand speaks once, and Arabic and English say the same thing everywhere."
+      },
+      "hero": {
+        "headline": "Two languages. One voice.",
+        "sub": "Write down how your brand speaks once, and Arabic and English say the same thing everywhere.",
+        "button": {
+          "label": "Set up your brand voice free",
+          "href": "/start?type=company"
+        }
+      },
+      "steps": [
+        "Write the traits, add examples.",
+        "Set the register for each channel.",
+        "Build your term base, or import it."
+      ],
+      "inside": [
+        {
+          "text": "Traits with opposites: \"warm, not stiff\"."
+        },
+        {
+          "text": "Examples that sound like you, and some that don't."
+        },
+        {
+          "text": "Standard Arabic or dialect per channel, British or American English."
+        },
+        {
+          "text": "Term base: preferred, banned, never translated, approved translation. CSV import."
+        },
+        {
+          "text": "Department playbooks: a voice for each team, from the same voice.",
+          "soon": true
+        }
+      ],
+      "plans": "Powers the tone checker. On the company plans, free and paid.",
+      "brain": {
+        "title": "Brand Brain here",
+        "body": "This voice is what Brand Brain writes in, in every feature, and what it measures every text against.",
+        "soon": false,
+        "link": {
+          "label": "Brand Brain",
+          "href": "/platform/brand-brain"
+        }
+      }
+    },
+    "tone-checker": {
+      "meta": {
+        "title": "Bilingual Brand Tone Checker · Markyos",
+        "description": "Paste any text, and know in seconds if it sounds like your brand, and why."
+      },
+      "hero": {
+        "headline": "Your brand, word for word.",
+        "sub": "Paste any text, and know in seconds if it sounds like your brand, and why.",
+        "button": {
+          "label": "Try your first check free",
+          "href": "/start?type=company"
+        }
+      },
+      "steps": [
+        "Paste the text, pick the channel.",
+        "Get the score and the reason for each note.",
+        "Rewrite it, or translate it, in your voice."
+      ],
+      "inside": [
+        {
+          "text": "A score out of 100: on brand, close, or off."
+        },
+        {
+          "text": "A score for each voice trait, with the reason."
+        },
+        {
+          "text": "Banned words, wrong terms, and Arabic register."
+        },
+        {
+          "text": "Your text isn't kept, unless you save it for 30 days."
+        },
+        {
+          "text": "A Chrome extension.",
+          "soon": true
+        }
+      ],
+      "plans": "For companies. {plans.companyFree.limits.quickToneChecks} quick checks a month free · {plans.company.limits.quickToneChecks} per brand on Company. Deep checks, rewrites and translations: {plans.companyFree.limits.deepChecks} free, {plans.company.limits.deepChecks} per brand on Company.",
+      "brain": {
+        "title": "Brand Brain here",
+        "body": "Every score comes from your voice traits and your terms, not general rules. Every note shows its reason.",
+        "soon": false,
+        "link": {
+          "label": "Brand Brain",
+          "href": "/platform/brand-brain"
+        }
+      }
+    },
+    "leadership-alignment": {
+      "meta": {
+        "title": "Leadership Questionnaire and Brand Alignment Report · Markyos",
+        "description": "The same questions for every leader, and a report that shows where they agree, where they don't, and what nobody knows."
+      },
+      "hero": {
+        "headline": "Many views. One brand.",
+        "sub": "The same questions for every leader, and a report that shows where they agree, where they don't, and what nobody knows.",
+        "button": {
+          "label": "Start the leadership questionnaire free",
+          "href": "/start?type=company"
+        }
+      },
+      "steps": [
+        "Choose the questions.",
+        "Send each leader their own link.",
+        "Request the alignment report."
+      ],
+      "inside": [
+        {
+          "text": "Where leaders agree."
+        },
+        {
+          "text": "Where they don't: \"premium\" from the CEO, \"affordable\" from sales."
+        },
+        {
+          "text": "What nobody could answer."
+        },
+        {
+          "text": "Possible directions, as strategy drafts."
+        }
+      ],
+      "plans": "The first report per brand is free. Re-runs: {plans.company.limits.alignmentReruns} a month on Company.",
+      "brain": {
+        "title": "Brand Brain here",
+        "body": "It compares your leaders' answers, writes the alignment report, and turns the possible directions into strategy drafts.",
+        "soon": false,
+        "link": {
+          "label": "Brand Brain",
+          "href": "/platform/brand-brain"
+        }
+      }
+    },
+    "team-and-sharing": {
+      "meta": {
+        "title": "Bring Your Whole Company Into the Brand Hub · Markyos",
+        "description": "On the Company plan, viewers are unlimited and each brand has {plans.company.limits.editors} editors. The whole company comes in, and you pay per brand, not for everyone who views it."
+      },
+      "hero": {
+        "headline": "A few change it. Everyone uses it.",
+        "sub": "On the Company plan, viewers are unlimited and each brand has {plans.company.limits.editors} editors. The whole company comes in, and you pay per brand, not for everyone who views it.",
+        "button": {
+          "label": "Set up your brand free",
+          "href": "/start?type=company"
+        }
+      },
+      "inside": [
+        {
+          "text": "Viewers browse, download and check their writing."
+        },
+        {
+          "text": "Partner links that expire when you choose."
+        },
+        {
+          "text": "Invite your studio, without it counting as an editor."
+        },
+        {
+          "text": "Ask the Brand: your team asks the hub, not you."
+        },
+        {
+          "text": "Reviews and approvals.",
+          "soon": true
+        }
+      ],
+      "plans": "Bring everyone in. Pay for the brand.",
+      "brain": {
+        "title": "Brand Brain here",
+        "body": "In Ask the Brand, it answers your team from the hub, and names the page the answer came from.",
+        "soon": false,
+        "link": {
+          "label": "Brand Brain",
+          "href": "/platform/brand-brain"
+        }
+      }
+    },
+    "mockups": {
+      "meta": {
+        "title": "Brand Identity Mockup Builder · Markyos",
+        "description": "Pick a template, and Markyos puts your identity on it: logo, colours and type, in Arabic and English."
+      },
+      "hero": {
+        "headline": "See it before you print it.",
+        "sub": "Pick a template, and Markyos puts your identity on it: logo, colours and type, in Arabic and English.",
+        "button": {
+          "label": "Try your first mockup free",
+          "href": "/start?type=studio"
+        }
+      },
+      "steps": [
+        "Pick a template from the gallery.",
+        "It fills itself from the approved brand assets.",
+        "Download it, or show it to your client."
+      ],
+      "inside": [
+        {
+          "text": "A template gallery: business cards, signage, posts, stationery."
+        },
+        {
+          "text": "Reads from the asset library, so you never copy a file by hand."
+        },
+        {
+          "text": "The Arabic and Latin logos, each in its place."
+        },
+        {
+          "text": "Colours and type exactly as approved."
+        }
+      ],
+      "plans": "The AI makes the scene, and Markyos puts your real identity on it. It never draws a logo. {plans.free.limits.mockups} a month free, {plans.freelancer.limits.mockups} on Freelancer, {plans.studio.limits.mockups} on Studio, {plans.company.limits.mockups} per brand on Company.",
+      "brain": {
+        "title": "Brand Brain here",
+        "body": "Brand Brain's image agent makes the scene, and Markyos puts your approved assets on it.",
+        "soon": false,
+        "link": {
+          "label": "Brand Brain",
+          "href": "/platform/brand-brain"
+        }
+      }
+    }
+  }
+}

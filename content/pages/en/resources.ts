@@ -72,7 +72,7 @@ const resources: PageDoc = {
       body: [
         "How to write a discovery questionnaire that surfaces what your client doesn't say. With 40 ready questions in Arabic and English.",
       ],
-      cta: { label: "Read the guide", href: "/solutions/discovery" },
+      cta: { label: "Read the guide", href: "/platform/discovery-forms" },
     },
     {
       kind: "signup",
