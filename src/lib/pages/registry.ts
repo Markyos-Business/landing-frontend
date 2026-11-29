@@ -2,6 +2,9 @@ import type { PageDoc } from "@/content/pages/types";
 import { pages as arabicPages } from "@/content/pages/ar";
 import { pages as englishPages } from "@/content/pages/en";
 import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/lib/i18n/locales";
+import arCompany from "@/content/ar/company.json";
+import enCompany from "@/content/en/company.json";
+import plans from "@/content/pricing/plans.json";
 
 /*
  * The page registry.
@@ -93,7 +96,26 @@ export const PUBLISHED_PATHS: readonly { path: string; priority: number }[] = ar
  * it did before there were two sets.
  */
 export function getPage(path: string, locale: Locale = DEFAULT_LOCALE): PageDoc | undefined {
-  return BY_LOCALE[locale].get(path);
+  return withSummary(BY_LOCALE[locale].get(path), locale);
+}
+
+/*
+ * The Privacy and Terms summary boxes (site copy v5.3 Part E, pages 8 to
+ * 10), set right under each page's hero. The full text is the lawyer's;
+ * the box is the deck's, so it comes from content/{ar,en}/company.json.
+ */
+const SUMMARY: Record<Locale, { label: string; privacy: string[]; terms: string[] }> = {
+  ar: { label: arCompany.legal.summaryLabel, privacy: arCompany.legal.privacy, terms: arCompany.legal.terms },
+  en: { label: enCompany.legal.summaryLabel, privacy: enCompany.legal.privacy, terms: enCompany.legal.terms },
+};
+const TRIAL_DAYS = String(plans.trialDays);
+
+function withSummary(doc: PageDoc | undefined, locale: Locale): PageDoc | undefined {
+  if (!doc || (doc.path !== "/privacy" && doc.path !== "/terms")) return doc;
+  const lines = SUMMARY[locale][doc.path === "/privacy" ? "privacy" : "terms"].map((l) => l.replace("{trialDays}", TRIAL_DAYS));
+  const box = { kind: "callout" as const, id: "summary", title: SUMMARY[locale].label, body: lines };
+  const [hero, ...rest] = doc.blocks;
+  return { ...doc, blocks: hero?.kind === "hero" ? [hero, box, ...rest] : [box, ...doc.blocks] };
 }
 
 /**

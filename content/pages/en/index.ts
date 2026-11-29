@@ -1,6 +1,5 @@
 import type { PageDoc } from "../types";
 import { pricingPages } from "./pricing";
-import { resourcePages } from "./resources";
 import { legalPages } from "./legal";
 
 /*
@@ -38,6 +37,5 @@ import { legalPages } from "./legal";
 
 export const pages: PageDoc[] = [
   ...pricingPages,
-  ...resourcePages,
   ...legalPages,
 ];

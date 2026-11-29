@@ -149,7 +149,8 @@ const RETIRED = [
   /project pass\b/i, /تصريح (ال)?مشروع/, /\bstripe\b/i,
   // The pre-billing plan model (Nov 2026): plan names, project slots, seats and
   // the partner reward. The app sells one plan per brand, by account type.
-  /\b(Solo|Starter|Agency|Business|Enterprise|Brand|Team|Pro) plans?\b/,
+  // v5.2 brings the Enterprise plan back (coming soon), so it is not retired there.
+  V5 ? /\b(Solo|Starter|Agency|Business|Brand|Team|Pro) plans?\b/ : /\b(Solo|Starter|Agency|Business|Enterprise|Brand|Team|Pro) plans?\b/,
   /\bon (Solo|Pro|Agency|Brand|Team|Starter)\b/,
   ...(V5 ? [] : [/partner reward|\b2[05]% (of what|back|when)/i]),
   /«(الوكالة|العلامة|الفريق|البداية|الفردية|الاحترافية|الأعمال|المؤسسات)»/,

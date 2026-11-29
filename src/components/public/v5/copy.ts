@@ -1,5 +1,7 @@
 import arSolutions from "@/content/ar/solutions.json";
 import arPlatform from "@/content/ar/platform.json";
+import arCompany from "@/content/ar/company.json";
+import enCompany from "@/content/en/company.json";
 import enPlatform from "@/content/en/platform.json";
 import enSolutions from "@/content/en/solutions.json";
 import type { Locale } from "@/lib/i18n/locales";
@@ -47,3 +49,11 @@ export const UI = {
   ar: { questions: "أسئلة", pricing: "الأسعار", features: "المزايا", how: "كيف يعمل", inside: "ما بداخلها", plans: "في الخطط", email: "بريدك الإلكتروني", promises: "وعود", limits: "الحدود" },
   en: { questions: "Questions", pricing: "Pricing", features: "Features", how: "How it works", inside: "What's inside", plans: "On the plans", email: "Your email", promises: "Promises", limits: "Limits" },
 } as const;
+
+export type CompanyCopy = typeof enCompany;
+const COMPANY: Record<Locale, CompanyCopy> = {
+  ar: fillDeep(arCompany as unknown as CompanyCopy, plans, "ar"),
+  en: fillDeep(enCompany, plans, "en"),
+};
+/** Parts D and E: roadmap, security, about, contact, resources, start, 404, legal, cookies. */
+export const companyCopy = (locale: Locale) => COMPANY[locale];

@@ -74,18 +74,22 @@ export type ContactCopy = {
   };
 };
 
+/*
+ * Field labels, the button, success, error and the sales topic follow site
+ * copy v5.3 Part D Page 6 (content/{ar,en}/company.json).
+ */
 export const COPY: Record<Locale, ContactCopy> = {
   ar: {
     fields: {
       name: "الاسم",
-      email: "البريد الإلكتروني",
+      email: "بريد العمل",
       phone: "رقم الهاتف",
       company: "الاستوديو أو الشركة",
       who: "من أنت",
       country: "الدولة",
       topic: "الموضوع",
       replyLanguage: "لغة الردّ",
-      message: "رسالتك",
+      message: "كيف نساعدك؟",
     },
     placeholders: {
       name: "اسمك",
@@ -108,7 +112,7 @@ export const COPY: Record<Locale, ContactCopy> = {
       en: "الإنجليزية",
     },
     topics: {
-      sales: "المبيعات والشركات الكبيرة",
+      sales: "المبيعات والمؤسسات",
       support: "الدعم",
       studios: "شراكات الاستوديوهات",
       press: "الصحافة",
@@ -116,7 +120,7 @@ export const COPY: Record<Locale, ContactCopy> = {
       feature: "اقتراح ميزة",
       other: "شيء آخر",
     },
-    submit: "أرسل الرسالة",
+    submit: "أرسل",
     sending: "جارٍ الإرسال…",
     honeypot: "موقع الشركة",
     errors: {
@@ -126,8 +130,8 @@ export const COPY: Record<Locale, ContactCopy> = {
       message: "اكتب رسالتك.",
     },
     states: {
-      sent: "وصلت رسالتك. نقرأ كل رسالة، وسيصلك الردّ على بريدك.",
-      invalid: "راجع الحقول ثم أعد المحاولة.",
+      sent: "وصلت رسالتك.",
+      invalid: "لم تُرسل. تحقق من الحقول، وحاول مرة أخرى.",
       limited: "أرسلت عدة رسائل للتوّ. انتظر قليلاً ثم حاول مرة أخرى.",
       undelivered: "لم تُرسل رسالتك. راسلنا مباشرة على ",
       failed: "لم نستطع الاتصال. تحقّق من اتصالك ثم أعد المحاولة.",
@@ -136,14 +140,14 @@ export const COPY: Record<Locale, ContactCopy> = {
   en: {
     fields: {
       name: "Name",
-      email: "Email",
+      email: "Work email",
       phone: "Phone",
       company: "Studio or company",
       who: "Who you are",
       country: "Country",
       topic: "What's it about?",
       replyLanguage: "Reply in",
-      message: "Your message",
+      message: "How can we help?",
     },
     placeholders: {
       name: "Your name",
@@ -166,7 +170,7 @@ export const COPY: Record<Locale, ContactCopy> = {
       en: "English",
     },
     topics: {
-      sales: "Sales and larger teams",
+      sales: "Sales and Enterprise",
       support: "Support",
       studios: "Studio partnerships",
       press: "Press",
@@ -174,7 +178,7 @@ export const COPY: Record<Locale, ContactCopy> = {
       feature: "Suggest a feature",
       other: "Something else",
     },
-    submit: "Send message",
+    submit: "Send",
     sending: "Sending…",
     honeypot: "Company website",
     errors: {
@@ -184,8 +188,8 @@ export const COPY: Record<Locale, ContactCopy> = {
       message: "Write your message.",
     },
     states: {
-      sent: "Your message arrived. We read every one, and the reply comes to your email.",
-      invalid: "Check the fields and try again.",
+      sent: "Got it.",
+      invalid: "It didn't send. Check the fields and try again.",
       limited: "That's a few messages in a row. Give it a minute and try again.",
       undelivered: "Your message was not sent. Write to us directly at ",
       failed: "We couldn't reach the server. Check your connection and try again.",

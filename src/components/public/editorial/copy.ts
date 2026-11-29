@@ -58,6 +58,9 @@ export const PATH: Record<Collection, string> = {
   whatsNew: "whats-new",
 };
 
+import arCompany from "@/content/ar/company.json";
+import enCompany from "@/content/en/company.json";
+
 export type CollectionCopy = {
   eyebrow: string;
   title: string;
@@ -69,12 +72,22 @@ export type CollectionCopy = {
   provisional: string;
 };
 
+/*
+ * Headlines and leads follow site copy v5.3 Part E (content/{ar,en}/company.json).
+ * The deck gives Blog and Guides a headline only, so their lead is empty and
+ * not rendered.
+ */
+const V5 = { ar: arCompany, en: enCompany };
+const v5 = (locale: Locale, page: "blog" | "guides" | "compare" | "whatsNew" | "help") => {
+  const hero = V5[locale][page].hero as { headline: string; sub?: string; search?: string };
+  return { title: hero.headline, lead: hero.sub ?? "" };
+};
+
 export const COLLECTIONS: Record<Collection, Record<Locale, CollectionCopy>> = {
   blog: {
     ar: {
       eyebrow: "الموارد",
-      title: "المدونة.",
-      lead: "عن العلامات التي تُصنع بعناية، وتعيش بالعربية والإنجليزية.",
+      ...v5("ar", "blog"),
       empty: "لا توجد مقالات بعد. الأولى قيد الكتابة.",
       back: "المدونة",
       readingTime: arabicMinutes,
@@ -83,8 +96,7 @@ export const COLLECTIONS: Record<Collection, Record<Locale, CollectionCopy>> = {
     },
     en: {
       eyebrow: "Resources",
-      title: "Blog.",
-      lead: "On brands made carefully, and kept alive in Arabic and English.",
+      ...v5("en", "blog"),
       empty: "No posts yet. The first one is being written.",
       back: "Blog",
       readingTime: (m) => `${m} min read`,
@@ -95,8 +107,7 @@ export const COLLECTIONS: Record<Collection, Record<Locale, CollectionCopy>> = {
   guides: {
     ar: {
       eyebrow: "الموارد",
-      title: "أدلة وقوالب تستخدمها اليوم.",
-      lead: "مجانية، وعملية، وبالعربية والإنجليزية. خذها إلى مشروعك القادم، سواء استخدمت ماركيوس أم لا.",
+      ...v5("ar", "guides"),
       empty: "الأدلة قيد الكتابة.",
       back: "الأدلة",
       readingTime: arabicMinutes,
@@ -105,8 +116,7 @@ export const COLLECTIONS: Record<Collection, Record<Locale, CollectionCopy>> = {
     },
     en: {
       eyebrow: "Resources",
-      title: "Guides and templates you can use today.",
-      lead: "Free, practical, and in both languages.",
+      ...v5("en", "guides"),
       empty: "The guides are being written.",
       back: "Guides",
       readingTime: (m) => `${m} min read`,
@@ -117,8 +127,7 @@ export const COLLECTIONS: Record<Collection, Record<Locale, CollectionCopy>> = {
   compare: {
     ar: {
       eyebrow: "الموارد",
-      title: "ماركيوس مقابل غيره.",
-      lead: "مقارنات صريحة مع الأدوات التي تستخدمها اليوم، ومتى يكون غيرنا أنسب لك.",
+      ...v5("ar", "compare"),
       empty: "المقارنات قيد الكتابة.",
       back: "المقارنات",
       readingTime: arabicMinutes,
@@ -127,8 +136,7 @@ export const COLLECTIONS: Record<Collection, Record<Locale, CollectionCopy>> = {
     },
     en: {
       eyebrow: "Resources",
-      title: "Markyos compared.",
-      lead: "Straight comparisons with the tools you use today, including when the other one suits you better.",
+      ...v5("en", "compare"),
       empty: "The comparisons are being written.",
       back: "Comparisons",
       readingTime: (m) => `${m} min read`,
@@ -139,8 +147,7 @@ export const COLLECTIONS: Record<Collection, Record<Locale, CollectionCopy>> = {
   whatsNew: {
     ar: {
       eyebrow: "الموارد",
-      title: "الجديد في ماركيوس.",
-      lead: "كل ما أضفناه، بتاريخه، وما يعنيه لك.",
+      ...v5("ar", "whatsNew"),
       empty: "لا توجد تحديثات بعد.",
       back: "الجديد",
       readingTime: arabicMinutes,
@@ -149,8 +156,7 @@ export const COLLECTIONS: Record<Collection, Record<Locale, CollectionCopy>> = {
     },
     en: {
       eyebrow: "Resources",
-      title: "What's new in Markyos.",
-      lead: "Everything we have added, dated, and what it means for you.",
+      ...v5("en", "whatsNew"),
       empty: "No updates yet.",
       back: "What's new",
       readingTime: (m) => `${m} min read`,
@@ -161,8 +167,7 @@ export const COLLECTIONS: Record<Collection, Record<Locale, CollectionCopy>> = {
   help: {
     ar: {
       eyebrow: "مركز المساعدة",
-      title: "كيف نساعدك؟",
-      lead: "شروحات خطوة بخطوة لكل ما في ماركيوس: البدء، والمشاريع، والدليل، والتسليم، والنبرة، والحساب والفوترة.",
+      ...v5("ar", "help"),
       empty: "مقالات المساعدة قيد الكتابة.",
       back: "مركز المساعدة",
       readingTime: arabicMinutes,
@@ -171,8 +176,7 @@ export const COLLECTIONS: Record<Collection, Record<Locale, CollectionCopy>> = {
     },
     en: {
       eyebrow: "Help Center",
-      title: "How can we help?",
-      lead: "Step-by-step guidance for everything in Markyos.",
+      ...v5("en", "help"),
       empty: "The help articles are being written.",
       back: "Help Center",
       readingTime: (m) => `${m} min read`,

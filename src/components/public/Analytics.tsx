@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
+import { readConsent, subscribeConsent } from "./CookieBanner";
 import { usePathname } from "next/navigation";
 import { LOCALES, type Locale } from "@/lib/i18n/locales";
 
@@ -25,8 +26,13 @@ export function Analytics() {
    * last reported path is remembered and repeats are dropped.
    */
   const lastReported = useRef<string | null>(null);
+  /* Optional, so only with consent (the cookie banner): nothing is sent
+     until the visitor accepts or turns Analytics on in Settings. Accepting
+     on a page counts that page once, from here. */
+  const consent = useSyncExternalStore(subscribeConsent, readConsent, () => null);
 
   useEffect(() => {
+    if (consent !== "all") return;
     if (!pathname || pathname === lastReported.current) return;
     lastReported.current = pathname;
 
@@ -70,7 +76,7 @@ export function Analytics() {
       // A view that was not counted is not worth a console error on a
       // reader's screen.
     });
-  }, [pathname]);
+  }, [pathname, consent]);
 
   return null;
 }

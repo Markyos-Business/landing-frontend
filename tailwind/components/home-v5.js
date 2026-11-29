@@ -474,4 +474,40 @@ export const homeV5Styles = [
     ".mk-v5-map-side[data-side]": { "padding-inline": "0" },
     ".mk-v5-node::after": { "display": "none" },
   } },
+
+  /* ── The cookie banner (src/components/public/CookieBanner.tsx) ───── */
+  { ".mk-cookie": {
+    "position": "fixed",
+    "inset-block-end": "1rem",
+    "inset-inline": "1rem",
+    "z-index": "60",
+    "display": "grid",
+    "gap": "0.75rem",
+    "max-inline-size": "34rem",
+    "padding": "1rem 1.25rem",
+    "border-radius": "var(--radius-card)",
+    "background": "var(--surface-2)",
+    "box-shadow": "inset 0 0 0 1px var(--hairline-strong), 0 24px 48px -12px rgba(0, 0, 0, 0.7)",
+    "font-size": "var(--fs-ui)",
+  } },
+  { ".mk-cookie-actions": {
+    "display": "flex",
+    "flex-wrap": "wrap",
+    "gap": "0.5rem",
+  } },
+  { ".mk-cookie-panel": {
+    "display": "grid",
+    "gap": "0.5rem",
+    "padding-block-start": "0.5rem",
+    "border-block-start": "1px solid var(--hairline)",
+  } },
+  { ".mk-cookie-row": {
+    "display": "flex",
+    "align-items": "flex-start",
+    "gap": "0.625rem",
+  } },
+  { ".mk-cookie-row input": {
+    "margin-block-start": "0.25rem",
+    "accent-color": "var(--accent)",
+  } },
 ];

@@ -6,6 +6,11 @@
 export const V5_ROUTES: readonly { path: string; priority: number }[] = [
   { path: "/pricing", priority: 0.9 },
   { path: "/solutions", priority: 0.8 },
+  { path: "/roadmap", priority: 0.5 },
+  { path: "/security", priority: 0.5 },
+  { path: "/about", priority: 0.5 },
+  { path: "/contact", priority: 0.5 },
+  { path: "/resources", priority: 0.6 },
   { path: "/solutions/studios", priority: 0.8 },
   { path: "/solutions/freelancers", priority: 0.8 },
   { path: "/solutions/companies", priority: 0.8 },

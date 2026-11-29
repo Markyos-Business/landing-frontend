@@ -80,14 +80,15 @@ const nextConfig: NextConfig = {
       { source: "/admin/:path*", destination: `${APP_URL}/admin/cms`, permanent: false },
       // Keep bookmarked website auth paths working. New CTAs link directly
       // to the platform; incoming query strings (lang/type/plan) pass through.
-      ...["/start", "/signup", "/register", "/login"].map(source => ({
+      // `/start` is the site's own first sign-up screen since v5.3.
+      ...["/signup", "/register", "/login"].map(source => ({
         source,
         destination: `${APP_URL}/${source === "/login" ? "login" : "signup"}`,
         permanent: false,
       })),
       // The English edition's old auth paths (/en/start was a live CTA before
       // the CTAs linked straight to the platform): same targets, in English.
-      ...["/start", "/signup", "/register", "/login"].map(source => ({
+      ...["/signup", "/register", "/login"].map(source => ({
         source: `/en${source}`,
         destination: `${APP_URL}/${source === "/login" ? "login" : "signup"}?lang=en`,
         permanent: false,

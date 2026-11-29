@@ -1,34 +1,16 @@
-import type { Locale } from "@/lib/i18n/locales";
+import arCompany from "./ar/company.json";
+import enCompany from "./en/company.json";
 
 /*
- * The 404 page's words, shared by the localized 404 (src/app/[lang]/not-found.tsx,
- * shown when a known route calls notFound()) and the global one
- * (src/app/global-not-found.tsx, shown when a URL matches no route at all).
- * Copy from docs/copy/pages_ar_4_signup_legal.md page 31.
+ * The 404's words, for the global 404 (a path outside both editions).
+ * Site copy v5.3 Part E Page 7, read from content/{ar,en}/company.json, the
+ * same strings src/app/[lang]/not-found.tsx renders.
  */
+type NotFoundCopy = { title: string; body?: string; home: string; links: { label: string; href: string }[] };
 
-export const NOT_FOUND_COPY: Record<
-  Locale,
-  { title: string; body: string; home: string; links: { label: string; href: string }[] }
-> = {
-  ar: {
-    title: "هذه الصفحة غير موجودة.",
-    body: "ربما تغيّر الرابط، أو لم تُنشر الصفحة بعد. لكن العلامة كلها هنا.",
-    home: "العودة إلى الرئيسية",
-    links: [
-      { label: "الحلول", href: "/solutions" },
-      { label: "الأسعار", href: "/pricing" },
-      { label: "مركز المساعدة", href: "/help" },
-    ],
-  },
-  en: {
-    title: "That page is not here.",
-    body: "The link may be old, or the page may not be written yet.",
-    home: "Back to the homepage",
-    links: [
-      { label: "Solutions", href: "/solutions" },
-      { label: "Pricing", href: "/pricing" },
-      { label: "Help Center", href: "/help" },
-    ],
-  },
+const from = (c: typeof enCompany.notFound): NotFoundCopy => ({ title: c.headline, home: c.home.label, links: c.links });
+
+export const NOT_FOUND_COPY: Record<"ar" | "en", NotFoundCopy> = {
+  ar: from(arCompany.notFound),
+  en: from(enCompany.notFound),
 };

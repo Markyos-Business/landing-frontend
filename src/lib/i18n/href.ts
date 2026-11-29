@@ -32,7 +32,13 @@ import { DEFAULT_LOCALE, isLocale, type Locale } from "./locales";
  *   - "mailto:" and "tel:".
  */
 
-const PASSTHROUGH_PREFIXES = ["/start", "/login", "/signup", "/register"];
+/*
+ * `/start` is not here since site copy v5.3: it is the site's own first
+ * sign-up screen (studio or company, ?type= preselects), whose cards then
+ * hand off to the app's /signup with the type. Accounts and passwords stay
+ * in the app.
+ */
+const PASSTHROUGH_PREFIXES = ["/login", "/signup", "/register"];
 
 /**
  * Whether this href hands off to the product app rather than staying here.
