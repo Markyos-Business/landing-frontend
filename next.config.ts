@@ -62,6 +62,15 @@ const nextConfig: NextConfig = {
           ? [...securityHeaders, { key: "X-Robots-Tag", value: "noindex, nofollow" }]
           : securityHeaders,
       },
+      // Email assets (logo, icons, Thmanyah): loaded from inside mail clients,
+      // so the font may be fetched cross-origin, and none of it changes.
+      {
+        source: "/email/:path*",
+        headers: [
+          { key: "Access-Control-Allow-Origin", value: "*" },
+          { key: "Cache-Control", value: "public, max-age=604800" },
+        ],
+      },
       // CMS draft previews: a signed link, never indexed even on production.
       ...["/preview/:token", "/en/preview/:token"].map((source) => ({
         source,
