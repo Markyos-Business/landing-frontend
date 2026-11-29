@@ -512,4 +512,98 @@ export const pricingStyles = [
       "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 45%, transparent)," +
       "0 0 0 4px color-mix(in oklab, var(--accent-edge) 8%, transparent)",
   } },
+
+  /* ── Pricing v5.2 (src/components/public/pricing) ─────────────────────── */
+
+  /* The segmented control's tabs mark the active one with aria-selected. */
+  { ".mk-switch-item[data-on=\"true\"]": {
+    "color": "var(--text)",
+  } },
+
+  /* The three lines under every paid card (v5.2 §4). */
+  { ".mk-plan-under": {
+    "display": "flex",
+    "flex-wrap": "wrap",
+    "justify-content": "center",
+    "gap": "0.5rem 1.5rem",
+    "margin": "0",
+    "padding": "0",
+    "list-style": "none",
+    "font-size": "var(--fs-ui)",
+    "color": "var(--text-muted)",
+    "text-align": "center",
+  } },
+
+  /*
+   * Compare every limit. The plan header stays put while the rows scroll
+   * under it (the deck's DESIGN note), below the floating nav.
+   */
+  { ".mk-compare-head th": {
+    "position": "sticky",
+    "inset-block-start": "calc(var(--mk-header-h) + 0.75rem)",
+    "z-index": "2",
+    "padding-block": "0.75rem",
+    "padding-inline": "0.5rem",
+    "background": "var(--canvas)",
+    "box-shadow": "inset 0 -1px 0 var(--hairline-strong)",
+  } },
+  { ".mk-compare-group": {
+    "display": "inline-flex",
+    "align-items": "center",
+    "gap": "0.5rem",
+    "padding-block": "0.25rem",
+    "font-weight": "500",
+    "color": "var(--text)",
+    "cursor": "pointer",
+  } },
+  { ".mk-compare-row th, .mk-compare-row td": {
+    "padding-block": "0.75rem",
+    "padding-inline": "0.5rem",
+    "border-block-end": "1px solid var(--hairline)",
+    "font-size": "var(--fs-ui)",
+  } },
+  { ".mk-compare-row th": {
+    "color": "var(--text-muted)",
+  } },
+  /* Fixed layout: the columns share the width and long cells wrap, so the
+     table never scrolls sideways (a scroll box would also unstick the head). */
+  { ".mk-compare table": {
+    "table-layout": "fixed",
+  } },
+  { ".mk-compare-head th:first-child": {
+    "inline-size": "40%",
+  } },
+  { ".mk-compare th, .mk-compare td": {
+    "overflow-wrap": "anywhere",
+  } },
+  { "@media (width < 40rem)": {
+    ".mk-compare-head th:first-child": { "inline-size": "34%" },
+    ".mk-compare-head th, .mk-compare-row th, .mk-compare-row td": {
+      "font-size": "var(--fs-eyebrow)",
+      "padding-inline": "0.25rem",
+    },
+  } },
+
+  /* A plain data table inside .mk-table-shell: launch prices, the trial
+     limits, the partner reward. */
+  { ".mk-simple-table th, .mk-simple-table td": {
+    "padding-block": "0.875rem",
+    "padding-inline": "1.25rem",
+    "text-align": "start",
+    "font-size": "var(--fs-ui)",
+    "border-block-end": "1px solid var(--hairline)",
+  } },
+  { ".mk-simple-table thead th": {
+    "font-weight": "500",
+    "color": "var(--text-muted)",
+  } },
+  { ".mk-simple-table tbody tr:last-child > *": {
+    "border-block-end": "0",
+  } },
+
+  /* A section reached by an in-page link (#plans, #compare, ...) lands
+     below the floating nav, not under it. */
+  { ".mk-target": {
+    "scroll-margin-block-start": "calc(var(--mk-header-h) + 1.5rem)",
+  } },
 ];

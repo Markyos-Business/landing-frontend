@@ -1,10 +1,8 @@
-import { currentPricingPage } from "../../current-pricing.ts";
 import type { PageDoc } from "../types";
 import { CTA, HOME, LINK } from "./_shared";
 
 /** Pricing copy, shared with the homepage; the figures are the backend's /billing/plans/ at render. */
 
-const pricing = currentPricingPage("ar");
 
 const roadmap: PageDoc = {
   path: "/roadmap",
@@ -92,4 +90,5 @@ const roadmap: PageDoc = {
 
 /* ── 19 · ما الجديد ────────────────────────────────────────────────────── */
 
-export const pricingPages: PageDoc[] = [pricing, roadmap];
+// /pricing has its own route since v5.2 (src/app/[lang]/pricing).
+export const pricingPages: PageDoc[] = [roadmap];

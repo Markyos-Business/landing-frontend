@@ -1,0 +1,120 @@
+{
+  "$comment": "Every pricing number on the website. Source: markyos_pricing_page_copy_v5_2.md (26 Nov 2026) and site copy v5.3 Part D Page 1. null = unlimited, 0 or absent = not included. Copy never types a figure: it reads it from here. tests/pricing.test.ts checks this file against v5.2 and every card against this file.",
+  "version": "5.2",
+  "currency": "USD",
+  "yearlyMonths": 10,
+  "trialDays": 14,
+  "launch": { "percent": 30, "months": 3, "monthlyOnly": true },
+  "reward": { "percent": 20, "examples": [1, 4, 8] },
+  "plans": {
+    "free": {
+      "monthly": 0,
+      "limits": {
+        "activeBrands": 1,
+        "newProjects": 1,
+        "seats": 1,
+        "storageGB": 2,
+        "clientGuests": null,
+        "discoveryForms": null,
+        "guidelineLooks": 2,
+        "analysisReruns": 0,
+        "sectionCopy": 5,
+        "strategyMessages": 0,
+        "mockups": 3
+      },
+      "badge": true
+    },
+    "freelancer": {
+      "monthly": 12,
+      "limits": {
+        "activeBrands": 3,
+        "newProjects": 3,
+        "seats": 1,
+        "storageGB": 20,
+        "clientGuests": null,
+        "discoveryForms": null,
+        "guidelineLooks": 8,
+        "analysisReruns": 5,
+        "sectionCopy": 30,
+        "strategyMessages": 40,
+        "mockups": 15
+      },
+      "badge": false
+    },
+    "studio": {
+      "monthly": 29,
+      "limits": {
+        "activeBrands": 10,
+        "newProjects": 10,
+        "seats": 5,
+        "storageGB": 100,
+        "clientGuests": null,
+        "discoveryForms": null,
+        "guidelineLooks": 8,
+        "analysisReruns": 15,
+        "sectionCopy": 100,
+        "strategyMessages": 150,
+        "mockups": 40
+      },
+      "badge": false
+    },
+    "companyFree": {
+      "monthly": 0,
+      "limits": {
+        "brands": 1,
+        "editors": 1,
+        "viewers": 25,
+        "studioCollaborators": 1,
+        "storageGB": 2,
+        "guidelineLooks": 2,
+        "alignmentReruns": 0,
+        "quickToneChecks": 25,
+        "askTheBrand": 20,
+        "deepChecks": 5,
+        "strategyMessages": 0,
+        "mockups": 3
+      },
+      "badge": true
+    },
+    "company": {
+      "monthly": 19,
+      "perBrand": true,
+      "limits": {
+        "brands": 1,
+        "editors": 5,
+        "viewers": null,
+        "studioCollaborators": 1,
+        "storageGB": 25,
+        "guidelineLooks": 8,
+        "alignmentReruns": 3,
+        "quickToneChecks": 1000,
+        "askTheBrand": 500,
+        "deepChecks": 80,
+        "strategyMessages": 50,
+        "mockups": 30
+      },
+      "badge": false
+    },
+    "enterprise": { "comingSoon": true }
+  },
+  "addOns": {
+    "extraMember": { "monthly": 8, "tabs": ["freelancers", "studios"] },
+    "moreBrands": { "monthly": 10, "brands": 5, "storageGB": 50, "tabs": ["freelancers", "studios"] },
+    "extraBrand": { "monthly": 19, "tabs": ["companies"] },
+    "extraEditor": { "monthly": 8, "tabs": ["companies"] },
+    "brandBrainPack": { "once": 12, "writingTasks": 100, "assistantMessages": 60, "tabs": ["freelancers", "studios", "companies"] },
+    "mockupPack": { "once": 9, "mockups": 60, "tabs": ["freelancers", "studios", "companies"] }
+  },
+  "packValidMonths": 12,
+  "trialLimits": {
+    "freelancer": { "analyses": 3, "analysisReruns": 2, "writing": 15, "strategyMessages": 15, "mockups": 5 },
+    "studio": { "analyses": 5, "analysisReruns": 3, "writing": 25, "strategyMessages": 40, "mockups": 10 },
+    "company": { "alignmentReruns": 1, "writing": 20, "strategyMessages": 15, "mockups": 8, "quickToneChecks": 250, "askTheBrand": 125 }
+  },
+  "layout": {
+    "freelancers": ["free", "freelancer", "studio"],
+    "studios": ["free", "studio", "biggerTeam"],
+    "companies": ["companyFree", "company", "enterprise"]
+  },
+  "highlighted": 1
+}

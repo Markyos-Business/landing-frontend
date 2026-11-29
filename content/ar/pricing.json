@@ -1,0 +1,384 @@
+{
+  "meta": {
+    "title": "الأسعار والخطط · ماركيوس",
+    "description": "جرّب أي خطة {trialDays} يوماً دون بطاقة دفع. مستقل بـ{$plans.freelancer.monthly}، واستوديو بـ{$plans.studio.monthly}، وشركة بـ{$plans.company.monthly} لكل علامة، وخطة مجانية دائماً."
+  },
+  "hero": {
+    "headline": "ابدأ مجاناً. ادفع حين يبدأ العمل.",
+    "sub": "باقة واحدة لكل طريقة عمل، وكل حدودها أمامك."
+  },
+  "launchStrip": "عرض الإطلاق: خصم {launch.percent}% على أول ثلاثة أشهر.",
+  "tabs": { "label": "اختر طريقة عملك", "freelancers": "المستقلون", "studios": "الاستوديوهات", "companies": "الشركات" },
+  "billing": { "label": "دورة الفوترة", "monthly": "شهرياً", "yearly": "سنوياً", "yearlyNote": "شهران مجاناً" },
+  "price": {
+    "free": "مجاناً",
+    "month": "شهرياً",
+    "year": "سنوياً",
+    "perBrand": "لكل علامة",
+    "line": "{monthly} شهرياً · {yearlyNumber} سنوياً",
+    "linePerBrand": "{monthly} شهرياً لكل علامة · {yearlyNumber} سنوياً",
+    "addOns": "+ إضافات",
+    "launch": "{price} شهرياً لأول ثلاثة أشهر",
+    "highlighted": "الأنسب لهذا التبويب",
+    "pickIf": "تناسبك إن"
+  },
+  "cards": {
+    "free": {
+      "name": "المجانية",
+      "line": "ابدأ مشروعك الأول مجاناً.",
+      "pickIf": "تريد أن تجرّب ماركيوس على مشروع واحد.",
+      "button": "ابدأ مجاناً",
+      "bullets": [
+        "علامة نشطة واحدة",
+        "مشروع جديد كل 30 يوماً",
+        "نماذج استكشاف بلا حدود",
+        "تحليل أول مجاني للمشروع",
+        "{plans.free.limits.sectionCopy} نصوص لأقسام الدليل",
+        "{plans.free.limits.mockups} موك اب بالذكاء الاصطناعي",
+        "شارة «صُنع بماركيوس» ظاهرة"
+      ]
+    },
+    "freelancer": {
+      "name": "مستقل",
+      "line": "تعمل وحدك، وعملاؤك كُثر.",
+      "pickIf": "تعمل وحدك مع عميل إلى ثلاثة في الوقت نفسه.",
+      "button": "جرّب {trialDays} يوماً مجاناً",
+      "bullets": [
+        "حتى {plans.freelancer.limits.activeBrands} علامات نشطة",
+        "{plans.freelancer.limits.strategyMessages} رسالة للمساعد الاستراتيجي",
+        "{plans.freelancer.limits.sectionCopy} نصاً لأقسام الدليل",
+        "{plans.freelancer.limits.mockups} موك اب بالذكاء الاصطناعي",
+        "بلا شارة «صُنع بماركيوس»"
+      ]
+    },
+    "studio": {
+      "name": "استوديو",
+      "line": "فريقك يبني، وعملاؤك يستلمون.",
+      "pickIf": "معك فريق حتى خمسة، ومشاريعك حتى عشرة.",
+      "button": "جرّب {trialDays} يوماً مجاناً",
+      "bullets": [
+        "حتى {plans.studio.limits.activeBrands} علامات نشطة، والمسلّمة لا تُحتسب",
+        "{plans.studio.limits.seats} أعضاء",
+        "{plans.studio.limits.strategyMessages} رسالة للمساعد الاستراتيجي",
+        "{plans.studio.limits.sectionCopy} نص لأقسام الدليل",
+        "{plans.studio.limits.mockups} موك اب بالذكاء الاصطناعي",
+        "نطاق خاص قبل التسليم"
+      ]
+    },
+    "biggerTeam": {
+      "name": "فريق أكبر",
+      "line": "فريقك يكبر؟ الاستوديو يكبر معه.",
+      "pickIf": "معك أكثر من خمسة أعضاء أو أكثر من عشر علامات نشطة.",
+      "button": "جرّب الاستوديو {trialDays} يوماً",
+      "bullets": [
+        "{addOns.moreBrands.brands} علامات نشطة و{addOns.moreBrands.storageGB} جيجابايت إضافية بـ{$addOns.moreBrands.monthly} شهرياً",
+        "عضو إضافي بـ{$addOns.extraMember.monthly} شهرياً",
+        "حزمة Brand Brain بـ{$addOns.brandBrainPack.once}",
+        "حزمة موك اب بـ{$addOns.mockupPack.once}"
+      ]
+    },
+    "companyFree": {
+      "name": "الشركات المجانية",
+      "line": "علامتك في مكان واحد، مجاناً.",
+      "pickIf": "استلمت علامتك من استوديو، أو تريد أن تجرّب.",
+      "button": "ابدأ مجاناً",
+      "bullets": [
+        "علامة واحدة",
+        "محرّر واحد و{plans.companyFree.limits.viewers} مشاهداً",
+        "{plans.companyFree.limits.quickToneChecks} مراجعة نبرة سريعة",
+        "{plans.companyFree.limits.askTheBrand} سؤالاً لـ«اسأل علامتك»",
+        "{plans.companyFree.limits.deepChecks} مراجعات معمّقة أو إعادة صياغة أو ترجمة",
+        "شارة «صُنع بماركيوس» ظاهرة"
+      ]
+    },
+    "company": {
+      "name": "شركة",
+      "line": "شركتك كلها، بصوت واحد.",
+      "pickIf": "تدير علامة شركتك، وتريد أن يستعملها الجميع.",
+      "button": "جرّب {trialDays} يوماً مجاناً",
+      "bullets": [
+        "{plans.company.limits.editors} محرّرين لكل علامة ومشاهدون بلا حدود",
+        "{plans.company.limits.quickToneChecks} مراجعة نبرة سريعة",
+        "{plans.company.limits.askTheBrand} سؤال لـ«اسأل علامتك»",
+        "{plans.company.limits.deepChecks} مراجعة معمّقة أو إعادة صياغة أو ترجمة",
+        "نطاق خاص",
+        "دعوة استوديو مجاناً"
+      ]
+    },
+    "enterprise": {
+      "name": "المؤسسات",
+      "line": "لعدة علامات وفرق كبيرة.",
+      "button": "انضم لقائمة الانتظار",
+      "bullets": ["دخول موحّد", "لوحة صحة العلامة", "دعم مخصّص"]
+    }
+  },
+  "underPaid": [
+    "بدون بطاقة. بعد {trialDays} يوماً تنتقل إلى المجانية إن لم تشترك، ولا يُحذف شيء.",
+    "عرض الإطلاق: خصم {launch.percent}% على أول ثلاثة أشهر.",
+    "سنوياً: شهران مجاناً."
+  ],
+  "trial": {
+    "headline": "جرّب أي خطة مدفوعة {trialDays} يوماً، دون بطاقة دفع.",
+    "points": [
+      "تبدأ مساحتك الجديدة على الخطة المناسبة لك: مستقل، أو استوديو، أو شركة.",
+      "نذكّرك في اليوم العاشر واليوم الثالث عشر.",
+      "إن لم تشترك، تنتقل إلى الخطة المجانية في اليوم الخامس عشر، ولا يُحذف شيء مما بنيته.",
+      "لا شارة «صُنع بماركيوس» أثناء التجربة."
+    ]
+  },
+  "launch": {
+    "headline": "عرض الإطلاق: خصم {launch.percent}% على أول ثلاثة أشهر من أي خطة شهرية مدفوعة.",
+    "columns": ["الخطة", "السعر المعتاد", "سعر الإطلاق، أول 3 أشهر"],
+    "perBrand": "(لكل علامة)",
+    "note": "يُطبَّق الخصم تلقائياً عند الاشتراك الشهري. بعد ثلاثة أشهر تعود الخطة إلى سعرها المعتاد، ويمكنك الإلغاء قبل ذلك."
+  },
+  "which": {
+    "headline": "أيّ خطة تناسبك؟",
+    "rows": [
+      ["مصمم يجرّب ماركيوس مع عميل واحد:", "المجانية."],
+      ["مستقل يعمل وحده مع عدة عملاء:", "مستقل."],
+      ["استوديو بفريق، أو أكثر من 3 عملاء في وقت واحد:", "استوديو."],
+      ["استوديو بأكثر من خمسة أعضاء أو عشر علامات نشطة:", "استوديو مع إضافات."],
+      ["شركة تدير علامتها، مهما كان عدد فريقها:", "شركة."],
+      ["شركة بعدة علامات:", "شركة، وكل علامة إضافية {$addOns.extraBrand.monthly}."]
+    ],
+    "link": "قارن كل الحدود"
+  },
+  "compare": {
+    "headline": "كل حدّ، خطةً بخطة.",
+    "feature": "الميزة",
+    "included": "مشمولة",
+    "notIncluded": "غير مشمولة",
+    "unlimited": "بلا حدود",
+    "tables": {
+      "builders": {
+        "title": "لمن يصنع العلامات",
+        "groups": [
+          {
+            "title": "العمل",
+            "rows": [
+              ["العلامات النشطة", "{plans.free.limits.activeBrands}", "{plans.freelancer.limits.activeBrands}", "{plans.studio.limits.activeBrands}"],
+              ["مشاريع جديدة كل 30 يوماً", "{plans.free.limits.newProjects}", "{plans.freelancer.limits.newProjects}", "{plans.studio.limits.newProjects}"],
+              ["المقاعد", "{plans.free.limits.seats}", "{plans.freelancer.limits.seats}", "{plans.studio.limits.seats}"],
+              ["التخزين", "{plans.free.limits.storageGB} GB", "{plans.freelancer.limits.storageGB} GB", "{plans.studio.limits.storageGB} GB"],
+              ["ضيوف من العملاء", "{plans.free.limits.clientGuests}", "{plans.freelancer.limits.clientGuests}", "{plans.studio.limits.clientGuests}"]
+            ]
+          },
+          {
+            "title": "اكتشف وابنِ",
+            "rows": [
+              ["استبيانات الاكتشاف والإجابات", "{plans.free.limits.discoveryForms}", "{plans.freelancer.limits.discoveryForms}", "{plans.studio.limits.discoveryForms}"],
+              ["مركز الاستراتيجية باللغتين", "✓", "✓", "✓"],
+              ["مركز الأصول واستلام الملفات", "✓", "✓", "✓"],
+              ["تصاميم موقع الدليل", "{plans.free.limits.guidelineLooks}", "{plans.freelancer.limits.guidelineLooks}", "{plans.studio.limits.guidelineLooks}"],
+              ["لوحة الاستوديو ومسار المشروع", "✓", "✓", "✓"],
+              ["لوحات الإلهام", "soon", "soon", "soon"]
+            ]
+          },
+          {
+            "title": "النشر والتسليم",
+            "rows": [
+              ["شارة «صُنع بماركيوس»", "✓", "", ""],
+              ["كلمة مرور للمركز", "", "✓", "✓"],
+              ["نطاق خاص قبل التسليم", "", "", "✓"],
+              ["التسليم ونقل الملكية", "✓", "✓", "✓"],
+              ["مكافأة الشريك", "{reward.percent}%", "{reward.percent}%", "{reward.percent}%"]
+            ]
+          },
+          {
+            "title": "عقل العلامة، شهرياً",
+            "rows": [
+              ["التحليل الأول لكل مشروع جديد", "✓", "✓", "✓"],
+              ["إعادة التحليل", "{plans.free.limits.analysisReruns}", "{plans.freelancer.limits.analysisReruns}", "{plans.studio.limits.analysisReruns}"],
+              ["نص أقسام الدليل", "{plans.free.limits.sectionCopy}", "{plans.freelancer.limits.sectionCopy}", "{plans.studio.limits.sectionCopy}"],
+              ["رسائل المساعد الاستراتيجي", "{plans.free.limits.strategyMessages}", "{plans.freelancer.limits.strategyMessages}", "{plans.studio.limits.strategyMessages}"],
+              ["موك اب", "{plans.free.limits.mockups}", "{plans.freelancer.limits.mockups}", "{plans.studio.limits.mockups}"],
+              ["موصّل الذكاء الاصطناعي", "", "✓", "✓"]
+            ]
+          },
+          {
+            "title": "إضافات",
+            "rows": [
+              ["عضو إضافي", "", "", "{$addOns.extraMember.monthly} شهرياً"],
+              ["5 علامات نشطة إضافية", "", "", "{$addOns.moreBrands.monthly} شهرياً"],
+              ["حزمة عقل العلامة", "", "{$addOns.brandBrainPack.once}", "{$addOns.brandBrainPack.once}"],
+              ["حزمة الموك اب", "", "{$addOns.mockupPack.once}", "{$addOns.mockupPack.once}"]
+            ]
+          }
+        ]
+      },
+      "companies": {
+        "title": "لمن يدير علامة شركته",
+        "groups": [
+          {
+            "title": "العمل",
+            "rows": [
+              ["العلامات", "{plans.companyFree.limits.brands}", "{plans.company.limits.brands}، وكل إضافية {$addOns.extraBrand.monthly}"],
+              ["المحرّرون", "{plans.companyFree.limits.editors}", "{plans.company.limits.editors} لكل علامة"],
+              ["المشاهدون", "{plans.companyFree.limits.viewers}", "{plans.company.limits.viewers}"],
+              ["استوديو متعاون", "{plans.companyFree.limits.studioCollaborators}", "{plans.company.limits.studioCollaborators}"],
+              ["التخزين", "{plans.companyFree.limits.storageGB} GB", "{plans.company.limits.storageGB} GB لكل علامة"]
+            ]
+          },
+          {
+            "title": "ابنِ",
+            "rows": [
+              ["مركز الأصول واستلام الملفات", "✓", "✓"],
+              ["مركز الاستراتيجية باللغتين", "✓", "✓"],
+              ["صوت العلامة وقاموس المصطلحات", "✓", "✓"],
+              ["استبيان القيادة", "✓", "✓"],
+              ["تصاميم موقع الدليل", "{plans.companyFree.limits.guidelineLooks}", "{plans.company.limits.guidelineLooks}"],
+              ["أدلّة الأقسام", "soon", "soon"]
+            ]
+          },
+          {
+            "title": "النشر والمشاركة",
+            "rows": [
+              ["شارة «صُنع بماركيوس»", "✓", ""],
+              ["كلمة مرور ونطاق خاص", "", "✓"],
+              ["روابط الشركاء", "للعرض", "بموعد وكلمة مرور"],
+              ["دعوة استوديو دون أن يُحتسب محرّراً", "✓", "✓"]
+            ]
+          },
+          {
+            "title": "عقل العلامة، شهرياً لكل علامة",
+            "rows": [
+              ["تقرير التوافق الأول", "✓", "✓"],
+              ["إعادة تقرير التوافق", "{plans.companyFree.limits.alignmentReruns}", "{plans.company.limits.alignmentReruns}"],
+              ["مراجعات نبرة سريعة", "{plans.companyFree.limits.quickToneChecks}", "{plans.company.limits.quickToneChecks}"],
+              ["«اسأل علامتك»", "{plans.companyFree.limits.askTheBrand}", "{plans.company.limits.askTheBrand}"],
+              ["مراجعة معمّقة، وإعادة صياغة، وترجمة بصوت العلامة", "{plans.companyFree.limits.deepChecks}", "{plans.company.limits.deepChecks}"],
+              ["رسائل المساعد الاستراتيجي", "{plans.companyFree.limits.strategyMessages}", "{plans.company.limits.strategyMessages}"],
+              ["موك اب", "{plans.companyFree.limits.mockups}", "{plans.company.limits.mockups}"],
+              ["المشاهدون يراجعون كتاباتهم", "", "✓"],
+              ["موصّل الذكاء الاصطناعي", "", "✓"]
+            ]
+          },
+          {
+            "title": "إضافات",
+            "rows": [
+              ["علامة إضافية", "", "{$addOns.extraBrand.monthly} شهرياً"],
+              ["محرّر إضافي", "", "{$addOns.extraEditor.monthly} شهرياً"],
+              ["حزمة عقل العلامة", "", "{$addOns.brandBrainPack.once}"],
+              ["حزمة الموك اب", "", "{$addOns.mockupPack.once}"]
+            ]
+          }
+        ]
+      }
+    },
+    "soonStrip": "قريباً: لوحات الإلهام، والتوجيه الفني من عقل العلامة، وأدلّة الأقسام، وإضافة Chrome، وتحويل دليل PDF قديم إلى مركز."
+  },
+  "limits": {
+    "headline": "لكل أداة حدّها. ولا فاتورة مفاجئة.",
+    "points": [
+      "لكل أداة ذكاء حدّ شهري خاص بها. وإن انتهى حدّ أداة، تتوقف وحدها وتبقى البقية تعمل.",
+      "الأساسيات مجانية في كل خطة: التحليل الأول لكل مشروع جديد، وتقرير التوافق الأول لكل علامة.",
+      "الحدود تتجدد كل شهر، ولا يُرحَّل ما لم تستخدمه.",
+      "في خطة الشركة، الحدود للعلامة كلها، ولكل مشاهد حدّ يومي صغير حتى لا يستهلكها شخص واحد.",
+      "قراءة علامتك من ChatGPT أو Claude عبر موصّل الذكاء الاصطناعي لا تُحسب من أي حدّ.",
+      "إن احتجت أكثر، أضف حزمة. لا شيء يُخصم دون أن تطلبه."
+    ],
+    "trialTitle": "أثناء تجربة الـ{trialDays} يوماً",
+    "trialColumns": ["حدّ التجربة", "مستقل", "استوديو", "شركة"],
+    "trialRows": [
+      ["التحليل الأول وإعادة التحليل", "{trialLimits.freelancer.analyses} + {trialLimits.freelancer.analysisReruns}", "{trialLimits.studio.analyses} + {trialLimits.studio.analysisReruns}", ""],
+      ["إعادة تقرير التوافق", "", "", "{trialLimits.company.alignmentReruns}"],
+      ["نص الأقسام أو مهام الكتابة", "{trialLimits.freelancer.writing}", "{trialLimits.studio.writing}", "{trialLimits.company.writing}"],
+      ["رسائل المساعد الاستراتيجي", "{trialLimits.freelancer.strategyMessages}", "{trialLimits.studio.strategyMessages}", "{trialLimits.company.strategyMessages}"],
+      ["موك اب", "{trialLimits.freelancer.mockups}", "{trialLimits.studio.mockups}", "{trialLimits.company.mockups}"],
+      ["مراجعات نبرة سريعة", "", "", "{trialLimits.company.quickToneChecks}"],
+      ["«اسأل علامتك»", "", "", "{trialLimits.company.askTheBrand}"]
+    ]
+  },
+  "addOns": {
+    "headline": "حين تحتاج أكثر.",
+    "monthly": "{price} شهرياً",
+    "once": "{price} مرة واحدة",
+    "items": {
+      "extraMember": { "name": "عضو إضافي", "text": "عضو سادس، وسابع، وما تحتاج." },
+      "moreBrands": { "name": "{addOns.moreBrands.brands} علامات نشطة و{addOns.moreBrands.storageGB} جيجابايت", "text": "حين يكبر عدد عملائك في الوقت نفسه." },
+      "extraBrand": { "name": "علامة إضافية", "text": "لكل علامة أخرى تديرها الشركة." },
+      "extraEditor": { "name": "محرّر إضافي", "text": "محرّر سادس للعلامة، وما بعده." },
+      "brandBrainPack": { "name": "حزمة عقل العلامة", "text": "{addOns.brandBrainPack.writingTasks} مهمة كتابة، و{addOns.brandBrainPack.assistantMessages} رسالة للمساعد الاستراتيجي." },
+      "mockupPack": { "name": "حزمة الموك اب", "text": "{addOns.mockupPack.mockups} موك اب." }
+    },
+    "note": "الحزم صالحة {packValidMonths} شهراً، وتُستخدم بعد انتهاء حدّك الشهري. للخطط المدفوعة فقط."
+  },
+  "badge": {
+    "headline": "مجانية، وبتوقيعنا الصغير.",
+    "body": "كل ما تنشره من الخطة المجانية، من الاستبيان إلى الدليل والمركز، يحمل شارة صغيرة «صُنع بماركيوس». من يضغطها يصل إلى صفحة «ابدأ علامتك». وتختفي الشارة في كل الخطط المدفوعة، وأثناء التجربة."
+  },
+  "reward": {
+    "headline": "الاستوديو يبني، والعميل يملك، والعائد مستمر.",
+    "body": "التسليم مجاني دائماً، والمركز يبقى حيّاً على الخطة المجانية لعميلك. وحين يشترك في خطة الشركة، تحصل على {reward.percent}% مما يدفعه في سنته الأولى، رصيداً على فاتورتك حين تكون على باقة مدفوعة.",
+    "columns": ["عملاء على خطة الشركة", "الخصم الشهري", "يغطّي"],
+    "covers": { "freelancer": "خطة المستقل كاملة", "studio": "خطة الاستوديو كاملة" }
+  },
+  "billingInfo": {
+    "headline": "دفعٌ واضح، وإلغاءٌ أوضح.",
+    "rows": [
+      ["العملة:", "الدولار الأمريكي، والأسعار قبل ضريبة القيمة المضافة."],
+      ["الدفع:", "عبر PayPal، بحسابك أو ببطاقتك."],
+      ["طرق دفع أخرى:", "تصل قريباً، ومنها بطاقات مدى. وحين تصل نخبرك قبلها، وتبقى خطتك وسعرك كما هما."],
+      ["السنوي:", "تدفع السنة مقدّماً، وتحصل على شهرين مجاناً."],
+      ["الترقية:", "تفتح حدود خطتك الجديدة فوراً، ويبدأ سعرها من تاريخ فوترتك التالي."],
+      ["التخفيض والإلغاء:", "متى شئت، ويسري في نهاية الفترة. لا يُحذف شيء، ويصبح ما يزيد على الحد للقراءة فقط."],
+      ["سعر البرنامج التجريبي:", "ثابت 12 شهراً بعد الإطلاق لمن اشترك فيه."]
+    ]
+  },
+  "faq": {
+    "headline": "أسئلة، وأجوبة قصيرة.",
+    "groups": [
+      {
+        "title": "الخطط",
+        "items": [
+          ["ما العلامة النشطة؟", "علامة ما زلت تعمل عليها. حين تسلّمها لعميلك، لا تُحتسب عليك."],
+          ["من يُحتسب محرّراً؟", "من يعدّل محتوى العلامة. المشاهدون من فريقك بلا حدود ولا يُحتسبون. وفي خطة الشركة لكل علامة {plans.company.limits.editors} محرّرين، والمحرّر الإضافي {$addOns.extraEditor.monthly} شهرياً."],
+          ["لماذا لا يوجد مدقّق النبرة في خطط المستقل والاستوديو؟", "لأنه أداة لمن يكتب باسم العلامة كل يوم، أي فريق الشركة. وحين تسلّم عميلك مركزه، يجده في خطته."],
+          ["مساحة استوديو ومساحة شركة معاً؟", "نعم، بحساب واحد."],
+          ["هل أحتاج إلى استوديو؟", "لا. الشركة تبدأ وحدها."],
+          ["ماذا يكسب الاستوديو؟", "{reward.percent}% مما يدفعه عميلك في سنته الأولى، رصيداً على فاتورتك حين تكون على باقة مدفوعة."]
+        ]
+      },
+      {
+        "title": "التجربة",
+        "items": [
+          ["هل أحتاج بطاقة لأجرّب؟", "لا. تحتاجها فقط حين تشترك."],
+          ["ماذا يحدث بعد التجربة؟", "تنتقل إلى المجانية إن لم تشترك. يبقى كل ما بنيته، وما يزيد عن حدود المجانية يصبح للقراءة فقط."],
+          ["هل يجتمع عرض الإطلاق مع التجربة؟", "نعم. جرّب {trialDays} يوماً، ثم اشترك شهرياً قبل نهاية العرض، فتدفع {launch.percent}% أقل لأول ثلاثة أشهر."]
+        ]
+      },
+      {
+        "title": "الدفع",
+        "items": [
+          ["كيف أدفع؟", "عبر PayPal، بحسابك أو ببطاقتك، وبالدولار الأمريكي."],
+          ["وبطاقات مدى؟", "تصل قريباً، مع طرق دفع أخرى. ونخبرك قبلها."],
+          ["هل يشمل عرض الإطلاق الاشتراك السنوي؟", "لا. العرض للاشتراك الشهري، والسنوي فيه شهران مجاناً."],
+          ["ماذا يحدث لمركز عميلي إن لم يدفع؟", "يبقى حيّاً وقابلاً للتعديل على الخطة المجانية، مع الشارة."],
+          ["هل الأسعار قبل الضريبة؟", "نعم، الأسعار بالدولار وقبل ضريبة القيمة المضافة."]
+        ]
+      },
+      {
+        "title": "الذكاء",
+        "items": [
+          ["هل يصمّم الذكاء الاصطناعي الشعارات؟", "أبداً. يقرأ ويكتب مسودات، وفي صانع الموك اب يضع هويتك أنت على القوالب."],
+          ["ماذا يحدث إن انتهى حدّ أداة؟", "تتوقف تلك الأداة وحدها حتى الشهر التالي، أو حتى تضيف حزمة."],
+          ["هل أربط ChatGPT أو Claude بعلامتي؟", "نعم، في كل الخطط المدفوعة. يقرأ فقط، ولا يُحسب من حدودك."]
+        ]
+      },
+      {
+        "title": "بياناتك",
+        "items": [
+          ["هل محتواي آمن؟", "لا شيء يصبح عاماً حتى تنشره.", "/security"],
+          ["هل لوحة التحكم بالعربية؟", "نعم. لغة الواجهة لك، ولغة العلامة لعلامتك."]
+        ]
+      }
+    ],
+    "securityLink": "الأمان"
+  },
+  "lastCall": {
+    "studio": "أصمّم هويات لعملائي",
+    "company": "أدير علامة شركتي",
+    "note": "جرّب {trialDays} يوماً مجاناً، دون بطاقة دفع."
+  }
+}

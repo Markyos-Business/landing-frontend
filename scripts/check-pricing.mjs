@@ -51,6 +51,44 @@ const shipped = (file) => {
   return /\.(ts|tsx)$/.test(file) ? withoutComments(raw) : raw;
 };
 
+/*
+ * v5 mode. Pricing v5.2 (markyos_pricing_page_copy_v5_2.md) gives /pricing
+ * and the homepage one figure source of their own: content/pricing/plans.json,
+ * which tests/pricing.test.ts holds to the deck (npm run test:pricing). It is
+ * built on a branch held back until checkout sells v5.2; while it exists,
+ * this check also proves that v5 copy never types a figure, and stops
+ * treating the two things v5.2 brings back (the partner reward and the
+ * Enterprise card) as retired.
+ */
+const V5_PLANS = path.join(root, "content/pricing/plans.json");
+const V5 = fs.existsSync(V5_PLANS);
+if (V5) {
+  const V5_FILES = [
+    "content/ar/pricing.json",
+    "content/en/pricing.json",
+    "content/ar/home.json",
+    "content/en/home.json",
+    "src/components/public/pricing",
+    "src/components/public/home-v5",
+    "src/app/[lang]/pricing",
+  ]
+    .map((p) => path.join(root, p))
+    .filter((p) => fs.existsSync(p))
+    .flatMap((full) => (fs.statSync(full).isDirectory() ? walk(full) : [full]));
+  const typed = [];
+  for (const file of V5_FILES) {
+    const text = shipped(file);
+    for (const pattern of [/[$€£]\s?\d/, /\d+(\.\d+)?\s?(USD|دولار)/]) {
+      const hit = text.match(pattern);
+      if (hit) typed.push(`${rel(file)}: "${hit[0]}"`);
+    }
+    for (const hit of text.matchAll(/\/start\?[^"'\s]*/g))
+      assert(!/[?&]plan=/.test(hit[0]), `${rel(file)}: a sign-up link implies a purchase: ${hit[0]}`);
+  }
+  assert.deepEqual(typed, [], `v5 copy types a figure; write a {token} from plans.json:\n${typed.join("\n")}`);
+  assert(fs.existsSync(path.join(root, "src/app/[lang]/pricing/page.tsx")), "v5: /pricing has its own route");
+}
+
 const pricing = load(path.join(root, "content/current-pricing.ts"));
 const { ACCOUNT_TYPES, currentPricingPage, currentPricingTeaser, resolvePriced, teaserPlans } = pricing;
 assert.equal(pricing.CURRENT_PRICES, undefined, "CURRENT_PRICES is back: prices come from /billing/plans/");
@@ -113,9 +151,9 @@ const RETIRED = [
   // the partner reward. The app sells one plan per brand, by account type.
   /\b(Solo|Starter|Agency|Business|Enterprise|Brand|Team|Pro) plans?\b/,
   /\bon (Solo|Pro|Agency|Brand|Team|Starter)\b/,
-  /partner reward|\b2[05]% (of what|back|when)/i,
+  ...(V5 ? [] : [/partner reward|\b2[05]% (of what|back|when)/i]),
   /«(الوكالة|العلامة|الفريق|البداية|الفردية|الاحترافية|الأعمال|المؤسسات)»/,
-  /مكافأة الشريك|حصة المشروع|خطة المؤسسات|الخطة الاحترافية/,
+  V5 ? /حصة المشروع|الخطة الاحترافية/ : /مكافأة الشريك|حصة المشروع|خطة المؤسسات|الخطة الاحترافية/,
   // A dollar figure in copy is a price that can drift from /billing/plans/.
   /\$\d/,
 ];
@@ -153,8 +191,8 @@ const SAMPLE = {
 const asText = (value) => JSON.stringify(value);
 for (const locale of ["en", "ar"]) {
   const { pricingPages } = load(path.join(root, `content/pages/${locale}/pricing.ts`));
-  const page = pricingPages.find((p) => p.path === "/pricing");
-  assert.deepEqual(serial(page), serial(currentPricingPage(locale)));
+  const page = pricingPages.find((p) => p.path === "/pricing") ?? (V5 ? currentPricingPage(locale) : undefined);
+  if (!V5) assert.deepEqual(serial(page), serial(currentPricingPage(locale)));
   const home = load(path.join(root, `content/${locale}/${locale === "en" ? "index" : "overrides"}.ts`));
   const teaser = (home.copy ?? home.overrides).home.pricingTeaser;
   assert.deepEqual(serial(teaser), serial(currentPricingTeaser(locale)));
