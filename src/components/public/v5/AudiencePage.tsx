@@ -25,6 +25,7 @@ export function AudiencePage({ audience, locale, chips }: { audience: AudienceKe
         items={c.cards.items}
         more={"more" in c.cards ? (c.cards as { more?: { label: string; href: string } }).more : undefined}
         note={"note" in c.cards ? (c.cards as { note?: string }).note : undefined}
+        noteSoon={"noteSoon" in c.cards ? (c.cards as { noteSoon?: string }).noteSoon : undefined}
         locale={locale}
         chips={chips}
       />

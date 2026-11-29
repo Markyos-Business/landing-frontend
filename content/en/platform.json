@@ -547,7 +547,8 @@
           "text": "References stay private, on no public page."
         },
         {
-          "text": "Art direction from Brand Brain."
+          "text": "Art direction from Brand Brain.",
+          "soon": true
         }
       ],
       "plans": "Limits for each plan are announced when it ships.",

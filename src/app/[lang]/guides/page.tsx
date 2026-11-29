@@ -36,7 +36,8 @@ export async function generateMetadata({
     locale: lang,
     path: PATH,
     title: `${copy.title.replace(/\.$/, "")} — Markyos`,
-    description: copy.lead,
+    // v5 gives this hub a headline only; it doubles as the description.
+    description: copy.lead || copy.title,
     /*
      * Out of the index while every piece on it is placeholder content.
      *

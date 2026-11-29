@@ -126,6 +126,12 @@ def build(page, key, lang):
             doc["cards"]["more"] = {"label": i["links"][0][lang], "href": i["paths"][0]}
         elif i[lang]:
             doc["cards"]["note"] = i[lang]
+            if i.get("soon"):
+                # The chip sits before the last item, as the deck places it:
+                # «… موصّل الذكاء الاصطناعي. [قريباً] وأدلّة الأقسام.»
+                head, _, tail = i[lang].rpartition(". ")
+                doc["cards"]["note"] = head + "."
+                doc["cards"]["noteSoon"] = tail
     brain = cards[label_at:]
     if brain:
         body = quotes(brain)[0]

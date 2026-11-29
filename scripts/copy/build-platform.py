@@ -144,6 +144,10 @@ def feature(page, slug, start, lang):
     if inside_items:
         t = next(i for i in inside_items if i["kind"] == "table")
         doc["inside"] = rows2(t, lang)[:5]
+        # Art direction is its own Coming soon feature (roadmap), so it carries the chip.
+        for item in doc["inside"]:
+            if re.search(r"Art direction|التوجيه الفني", item["text"]):
+                item["soon"] = True
         plain = [q for q in quotes(inside_items) if not q.get("buttons")]
         label_at = next((n for n, i in enumerate(inside_items) if i["kind"] == "label"), len(inside_items))
         plans_lines = [q[lang] for q in plain if inside_items.index(q) < label_at]

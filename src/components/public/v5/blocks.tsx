@@ -72,6 +72,7 @@ export function LinkedCards({
   items,
   more,
   note,
+  noteSoon,
   locale,
   chips,
 }: {
@@ -80,6 +81,8 @@ export function LinkedCards({
   items: { title: string; text: string; href: string; soon?: boolean }[];
   more?: L;
   note?: string;
+  /** A Coming soon item after the note, with its chip (the deck's placement). */
+  noteSoon?: string;
   locale: Locale;
   chips?: SiteCopy["chips"];
 }) {
@@ -100,7 +103,17 @@ export function LinkedCards({
             </li>
           ))}
         </ul>
-        {note ? <p className="mk-bidi mt-6 max-w-3xl text-[var(--text-muted)]">{note}</p> : null}
+        {note ? (
+          <p className="mk-bidi mt-6 max-w-3xl text-[var(--text-muted)]">
+            {note}
+            {noteSoon ? (
+              <>
+                {" "}
+                {chips ? <Chip chips={chips} /> : null} {noteSoon}
+              </>
+            ) : null}
+          </p>
+        ) : null}
         {more ? (
           <Link href={localeHref(locale, more.href)} className="mk-v5-link mt-6 inline-block">
             {more.label}
