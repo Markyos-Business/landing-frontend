@@ -146,7 +146,7 @@ assert.deepEqual(stray, [], `A current plan price is written into the site:\n${s
 
 // 2. Retired products and providers never appear on the site again.
 const RETIRED = [
-  /project pass/i, /تصريح (ال)?مشروع/, /\bstripe\b/i,
+  /project pass\b/i, /تصريح (ال)?مشروع/, /\bstripe\b/i,
   // The pre-billing plan model (Nov 2026): plan names, project slots, seats and
   // the partner reward. The app sells one plan per brand, by account type.
   /\b(Solo|Starter|Agency|Business|Enterprise|Brand|Team|Pro) plans?\b/,

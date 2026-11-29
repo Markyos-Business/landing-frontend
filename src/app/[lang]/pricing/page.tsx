@@ -277,7 +277,7 @@ export default async function PricingPage({ params }: Props) {
           <H2 id="billing-h">{c.billingInfo.headline}</H2>
           <dl className="mt-8 grid gap-x-8 gap-y-4 sm:grid-cols-2">
             {c.billingInfo.rows.map(([term, def]) => (
-              <div key={term} className="mk-bidi">
+              <div key={term}>
                 <dt className="inline font-medium">{term}</dt> <dd className="inline text-[var(--text-muted)]">{def}</dd>
               </div>
             ))}

@@ -197,7 +197,7 @@ export function Compare({
                     type="button"
                     aria-expanded={expanded}
                     onClick={() => setOpen((o) => ({ ...o, [key]: !expanded }))}
-                    className="mk-compare-group"
+                    className="mk-compare-group mk-atomic"
                   >
                     <span className="mk-bidi">{g.title}</span>
                     <Icon name="chevron" size={14} className={`transition-transform ${expanded ? "rotate-180" : ""}`} />
