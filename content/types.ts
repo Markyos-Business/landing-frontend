@@ -184,7 +184,7 @@ export type NavCopy = {
 
 export type FooterCopy = {
   columns: { heading: string; links: { label: string; href: string }[] }[];
-  /** The closing line: "Markyos. Every asset. Every instruction. Both directions." */
+  /** The closing line: the tagline beside the name, "Markyos. At home in both languages." */
   line: string;
   /** A row of links beside the closing line. Empty since v5, where Legal is a column. */
   legal?: { label: string; href: string }[];
