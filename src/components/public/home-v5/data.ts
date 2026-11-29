@@ -1,7 +1,7 @@
 import arHome from "@/content/ar/home.json";
 import enHome from "@/content/en/home.json";
 import type { Locale } from "@/lib/i18n/locales";
-import { fill } from "@/lib/pricing/v5";
+import { fillDeep } from "@/lib/pricing/v5";
 import { plans } from "@/components/public/pricing/data";
 
 /*
@@ -13,17 +13,9 @@ import { plans } from "@/components/public/pricing/data";
 
 export type HomeCopy = typeof enHome;
 
-function deepFill<T>(node: T, locale: Locale): T {
-  if (typeof node === "string") return fill(node, plans, locale) as T;
-  if (Array.isArray(node)) return node.map((n) => deepFill(n, locale)) as T;
-  if (node && typeof node === "object")
-    return Object.fromEntries(Object.entries(node).map(([k, v]) => [k, deepFill(v, locale)])) as T;
-  return node;
-}
-
 const FILLED: Record<Locale, HomeCopy> = {
-  ar: deepFill(arHome as HomeCopy, "ar"),
-  en: deepFill(enHome, "en"),
+  ar: fillDeep(arHome as HomeCopy, plans, "ar"),
+  en: fillDeep(enHome, plans, "en"),
 };
 
 export const homeCopy = (locale: Locale) => FILLED[locale];

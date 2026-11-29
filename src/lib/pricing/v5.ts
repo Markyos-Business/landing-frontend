@@ -322,3 +322,12 @@ export function rewardRows(plans: Plans, copy: PricingCopy, locale: Locale) {
     return { clients, credit: money(credit, locale), covers };
   });
 }
+
+/** Fill every string in a copy tree (a page's JSON) from plans.json. */
+export function fillDeep<T>(node: T, plans: Plans, locale: Locale): T {
+  if (typeof node === "string") return fill(node, plans, locale) as T;
+  if (Array.isArray(node)) return node.map((n) => fillDeep(n, plans, locale)) as T;
+  if (node && typeof node === "object")
+    return Object.fromEntries(Object.entries(node).map(([k, v]) => [k, fillDeep(v, plans, locale)])) as T;
+  return node;
+}

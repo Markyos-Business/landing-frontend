@@ -341,4 +341,25 @@ export const homeV5Styles = [
   { ".mk-v5-compare": {
     "min-inline-size": "48rem",
   } },
+
+  /* ── v5 pages (src/components/public/v5) ───────────────────────────── */
+  /* A whole card is the link: it lifts its edge on hover, no arrow (the
+     site has none since 6 Nov 2026; the words say where it goes). */
+  { ".mk-v5-linkcard": {
+    "transition": "box-shadow var(--mk-dur-fast) var(--mk-ease), background-color var(--mk-dur-fast) var(--mk-ease)",
+  } },
+  { ".mk-v5-linkcard:hover": {
+    "background": "var(--surface-2)",
+    "box-shadow": "inset 0 0 0 1px color-mix(in oklab, var(--accent) 45%, transparent)",
+  } },
+  /* "Brand Brain with you" / "Brand Brain here": the engine on this page. */
+  { ".mk-v5-brainblock": {
+    "display": "flex",
+    "align-items": "flex-start",
+    "gap": "1.25rem",
+    "padding": "1.5rem",
+    "border-radius": "var(--radius-card)",
+    "background": "var(--accent-soft)",
+    "box-shadow": "inset 0 0 0 1px var(--hairline-strong)",
+  } },
 ];
