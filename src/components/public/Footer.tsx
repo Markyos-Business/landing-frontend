@@ -8,9 +8,9 @@ import { FooterLogo } from "./FooterLogo";
  * The footer.
  *
  * Five columns: the mark, then Product, For, Resources, Company. The brand
- * line closes it — "Markyos. Every asset. Every instruction. Both
- * directions." — which is the same line as the hero's eyebrow, deliberately,
- * so the page ends on the claim it opened with rather than on a sitemap.
+ * line closes it — "Markyos. At home in both languages.", the tagline, which
+ * sits beside the logo everywhere — so the page ends on the brand rather than
+ * on a sitemap.
  *
  * The links are set in full white and the legal row under them in grey. That
  * is the reference's ordering and it is the right way round: the four columns

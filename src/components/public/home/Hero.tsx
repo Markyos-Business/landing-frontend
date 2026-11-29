@@ -169,7 +169,7 @@ export function Hero({
              *
              * §3.2 wants each line to animate on its own, and the deck's two
              * lines are the slogan's two halves — «الاستوديو يبنيها،» and
-             * «والشركة تحييها.» The break is what pairs each line with the
+             * «والشركة تُحْيِيها.» The break is what pairs each line with the
              * card floating beside it, so it cannot be left to the measure.
              *
              * Each line is its own `.mk-bidi`, which is also what lets the
