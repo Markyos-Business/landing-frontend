@@ -62,7 +62,7 @@
         },
         {
           "title": "Handoff",
-          "text": "Your client owns the brand. You earn as they grow.",
+          "text": "Your client owns the brand. You stay on its team.",
           "href": "/platform/handoff"
         }
       ],
@@ -80,7 +80,7 @@
         "id": "what-makes-the-difference",
         "headline": "Hand over a brand, not a folder.",
         "body": [
-          "Your client gets a hub with their name on it, and you get {reward.percent}% of what they pay in their first year. Eight clients on the Company plan cover your whole Studio plan."
+          "Your client gets a hub with their name on it, and you stay on the brand's team."
         ],
         "link": {
           "label": "How handoff works",

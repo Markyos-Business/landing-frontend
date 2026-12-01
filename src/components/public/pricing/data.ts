@@ -8,7 +8,6 @@ import {
   compareTable,
   fill,
   launchRows,
-  rewardRows,
   underPaid,
   type AddOnRow,
   type Billing,
@@ -69,7 +68,6 @@ export function plansView(locale: Locale): PlansView {
 }
 
 export const launchTable = (locale: Locale) => launchRows(plans, COPY[locale], locale);
-export const rewardTable = (locale: Locale) => rewardRows(plans, COPY[locale], locale);
 
 /** The homepage's three cards (§2.10): Freelancer, Studio, Company, monthly. */
 export function teaserCards(locale: Locale): Card[] {

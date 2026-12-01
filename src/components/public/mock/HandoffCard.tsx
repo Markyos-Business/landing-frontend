@@ -6,7 +6,7 @@ import { mockCopy } from "@/content/mocks";
  *
  * Four facts that /solutions/client-handoff states in four paragraphs: the
  * hub changes owner, the studio keeps the role it agreed, the project's seat
- * comes back, and the reward starts. Stated, they sound like terms; shown as
+ * comes back, and the brand's plan moves. Stated, they sound like terms; shown as
  * one screen, they read as a thing that has already happened — which is the
  * difference the page needed, because the objection it answers ("what do I
  * lose when I hand it over") is answered by the three rows under the owner,

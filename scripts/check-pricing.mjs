@@ -57,8 +57,8 @@ const shipped = (file) => {
  * which tests/pricing.test.ts holds to the deck (npm run test:pricing). It is
  * built on a branch held back until checkout sells v5.2; while it exists,
  * this check also proves that v5 copy never types a figure, and stops
- * treating the two things v5.2 brings back (the partner reward and the
- * Enterprise card) as retired.
+ * treating the Enterprise card v5.2 brings back as retired. The partner
+ * reward stays retired: billing has no credits.
  */
 const V5_PLANS = path.join(root, "content/pricing/plans.json");
 const V5 = fs.existsSync(V5_PLANS);
@@ -159,9 +159,9 @@ const RETIRED = [
   // v5.2 brings the Enterprise plan back (coming soon), so it is not retired there.
   V5 ? /\b(Solo|Starter|Agency|Business|Brand|Team|Pro) plans?\b/ : /\b(Solo|Starter|Agency|Business|Enterprise|Brand|Team|Pro) plans?\b/,
   /\bon (Solo|Pro|Agency|Brand|Team|Starter)\b/,
-  ...(V5 ? [] : [/partner reward|\b2[05]% (of what|back|when)/i]),
+  /partner reward|\b2[05]% (of what|back|when)/i,
   /«(الوكالة|العلامة|الفريق|البداية|الفردية|الاحترافية|الأعمال|المؤسسات)»/,
-  V5 ? /حصة المشروع|الخطة الاحترافية/ : /مكافأة الشريك|حصة المشروع|خطة المؤسسات|الخطة الاحترافية/,
+  V5 ? /مكافأة الشريك|حصة المشروع|الخطة الاحترافية/ : /مكافأة الشريك|حصة المشروع|خطة المؤسسات|الخطة الاحترافية/,
   // A dollar figure in copy is a price that can drift from /billing/plans/.
   /\$\d/,
 ];

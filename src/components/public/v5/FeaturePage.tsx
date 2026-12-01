@@ -15,7 +15,7 @@ import { platformCopy, UI, type FeatureSlug } from "./copy";
  *
  * Moodboards is not live: the hero carries the Coming soon chip and its
  * button is a "Tell me when it's ready" signup (#notify), on the
- * `moodboards` list. Handoff adds the partner reward (#reward) and anchors
+ * `moodboards` list. Handoff anchors
  * its steps (#how), as the deck asks.
  */
 export function FeaturePage({ slug, locale, chips }: { slug: FeatureSlug; locale: Locale; chips: SiteCopy["chips"] }) {
@@ -25,7 +25,6 @@ export function FeaturePage({ slug, locale, chips }: { slug: FeatureSlug; locale
     inside?: { text: string; soon?: boolean }[];
     plans?: string;
     brain: { title: string; body: string; soon?: boolean; link: { label: string; href: string } };
-    reward?: { headline: string; body: string; rows: string[] };
   };
   const ui = UI[locale];
   const notify = c.hero.soon;
@@ -90,21 +89,6 @@ export function FeaturePage({ slug, locale, chips }: { slug: FeatureSlug; locale
                 </Link>
               </p>
             ) : null}
-          </div>
-        </section>
-      ) : null}
-
-      {c.reward ? (
-        <section id="reward" className="mk-section mk-target" aria-labelledby="reward-h">
-          <div className="mk-container">
-            <SectionHead id="reward-h" title={c.reward.headline} intro={c.reward.body} />
-            <ul className="mt-8 grid gap-3 md:grid-cols-2">
-              {c.reward.rows.map((r) => (
-                <li key={r} className="mk-card mk-card-pad mk-bidi font-medium">
-                  {r}
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
       ) : null}

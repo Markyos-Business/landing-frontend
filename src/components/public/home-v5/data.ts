@@ -6,8 +6,8 @@ import { plans } from "@/components/public/pricing/data";
 
 /*
  * The v5 homepage's copy (content/{ar,en}/home.json), with every {token}
- * filled from content/pricing/plans.json: the trial length, the reward
- * percent and the limits on the pricing cards are figures, so they come
+ * filled from content/pricing/plans.json: the trial length and the limits
+ * on the pricing cards are figures, so they come
  * from the same file the pricing page and its tests read.
  */
 

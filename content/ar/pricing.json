@@ -30,7 +30,6 @@
       "button": "ابدأ مجاناً",
       "bullets": [
         "علامة نشطة واحدة",
-        "مشروع جديد كل 30 يوماً",
         "نماذج استكشاف بلا حدود",
         "تحليل أول مجاني للمشروع",
         "{plans.free.limits.sectionCopy} نصوص لأقسام الدليل",
@@ -44,7 +43,7 @@
       "button": "جرّب {trialDays} يوماً مجاناً",
       "bullets": [
         "حتى {plans.freelancer.limits.activeBrands} علامات نشطة",
-        "{plans.freelancer.limits.strategyMessages} رسالة للمساعد الاستراتيجي",
+        "المساعد الاستراتيجي (قريباً)",
         "{plans.freelancer.limits.sectionCopy} نصاً لأقسام الدليل",
         "بلا شارة «صُنع بماركيوس»"
       ]
@@ -57,7 +56,7 @@
       "bullets": [
         "حتى {plans.studio.limits.activeBrands} علامات نشطة، والمسلّمة لا تُحتسب",
         "{plans.studio.limits.seats} أعضاء",
-        "{plans.studio.limits.strategyMessages} رسالة للمساعد الاستراتيجي",
+        "المساعد الاستراتيجي (قريباً)",
         "{plans.studio.limits.sectionCopy} نص لأقسام الدليل",
         "نطاق خاص قبل التسليم"
       ]
@@ -81,8 +80,8 @@
         "علامة واحدة",
         "محرّر واحد و{plans.companyFree.limits.viewers} مشاهداً",
         "{plans.companyFree.limits.quickToneChecks} مراجعة نبرة سريعة",
-        "{plans.companyFree.limits.askTheBrand} سؤالاً لـ«اسأل علامتك»",
-        "{plans.companyFree.limits.deepChecks} مراجعات معمّقة أو إعادة صياغة أو ترجمة",
+        "«اسأل علامتك» (قريباً)",
+        "مراجعة معمّقة وإعادة صياغة وترجمة (قريباً)",
         "شارة «صُنع بماركيوس» ظاهرة"
       ]
     },
@@ -94,8 +93,8 @@
       "bullets": [
         "{plans.company.limits.editors} محرّرين لكل علامة ومشاهدون بلا حدود",
         "{plans.company.limits.quickToneChecks} مراجعة نبرة سريعة",
-        "{plans.company.limits.askTheBrand} سؤال لـ«اسأل علامتك»",
-        "{plans.company.limits.deepChecks} مراجعة معمّقة أو إعادة صياغة أو ترجمة",
+        "«اسأل علامتك» (قريباً)",
+        "مراجعة معمّقة وإعادة صياغة وترجمة (قريباً)",
         "نطاق خاص",
         "دعوة استوديو مجاناً"
       ]
@@ -153,7 +152,6 @@
             "title": "العمل",
             "rows": [
               ["العلامات النشطة", "{plans.free.limits.activeBrands}", "{plans.freelancer.limits.activeBrands}", "{plans.studio.limits.activeBrands}"],
-              ["مشاريع جديدة كل 30 يوماً", "{plans.free.limits.newProjects}", "{plans.freelancer.limits.newProjects}", "{plans.studio.limits.newProjects}"],
               ["المقاعد", "{plans.free.limits.seats}", "{plans.freelancer.limits.seats}", "{plans.studio.limits.seats}"],
               ["ضيوف من العملاء", "{plans.free.limits.clientGuests}", "{plans.freelancer.limits.clientGuests}", "{plans.studio.limits.clientGuests}"]
             ]
@@ -175,8 +173,7 @@
               ["شارة «صُنع بماركيوس»", "✓", "", ""],
               ["كلمة مرور للمركز", "", "✓", "✓"],
               ["نطاق خاص قبل التسليم", "", "", "✓"],
-              ["التسليم ونقل الملكية", "✓", "✓", "✓"],
-              ["مكافأة الشريك", "{reward.percent}%", "{reward.percent}%", "{reward.percent}%"]
+              ["التسليم ونقل الملكية", "✓", "✓", "✓"]
             ]
           },
           {
@@ -185,7 +182,7 @@
               ["التحليل الأول لكل مشروع جديد", "✓", "✓", "✓"],
               ["إعادة التحليل", "{plans.free.limits.analysisReruns}", "{plans.freelancer.limits.analysisReruns}", "{plans.studio.limits.analysisReruns}"],
               ["نص أقسام الدليل", "{plans.free.limits.sectionCopy}", "{plans.freelancer.limits.sectionCopy}", "{plans.studio.limits.sectionCopy}"],
-              ["رسائل المساعد الاستراتيجي", "{plans.free.limits.strategyMessages}", "{plans.freelancer.limits.strategyMessages}", "{plans.studio.limits.strategyMessages}"]
+              ["رسائل المساعد الاستراتيجي", "soon", "soon", "soon"]
             ]
           },
           {
@@ -234,9 +231,9 @@
               ["تقرير التوافق الأول", "✓", "✓"],
               ["إعادة تقرير التوافق", "{plans.companyFree.limits.alignmentReruns}", "{plans.company.limits.alignmentReruns}"],
               ["مراجعات نبرة سريعة", "{plans.companyFree.limits.quickToneChecks}", "{plans.company.limits.quickToneChecks}"],
-              ["«اسأل علامتك»", "{plans.companyFree.limits.askTheBrand}", "{plans.company.limits.askTheBrand}"],
-              ["مراجعة معمّقة، وإعادة صياغة، وترجمة بصوت العلامة", "{plans.companyFree.limits.deepChecks}", "{plans.company.limits.deepChecks}"],
-              ["رسائل المساعد الاستراتيجي", "{plans.companyFree.limits.strategyMessages}", "{plans.company.limits.strategyMessages}"],
+              ["«اسأل علامتك»", "soon", "soon"],
+              ["مراجعة معمّقة، وإعادة صياغة، وترجمة بصوت العلامة", "soon", "soon"],
+              ["رسائل المساعد الاستراتيجي", "soon", "soon"],
               ["المشاهدون يراجعون كتاباتهم", "", "✓"]
             ]
           },
@@ -266,9 +263,7 @@
       ["التحليل الأول وإعادة التحليل", "{trialLimits.freelancer.analyses} + {trialLimits.freelancer.analysisReruns}", "{trialLimits.studio.analyses} + {trialLimits.studio.analysisReruns}", ""],
       ["إعادة تقرير التوافق", "", "", "{trialLimits.company.alignmentReruns}"],
       ["نص الأقسام أو مهام الكتابة", "{trialLimits.freelancer.writing}", "{trialLimits.studio.writing}", "{trialLimits.company.writing}"],
-      ["رسائل المساعد الاستراتيجي", "{trialLimits.freelancer.strategyMessages}", "{trialLimits.studio.strategyMessages}", "{trialLimits.company.strategyMessages}"],
-      ["مراجعات نبرة سريعة", "", "", "{trialLimits.company.quickToneChecks}"],
-      ["«اسأل علامتك»", "", "", "{trialLimits.company.askTheBrand}"]
+      ["مراجعات نبرة سريعة", "", "", "{trialLimits.company.quickToneChecks}"]
     ]
   },
   "addOns": {
@@ -285,12 +280,6 @@
   "badge": {
     "headline": "مجانية، وبتوقيعنا الصغير.",
     "body": "كل ما تنشره من الخطة المجانية، من الاستبيان إلى الدليل والمركز، يحمل شارة صغيرة «صُنع بماركيوس». من يضغطها يصل إلى صفحة «ابدأ علامتك». وتختفي الشارة في كل الخطط المدفوعة، وأثناء التجربة."
-  },
-  "reward": {
-    "headline": "الاستوديو يبني، والعميل يملك، والعائد مستمر.",
-    "body": "التسليم مجاني دائماً، والمركز يبقى حيّاً على الخطة المجانية لعميلك. وحين يشترك في خطة الشركة، تحصل على {reward.percent}% مما يدفعه في سنته الأولى، رصيداً على فاتورتك حين تكون على باقة مدفوعة.",
-    "columns": ["عملاء على خطة الشركة", "الخصم الشهري", "يغطّي"],
-    "covers": { "freelancer": "خطة المستقل كاملة", "studio": "خطة الاستوديو كاملة" }
   },
   "billingInfo": {
     "headline": "دفعٌ واضح، وإلغاءٌ أوضح.",
@@ -314,8 +303,7 @@
           ["من يُحتسب محرّراً؟", "من يعدّل محتوى العلامة. المشاهدون من فريقك بلا حدود ولا يُحتسبون. وفي خطة الشركة لكل علامة {plans.company.limits.editors} محرّرين، والمحرّر الإضافي {$addOns.extraEditor.monthly} شهرياً."],
           ["لماذا لا يوجد مدقّق النبرة في خطط المستقل والاستوديو؟", "لأنه أداة لمن يكتب باسم العلامة كل يوم، أي فريق الشركة. وحين تسلّم عميلك مركزه، يجده في خطته."],
           ["مساحة استوديو ومساحة شركة معاً؟", "نعم، بحساب واحد."],
-          ["هل أحتاج إلى استوديو؟", "لا. الشركة تبدأ وحدها."],
-          ["ماذا يكسب الاستوديو؟", "{reward.percent}% مما يدفعه عميلك في سنته الأولى، رصيداً على فاتورتك حين تكون على باقة مدفوعة."]
+          ["هل أحتاج إلى استوديو؟", "لا. الشركة تبدأ وحدها."]
         ]
       },
       {

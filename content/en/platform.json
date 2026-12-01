@@ -699,11 +699,11 @@
     "handoff": {
       "meta": {
         "title": "Brand Handoff · A Live Hub Instead of a PDF · Markyos",
-        "description": "Your client gets a hub with their name on it, opened by their team every day. You keep your role, and earn as they grow."
+        "description": "Your client gets a hub with their name on it, opened by their team every day. You keep your role."
       },
       "hero": {
         "headline": "Hand over a brand, not a folder.",
-        "sub": "Your client gets a hub with their name on it, opened by their team every day. You keep your role, and earn as they grow.",
+        "sub": "Your client gets a hub with their name on it, opened by their team every day. You keep your role.",
         "button": {
           "label": "Start your first project free",
           "href": "/start?type=studio"
@@ -714,15 +714,6 @@
         "Your client claims it in their company workspace.",
         "You keep your role, and the slot frees up."
       ],
-      "reward": {
-        "id": "reward",
-        "headline": "You handed it over. The return keeps coming.",
-        "body": "{reward.percent}% of what your client pays in their first year, as credit on your bill while you're on a paid plan. Handoff is always free, and the hub stays live on the client's free plan.",
-        "rows": [
-          "Four clients on Company = {$derived.reward.c4} a month, more than your Freelancer plan.",
-          "Eight clients = {$derived.reward.c8} a month, your whole Studio plan."
-        ]
-      },
       "brain": {
         "title": "Brand Brain here",
         "body": "When your client takes the hub, they take everything Brand Brain reads with it: the strategy, the voice, the terms. Their team starts where you left off.",

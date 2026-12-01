@@ -6,7 +6,7 @@ import { isLocale, LOCALES, type Locale } from "@/lib/i18n/locales";
 import { localeHref } from "@/lib/i18n/href";
 import { pageMetadata } from "@/lib/seo";
 import { Icon } from "@/components/ui";
-import { launchTable, plansView, pricingCopy, rewardTable, t } from "@/components/public/pricing/data";
+import { launchTable, plansView, pricingCopy, t } from "@/components/public/pricing/data";
 import { PricingProvider } from "@/components/public/pricing/PricingState";
 import { AddOns, Compare, PlanCards } from "@/components/public/pricing/PlanCards";
 
@@ -17,7 +17,7 @@ import { AddOns, Compare, PlanCards } from "@/components/public/pricing/PlanCard
  * contradict. Order and anchors are the deck's:
  *
  *   hero · #trial · launch offer · #plans · which plan · #compare · #limits ·
- *   #add-ons · free badge · #reward · #billing · #faq · last call
+ *   #add-ons · free badge · #billing · #faq · last call
  *
  * Every figure comes from content/pricing/plans.json through
  * src/lib/pricing/v5.ts; tests/pricing.test.ts holds both to v5.2.
@@ -57,7 +57,6 @@ type Copy = {
   limits: { headline: string; points: string[]; trialTitle: string; trialColumns: string[]; trialRows: string[][] };
   addOns: { headline: string; note: string };
   badge: { headline: string; body: string };
-  reward: { headline: string; body: string; columns: string[] };
   billingInfo: { headline: string; rows: [string, string][] };
   faq: { headline: string; groups: { title: string; items: [string, string, string?][] }[]; securityLink: string };
   lastCall: { studio: string; company: string; note: string };
@@ -238,36 +237,6 @@ export default async function PricingPage({ params }: Props) {
         <div className="mk-container max-w-3xl">
           <H2 id="badge-h">{c.badge.headline}</H2>
           <p className="mk-lead mk-bidi mt-4 text-[var(--text-muted)]">{c.badge.body}</p>
-        </div>
-      </section>
-
-      {/* How handoff pays */}
-      <section id="reward" className="mk-section mk-target" aria-labelledby="reward-h">
-        <div className="mk-container">
-          <H2 id="reward-h">{c.reward.headline}</H2>
-          <p className="mk-lead mk-bidi mt-4 max-w-3xl text-[var(--text-muted)]">{f(c.reward.body)}</p>
-          <div className="mk-table-shell mt-8 overflow-x-auto">
-            <table className="mk-simple-table w-full">
-              <thead>
-                <tr>
-                  {c.reward.columns.map((h) => (
-                    <th key={h} scope="col" className="mk-bidi">
-                      {h}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {rewardTable(locale).map((r) => (
-                  <tr key={r.clients}>
-                    <td className="tabular-nums">{r.clients}</td>
-                    <td className="mk-bidi tabular-nums font-medium">{r.credit}</td>
-                    <td className="mk-bidi">{r.covers}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
         </div>
       </section>
 

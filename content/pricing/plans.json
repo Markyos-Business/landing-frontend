@@ -5,7 +5,6 @@
   "yearlyMonths": 10,
   "trialDays": 14,
   "launch": { "percent": 30, "months": 3, "monthlyOnly": true },
-  "reward": { "percent": 20, "examples": [1, 4, 8] },
   "plans": {
     "free": {
       "monthly": 0,

@@ -36,7 +36,6 @@ export type Plans = {
   yearlyMonths: number;
   trialDays: number;
   launch: { percent: number; months: number; monthlyOnly: boolean };
-  reward: { percent: number; examples: number[] };
   plans: {
     free: PaidPlan;
     freelancer: PaidPlan;
@@ -70,7 +69,6 @@ export type PricingCopy = {
   compare: {
     tables: Record<"builders" | "companies", { title: string; groups: { title: string; rows: string[][] }[] }>;
   };
-  reward: { columns: string[]; covers: { freelancer: string; studio: string } };
   [section: string]: unknown;
 };
 
@@ -290,7 +288,7 @@ export function compareTable(plans: Plans, copy: PricingCopy, locale: Locale, id
 /** Freelancers and Studios compare the builders' plans; Companies its own. */
 export const tableFor = (tab: Tab) => (tab === "companies" ? "companies" : "builders");
 
-// ── Derived tables: launch prices and the partner reward ──────────────────
+// ── Derived tables: launch prices ─────────────────────────────────────────
 
 export function launchRows(plans: Plans, copy: PricingCopy, locale: Locale) {
   return (["freelancer", "studio", "company"] as const).map((id) => {
@@ -302,25 +300,6 @@ export function launchRows(plans: Plans, copy: PricingCopy, locale: Locale) {
       usual: money(p.monthly, locale),
       launch: money(launchPrice(plans, p.monthly), locale),
     };
-  });
-}
-
-/**
- * What a studio earns a month, for N clients on Company: the reward percent
- * of a year of Company, spread over twelve months. "Covers" names the
- * dearest plan that credit pays for in full.
- */
-export function rewardRows(plans: Plans, copy: PricingCopy, locale: Locale) {
-  const company = plans.plans.company.monthly;
-  return plans.reward.examples.map((clients) => {
-    const credit = cents((clients * company * 12 * plans.reward.percent) / 100 / 12);
-    const covers =
-      credit >= plans.plans.studio.monthly
-        ? copy.reward.covers.studio
-        : credit >= plans.plans.freelancer.monthly
-          ? copy.reward.covers.freelancer
-          : "";
-    return { clients, credit: money(credit, locale), covers };
   });
 }
 

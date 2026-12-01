@@ -30,7 +30,6 @@
       "button": "Start free",
       "bullets": [
         "{plans.free.limits.activeBrands} active brand",
-        "{plans.free.limits.newProjects} new project every 30 days",
         "Unlimited discovery forms",
         "Free first analysis",
         "{plans.free.limits.sectionCopy} guideline section drafts",
@@ -44,7 +43,7 @@
       "button": "Try {trialDays} days free",
       "bullets": [
         "Up to {plans.freelancer.limits.activeBrands} active brands",
-        "{plans.freelancer.limits.strategyMessages} strategy assistant messages",
+        "Strategy assistant (coming soon)",
         "{plans.freelancer.limits.sectionCopy} guideline section drafts",
         "No \"Made with Markyos\" badge"
       ]
@@ -57,7 +56,7 @@
       "bullets": [
         "Up to {plans.studio.limits.activeBrands} active brands; handed off ones don't count",
         "{plans.studio.limits.seats} members",
-        "{plans.studio.limits.strategyMessages} strategy assistant messages",
+        "Strategy assistant (coming soon)",
         "{plans.studio.limits.sectionCopy} guideline section drafts",
         "Custom domain before handoff"
       ]
@@ -81,8 +80,8 @@
         "{plans.companyFree.limits.brands} brand",
         "{plans.companyFree.limits.editors} editor and {plans.companyFree.limits.viewers} viewers",
         "{plans.companyFree.limits.quickToneChecks} quick tone checks",
-        "{plans.companyFree.limits.askTheBrand} Ask the Brand questions",
-        "{plans.companyFree.limits.deepChecks} deep checks, rewrites or translations",
+        "Ask the Brand (coming soon)",
+        "Deep check, rewrite and translate (coming soon)",
         "\"Made with Markyos\" badge shown"
       ]
     },
@@ -94,8 +93,8 @@
       "bullets": [
         "{plans.company.limits.editors} editors per brand, unlimited viewers",
         "{plans.company.limits.quickToneChecks} quick tone checks",
-        "{plans.company.limits.askTheBrand} Ask the Brand questions",
-        "{plans.company.limits.deepChecks} deep checks, rewrites or translations",
+        "Ask the Brand (coming soon)",
+        "Deep check, rewrite and translate (coming soon)",
         "Custom domain",
         "Invite your studio for free"
       ]
@@ -153,7 +152,6 @@
             "title": "Work",
             "rows": [
               ["Active brands", "{plans.free.limits.activeBrands}", "{plans.freelancer.limits.activeBrands}", "{plans.studio.limits.activeBrands}"],
-              ["New projects every 30 days", "{plans.free.limits.newProjects}", "{plans.freelancer.limits.newProjects}", "{plans.studio.limits.newProjects}"],
               ["Seats", "{plans.free.limits.seats}", "{plans.freelancer.limits.seats}", "{plans.studio.limits.seats}"],
               ["Client guests", "{plans.free.limits.clientGuests}", "{plans.freelancer.limits.clientGuests}", "{plans.studio.limits.clientGuests}"]
             ]
@@ -175,8 +173,7 @@
               ["\"Made with Markyos\" badge", "✓", "", ""],
               ["Hub password", "", "✓", "✓"],
               ["Custom domain before handoff", "", "", "✓"],
-              ["Handoff and ownership transfer", "✓", "✓", "✓"],
-              ["Partner reward", "{reward.percent}%", "{reward.percent}%", "{reward.percent}%"]
+              ["Handoff and ownership transfer", "✓", "✓", "✓"]
             ]
           },
           {
@@ -185,7 +182,7 @@
               ["First analysis on every new project", "✓", "✓", "✓"],
               ["Analysis re-runs", "{plans.free.limits.analysisReruns}", "{plans.freelancer.limits.analysisReruns}", "{plans.studio.limits.analysisReruns}"],
               ["Guideline section copy", "{plans.free.limits.sectionCopy}", "{plans.freelancer.limits.sectionCopy}", "{plans.studio.limits.sectionCopy}"],
-              ["Strategy assistant messages", "{plans.free.limits.strategyMessages}", "{plans.freelancer.limits.strategyMessages}", "{plans.studio.limits.strategyMessages}"]
+              ["Strategy assistant messages", "soon", "soon", "soon"]
             ]
           },
           {
@@ -234,9 +231,9 @@
               ["First alignment report", "✓", "✓"],
               ["Alignment report re-runs", "{plans.companyFree.limits.alignmentReruns}", "{plans.company.limits.alignmentReruns}"],
               ["Quick tone checks", "{plans.companyFree.limits.quickToneChecks}", "{plans.company.limits.quickToneChecks}"],
-              ["Ask the Brand", "{plans.companyFree.limits.askTheBrand}", "{plans.company.limits.askTheBrand}"],
-              ["Deep check, rewrite, translate in your voice", "{plans.companyFree.limits.deepChecks}", "{plans.company.limits.deepChecks}"],
-              ["Strategy assistant messages", "{plans.companyFree.limits.strategyMessages}", "{plans.company.limits.strategyMessages}"],
+              ["Ask the Brand", "soon", "soon"],
+              ["Deep check, rewrite, translate in your voice", "soon", "soon"],
+              ["Strategy assistant messages", "soon", "soon"],
               ["Viewers check their own writing", "", "✓"]
             ]
           },
@@ -266,9 +263,7 @@
       ["First analyses and re-runs", "{trialLimits.freelancer.analyses} + {trialLimits.freelancer.analysisReruns}", "{trialLimits.studio.analyses} + {trialLimits.studio.analysisReruns}", ""],
       ["Alignment report re-runs", "", "", "{trialLimits.company.alignmentReruns}"],
       ["Section copy or writing tasks", "{trialLimits.freelancer.writing}", "{trialLimits.studio.writing}", "{trialLimits.company.writing}"],
-      ["Strategy assistant messages", "{trialLimits.freelancer.strategyMessages}", "{trialLimits.studio.strategyMessages}", "{trialLimits.company.strategyMessages}"],
-      ["Quick tone checks", "", "", "{trialLimits.company.quickToneChecks}"],
-      ["Ask the Brand", "", "", "{trialLimits.company.askTheBrand}"]
+      ["Quick tone checks", "", "", "{trialLimits.company.quickToneChecks}"]
     ]
   },
   "addOns": {
@@ -285,12 +280,6 @@
   "badge": {
     "headline": "Free, with our small signature.",
     "body": "Everything you publish on the free plan, from the form to the guide and the hub, carries a small \"Made with Markyos\" badge. Anyone who clicks it lands on \"Start your own\". The badge disappears on every paid plan, and during the trial."
-  },
-  "reward": {
-    "headline": "The studio builds. The client owns. The return keeps coming.",
-    "body": "Handoff is always free, and the hub stays live on your client's free plan. When they subscribe to Company, you get {reward.percent}% of what they pay in their first year, as credit on your bill while you're on a paid plan.",
-    "columns": ["Clients on Company", "Billing credit a month", "Covers"],
-    "covers": { "freelancer": "Your whole Freelancer plan", "studio": "Your whole Studio plan" }
   },
   "billingInfo": {
     "headline": "Clear billing. Clearer cancelling.",
@@ -314,8 +303,7 @@
           ["Who counts as an editor?", "Anyone who changes the brand's content. Viewers on your team are unlimited and don't count. On the Company plan, each brand has {plans.company.limits.editors} editors; an extra editor is {$addOns.extraEditor.monthly} a month."],
           ["Why isn't the tone checker on Freelancer or Studio?", "Because it's for the people who write as the brand every day: the company's team. When you hand off the hub, your client finds it on their plan."],
           ["A studio and a company workspace together?", "Yes, on one account."],
-          ["Do I need a studio?", "No. A company can start on its own."],
-          ["What does my studio earn?", "{reward.percent}% of what your client pays in their first year, as credit on your bill while you're on a paid plan."]
+          ["Do I need a studio?", "No. A company can start on its own."]
         ]
       },
       {

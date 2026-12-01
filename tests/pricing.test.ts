@@ -21,7 +21,6 @@ import {
   compareTable,
   fill,
   launchRows,
-  rewardRows,
   tabFor,
   underPaid,
   type Locale,
@@ -49,7 +48,6 @@ test("plans.json holds the v5.2 prices and offers", () => {
   assert.equal(plans.yearlyMonths, 10, "yearly is ten months: two months free");
   assert.deepEqual(plans.launch, { percent: 30, months: 3, monthlyOnly: true });
   assert.equal(plans.trialDays, 14);
-  assert.equal(plans.reward.percent, 20);
 });
 
 test("plans.json holds the v5.2 limits", () => {
@@ -150,20 +148,20 @@ test("card bullets and buttons are v5.2's words, both languages", () => {
   const v52: Record<string, { tab: "freelancers" | "studios" | "companies"; en: string[]; ar: string[]; button: [string, string] }> = {
     free: {
       tab: "freelancers",
-      en: ["1 active brand", "1 new project every 30 days", "Unlimited discovery forms", "Free first analysis", "5 guideline section drafts", "\"Made with Markyos\" badge shown"],
-      ar: ["علامة نشطة واحدة", "مشروع جديد كل 30 يوماً", "نماذج استكشاف بلا حدود", "تحليل أول مجاني للمشروع", "5 نصوص لأقسام الدليل", "شارة «صُنع بماركيوس» ظاهرة"],
+      en: ["1 active brand", "Unlimited discovery forms", "Free first analysis", "5 guideline section drafts", "\"Made with Markyos\" badge shown"],
+      ar: ["علامة نشطة واحدة", "نماذج استكشاف بلا حدود", "تحليل أول مجاني للمشروع", "5 نصوص لأقسام الدليل", "شارة «صُنع بماركيوس» ظاهرة"],
       button: ["Start free", "ابدأ مجاناً"],
     },
     freelancer: {
       tab: "freelancers",
-      en: ["Up to 3 active brands", "40 strategy assistant messages", "30 guideline section drafts", "No \"Made with Markyos\" badge"],
-      ar: ["حتى 3 علامات نشطة", "40 رسالة للمساعد الاستراتيجي", "30 نصاً لأقسام الدليل", "بلا شارة «صُنع بماركيوس»"],
+      en: ["Up to 3 active brands", "Strategy assistant (coming soon)", "30 guideline section drafts", "No \"Made with Markyos\" badge"],
+      ar: ["حتى 3 علامات نشطة", "المساعد الاستراتيجي (قريباً)", "30 نصاً لأقسام الدليل", "بلا شارة «صُنع بماركيوس»"],
       button: ["Try 14 days free", "جرّب 14 يوماً مجاناً"],
     },
     studio: {
       tab: "studios",
-      en: ["Up to 10 active brands; handed off ones don't count", "5 members", "150 strategy assistant messages", "100 guideline section drafts", "Custom domain before handoff"],
-      ar: ["حتى 10 علامات نشطة، والمسلّمة لا تُحتسب", "5 أعضاء", "150 رسالة للمساعد الاستراتيجي", "100 نص لأقسام الدليل", "نطاق خاص قبل التسليم"],
+      en: ["Up to 10 active brands; handed off ones don't count", "5 members", "Strategy assistant (coming soon)", "100 guideline section drafts", "Custom domain before handoff"],
+      ar: ["حتى 10 علامات نشطة، والمسلّمة لا تُحتسب", "5 أعضاء", "المساعد الاستراتيجي (قريباً)", "100 نص لأقسام الدليل", "نطاق خاص قبل التسليم"],
       button: ["Try 14 days free", "جرّب 14 يوماً مجاناً"],
     },
     biggerTeam: {
@@ -174,14 +172,14 @@ test("card bullets and buttons are v5.2's words, both languages", () => {
     },
     companyFree: {
       tab: "companies",
-      en: ["1 brand", "1 editor and 25 viewers", "25 quick tone checks", "20 Ask the Brand questions", "5 deep checks, rewrites or translations", "\"Made with Markyos\" badge shown"],
-      ar: ["علامة واحدة", "محرّر واحد و25 مشاهداً", "25 مراجعة نبرة سريعة", "20 سؤالاً لـ«اسأل علامتك»", "5 مراجعات معمّقة أو إعادة صياغة أو ترجمة", "شارة «صُنع بماركيوس» ظاهرة"],
+      en: ["1 brand", "1 editor and 25 viewers", "25 quick tone checks", "Ask the Brand (coming soon)", "Deep check, rewrite and translate (coming soon)", "\"Made with Markyos\" badge shown"],
+      ar: ["علامة واحدة", "محرّر واحد و25 مشاهداً", "25 مراجعة نبرة سريعة", "«اسأل علامتك» (قريباً)", "مراجعة معمّقة وإعادة صياغة وترجمة (قريباً)", "شارة «صُنع بماركيوس» ظاهرة"],
       button: ["Start free", "ابدأ مجاناً"],
     },
     company: {
       tab: "companies",
-      en: ["5 editors per brand, unlimited viewers", "1,000 quick tone checks", "500 Ask the Brand questions", "80 deep checks, rewrites or translations", "Custom domain", "Invite your studio for free"],
-      ar: ["5 محرّرين لكل علامة ومشاهدون بلا حدود", "1,000 مراجعة نبرة سريعة", "500 سؤال لـ«اسأل علامتك»", "80 مراجعة معمّقة أو إعادة صياغة أو ترجمة", "نطاق خاص", "دعوة استوديو مجاناً"],
+      en: ["5 editors per brand, unlimited viewers", "1,000 quick tone checks", "Ask the Brand (coming soon)", "Deep check, rewrite and translate (coming soon)", "Custom domain", "Invite your studio for free"],
+      ar: ["5 محرّرين لكل علامة ومشاهدون بلا حدود", "1,000 مراجعة نبرة سريعة", "«اسأل علامتك» (قريباً)", "مراجعة معمّقة وإعادة صياغة وترجمة (قريباً)", "نطاق خاص", "دعوة استوديو مجاناً"],
       button: ["Try 14 days free", "جرّب 14 يوماً مجاناً"],
     },
     enterprise: {
@@ -249,10 +247,9 @@ test("comparison cells are plans.json: number, ✓, blank, ∞ or Coming soon", 
     assert.deepEqual(b.columns, ["free", "freelancer", "studio"]);
     const row = (t: typeof b, g: number, r: number) => t.groups[g].rows[r].cells.map((c) => (c.kind === "text" ? c.text : c.kind));
     assert.deepEqual(row(b, 0, 0), ["1", "3", "10"], "active brands");
-    assert.deepEqual(row(b, 0, 1), ["1", "3", "10"], "new projects: Free is 1 in v5.2");
-    assert.deepEqual(row(b, 0, 3), ["∞", "∞", "∞"], "client guests");
+    assert.deepEqual(row(b, 0, 2), ["∞", "∞", "∞"], "client guests");
     assert.deepEqual(row(b, 1, 5), ["soon", "soon", "soon"], "moodboards are coming soon");
-    assert.deepEqual(row(b, 3, 3), ["blank", "40", "150"], "strategy messages: 0 is not included");
+    assert.deepEqual(row(b, 3, 3), ["soon", "soon", "soon"], "strategy assistant: coming soon");
     const c = compareTable(plans, copy[locale], locale, "companies");
     assert.deepEqual(row(c, 0, 1)[0], "1", "Company Free editors");
     assert.match(row(c, 0, 1)[1], /^5 /, "Company editors: 5 per brand");
@@ -265,14 +262,10 @@ test("comparison cells are plans.json: number, ✓, blank, ∞ or Coming soon", 
   assert.doesNotMatch(JSON.stringify(copy.en.compare.tables.companies), /Discovery forms/i);
 });
 
-test("launch and reward tables are derived from plans.json", () => {
+test("the launch table is derived from plans.json", () => {
   assert.deepEqual(
     launchRows(plans, copy.en, "en").map((r) => [r.usual, r.launch]),
     [["$12", "$8.40"], ["$29", "$20.30"], ["$19", "$13.30"]],
-  );
-  assert.deepEqual(
-    rewardRows(plans, copy.en, "en").map((r) => [r.clients, r.credit, r.covers]),
-    [[1, "$3.80", ""], [4, "$15.20", "Your whole Freelancer plan"], [8, "$30.40", "Your whole Studio plan"]],
   );
 });
 
