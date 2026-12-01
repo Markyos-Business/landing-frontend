@@ -51,8 +51,8 @@ export type ArticleSummary = {
   /**
    * The piece is placeholder content, not finished writing.
    *
-   * The "Placeholder content" checkbox on the document (`provisionalField` in
-   * cms/fields.ts). The templates render a notice from it and keep the page
+   * The "Placeholder content" checkbox on the article in the platform's CMS
+   * (/admin/cms). The templates render a notice from it and keep the page
    * out of the index, because placeholder prose that ranks is placeholder
    * prose that gets cited.
    *
@@ -89,8 +89,7 @@ export type Article = ArticleSummary & {
  * `compare` and `whatsNew` joined the other three on 8 Nov 2026, when the
  * real writing arrived for them. Comparisons had been modelled as a separate
  * structured shape — a table of rows plus objections — which no comparison
- * page that was actually written turned out to be; see
- * cms/collections/Comparisons.ts. They are articles, so they are read
+ * page that was actually written turned out to be. They are articles, so they are read
  * through the same two methods as the rest and rendered by the same
  * template, and this interface lost a pair of methods rather than gaining
  * any.

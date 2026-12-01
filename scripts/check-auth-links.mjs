@@ -14,7 +14,6 @@ function modules(appUrl) {
     cache.set(file, mod);
     const code = ts.transpileModule(fs.readFileSync(file, "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
     const requireLocal = name => {
-      if (name === "@payloadcms/next/withPayload") return { withPayload: config => config };
       assert(name.startsWith("."), `Unexpected runtime dependency: ${name}`);
       let target = path.resolve(path.dirname(file), name);
       if (!fs.existsSync(target)) target += ".ts";
