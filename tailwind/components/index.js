@@ -23,6 +23,7 @@ import { transitionStyles } from "./transition.js";
 import { bentoStyles } from "./bento.js";
 import { pricingStyles } from "./pricing.js";
 import { formStyles } from "./forms.js";
+import { homeV5Styles } from "./home-v5.js";
 
 export const componentStyles = [
   foundationStyles,
@@ -43,6 +44,7 @@ export const componentStyles = [
   bentoStyles,
   pricingStyles,
   formStyles,
+  homeV5Styles,
   motionStyles,
   transitionStyles,
 ];

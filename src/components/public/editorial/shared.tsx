@@ -124,7 +124,7 @@ export function IndexHero({ copy }: { copy: CollectionCopy }) {
         <h1 id="coll-heading" className="mk-load-move mk-h2-lg mk-bidi mt-4 max-w-[46rem]">
           {copy.title}
         </h1>
-        <p className="mk-load-move mk-lead mk-bidi mt-5 max-w-[40rem]">{copy.lead}</p>
+        {copy.lead ? <p className="mk-load-move mk-lead mk-bidi mt-5 max-w-[40rem]">{copy.lead}</p> : null}
       </div>
     </section>
   );

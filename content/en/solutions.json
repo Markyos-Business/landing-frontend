@@ -1,0 +1,307 @@
+{
+  "hub": {
+    "meta": {
+      "title": "Solutions · Markyos",
+      "description": "For everyone who makes or runs a brand: studios, freelancers and companies."
+    },
+    "hero": {
+      "headline": "Choose your way in.",
+      "sub": "One Markyos, three ways in. Pick the one that sounds like you."
+    },
+    "cards": {
+      "items": [
+        {
+          "title": "Studios and agencies",
+          "text": "From the first question to the final handoff.",
+          "href": "/solutions/studios"
+        },
+        {
+          "title": "Freelance designers",
+          "text": "Work alone. Show up as a team.",
+          "href": "/solutions/freelancers"
+        },
+        {
+          "title": "Companies",
+          "text": "On brand. On time. In both languages.",
+          "href": "/solutions/companies"
+        }
+      ]
+    },
+    "notSure": "Your brand, or your client's? If it's your client's, you're a studio. If it's your company's, you're a company. One account holds both."
+  },
+  "studios": {
+    "meta": {
+      "title": "Markyos for Studios · From the First Question to the Final Handoff",
+      "description": "Bilingual briefs, an AI read of every brief, guideline sites that build themselves, and a handoff that pays you back. Start free."
+    },
+    "hero": {
+      "headline": "From the first question to the final handoff.",
+      "sub": "Every project, from the client's brief to a live hub they own. And every project on one board.",
+      "button": {
+        "label": "Start your first project free",
+        "href": "/start?type=studio"
+      }
+    },
+    "cards": {
+      "headline": "Less admin. More design.",
+      "items": [
+        {
+          "title": "Studio board",
+          "text": "Every project, every stage, at a glance.",
+          "href": "/platform/studio-board"
+        },
+        {
+          "title": "Brief and analysis",
+          "text": "Find the contradictions before you design. The first analysis is free.",
+          "href": "/platform/brief-analysis"
+        },
+        {
+          "title": "Guideline site",
+          "text": "Days of layout, in a few clicks.",
+          "href": "/platform/guideline-sites"
+        },
+        {
+          "title": "Handoff",
+          "text": "Your client owns the brand. You stay on its team.",
+          "href": "/platform/handoff"
+        }
+      ],
+      "more": {
+        "label": "Every feature",
+        "href": "/platform"
+      }
+    },
+    "brain": {
+      "title": "Brand Brain with you",
+      "body": "It reads every brief before you do, and writes the first drafts of the strategy and the guideline copy. You spend your time designing, not formatting."
+    },
+    "blocks": [
+      {
+        "id": "what-makes-the-difference",
+        "headline": "Hand over a brand, not a folder.",
+        "body": [
+          "Your client gets a hub with their name on it, and you stay on the brand's team."
+        ],
+        "link": {
+          "label": "How handoff works",
+          "href": "/platform/handoff"
+        }
+      }
+    ],
+    "pricing": {
+      "lines": [
+        "One brand free. Three on your own. Ten with a team.",
+        "Studio is {$plans.studio.monthly} a month for 10 active brands and 5 members, and brands you hand off don't count. Try it free for {trialDays} days."
+      ],
+      "link": {
+        "label": "Compare plans",
+        "href": "/pricing?for=studios"
+      }
+    },
+    "faq": [
+      [
+        "Does it replace our CRM?",
+        "No. Proposals and invoices stay in your tools."
+      ],
+      [
+        "What if the identity is already done?",
+        "Start at file intake."
+      ],
+      [
+        "Does my client see the references?",
+        "Only what you share."
+      ]
+    ],
+    "lastCall": {
+      "headline": "Leave your mark. Make it last.",
+      "button": {
+        "label": "Start your first project free",
+        "href": "/start?type=studio"
+      }
+    }
+  },
+  "freelancers": {
+    "meta": {
+      "title": "Markyos for Freelance Designers · Work Alone, Show Up as a Team",
+      "description": "A strategist's read on every client, guidelines without the layout hours, and a handoff that matches your work. Your first project is free."
+    },
+    "hero": {
+      "headline": "Work alone. Show up as a team.",
+      "sub": "A strategist's read on every client, a guide without the hours of layout, and a handoff your client talks about.",
+      "button": {
+        "label": "Start your first project free",
+        "href": "/start?type=studio"
+      }
+    },
+    "cards": {
+      "headline": "A whole studio, in one account.",
+      "items": [
+        {
+          "title": "AI brief analysis",
+          "text": "A strategist beside you on every project.",
+          "href": "/platform/brief-analysis"
+        },
+        {
+          "title": "Guideline site",
+          "text": "The unpaid hours, gone.",
+          "href": "/platform/guideline-sites"
+        },
+        {
+          "title": "Handoff",
+          "text": "The moment your client remembers, and refers you from.",
+          "href": "/platform/handoff"
+        },
+        {
+          "title": "Mockup builder",
+          "text": "Your client sees the identity on a business card and a sign before approving it.",
+          "href": "/platform/mockups"
+        }
+      ]
+    },
+    "brain": {
+      "title": "Brand Brain with you",
+      "body": "The strategist a freelancer doesn't have: it catches what you missed in the client's answers, thinks it through with you, and writes the first draft.",
+      "link": {
+        "label": "Brand Brain",
+        "href": "/platform/brand-brain"
+      }
+    },
+    "blocks": [],
+    "pricing": {
+      "lines": [
+        "Your first brand is free, always. The Freelancer plan is {$plans.freelancer.monthly} a month for three active brands, and brands you hand off don't count."
+      ],
+      "link": {
+        "label": "Compare plans",
+        "href": "/pricing?for=freelancers"
+      }
+    },
+    "faq": [
+      [
+        "A full project free, really?",
+        "Yes, brief to handoff, with a small badge."
+      ],
+      [
+        "Does my client need an account?",
+        "Only when they take over the hub."
+      ],
+      [
+        "And if I grow into a team?",
+        "Move to Studio. Your projects come with you."
+      ]
+    ],
+    "lastCall": {
+      "headline": "Your next project, at studio level.",
+      "button": {
+        "label": "Start your first project free",
+        "href": "/start?type=studio"
+      }
+    }
+  },
+  "companies": {
+    "meta": {
+      "title": "Markyos for Companies · On Brand, On Time, In Both Languages",
+      "description": "One hub for your brand's files, guidelines and voice, a tone checker that knows you, and unlimited viewers. Try it free for {trialDays} days."
+    },
+    "hero": {
+      "headline": "On brand. On time. In both languages.",
+      "sub": "One hub for your brand's files, guidelines and voice, used by everyone. So you stop being the person who gets asked everything.",
+      "button": {
+        "label": "Set up your brand free",
+        "href": "/start?type=company"
+      }
+    },
+    "cards": {
+      "headline": "One company. One voice.",
+      "items": [
+        {
+          "title": "Asset library",
+          "text": "One right version of every file.",
+          "href": "/platform/asset-library"
+        },
+        {
+          "title": "Tone checker",
+          "text": "Know in seconds if it sounds like you.",
+          "href": "/platform/tone-checker"
+        },
+        {
+          "title": "The whole team",
+          "text": "Whoever needs to edits it. Everyone uses it. One price per brand.",
+          "href": "/platform/team-and-sharing"
+        },
+        {
+          "title": "Brand voice",
+          "text": "Arabic and English say the same thing.",
+          "href": "/platform/brand-voice"
+        }
+      ],
+      "note": "Plus Ask the Brand, and the AI Connector.",
+      "noteSoon": "Department playbooks."
+    },
+    "brain": {
+      "title": "Brand Brain with you",
+      "body": "It checks every text before it goes out, answers your team instead of you, and compares your leaders' views. A brand editor working with everyone, at the same time.",
+      "link": {
+        "label": "Brand Brain",
+        "href": "/platform/brand-brain"
+      }
+    },
+    "blocks": [
+      {
+        "id": "the-problem",
+        "body": [
+          "\"Where's the transparent logo?\" \"Does this sound like us?\" \"What's the product called in Arabic?\" The same questions every week, and the content still comes out in different voices."
+        ]
+      },
+      {
+        "id": "start-where-you-are",
+        "headline": "Start where your brand is today.",
+        "body": [],
+        "rows": [
+          {
+            "lead": "Have brand files?",
+            "text": "Drop them in, and the hub builds."
+          },
+          {
+            "lead": "Only a logo and colours?",
+            "text": "Start with the leadership questionnaire."
+          },
+          {
+            "lead": "Work with a studio?",
+            "text": "Invite them to set it up."
+          }
+        ]
+      }
+    ],
+    "pricing": {
+      "lines": [
+        "Pay for the brand, not for everyone who views it. {$plans.company.monthly} a month per brand, with {plans.company.limits.editors} editors and unlimited viewers."
+      ],
+      "link": {
+        "label": "Compare plans",
+        "href": "/pricing?for=companies"
+      }
+    },
+    "faq": [
+      [
+        "Do we pay for every employee?",
+        "No. You pay per brand, and viewers are unlimited. Each brand has {plans.company.limits.editors} editors; an extra editor is {$addOns.extraEditor.monthly} a month."
+      ],
+      [
+        "What happens to the text we check?",
+        "It isn't kept, unless you choose."
+      ],
+      [
+        "We have more than one brand.",
+        "Each brand has its own plan, with its own limits."
+      ]
+    ],
+    "lastCall": {
+      "headline": "At home in both languages.",
+      "button": {
+        "label": "Set up your brand free",
+        "href": "/start?type=company"
+      }
+    }
+  }
+}

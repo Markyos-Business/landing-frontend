@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getLocale } from "@/lib/i18n/dictionary";
 import { localeHref } from "@/lib/i18n/href";
-import { NOT_FOUND_COPY as COPY } from "@/content/not-found";
+import { companyCopy } from "@/components/public/v5/copy";
 import { Eyebrow, Glow, Section } from "@/components/ui";
 
 /*
@@ -21,7 +21,8 @@ import { Eyebrow, Glow, Section } from "@/components/ui";
 
 export default async function NotFound() {
   const locale = await getLocale();
-  const copy = COPY[locale];
+  // Site copy v5.3 Part E Page 7: one line, a way home, two links.
+  const copy = companyCopy(locale).notFound;
 
   return (
     <Section id="not-found" labelledBy="not-found-heading" className="relative overflow-clip">
@@ -29,13 +30,12 @@ export default async function NotFound() {
       <div className="mk-measure relative py-12">
         <Eyebrow>404</Eyebrow>
         <h1 id="not-found-heading" className="mk-h2 mk-bidi mt-4">
-          {copy.title}
+          {copy.headline}
         </h1>
-        <p className="mk-lead mk-bidi mt-5">{copy.body}</p>
 
         <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <Link href={localeHref(locale, "/")} className="mk-btn mk-solid">
-            <span className="mk-bidi">{copy.home}</span>
+          <Link href={localeHref(locale, copy.home.href)} className="mk-btn mk-solid">
+            <span className="mk-bidi">{copy.home.label}</span>
           </Link>
 
           {copy.links.map((link) => (

@@ -52,7 +52,7 @@ const en = {
     },
     search: {
       label: "Search the Help Center",
-      placeholder: "Search for an answer…",
+      placeholder: "Search: \"hand off a hub\", \"add an editor\", \"AI limits\"…",
       submit: "Search",
     },
     categories: { title: "Browse by topic" },
@@ -60,7 +60,7 @@ const en = {
     popular: { title: "Popular articles" },
     recent: { title: "Recently updated" },
     contact: {
-      title: "Didn't find what you need?",
+      title: "Didn't find it?",
       body: "Our team answers in Arabic or English.",
       action: "Contact support",
     },
@@ -149,7 +149,7 @@ const ar: HelpCopy = {
     },
     search: {
       label: "ابحث في مركز المساعدة",
-      placeholder: "ابحث عن إجابة…",
+      placeholder: "ابحث: «تسليم المركز»، «إضافة محرّر»، «حدود الذكاء»…",
       submit: "ابحث",
     },
     categories: { title: "تصفّح حسب الموضوع" },
