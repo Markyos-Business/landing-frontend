@@ -25,7 +25,8 @@ export type CardId =
   | "companyFree"
   | "company"
   | "enterprise";
-export type AddOnId = "extraMember" | "moreBrands" | "extraBrand" | "extraEditor" | "brandBrainPack" | "mockupPack";
+// Sold today (pricing v5.2 add-ons). Packs and a Company extra brand aren't sold.
+export type AddOnId = "extraMember" | "moreBrands" | "extraEditor";
 
 type Limits = Record<string, number | null>;
 type PaidPlan = { monthly: number; perBrand?: boolean; limits: Limits; badge: boolean };

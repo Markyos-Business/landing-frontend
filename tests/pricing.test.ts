@@ -80,19 +80,16 @@ test("plans.json holds the v5.2 limits", () => {
   assert.deepEqual([l("company").quickToneChecks, l("company").askTheBrand, l("company").deepChecks], [1000, 500, 80]);
 });
 
-test("plans.json holds the v5.2 add-ons, each on its tabs", () => {
+test("plans.json holds the add-ons that are sold, each on its tabs", () => {
   const a = plans.addOns;
   assert.equal(a.extraMember.monthly, 8);
-  assert.deepEqual([a.moreBrands.monthly, a.moreBrands.brands, a.moreBrands.storageGB], [10, 5, 50]);
-  assert.equal(a.extraBrand.monthly, 19);
+  assert.deepEqual([a.moreBrands.monthly, a.moreBrands.brands], [10, 5]);
   assert.equal(a.extraEditor.monthly, 8);
-  assert.deepEqual([a.brandBrainPack.once, a.brandBrainPack.writingTasks, a.brandBrainPack.assistantMessages], [12, 100, 60]);
-  assert.deepEqual([a.mockupPack.once, a.mockupPack.mockups], [9, 60]);
   assert.deepEqual(a.extraMember.tabs, ["freelancers", "studios"]);
   assert.deepEqual(a.moreBrands.tabs, ["freelancers", "studios"]);
-  assert.deepEqual(a.extraBrand.tabs, ["companies"]);
   assert.deepEqual(a.extraEditor.tabs, ["companies"]);
-  assert.equal(plans.packValidMonths, 12);
+  // Packs are held, and a Company brand is a plan of its own, not an add-on.
+  assert.deepEqual(Object.keys(a).sort(), ["extraEditor", "extraMember", "moreBrands"]);
 });
 
 test("layout: three tabs, three cards, middle highlighted", () => {
@@ -153,26 +150,26 @@ test("card bullets and buttons are v5.2's words, both languages", () => {
   const v52: Record<string, { tab: "freelancers" | "studios" | "companies"; en: string[]; ar: string[]; button: [string, string] }> = {
     free: {
       tab: "freelancers",
-      en: ["1 active brand", "1 new project every 30 days", "Unlimited discovery forms", "Free first analysis", "5 guideline section drafts", "3 AI mockups", "\"Made with Markyos\" badge shown"],
-      ar: ["علامة نشطة واحدة", "مشروع جديد كل 30 يوماً", "نماذج استكشاف بلا حدود", "تحليل أول مجاني للمشروع", "5 نصوص لأقسام الدليل", "3 موك اب بالذكاء الاصطناعي", "شارة «صُنع بماركيوس» ظاهرة"],
+      en: ["1 active brand", "1 new project every 30 days", "Unlimited discovery forms", "Free first analysis", "5 guideline section drafts", "\"Made with Markyos\" badge shown"],
+      ar: ["علامة نشطة واحدة", "مشروع جديد كل 30 يوماً", "نماذج استكشاف بلا حدود", "تحليل أول مجاني للمشروع", "5 نصوص لأقسام الدليل", "شارة «صُنع بماركيوس» ظاهرة"],
       button: ["Start free", "ابدأ مجاناً"],
     },
     freelancer: {
       tab: "freelancers",
-      en: ["Up to 3 active brands", "40 strategy assistant messages", "30 guideline section drafts", "15 AI mockups", "No \"Made with Markyos\" badge"],
-      ar: ["حتى 3 علامات نشطة", "40 رسالة للمساعد الاستراتيجي", "30 نصاً لأقسام الدليل", "15 موك اب بالذكاء الاصطناعي", "بلا شارة «صُنع بماركيوس»"],
+      en: ["Up to 3 active brands", "40 strategy assistant messages", "30 guideline section drafts", "No \"Made with Markyos\" badge"],
+      ar: ["حتى 3 علامات نشطة", "40 رسالة للمساعد الاستراتيجي", "30 نصاً لأقسام الدليل", "بلا شارة «صُنع بماركيوس»"],
       button: ["Try 14 days free", "جرّب 14 يوماً مجاناً"],
     },
     studio: {
       tab: "studios",
-      en: ["Up to 10 active brands; handed off ones don't count", "5 members", "150 strategy assistant messages", "100 guideline section drafts", "40 AI mockups", "Custom domain before handoff"],
-      ar: ["حتى 10 علامات نشطة، والمسلّمة لا تُحتسب", "5 أعضاء", "150 رسالة للمساعد الاستراتيجي", "100 نص لأقسام الدليل", "40 موك اب بالذكاء الاصطناعي", "نطاق خاص قبل التسليم"],
+      en: ["Up to 10 active brands; handed off ones don't count", "5 members", "150 strategy assistant messages", "100 guideline section drafts", "Custom domain before handoff"],
+      ar: ["حتى 10 علامات نشطة، والمسلّمة لا تُحتسب", "5 أعضاء", "150 رسالة للمساعد الاستراتيجي", "100 نص لأقسام الدليل", "نطاق خاص قبل التسليم"],
       button: ["Try 14 days free", "جرّب 14 يوماً مجاناً"],
     },
     biggerTeam: {
       tab: "studios",
-      en: ["+5 active brands and 50 GB for $10 a month", "Extra member for $8 a month", "Brand Brain pack $12", "Mockup pack $9"],
-      ar: ["5 علامات نشطة و50 جيجابايت إضافية بـ10 دولارات شهرياً", "عضو إضافي بـ8 دولارات شهرياً", "حزمة Brand Brain بـ12 دولاراً", "حزمة موك اب بـ9 دولارات"],
+      en: ["+5 active brands for $10 a month", "Extra member for $8 a month"],
+      ar: ["5 علامات نشطة إضافية بـ10 دولارات شهرياً", "عضو إضافي بـ8 دولارات شهرياً"],
       button: ["Try Studio for 14 days", "جرّب الاستوديو 14 يوماً"],
     },
     companyFree: {
@@ -232,17 +229,15 @@ test("the lines under every paid card are v5.2 §4", () => {
 
 test("'When you need more' shows the rows that match the active tab", () => {
   const ids = (tab: "freelancers" | "studios" | "companies") => addOnsFor(plans, copy.en, "en", tab).map((r) => r.id);
-  assert.deepEqual(ids("freelancers"), ["extraMember", "moreBrands", "brandBrainPack", "mockupPack"]);
-  assert.deepEqual(ids("studios"), ["extraMember", "moreBrands", "brandBrainPack", "mockupPack"]);
-  assert.deepEqual(ids("companies"), ["extraBrand", "extraEditor", "brandBrainPack", "mockupPack"]);
+  assert.deepEqual(ids("freelancers"), ["extraMember", "moreBrands"]);
+  assert.deepEqual(ids("studios"), ["extraMember", "moreBrands"]);
+  assert.deepEqual(ids("companies"), ["extraEditor"]);
   const price = (tab: "freelancers" | "studios" | "companies", locale: Locale) =>
     Object.fromEntries(addOnsFor(plans, copy[locale], locale, tab).map((r) => [r.id, r.price]));
-  assert.deepEqual(price("companies", "en"), { extraBrand: "$19 a month", extraEditor: "$8 a month", brandBrainPack: "$12 once", mockupPack: "$9 once" });
+  assert.deepEqual(price("companies", "en"), { extraEditor: "$8 a month" });
   assert.deepEqual(price("studios", "ar"), {
     extraMember: "8 دولارات شهرياً",
     moreBrands: "10 دولارات شهرياً",
-    brandBrainPack: "12 دولاراً مرة واحدة",
-    mockupPack: "9 دولارات مرة واحدة",
   });
 });
 
@@ -255,7 +250,7 @@ test("comparison cells are plans.json: number, ✓, blank, ∞ or Coming soon", 
     const row = (t: typeof b, g: number, r: number) => t.groups[g].rows[r].cells.map((c) => (c.kind === "text" ? c.text : c.kind));
     assert.deepEqual(row(b, 0, 0), ["1", "3", "10"], "active brands");
     assert.deepEqual(row(b, 0, 1), ["1", "3", "10"], "new projects: Free is 1 in v5.2");
-    assert.deepEqual(row(b, 0, 4), ["∞", "∞", "∞"], "client guests");
+    assert.deepEqual(row(b, 0, 3), ["∞", "∞", "∞"], "client guests");
     assert.deepEqual(row(b, 1, 5), ["soon", "soon", "soon"], "moodboards are coming soon");
     assert.deepEqual(row(b, 3, 3), ["blank", "40", "150"], "strategy messages: 0 is not included");
     const c = compareTable(plans, copy[locale], locale, "companies");

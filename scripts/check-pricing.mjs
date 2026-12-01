@@ -99,7 +99,8 @@ const PRICING_FILES = [
   "content/current-pricing.ts",
   "content/pages/en/pricing.ts",
   "content/pages/ar/pricing.ts",
-  "src/components/public/home/pricing-teaser",
+  // v5: the home page's teaser is gone; the pricing page's own components.
+  "src/components/public/pricing",
   "src/components/public/pages/blocks/PlansBlock.tsx",
   "src/components/public/pages/blocks/PricedBlock.tsx",
   "src/lib/billing",
@@ -126,11 +127,17 @@ for (const file of PRICING_FILES) {
 assert.deepEqual(figures, [], `Hard-coded price figures; read them from /billing/plans/:\n${figures.join("\n")}`);
 
 // The current plan amounts, written as money anywhere on the site.
-const backendFile = path.resolve(root, "../markyos-backend/apps/brands/billing.py");
-const backendSource = fs.existsSync(backendFile) ? fs.readFileSync(backendFile, "utf8") : null;
+// Since pricing v5.2 the backend's one price table is apps/brands/catalog.py
+// (CATALOG: MONTH/YEAR cents per type); older backends wrote PRICES out in billing.py.
+const backendDir = path.resolve(root, "../markyos-backend/apps/brands");
+const catalogFile = path.join(backendDir, "catalog.py");
+const billingFile = path.join(backendDir, "billing.py");
+const catalogSource = fs.existsSync(catalogFile) ? fs.readFileSync(catalogFile, "utf8") : null;
+const backendSource = catalogSource ?? (fs.existsSync(billingFile) ? fs.readFileSync(billingFile, "utf8") : null);
 const amounts = new Set([19, 29, 99]);
 if (backendSource) {
-  for (const [, cents] of backendSource.matchAll(/"subscription":\s*(\d+)/g)) amounts.add(Number(cents) / 100);
+  const price = catalogSource ? /\b(?:MONTH|YEAR):\s*(\d+)/g : /"subscription":\s*(\d+)/g;
+  for (const [, cents] of backendSource.matchAll(price)) amounts.add(Number(cents) / 100);
 }
 const list = [...amounts].join("|");
 const PLAN_AMOUNT = [new RegExp(`\\$\\s?(${list})(?![\\d.,])`), new RegExp(`(?<![\\d.])(${list})\\s?(USD|دولار)`)];
@@ -168,8 +175,8 @@ assert.deepEqual(offenders, [], `Retired pricing still on the site:\n${offenders
 // 3. The account types are the backend's.
 let compared = false;
 if (backendSource) {
-  const literal = backendSource.match(/^PRICES = \{([\s\S]*?)\n\}/m);
-  assert(literal, "PRICES not found in markyos-backend/apps/brands/billing.py");
+  const literal = catalogSource ? catalogSource.match(/^CATALOG = \{([\s\S]*?)\n\}/m) : backendSource.match(/^PRICES = \{([\s\S]*?)\n\}/m);
+  assert(literal, "The price table (CATALOG in catalog.py, or PRICES in billing.py) not found in markyos-backend");
   const keys = [...literal[1].matchAll(/^\s{4}"([a-z_]+)":/gm)].map((m) => m[1]);
   assert.deepEqual([...keys].sort(), ["company", "freelancer", "studio"], "backend PRICES keys must be studio/freelancer/company");
   assert.deepEqual([...ACCOUNT_TYPES].sort(), [...keys].sort(), "site account types drift from backend PRICES");

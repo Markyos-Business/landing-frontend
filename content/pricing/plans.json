@@ -100,10 +100,7 @@
   "addOns": {
     "extraMember": { "monthly": 8, "tabs": ["freelancers", "studios"] },
     "moreBrands": { "monthly": 10, "brands": 5, "storageGB": 50, "tabs": ["freelancers", "studios"] },
-    "extraBrand": { "monthly": 19, "tabs": ["companies"] },
-    "extraEditor": { "monthly": 8, "tabs": ["companies"] },
-    "brandBrainPack": { "once": 12, "writingTasks": 100, "assistantMessages": 60, "tabs": ["freelancers", "studios", "companies"] },
-    "mockupPack": { "once": 9, "mockups": 60, "tabs": ["freelancers", "studios", "companies"] }
+    "extraEditor": { "monthly": 8, "tabs": ["companies"] }
   },
   "packValidMonths": 12,
   "trialLimits": {

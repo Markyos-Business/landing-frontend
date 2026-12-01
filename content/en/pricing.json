@@ -34,7 +34,6 @@
         "Unlimited discovery forms",
         "Free first analysis",
         "{plans.free.limits.sectionCopy} guideline section drafts",
-        "{plans.free.limits.mockups} AI mockups",
         "\"Made with Markyos\" badge shown"
       ]
     },
@@ -47,7 +46,6 @@
         "Up to {plans.freelancer.limits.activeBrands} active brands",
         "{plans.freelancer.limits.strategyMessages} strategy assistant messages",
         "{plans.freelancer.limits.sectionCopy} guideline section drafts",
-        "{plans.freelancer.limits.mockups} AI mockups",
         "No \"Made with Markyos\" badge"
       ]
     },
@@ -61,7 +59,6 @@
         "{plans.studio.limits.seats} members",
         "{plans.studio.limits.strategyMessages} strategy assistant messages",
         "{plans.studio.limits.sectionCopy} guideline section drafts",
-        "{plans.studio.limits.mockups} AI mockups",
         "Custom domain before handoff"
       ]
     },
@@ -71,10 +68,8 @@
       "pickIf": "You have more than five members or more than ten live brands.",
       "button": "Try Studio for {trialDays} days",
       "bullets": [
-        "+{addOns.moreBrands.brands} active brands and {addOns.moreBrands.storageGB} GB for {$addOns.moreBrands.monthly} a month",
-        "Extra member for {$addOns.extraMember.monthly} a month",
-        "Brand Brain pack {$addOns.brandBrainPack.once}",
-        "Mockup pack {$addOns.mockupPack.once}"
+        "+{addOns.moreBrands.brands} active brands for {$addOns.moreBrands.monthly} a month",
+        "Extra member for {$addOns.extraMember.monthly} a month"
       ]
     },
     "companyFree": {
@@ -140,7 +135,7 @@
       ["A studio with a team, or more than 3 clients at once:", "Studio."],
       ["A studio with more than five members or ten live brands:", "Studio with add-ons."],
       ["A company running its own brand, whatever the size of its team:", "Company."],
-      ["A company with several brands:", "Company, with each extra brand at {$addOns.extraBrand.monthly}."]
+      ["A company with several brands:", "Company, with a plan for each brand."]
     ],
     "link": "Compare every limit"
   },
@@ -160,7 +155,6 @@
               ["Active brands", "{plans.free.limits.activeBrands}", "{plans.freelancer.limits.activeBrands}", "{plans.studio.limits.activeBrands}"],
               ["New projects every 30 days", "{plans.free.limits.newProjects}", "{plans.freelancer.limits.newProjects}", "{plans.studio.limits.newProjects}"],
               ["Seats", "{plans.free.limits.seats}", "{plans.freelancer.limits.seats}", "{plans.studio.limits.seats}"],
-              ["Storage", "{plans.free.limits.storageGB} GB", "{plans.freelancer.limits.storageGB} GB", "{plans.studio.limits.storageGB} GB"],
               ["Client guests", "{plans.free.limits.clientGuests}", "{plans.freelancer.limits.clientGuests}", "{plans.studio.limits.clientGuests}"]
             ]
           },
@@ -191,18 +185,14 @@
               ["First analysis on every new project", "✓", "✓", "✓"],
               ["Analysis re-runs", "{plans.free.limits.analysisReruns}", "{plans.freelancer.limits.analysisReruns}", "{plans.studio.limits.analysisReruns}"],
               ["Guideline section copy", "{plans.free.limits.sectionCopy}", "{plans.freelancer.limits.sectionCopy}", "{plans.studio.limits.sectionCopy}"],
-              ["Strategy assistant messages", "{plans.free.limits.strategyMessages}", "{plans.freelancer.limits.strategyMessages}", "{plans.studio.limits.strategyMessages}"],
-              ["Mockups", "{plans.free.limits.mockups}", "{plans.freelancer.limits.mockups}", "{plans.studio.limits.mockups}"],
-              ["AI Connector", "", "✓", "✓"]
+              ["Strategy assistant messages", "{plans.free.limits.strategyMessages}", "{plans.freelancer.limits.strategyMessages}", "{plans.studio.limits.strategyMessages}"]
             ]
           },
           {
             "title": "Add-ons",
             "rows": [
               ["Extra member", "", "", "{$addOns.extraMember.monthly} a month"],
-              ["5 more active brands", "", "", "{$addOns.moreBrands.monthly} a month"],
-              ["Brand Brain pack", "", "{$addOns.brandBrainPack.once}", "{$addOns.brandBrainPack.once}"],
-              ["Mockup pack", "", "{$addOns.mockupPack.once}", "{$addOns.mockupPack.once}"]
+              ["5 more active brands", "", "", "{$addOns.moreBrands.monthly} a month"]
             ]
           }
         ]
@@ -213,11 +203,10 @@
           {
             "title": "Work",
             "rows": [
-              ["Brands", "{plans.companyFree.limits.brands}", "{plans.company.limits.brands}, each extra {$addOns.extraBrand.monthly}"],
+              ["Brands", "{plans.companyFree.limits.brands}", "One plan per brand"],
               ["Editors", "{plans.companyFree.limits.editors}", "{plans.company.limits.editors} per brand"],
               ["Viewers", "{plans.companyFree.limits.viewers}", "{plans.company.limits.viewers}"],
-              ["Studio collaborator", "{plans.companyFree.limits.studioCollaborators}", "{plans.company.limits.studioCollaborators}"],
-              ["Storage", "{plans.companyFree.limits.storageGB} GB", "{plans.company.limits.storageGB} GB per brand"]
+              ["Studio collaborator", "{plans.companyFree.limits.studioCollaborators}", "{plans.company.limits.studioCollaborators}"]
             ]
           },
           {
@@ -226,7 +215,6 @@
               ["Asset library and file intake", "✓", "✓"],
               ["Bilingual strategy hub", "✓", "✓"],
               ["Brand voice and term base", "✓", "✓"],
-              ["Leadership questionnaire", "✓", "✓"],
               ["Guideline site looks", "{plans.companyFree.limits.guidelineLooks}", "{plans.company.limits.guidelineLooks}"],
               ["Department playbooks", "soon", "soon"]
             ]
@@ -249,18 +237,13 @@
               ["Ask the Brand", "{plans.companyFree.limits.askTheBrand}", "{plans.company.limits.askTheBrand}"],
               ["Deep check, rewrite, translate in your voice", "{plans.companyFree.limits.deepChecks}", "{plans.company.limits.deepChecks}"],
               ["Strategy assistant messages", "{plans.companyFree.limits.strategyMessages}", "{plans.company.limits.strategyMessages}"],
-              ["Mockups", "{plans.companyFree.limits.mockups}", "{plans.company.limits.mockups}"],
-              ["Viewers check their own writing", "", "✓"],
-              ["AI Connector", "", "✓"]
+              ["Viewers check their own writing", "", "✓"]
             ]
           },
           {
             "title": "Add-ons",
             "rows": [
-              ["Extra brand", "", "{$addOns.extraBrand.monthly} a month"],
-              ["Extra editor", "", "{$addOns.extraEditor.monthly} a month"],
-              ["Brand Brain pack", "", "{$addOns.brandBrainPack.once}"],
-              ["Mockup pack", "", "{$addOns.mockupPack.once}"]
+              ["Extra editor", "", "{$addOns.extraEditor.monthly} a month"]
             ]
           }
         ]
@@ -275,8 +258,7 @@
       "The basics are free on every plan: the first analysis on every new project, and the first alignment report for every brand.",
       "Limits renew every month. What you don't use doesn't roll over.",
       "On the Company plan, limits belong to the whole brand, and each viewer has a small daily limit so no one person uses them up.",
-      "Reading your brand from ChatGPT or Claude through the AI Connector doesn't count against any limit.",
-      "If you need more, add a pack. Nothing is charged unless you ask for it."
+      "Nothing is charged unless you ask for it."
     ],
     "trialTitle": "During the {trialDays} day trial",
     "trialColumns": ["Trial limit", "Freelancer", "Studio", "Company"],
@@ -285,7 +267,6 @@
       ["Alignment report re-runs", "", "", "{trialLimits.company.alignmentReruns}"],
       ["Section copy or writing tasks", "{trialLimits.freelancer.writing}", "{trialLimits.studio.writing}", "{trialLimits.company.writing}"],
       ["Strategy assistant messages", "{trialLimits.freelancer.strategyMessages}", "{trialLimits.studio.strategyMessages}", "{trialLimits.company.strategyMessages}"],
-      ["Mockups", "{trialLimits.freelancer.mockups}", "{trialLimits.studio.mockups}", "{trialLimits.company.mockups}"],
       ["Quick tone checks", "", "", "{trialLimits.company.quickToneChecks}"],
       ["Ask the Brand", "", "", "{trialLimits.company.askTheBrand}"]
     ]
@@ -296,13 +277,10 @@
     "once": "{price} once",
     "items": {
       "extraMember": { "name": "Extra member", "text": "A sixth member, a seventh, as many as you need." },
-      "moreBrands": { "name": "{addOns.moreBrands.brands} more active brands and {addOns.moreBrands.storageGB} GB", "text": "For when more clients run at the same time." },
-      "extraBrand": { "name": "Extra brand", "text": "For every other brand the company runs." },
-      "extraEditor": { "name": "Extra editor", "text": "A sixth editor for the brand, and more." },
-      "brandBrainPack": { "name": "Brand Brain pack", "text": "{addOns.brandBrainPack.writingTasks} writing tasks and {addOns.brandBrainPack.assistantMessages} strategy assistant messages." },
-      "mockupPack": { "name": "Mockup pack", "text": "{addOns.mockupPack.mockups} mockups." }
+      "moreBrands": { "name": "{addOns.moreBrands.brands} more active brands", "text": "For when more clients run at the same time." },
+      "extraEditor": { "name": "Extra editor", "text": "A sixth editor for the brand, and more." }
     },
-    "note": "Packs last {packValidMonths} months, and are used after your monthly limit runs out. Paid plans only."
+    "note": "Add-ons are billed monthly, on paid plans only."
   },
   "badge": {
     "headline": "Free, with our small signature.",
@@ -362,7 +340,7 @@
         "title": "AI",
         "items": [
           ["Does the AI design logos?", "Never. It reads and drafts words, and in the mockup builder it puts your own identity on the templates."],
-          ["What if a tool's limit runs out?", "That tool stops until next month, or until you add a pack. The rest keep working."],
+          ["What if a tool's limit runs out?", "That tool stops until next month. The rest keep working."],
           ["Can I connect ChatGPT or Claude?", "Yes, on every paid plan. It only reads, and doesn't count against your limits."]
         ]
       },

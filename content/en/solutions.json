@@ -293,7 +293,7 @@
       ],
       [
         "We have more than one brand.",
-        "Each extra brand is {$addOns.extraBrand.monthly} a month, with its own limits."
+        "Each brand has its own plan, with its own limits."
       ]
     ],
     "lastCall": {
