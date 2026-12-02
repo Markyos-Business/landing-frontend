@@ -172,14 +172,14 @@ test("card bullets and buttons are v5.2's words, both languages", () => {
     },
     companyFree: {
       tab: "companies",
-      en: ["1 brand", "1 editor and 25 viewers", "25 quick tone checks", "Ask the Brand (coming soon)", "Deep check, rewrite and translate (coming soon)", "\"Made with Markyos\" badge shown"],
-      ar: ["علامة واحدة", "محرّر واحد و25 مشاهداً", "25 مراجعة نبرة سريعة", "«اسأل علامتك» (قريباً)", "مراجعة معمّقة وإعادة صياغة وترجمة (قريباً)", "شارة «صُنع بماركيوس» ظاهرة"],
+      en: ["1 brand", "1 editor and 25 viewers", "25 quick tone checks", "Ask the Brand (coming soon)", "5 deep checks, rewrites or translations", "\"Made with Markyos\" badge shown"],
+      ar: ["علامة واحدة", "محرّر واحد و25 مشاهداً", "25 مراجعة نبرة سريعة", "«اسأل علامتك» (قريباً)", "5 مراجعات معمّقة أو إعادة صياغة أو ترجمة", "شارة «صُنع بماركيوس» ظاهرة"],
       button: ["Start free", "ابدأ مجاناً"],
     },
     company: {
       tab: "companies",
-      en: ["5 editors per brand, unlimited viewers", "1,000 quick tone checks", "Ask the Brand (coming soon)", "Deep check, rewrite and translate (coming soon)", "Custom domain", "Invite your studio for free"],
-      ar: ["5 محرّرين لكل علامة ومشاهدون بلا حدود", "1,000 مراجعة نبرة سريعة", "«اسأل علامتك» (قريباً)", "مراجعة معمّقة وإعادة صياغة وترجمة (قريباً)", "نطاق خاص", "دعوة استوديو مجاناً"],
+      en: ["5 editors per brand, unlimited viewers", "1,000 quick tone checks", "Ask the Brand (coming soon)", "80 deep checks, rewrites or translations", "Custom domain", "Invite your studio for free"],
+      ar: ["5 محرّرين لكل علامة ومشاهدون بلا حدود", "1,000 مراجعة نبرة سريعة", "«اسأل علامتك» (قريباً)", "80 مراجعة معمّقة أو إعادة صياغة أو ترجمة", "نطاق خاص", "دعوة استوديو مجاناً"],
       button: ["Try 14 days free", "جرّب 14 يوماً مجاناً"],
     },
     enterprise: {

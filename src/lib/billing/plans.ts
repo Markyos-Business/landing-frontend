@@ -39,6 +39,7 @@ const schema = z.object({
   perBrand: z.boolean(),
   free: limits.extend({ publishedSites: z.number().int().nonnegative().optional() }),
   types: z.object({ freelancer: plan, studio: plan, company: plan }),
+  launchOffer: z.object({ until: z.string(), percentOff: z.number(), months: z.number() }).nullable().optional(),
 });
 
 const building = () => process.env.NEXT_PHASE === "phase-production-build";
@@ -54,6 +55,20 @@ async function read(): Promise<BillingPlans> {
 }
 
 /** The current plans, or `null` only while building without a backend. */
+/**
+ * Whether checkout sells the launch offer right now. The site shows the offer
+ * only then: it is scheduled on the backend (LAUNCH_OFFER_FROM/UNTIL), so a
+ * page never advertises a price checkout won't charge. Unknown (no backend)
+ * reads as no offer.
+ */
+export async function launchOfferOn(): Promise<boolean> {
+  try {
+    return Boolean((await getPlans())?.launchOffer);
+  } catch {
+    return false;
+  }
+}
+
 export async function getPlans(): Promise<BillingPlans | null> {
   try {
     return await read();

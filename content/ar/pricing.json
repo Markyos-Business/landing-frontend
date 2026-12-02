@@ -81,7 +81,7 @@
         "محرّر واحد و{plans.companyFree.limits.viewers} مشاهداً",
         "{plans.companyFree.limits.quickToneChecks} مراجعة نبرة سريعة",
         "«اسأل علامتك» (قريباً)",
-        "مراجعة معمّقة وإعادة صياغة وترجمة (قريباً)",
+        "{plans.companyFree.limits.deepChecks} مراجعات معمّقة أو إعادة صياغة أو ترجمة",
         "شارة «صُنع بماركيوس» ظاهرة"
       ]
     },
@@ -94,7 +94,7 @@
         "{plans.company.limits.editors} محرّرين لكل علامة ومشاهدون بلا حدود",
         "{plans.company.limits.quickToneChecks} مراجعة نبرة سريعة",
         "«اسأل علامتك» (قريباً)",
-        "مراجعة معمّقة وإعادة صياغة وترجمة (قريباً)",
+        "{plans.company.limits.deepChecks} مراجعة معمّقة أو إعادة صياغة أو ترجمة",
         "نطاق خاص",
         "دعوة استوديو مجاناً"
       ]
@@ -232,7 +232,7 @@
               ["إعادة تقرير التوافق", "{plans.companyFree.limits.alignmentReruns}", "{plans.company.limits.alignmentReruns}"],
               ["مراجعات نبرة سريعة", "{plans.companyFree.limits.quickToneChecks}", "{plans.company.limits.quickToneChecks}"],
               ["«اسأل علامتك»", "soon", "soon"],
-              ["مراجعة معمّقة، وإعادة صياغة، وترجمة بصوت العلامة", "soon", "soon"],
+              ["مراجعة معمّقة، وإعادة صياغة، وترجمة بصوت العلامة", "{plans.companyFree.limits.deepChecks}", "{plans.company.limits.deepChecks}"],
               ["رسائل المساعد الاستراتيجي", "soon", "soon"],
               ["المشاهدون يراجعون كتاباتهم", "", "✓"]
             ]
