@@ -80,7 +80,7 @@
         "علامة واحدة",
         "محرّر واحد و{plans.companyFree.limits.viewers} مشاهداً",
         "{plans.companyFree.limits.quickToneChecks} مراجعة نبرة سريعة",
-        "«اسأل علامتك» (قريباً)",
+        "{plans.companyFree.limits.askTheBrand} سؤالاً لـ«اسأل علامتك»",
         "{plans.companyFree.limits.deepChecks} مراجعات معمّقة أو إعادة صياغة أو ترجمة",
         "شارة «صُنع بماركيوس» ظاهرة"
       ]
@@ -93,7 +93,7 @@
       "bullets": [
         "{plans.company.limits.editors} محرّرين لكل علامة ومشاهدون بلا حدود",
         "{plans.company.limits.quickToneChecks} مراجعة نبرة سريعة",
-        "«اسأل علامتك» (قريباً)",
+        "{plans.company.limits.askTheBrand} سؤال لـ«اسأل علامتك»",
         "{plans.company.limits.deepChecks} مراجعة معمّقة أو إعادة صياغة أو ترجمة",
         "نطاق خاص",
         "دعوة استوديو مجاناً"
@@ -231,7 +231,7 @@
               ["تقرير التوافق الأول", "✓", "✓"],
               ["إعادة تقرير التوافق", "{plans.companyFree.limits.alignmentReruns}", "{plans.company.limits.alignmentReruns}"],
               ["مراجعات نبرة سريعة", "{plans.companyFree.limits.quickToneChecks}", "{plans.company.limits.quickToneChecks}"],
-              ["«اسأل علامتك»", "soon", "soon"],
+              ["«اسأل علامتك»", "{plans.companyFree.limits.askTheBrand}", "{plans.company.limits.askTheBrand}"],
               ["مراجعة معمّقة، وإعادة صياغة، وترجمة بصوت العلامة", "{plans.companyFree.limits.deepChecks}", "{plans.company.limits.deepChecks}"],
               ["رسائل المساعد الاستراتيجي", "soon", "soon"],
               ["المشاهدون يراجعون كتاباتهم", "", "✓"]
@@ -263,7 +263,8 @@
       ["التحليل الأول وإعادة التحليل", "{trialLimits.freelancer.analyses} + {trialLimits.freelancer.analysisReruns}", "{trialLimits.studio.analyses} + {trialLimits.studio.analysisReruns}", ""],
       ["إعادة تقرير التوافق", "", "", "{trialLimits.company.alignmentReruns}"],
       ["نص الأقسام أو مهام الكتابة", "{trialLimits.freelancer.writing}", "{trialLimits.studio.writing}", "{trialLimits.company.writing}"],
-      ["مراجعات نبرة سريعة", "", "", "{trialLimits.company.quickToneChecks}"]
+      ["مراجعات نبرة سريعة", "", "", "{trialLimits.company.quickToneChecks}"],
+      ["«اسأل علامتك»", "", "", "{trialLimits.company.askTheBrand}"]
     ]
   },
   "addOns": {
