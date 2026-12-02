@@ -43,7 +43,7 @@
       "button": "Try {trialDays} days free",
       "bullets": [
         "Up to {plans.freelancer.limits.activeBrands} active brands",
-        "Strategy assistant (coming soon)",
+        "{plans.freelancer.limits.strategyMessages} strategy assistant messages",
         "{plans.freelancer.limits.sectionCopy} guideline section drafts",
         "No \"Made with Markyos\" badge"
       ]
@@ -56,7 +56,7 @@
       "bullets": [
         "Up to {plans.studio.limits.activeBrands} active brands; handed off ones don't count",
         "{plans.studio.limits.seats} members",
-        "Strategy assistant (coming soon)",
+        "{plans.studio.limits.strategyMessages} strategy assistant messages",
         "{plans.studio.limits.sectionCopy} guideline section drafts",
         "Custom domain before handoff"
       ]
@@ -182,7 +182,7 @@
               ["First analysis on every new project", "✓", "✓", "✓"],
               ["Analysis re-runs", "{plans.free.limits.analysisReruns}", "{plans.freelancer.limits.analysisReruns}", "{plans.studio.limits.analysisReruns}"],
               ["Guideline section copy", "{plans.free.limits.sectionCopy}", "{plans.freelancer.limits.sectionCopy}", "{plans.studio.limits.sectionCopy}"],
-              ["Strategy assistant messages", "soon", "soon", "soon"]
+              ["Strategy assistant messages", "", "{plans.freelancer.limits.strategyMessages}", "{plans.studio.limits.strategyMessages}"]
             ]
           },
           {
@@ -233,7 +233,7 @@
               ["Quick tone checks", "{plans.companyFree.limits.quickToneChecks}", "{plans.company.limits.quickToneChecks}"],
               ["Ask the Brand", "{plans.companyFree.limits.askTheBrand}", "{plans.company.limits.askTheBrand}"],
               ["Deep check, rewrite, translate in your voice", "{plans.companyFree.limits.deepChecks}", "{plans.company.limits.deepChecks}"],
-              ["Strategy assistant messages", "soon", "soon"],
+              ["Strategy assistant messages", "", "{plans.company.limits.strategyMessages}"],
               ["Viewers check their own writing", "", "✓"]
             ]
           },

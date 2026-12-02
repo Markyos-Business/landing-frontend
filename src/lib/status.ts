@@ -101,9 +101,9 @@ export const FEATURES = [
   { id: "moodboard", label: "Moodboards with colour extraction from real pixels", status: "coming", shipsIn: "After launch" },
   { id: "art-direction", label: "Art direction from Brand Brain", status: "coming", shipsIn: "After launch" },
   { id: "department-playbooks", label: "Department playbooks (voice dial, key messages)", status: "coming", shipsIn: "After launch" },
-  { id: "strategy-ai", label: "Strategy assistant and brainstorm", status: "mvp", shipsIn: "v2.0 (Feb 2027)" },
+  { id: "strategy-ai", label: "Strategy assistant and brainstorm", status: "current", shipsIn: "Built Dec 2026" },
   { id: "ask-the-brand", label: "Ask the Brand", status: "mvp", shipsIn: "v2.0" },
-  { id: "ai-connector", label: "AI connector: point ChatGPT or Claude at the real brand, read-only", status: "mvp", shipsIn: "v2.0" },
+  { id: "ai-connector", label: "AI connector: point ChatGPT or Claude at the real brand, read-only", status: "coming", shipsIn: "After launch" },
   { id: "brand-health", label: "Reviews and approvals, brand health dashboard, design checks", status: "coming", shipsIn: "After launch" },
 
   /*

@@ -43,7 +43,7 @@
       "button": "جرّب {trialDays} يوماً مجاناً",
       "bullets": [
         "حتى {plans.freelancer.limits.activeBrands} علامات نشطة",
-        "المساعد الاستراتيجي (قريباً)",
+        "{plans.freelancer.limits.strategyMessages} رسالة للمساعد الاستراتيجي",
         "{plans.freelancer.limits.sectionCopy} نصاً لأقسام الدليل",
         "بلا شارة «صُنع بماركيوس»"
       ]
@@ -56,7 +56,7 @@
       "bullets": [
         "حتى {plans.studio.limits.activeBrands} علامات نشطة، والمسلّمة لا تُحتسب",
         "{plans.studio.limits.seats} أعضاء",
-        "المساعد الاستراتيجي (قريباً)",
+        "{plans.studio.limits.strategyMessages} رسالة للمساعد الاستراتيجي",
         "{plans.studio.limits.sectionCopy} نص لأقسام الدليل",
         "نطاق خاص قبل التسليم"
       ]
@@ -182,7 +182,7 @@
               ["التحليل الأول لكل مشروع جديد", "✓", "✓", "✓"],
               ["إعادة التحليل", "{plans.free.limits.analysisReruns}", "{plans.freelancer.limits.analysisReruns}", "{plans.studio.limits.analysisReruns}"],
               ["نص أقسام الدليل", "{plans.free.limits.sectionCopy}", "{plans.freelancer.limits.sectionCopy}", "{plans.studio.limits.sectionCopy}"],
-              ["رسائل المساعد الاستراتيجي", "soon", "soon", "soon"]
+              ["رسائل المساعد الاستراتيجي", "", "{plans.freelancer.limits.strategyMessages}", "{plans.studio.limits.strategyMessages}"]
             ]
           },
           {
@@ -233,7 +233,7 @@
               ["مراجعات نبرة سريعة", "{plans.companyFree.limits.quickToneChecks}", "{plans.company.limits.quickToneChecks}"],
               ["«اسأل علامتك»", "{plans.companyFree.limits.askTheBrand}", "{plans.company.limits.askTheBrand}"],
               ["مراجعة معمّقة، وإعادة صياغة، وترجمة بصوت العلامة", "{plans.companyFree.limits.deepChecks}", "{plans.company.limits.deepChecks}"],
-              ["رسائل المساعد الاستراتيجي", "soon", "soon"],
+              ["رسائل المساعد الاستراتيجي", "", "{plans.company.limits.strategyMessages}"],
               ["المشاهدون يراجعون كتاباتهم", "", "✓"]
             ]
           },
