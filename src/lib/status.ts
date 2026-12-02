@@ -103,7 +103,7 @@ export const FEATURES = [
   { id: "department-playbooks", label: "Department playbooks (voice dial, key messages)", status: "coming", shipsIn: "After launch" },
   { id: "strategy-ai", label: "Strategy assistant and brainstorm", status: "current", shipsIn: "Built Dec 2026" },
   { id: "ask-the-brand", label: "Ask the Brand", status: "mvp", shipsIn: "v2.0" },
-  { id: "ai-connector", label: "AI connector: point ChatGPT or Claude at the real brand, read-only", status: "coming", shipsIn: "After launch" },
+  { id: "ai-connector", label: "AI connector: point ChatGPT or Claude at the real brand, read-only", status: "current", shipsIn: "Built Dec 2026" },
   { id: "brand-health", label: "Reviews and approvals, brand health dashboard, design checks", status: "coming", shipsIn: "After launch" },
 
   /*
