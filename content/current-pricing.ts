@@ -35,6 +35,8 @@ export type BillingPlans = {
    */
   free: PlanLimits & { publishedSites?: number };
   types: Record<AccountType, { monthly: number; limits: PlanLimits }>;
+  /** The launch offer while it runs (the backend's LAUNCH_OFFER_FROM/UNTIL), else null or absent. */
+  launchOffer?: { until: string; percentOff: number; months: number } | null;
 };
 
 /** Card order on the page and in the comparison: the recommended one in the middle. */

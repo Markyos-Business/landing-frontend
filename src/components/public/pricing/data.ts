@@ -50,13 +50,21 @@ export type PlansView = {
   underPaid: string[];
 };
 
-export function plansView(locale: Locale): PlansView {
-  const copy = COPY[locale];
+/**
+ * `launch`: whether checkout sells the launch offer now (the backend's word,
+ * `launchOfferOn`). Without it the cards carry no launch price and the lines
+ * under them no launch line.
+ */
+export function plansView(locale: Locale, launch = true): PlansView {
+  const base = COPY[locale];
+  const copy = launch ? base : { ...base, underPaid: base.underPaid.filter((line) => !line.includes("{launch.")) };
   const each = <T,>(f: (tab: Tab) => T) => Object.fromEntries(TABS.map((tab) => [tab, f(tab)])) as Record<Tab, T>;
+  const cards = (tab: Tab, billing: "monthly" | "yearly") =>
+    cardsFor(plans, copy, locale, tab, billing).map((card) => (launch ? card : { ...card, launchLine: undefined }));
   return {
     cards: each((tab) => ({
-      monthly: cardsFor(plans, copy, locale, tab, "monthly"),
-      yearly: cardsFor(plans, copy, locale, tab, "yearly"),
+      monthly: cards(tab, "monthly"),
+      yearly: cards(tab, "yearly"),
     })),
     addOns: each((tab) => addOnsFor(plans, copy, locale, tab)),
     tables: {
