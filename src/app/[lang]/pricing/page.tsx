@@ -5,6 +5,7 @@ import { getCopyFor } from "@/lib/i18n/dictionary";
 import { isLocale, LOCALES, type Locale } from "@/lib/i18n/locales";
 import { localeHref } from "@/lib/i18n/href";
 import { pageMetadata } from "@/lib/seo";
+import { launchOfferOn } from "@/lib/billing/plans";
 import { Icon } from "@/components/ui";
 import { launchTable, plansView, pricingCopy, t } from "@/components/public/pricing/data";
 import { PricingProvider } from "@/components/public/pricing/PricingState";
@@ -77,14 +78,18 @@ export default async function PricingPage({ params }: Props) {
   const site = await getCopyFor(locale);
   const c = pricingCopy(locale) as unknown as Copy;
   const f = (s: string) => t(locale, s);
-  const view = plansView(locale);
+  // The offer shows only while checkout sells it (scheduled on the backend).
+  const launch = await launchOfferOn();
+  const view = plansView(locale, launch);
+  const offerFaq = /launch offer|عرض الإطلاق/i;
+  const faqGroups = c.faq.groups.map((g) => ({ ...g, items: launch ? g.items : g.items.filter(([q, a]) => !offerFaq.test(q) && !offerFaq.test(a)) }));
 
   return (
     <PricingProvider>
       {/* Hero */}
       <section className="mk-section pb-0 text-center" aria-labelledby="pricing-h1">
         <div className="mk-container">
-          <p className="mk-offer-strip mk-bidi mx-auto mb-6 inline-block">{f(c.launchStrip)}</p>
+          {launch ? <p className="mk-offer-strip mk-bidi mx-auto mb-6 inline-block">{f(c.launchStrip)}</p> : null}
           <h1 id="pricing-h1" className="mk-display mk-bidi">
             {c.hero.headline}
           </h1>
@@ -119,7 +124,8 @@ export default async function PricingPage({ params }: Props) {
         </div>
       </section>
 
-      {/* Launch offer */}
+      {/* Launch offer, while checkout sells it */}
+      {launch ? (
       <section className="mk-section" aria-labelledby="launch-h">
         <div className="mk-container">
           <H2 id="launch-h">{f(c.launch.headline)}</H2>
@@ -150,6 +156,7 @@ export default async function PricingPage({ params }: Props) {
           <p className="mk-bidi mt-4 text-[length:var(--fs-ui)] text-[var(--text-muted)]">{c.launch.note}</p>
         </div>
       </section>
+      ) : null}
 
       {/* Which plan is mine? */}
       <section className="mk-section" aria-labelledby="which-h">
@@ -258,7 +265,7 @@ export default async function PricingPage({ params }: Props) {
       <section id="faq" className="mk-section mk-target" aria-labelledby="faq-h">
         <div className="mk-container max-w-3xl">
           <H2 id="faq-h">{c.faq.headline}</H2>
-          {c.faq.groups.map((g) => (
+          {faqGroups.map((g) => (
             <div key={g.title} className="mt-10">
               <h3 className="mk-h3 mk-bidi">{g.title}</h3>
               {g.items.map(([q, a, href]) => (
