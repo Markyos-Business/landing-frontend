@@ -22,7 +22,6 @@
           "Voice and tone checker",
           "Leadership alignment",
           "Ask the Brand",
-          "AI Connector",
           "Viewers and partner links"
         ],
         "soon": false
@@ -32,6 +31,7 @@
         "items": [
           "Moodboards",
           "Art direction",
+          "AI Connector",
           "Department playbooks",
           "Chrome extension",
           "Converting an old PDF guide",

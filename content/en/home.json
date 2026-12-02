@@ -86,7 +86,7 @@
     "closing": "ChatGPT knows everything about the world. Brand Brain knows your brand.",
     "limits": "It suggests. You decide. Everything it writes reaches you as a draft that shows where it came from, and nothing in your brand changes until you accept it. It never draws a logo.",
     "button": "See Brand Brain at work",
-    "connector": "On paid plans, your own tools like ChatGPT and Claude can read your brand through the AI Connector. Read only."
+    "connector": "Coming soon: on paid plans, your own tools like ChatGPT and Claude will read your brand through the AI Connector. Read only."
   },
   "threeWays": {
     "headline": "Three ways in. One brand.",
@@ -112,7 +112,7 @@
       ["Brand voice", "Grammarly · Writer · ChatGPT", "A tone checker that knows your voice and your terms", "It understands Arabic and its registers, priced per brand, not per person"],
       ["Tracking projects", "A spreadsheet · Trello", "The studio board, by each project's stage", "You see where every client stands at a glance"],
       ["Staff questions", "Endless messages to the marketing lead", "Ask the Brand", "Staff answer themselves from the hub"],
-      ["Your AI tools", "ChatGPT and Claude, without knowing your brand", "The AI Connector", "They read your real brand before they write"]
+      ["Your AI tools", "ChatGPT and Claude, without knowing your brand", "soon:The AI Connector", "They read your real brand before they write"]
     ],
     "footnote": "Names are trademarks of their owners, used for description only.",
     "link": "All comparisons"
