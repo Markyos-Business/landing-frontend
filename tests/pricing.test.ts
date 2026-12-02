@@ -154,14 +154,14 @@ test("card bullets and buttons are v5.2's words, both languages", () => {
     },
     freelancer: {
       tab: "freelancers",
-      en: ["Up to 3 active brands", "Strategy assistant (coming soon)", "30 guideline section drafts", "No \"Made with Markyos\" badge"],
-      ar: ["حتى 3 علامات نشطة", "المساعد الاستراتيجي (قريباً)", "30 نصاً لأقسام الدليل", "بلا شارة «صُنع بماركيوس»"],
+      en: ["Up to 3 active brands", "40 strategy assistant messages", "30 guideline section drafts", "No \"Made with Markyos\" badge"],
+      ar: ["حتى 3 علامات نشطة", "40 رسالة للمساعد الاستراتيجي", "30 نصاً لأقسام الدليل", "بلا شارة «صُنع بماركيوس»"],
       button: ["Try 14 days free", "جرّب 14 يوماً مجاناً"],
     },
     studio: {
       tab: "studios",
-      en: ["Up to 10 active brands; handed off ones don't count", "5 members", "Strategy assistant (coming soon)", "100 guideline section drafts", "Custom domain before handoff"],
-      ar: ["حتى 10 علامات نشطة، والمسلّمة لا تُحتسب", "5 أعضاء", "المساعد الاستراتيجي (قريباً)", "100 نص لأقسام الدليل", "نطاق خاص قبل التسليم"],
+      en: ["Up to 10 active brands; handed off ones don't count", "5 members", "150 strategy assistant messages", "100 guideline section drafts", "Custom domain before handoff"],
+      ar: ["حتى 10 علامات نشطة، والمسلّمة لا تُحتسب", "5 أعضاء", "150 رسالة للمساعد الاستراتيجي", "100 نص لأقسام الدليل", "نطاق خاص قبل التسليم"],
       button: ["Try 14 days free", "جرّب 14 يوماً مجاناً"],
     },
     biggerTeam: {
@@ -172,14 +172,14 @@ test("card bullets and buttons are v5.2's words, both languages", () => {
     },
     companyFree: {
       tab: "companies",
-      en: ["1 brand", "1 editor and 25 viewers", "25 quick tone checks", "Ask the Brand (coming soon)", "5 deep checks, rewrites or translations", "\"Made with Markyos\" badge shown"],
-      ar: ["علامة واحدة", "محرّر واحد و25 مشاهداً", "25 مراجعة نبرة سريعة", "«اسأل علامتك» (قريباً)", "5 مراجعات معمّقة أو إعادة صياغة أو ترجمة", "شارة «صُنع بماركيوس» ظاهرة"],
+      en: ["1 brand", "1 editor and 25 viewers", "25 quick tone checks", "20 Ask the Brand questions", "5 deep checks, rewrites or translations", "\"Made with Markyos\" badge shown"],
+      ar: ["علامة واحدة", "محرّر واحد و25 مشاهداً", "25 مراجعة نبرة سريعة", "20 سؤالاً لـ«اسأل علامتك»", "5 مراجعات معمّقة أو إعادة صياغة أو ترجمة", "شارة «صُنع بماركيوس» ظاهرة"],
       button: ["Start free", "ابدأ مجاناً"],
     },
     company: {
       tab: "companies",
-      en: ["5 editors per brand, unlimited viewers", "1,000 quick tone checks", "Ask the Brand (coming soon)", "80 deep checks, rewrites or translations", "Custom domain", "Invite your studio for free"],
-      ar: ["5 محرّرين لكل علامة ومشاهدون بلا حدود", "1,000 مراجعة نبرة سريعة", "«اسأل علامتك» (قريباً)", "80 مراجعة معمّقة أو إعادة صياغة أو ترجمة", "نطاق خاص", "دعوة استوديو مجاناً"],
+      en: ["5 editors per brand, unlimited viewers", "1,000 quick tone checks", "500 Ask the Brand questions", "80 deep checks, rewrites or translations", "Custom domain", "Invite your studio for free"],
+      ar: ["5 محرّرين لكل علامة ومشاهدون بلا حدود", "1,000 مراجعة نبرة سريعة", "500 سؤال لـ«اسأل علامتك»", "80 مراجعة معمّقة أو إعادة صياغة أو ترجمة", "نطاق خاص", "دعوة استوديو مجاناً"],
       button: ["Try 14 days free", "جرّب 14 يوماً مجاناً"],
     },
     enterprise: {
@@ -249,7 +249,7 @@ test("comparison cells are plans.json: number, ✓, blank, ∞ or Coming soon", 
     assert.deepEqual(row(b, 0, 0), ["1", "3", "10"], "active brands");
     assert.deepEqual(row(b, 0, 2), ["∞", "∞", "∞"], "client guests");
     assert.deepEqual(row(b, 1, 5), ["soon", "soon", "soon"], "moodboards are coming soon");
-    assert.deepEqual(row(b, 3, 3), ["soon", "soon", "soon"], "strategy assistant: coming soon");
+    assert.deepEqual(row(b, 3, 3), ["blank", "40", "150"], "strategy assistant messages");
     const c = compareTable(plans, copy[locale], locale, "companies");
     assert.deepEqual(row(c, 0, 1)[0], "1", "Company Free editors");
     assert.match(row(c, 0, 1)[1], /^5 /, "Company editors: 5 per brand");

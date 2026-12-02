@@ -130,7 +130,7 @@ export const overrides: DeepPartial<SiteCopy> = {
               { title: "موقع الدليل", href: "/platform/guideline-sites" },
               { title: "لوحة الاستوديو", href: "/platform/studio-board" },
               { title: "التسليم", href: "/platform/handoff" },
-              { title: "صانع الموك اب", href: "/platform/mockups" },
+              { title: "صانع النماذج", href: "/platform/mockups" },
             ],
           },
           {
