@@ -81,7 +81,7 @@
         "{plans.companyFree.limits.editors} editor and {plans.companyFree.limits.viewers} viewers",
         "{plans.companyFree.limits.quickToneChecks} quick tone checks",
         "Ask the Brand (coming soon)",
-        "Deep check, rewrite and translate (coming soon)",
+        "{plans.companyFree.limits.deepChecks} deep checks, rewrites or translations",
         "\"Made with Markyos\" badge shown"
       ]
     },
@@ -94,7 +94,7 @@
         "{plans.company.limits.editors} editors per brand, unlimited viewers",
         "{plans.company.limits.quickToneChecks} quick tone checks",
         "Ask the Brand (coming soon)",
-        "Deep check, rewrite and translate (coming soon)",
+        "{plans.company.limits.deepChecks} deep checks, rewrites or translations",
         "Custom domain",
         "Invite your studio for free"
       ]
@@ -232,7 +232,7 @@
               ["Alignment report re-runs", "{plans.companyFree.limits.alignmentReruns}", "{plans.company.limits.alignmentReruns}"],
               ["Quick tone checks", "{plans.companyFree.limits.quickToneChecks}", "{plans.company.limits.quickToneChecks}"],
               ["Ask the Brand", "soon", "soon"],
-              ["Deep check, rewrite, translate in your voice", "soon", "soon"],
+              ["Deep check, rewrite, translate in your voice", "{plans.companyFree.limits.deepChecks}", "{plans.company.limits.deepChecks}"],
               ["Strategy assistant messages", "soon", "soon"],
               ["Viewers check their own writing", "", "✓"]
             ]
