@@ -1,1 +1,0 @@
-export { Bilingual } from "./Bilingual";

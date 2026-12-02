@@ -183,7 +183,7 @@ export type MockCopy = {
    * src/components/public/mock/HandoffCard.tsx — the moment of handoff.
    *
    * Ownership moves to the client, the studio keeps the role it agreed, the
-   * project's seat comes back, and the reward starts. Four facts that are a
+   * project's seat comes back, and the brand's plan moves. Four facts that are a
    * paragraph on the page and a receipt in the product.
    */
   handoff: {
@@ -197,7 +197,7 @@ export type MockCopy = {
     ownerTo: string;
     /** What the studio keeps. */
     rows: { label: string; value: string; good?: boolean }[];
-    /** The reward line at the foot, which is the part nobody believes. */
+    /** The plan line at the foot: who pays from now on. */
     planLabel: string;
     planValue: string;
     planNote: string;

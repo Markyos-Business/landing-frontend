@@ -9,7 +9,7 @@ import { ArticleIndex, COLLECTIONS } from "@/components/public/editorial";
  * The blog — the index.
  *
  * Revalidated on demand: publishing in the CMS calls `revalidatePath` on this
- * route (see cms/hooks/revalidate.ts), so a new piece appears without a
+ * route (the backend's CONTENT_REVALIDATE_URL webhook to /api/revalidate), so a new piece appears without a
  * redeploy while the page stays static for everyone reading it.
  *
  * `revalidate` is also set as a backstop. If an on-demand revalidation is
@@ -36,7 +36,8 @@ export async function generateMetadata({
     locale: lang,
     path: PATH,
     title: `${copy.title.replace(/\.$/, "")} — Markyos`,
-    description: copy.lead,
+    // v5 gives this hub a headline only; it doubles as the description.
+    description: copy.lead || copy.title,
     /*
      * Out of the index while every piece on it is placeholder content.
      *

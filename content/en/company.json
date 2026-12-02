@@ -1,0 +1,438 @@
+{
+  "roadmap": {
+    "meta": {
+      "title": "Roadmap · Markyos",
+      "description": "What we're building has no dates here, because we'd rather be honest than promise."
+    },
+    "hero": {
+      "headline": "What's built. What's next.",
+      "sub": "What we're building has no dates here, because we'd rather be honest than promise."
+    },
+    "columns": [
+      {
+        "title": "Live at launch, February 2027",
+        "items": [
+          "Forms and AI analysis",
+          "Strategy and the strategy assistant",
+          "Asset library",
+          "Guideline sites and section copy",
+          "Mockup builder",
+          "Handoff",
+          "Studio board",
+          "Voice and tone checker",
+          "Leadership alignment",
+          "Ask the Brand",
+          "AI Connector",
+          "Viewers and partner links"
+        ],
+        "soon": false
+      },
+      {
+        "title": "Coming soon",
+        "items": [
+          "Moodboards",
+          "Art direction",
+          "Department playbooks",
+          "Chrome extension",
+          "Converting an old PDF guide",
+          "Brand health",
+          "Download tracking",
+          "Reviews and approvals",
+          "Design checks",
+          "The Enterprise plan"
+        ],
+        "soon": true
+      }
+    ],
+    "wontBuild": {
+      "text": "What we won't build, on purpose: a CRM, a design tool, AI-drawn logos.",
+      "link": {
+        "label": "Suggest a feature",
+        "href": "/contact?topic=feature"
+      }
+    }
+  },
+  "whatsNew": {
+    "meta": {
+      "title": "What's New in Markyos",
+      "description": "Every update in a line: what changed, and why it matters."
+    },
+    "hero": {
+      "headline": "What's new.",
+      "sub": "Every update in a line: what changed, and why it matters."
+    },
+    "filters": [
+      "All",
+      "Studios",
+      "Companies",
+      "Improvements"
+    ]
+  },
+  "security": {
+    "meta": {
+      "title": "Security and Privacy · Markyos",
+      "description": "How we protect your files and your words, and what we never do with them."
+    },
+    "hero": {
+      "headline": "Your brand is yours. So are your words.",
+      "sub": "How we protect your files and your words, and what we never do with them."
+    },
+    "promises": [
+      {
+        "lead": "Nothing is public until you publish.",
+        "text": "Links you can revoke, and a password for the hub."
+      },
+      {
+        "lead": "Permissions on the server.",
+        "text": "Viewers can't change anything; a studio sees only what it was invited to."
+      },
+      {
+        "lead": "Your words aren't kept.",
+        "text": "The tone checker keeps no text unless you choose; the AI runs only when you ask, and never publishes or deletes."
+      }
+    ],
+    "details": [
+      "Files are stored on Railway, apart from the database, with a managed Postgres database.",
+      "Inspiration images are always private.",
+      "Form answers are read as text, not instructions.",
+      "Payments go through our payment provider; we never see your card number. Passwords are hashed.",
+      "The AI runs through an outside provider, and nothing is sent to it unless you ask.",
+      "Connected AI tools only read, in the brands you choose, and the owner decides who connects. What they read goes to their provider, under your terms with them."
+    ]
+  },
+  "about": {
+    "meta": {
+      "title": "About · Markyos",
+      "description": "I've designed brands and built their strategies since 2019. Every time, the brand went out as a file, then drifted within a year. Arabic was always the weakest part, because every tool was built for English first. So I built the place I'd wanted on every project."
+    },
+    "hero": {
+      "headline": "Built from inside the problem."
+    },
+    "story": {
+      "text": "I've designed brands and built their strategies since 2019. Every time, the brand went out as a file, then drifted within a year. Arabic was always the weakest part, because every tool was built for English first. So I built the place I'd wanted on every project.",
+      "signature": "Abdullah Saeedan, Founder and CEO"
+    },
+    "beliefs": {
+      "headline": "Five beliefs. One brand.",
+      "items": [
+        "A brand is a place, not a file.",
+        "Arabic is a first language, not a translation.",
+        "The AI suggests. People decide.",
+        "When the client wins, the studio wins.",
+        "We say what we've built, and what we won't."
+      ]
+    },
+    "team": [
+      {
+        "lead": "Abdullah Saeedan",
+        "text": "· Founder and CEO."
+      },
+      {
+        "text": " · Partner, engineering and platform."
+      }
+    ],
+    "lastCall": {
+      "headline": "Leave your mark. Make it last.",
+      "button": {
+        "label": "Start free",
+        "href": "/start"
+      }
+    }
+  },
+  "contact": {
+    "meta": {
+      "title": "Contact · Markyos",
+      "description": "A small team that reads every message."
+    },
+    "hero": {
+      "headline": "Talk to us.",
+      "sub": "A small team that reads every message."
+    },
+    "topics": [
+      {
+        "id": "sales",
+        "name": "Sales and Enterprise"
+      },
+      {
+        "id": "support",
+        "name": "Support",
+        "text": "Try the help centre first."
+      },
+      {
+        "id": "studios",
+        "name": "Studio partnerships",
+        "text": "For studios that want to work closely with us."
+      },
+      {
+        "id": "press",
+        "name": "Press",
+        "text": "For journalists and media."
+      },
+      {
+        "id": "feature",
+        "name": "Suggest a feature",
+        "text": "We read every one."
+      }
+    ],
+    "form": {
+      "name": "Name",
+      "email": "Work email",
+      "who": [
+        "Studio",
+        "Freelancer",
+        "Company",
+        "Other"
+      ],
+      "message": "How can we help?",
+      "button": "Send",
+      "success": "Got it.",
+      "error": "It didn't send. Check the fields and try again."
+    }
+  },
+  "resources": {
+    "meta": {
+      "title": "Resources · Markyos",
+      "description": "Articles, guides and free templates. In Arabic and English."
+    },
+    "hero": {
+      "headline": "How brands are built. And how they last.",
+      "sub": "Articles, guides and free templates. In Arabic and English."
+    },
+    "sections": [
+      {
+        "title": "Blog",
+        "text": "Ideas on strategy, identity and voice.",
+        "href": "/blog"
+      },
+      {
+        "title": "Guides",
+        "text": "Take it today. Use it tomorrow.",
+        "href": "/guides"
+      },
+      {
+        "title": "Help centre",
+        "text": "Every step in Markyos, explained.",
+        "href": "/help"
+      },
+      {
+        "title": "Compare",
+        "text": "Markyos next to what you use today, honestly.",
+        "href": "/compare"
+      },
+      {
+        "title": "What's new",
+        "text": "What we added, and why.",
+        "href": "/whats-new"
+      }
+    ],
+    "newsletter": {
+      "headline": "One email a month. One idea worth it.",
+      "input": "Your email",
+      "button": "Subscribe",
+      "under": "No noise. Unsubscribe any time."
+    }
+  },
+  "blog": {
+    "meta": {
+      "title": "Blog · Markyos",
+      "description": "What building brands taught us."
+    },
+    "hero": {
+      "headline": "What building brands taught us."
+    },
+    "categories": [
+      "Strategy",
+      "Identity",
+      "Bilingual brands",
+      "Voice",
+      "Running a studio"
+    ]
+  },
+  "guides": {
+    "meta": {
+      "title": "Free Brand Guides and Templates · Markyos",
+      "description": "Take it free. Use it tomorrow."
+    },
+    "hero": {
+      "headline": "Take it free. Use it tomorrow."
+    },
+    "filters": [
+      "All",
+      "For studios",
+      "For companies"
+    ]
+  },
+  "help": {
+    "meta": {
+      "title": "Help Centre · Markyos",
+      "description": "How can we help?"
+    },
+    "hero": {
+      "headline": "How can we help?",
+      "search": "Search: \"hand off a hub\", \"add an editor\", \"AI limits\"…"
+    },
+    "categories": [
+      {
+        "title": "Getting started",
+        "text": "Start here."
+      },
+      {
+        "title": "Forms and analysis",
+        "text": "From question to draft."
+      },
+      {
+        "title": "Assets and guidelines",
+        "text": "Your files, and their site."
+      },
+      {
+        "title": "Handoff",
+        "text": "From your hands to your client's."
+      },
+      {
+        "title": "Voice and tone",
+        "text": "How your brand writes."
+      },
+      {
+        "title": "Team and sharing",
+        "text": "Who edits, who sees."
+      },
+      {
+        "title": "Account and billing",
+        "text": "Your plan, your limits."
+      },
+      {
+        "title": "Security and privacy",
+        "text": "What we keep, and what we don't."
+      },
+      {
+        "title": "Connected AI tools",
+        "text": "Your brand, in your AI tool."
+      }
+    ],
+    "notFound": {
+      "text": "Didn't find it?",
+      "link": {
+        "label": "Write to support",
+        "href": "/contact?topic=support"
+      }
+    }
+  },
+  "compare": {
+    "meta": {
+      "title": "Markyos Compared · Markyos",
+      "description": "What we do better, what your tools do better, and when you don't need us at all."
+    },
+    "hero": {
+      "headline": "Honest comparisons.",
+      "sub": "What we do better, what your tools do better, and when you don't need us at all."
+    },
+    "groups": [
+      {
+        "title": "Instead of a file",
+        "slugs": [
+          "pdf-guidelines",
+          "notion-brand-guidelines"
+        ]
+      },
+      {
+        "title": "Instead of several tools",
+        "slugs": [
+          "tool-stack",
+          "brand-brief-forms",
+          "milanote"
+        ]
+      },
+      {
+        "title": "Brand platforms",
+        "slugs": [
+          "guidelines-site",
+          "endform",
+          "frontify",
+          "brand-management-platforms"
+        ]
+      },
+      {
+        "title": "Alongside Markyos",
+        "slugs": [
+          "canva-brand-kit"
+        ]
+      }
+    ],
+    "footnote": "Names are trademarks of their owners, used for description only, with no affiliation or endorsement."
+  },
+  "start": {
+    "meta": {
+      "title": "Start free · Markyos",
+      "description": "Welcome to Markyos. What do you do with brands?"
+    },
+    "headline": "Welcome to Markyos. What do you do with brands?",
+    "cards": [
+      {
+        "lead": "I design brands for clients.",
+        "text": "A studio, agency or freelancer.",
+        "type": "studio"
+      },
+      {
+        "lead": "I run my company's brand.",
+        "text": "A marketing lead, brand manager or founder.",
+        "type": "company"
+      }
+    ],
+    "hint": "Not sure? If it's your own company's brand, pick \"I run my company's brand\"."
+  },
+  "notFound": {
+    "headline": "This page isn't here. Your brand is.",
+    "home": {
+      "label": "Go home",
+      "href": "/"
+    },
+    "links": [
+      {
+        "label": "Pricing",
+        "href": "/pricing"
+      },
+      {
+        "label": "Help centre",
+        "href": "/help"
+      }
+    ],
+    "hubUnavailable": "This hub isn't available. It may have been unpublished, or the link expired. Ask whoever sent it to you."
+  },
+  "legal": {
+    "privacy": [
+      "We collect only what we need to run your account and your brand.",
+      "Your files and brand content are yours. We don't sell them or use them for ads.",
+      "Text you check in the tone checker isn't kept, unless you save it for 30 days.",
+      "Nothing goes to our AI provider unless you ask for it.",
+      "You can export your data or delete your account at any time.",
+      "When you connect an AI tool to your hub, what it reads goes to that tool's provider, under your own account and terms with them."
+    ],
+    "terms": [
+      "Your brand and files are yours. We host them so you can work on them.",
+      "When a studio hands off a hub, ownership moves to the client.",
+      "What the AI writes is a suggestion. The decision and responsibility are yours.",
+      "Upload only what you have the right to use, especially fonts and images.",
+      "Subscriptions renew automatically; cancel any time. Payments run through PayPal today. When we add more ways to pay, we'll tell you first, and your plan and price stay the same.",
+      "The trial lasts {trialDays} days with no card. After it, you move to the free plan if you don't subscribe, and nothing is deleted.",
+      "An upgrade opens your new plan's limits right away; its price starts on your next billing date.",
+      "AI tools you connect read only what you can see, and change nothing."
+    ],
+    "summaryLabel": "In short"
+  },
+  "cookies": {
+    "text": "We use essential cookies to run the site, and optional ones to understand how you use it.",
+    "buttons": [
+      "Accept",
+      "Essential only",
+      "Settings"
+    ],
+    "settings": {
+      "essential": "Essential",
+      "essentialNote": "Always on.",
+      "analytics": "Analytics",
+      "analyticsNote": "Page visit counts, without identifying you.",
+      "save": "Save",
+      "title": "Cookie settings"
+    }
+  }
+}

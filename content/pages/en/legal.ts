@@ -54,6 +54,10 @@ const privacy: PageDoc = {
           term: "You can leave with your data",
           body: "Export it or delete your account at any time.",
         },
+        {
+          term: "The free trial and launch offer are once per person",
+          body: "So we keep a one-way fingerprint of your email address, even after you delete your account. It can't be turned back into the address and is used for nothing else.",
+        },
       ],
       note: "This summary doesn't replace the full text.",
     },

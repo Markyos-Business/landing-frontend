@@ -46,7 +46,7 @@ export default function GlobalNotFound() {
                 <Heading id={`not-found-${locale}`} className="mk-h2 mk-bidi mt-4">
                   {copy.title}
                 </Heading>
-                <p className="mk-lead mk-bidi mt-5">{copy.body}</p>
+                {copy.body ? <p className="mk-lead mk-bidi mt-5">{copy.body}</p> : null}
                 <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
                   <a href={localeHref(locale, "/")} className="mk-btn mk-solid">
                     <span className="mk-bidi">{copy.home}</span>
