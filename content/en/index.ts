@@ -766,7 +766,7 @@ export const copy: SiteCopy = {
         "It suggests, it does not decide. Everything it writes reaches you as a draft that shows where it came from, and nothing in your brand changes until you accept it. And it never draws a logo.",
       ],
       connector: {
-        line: "And your own AI tools, like ChatGPT and Claude, will read your brand before they write, through the AI Connector. They read only, and change nothing.",
+        line: "And your own AI tools, like ChatGPT and Claude, can read your brand before they write, through the AI Connector. They read only, and change nothing.",
         chip: "ai-connector",
       },
       cta: { label: "How Brand Brain works", href: "/platform" },
