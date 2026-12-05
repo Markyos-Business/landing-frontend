@@ -95,7 +95,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return locales.length ? [{ path: section, priority: 0.7, locales }] : [];
   });
   const routes: Entry[] = [
-    ...ROUTES.filter((r) => !(help.length > 1 && r.path === "/help")),
+    // /help comes from the Help Center's own entries, and only once it has
+    // something published: an empty Help Center is noindex (review SEO-2).
+    ...ROUTES.filter((r) => r.path !== "/help"),
     ...indexes,
     ...editorialEntries.map((entry) => ({ ...entry, priority: 0.6 })),
     ...help,

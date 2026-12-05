@@ -21,7 +21,7 @@ import { FooterLogo } from "./FooterLogo";
  * navigable as a list rather than as sixteen loose links.
  */
 
-export function Footer({ copy, locale }: { copy: FooterCopy; locale: Locale }) {
+export function Footer({ copy, locale, hidden }: { copy: FooterCopy; locale: Locale; hidden?: Set<string> }) {
   return (
     <footer>
       <div className="mk-container mk-rule py-11 sm:py-14">
@@ -80,7 +80,8 @@ export function Footer({ copy, locale }: { copy: FooterCopy; locale: Locale }) {
                   would overlap its neighbour on this pitch — see `.mk-tap`
                   in tailwind/. */}
               <ul className="space-y-0">
-                {column.links.map((link) => (
+                {/* Pages with nothing published yet are left out (emptySections). */}
+                {column.links.filter((link) => !hidden?.has(link.href)).map((link) => (
                   <li key={`${column.heading}-${link.label}`}>
                     <Link
                       href={localeHref(locale, link.href)}
