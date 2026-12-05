@@ -58,7 +58,7 @@
         "{plans.studio.limits.seats} members",
         "{plans.studio.limits.strategyMessages} strategy assistant messages",
         "{plans.studio.limits.sectionCopy} guideline section drafts",
-        "Custom domain before handoff"
+        "Custom domain before handoff (coming soon)"
       ]
     },
     "biggerTeam": {
@@ -95,7 +95,7 @@
         "{plans.company.limits.quickToneChecks} quick tone checks",
         "{plans.company.limits.askTheBrand} Ask the Brand questions",
         "{plans.company.limits.deepChecks} deep checks, rewrites or translations",
-        "Custom domain",
+        "Custom domain (coming soon)",
         "Invite your studio for free"
       ]
     },
@@ -172,7 +172,7 @@
             "rows": [
               ["\"Made with Markyos\" badge", "✓", "", ""],
               ["Hub password", "", "✓", "✓"],
-              ["Custom domain before handoff", "", "", "✓"],
+              ["Custom domain before handoff", "", "", "Coming soon"],
               ["Handoff and ownership transfer", "✓", "✓", "✓"]
             ]
           },
@@ -220,7 +220,7 @@
             "title": "Publish and share",
             "rows": [
               ["\"Made with Markyos\" badge", "✓", ""],
-              ["Password and custom domain", "", "✓"],
+              ["Password protection (custom domain coming soon)", "", "✓"],
               ["Partner links", "View only", "Expiry and password"],
               ["Invite a studio, not counted as an editor", "✓", "✓"]
             ]
