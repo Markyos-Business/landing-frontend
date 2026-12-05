@@ -138,7 +138,7 @@ export const overrides: DeepPartial<SiteCopy> = {
             line: "",
             items: [
               { title: "صوت العلامة", href: "/platform/brand-voice" },
-              { title: "مدقّق النبرة", href: "/platform/tone-checker" },
+              { title: "فحص النبرة", href: "/platform/tone-checker" },
               { title: "استبيان القيادة", href: "/platform/leadership-alignment" },
               { title: "المشاهدون والمشاركة", href: "/platform/team-and-sharing" },
             ],
@@ -363,7 +363,7 @@ export const overrides: DeepPartial<SiteCopy> = {
         label: "للشركات",
         who: "مدراء التسويق ومسؤولو العلامة والمؤسسون الذين يديرون علامتهم بأنفسهم",
         headline: "شركتك كلها على هوية واحدة، باللغتين.",
-        youGet: "المركز، ومدقّق النبرة، والمشاهدون",
+        youGet: "المركز، وفحص النبرة، والمشاهدون",
         cta: { label: "أدير علامة شركتي", href: "/start?type=company" },
       },
       freelancer: {
@@ -507,7 +507,7 @@ export const overrides: DeepPartial<SiteCopy> = {
         },
         {
           name: "راجِع قبل أن تنشر",
-          headline: "لمدقّق النبرة مساحته الخاصة في القسم التالي.",
+          headline: "لفحص النبرة مساحته الخاصة في القسم التالي.",
         },
         {
           name: "أدخِل الجميع",
@@ -528,7 +528,7 @@ export const overrides: DeepPartial<SiteCopy> = {
 
     toneChecker: {
       feature: "tone-checker",
-      eyebrow: "مدقّق النبرة",
+      eyebrow: "فحص النبرة",
       headline: "هل يتحدث هذا النص بصوت علامتك؟ اعرف خلال ثوانٍ. بالعربية والإنجليزية.",
       body: "الصق أي محتوى، واختر القناة، ويراجعه ماركيوس مقابل صوت علامتك أنت، وقواعد قسمك، وقاموس مصطلحاتك. ليس إعداداً عاماً مثل «ودود» أو «رسمي». بل صوتك أنت.",
       outputHeading: "ما تحصل عليه",
@@ -746,7 +746,7 @@ export const overrides: DeepPartial<SiteCopy> = {
         },
         {
           title: "بين صوتك وكل نص يُكتب",
-          line: "مدقّق النبرة، ومعه إعادة الصياغة بصوت العلامة.",
+          line: "فحص النبرة، ومعه إعادة الصياغة بصوت العلامة.",
         },
         {
           title: "بين العربية والإنجليزية",
@@ -844,7 +844,7 @@ export const overrides: DeepPartial<SiteCopy> = {
             { name: "الشخصيات المستهدفة", line: "من تخاطب، وماذا يحتاج أن يسمع." },
             {
               name: "سمات الصوت",
-              line: "«نحن كذا، لسنا كذا»، وهي أساس مدقّق النبرة لاحقاً.",
+              line: "«نحن كذا، لسنا كذا»، وهي أساس فحص النبرة لاحقاً.",
             },
             { name: "باللغتين", line: "كل حقل بالعربية والإنجليزية، جنباً إلى جنب." },
             {
@@ -996,7 +996,7 @@ export const overrides: DeepPartial<SiteCopy> = {
         {
           n: 8,
           stage: "manage",
-          name: "صوت العلامة ومدقّق النبرة",
+          name: "صوت العلامة وفحص النبرة",
           replaces: "Grammarly وWriter، لكل ما يخص صوت علامتك",
           promise: "هل يتحدث هذا النص بصوت علامتك؟ اعرف خلال ثوانٍ.",
           icon: "penSquare",
@@ -1028,7 +1028,7 @@ export const overrides: DeepPartial<SiteCopy> = {
             { name: "نصّك لا يُحفظ", line: "نحفظ الدرجة، لا الكلمات." },
           ],
           link: { label: "صوت العلامة", href: "/platform/brand-voice" },
-          link2: { label: "مدقّق النبرة", href: "/platform/tone-checker" },
+          link2: { label: "فحص النبرة", href: "/platform/tone-checker" },
         },
         {
           n: 9,
@@ -1302,7 +1302,7 @@ export const overrides: DeepPartial<SiteCopy> = {
         {
           question: "ما مستوى العربية فعلاً؟",
           answer:
-            "العربية ليست طبقة ترجمة. الواجهة تنعكس بالكامل، ولكل كتابة خانتها للشعار والخط، ومدقّق النبرة يميّز مستويات العربية. والأسئلة مكتوبة باللغتين بيد استراتيجي.",
+            "العربية ليست طبقة ترجمة. الواجهة تنعكس بالكامل، ولكل كتابة خانتها للشعار والخط، وفحص النبرة يميّز مستويات العربية. والأسئلة مكتوبة باللغتين بيد استراتيجي.",
         },
         {
           question: "هل محتواي آمن؟",

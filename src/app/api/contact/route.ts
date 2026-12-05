@@ -70,7 +70,7 @@ export async function POST(request: Request) {
     void _honeypot;
     const upstream = await fetch(`${contentApiUrl()}/content/public/contact/`, {
       method: "POST",
-      headers: siteHeaders(request),
+      headers: siteHeaders(request, { limitByIp: true }),
       body: JSON.stringify(message),
       cache: "no-store",
       signal: AbortSignal.timeout(10000),

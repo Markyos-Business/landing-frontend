@@ -58,7 +58,7 @@
         "{plans.studio.limits.seats} members",
         "{plans.studio.limits.strategyMessages} strategy assistant messages",
         "{plans.studio.limits.sectionCopy} guideline section drafts",
-        "Custom domain before handoff"
+        "Custom domain before handoff (coming soon)"
       ]
     },
     "biggerTeam": {
@@ -95,7 +95,7 @@
         "{plans.company.limits.quickToneChecks} quick tone checks",
         "{plans.company.limits.askTheBrand} Ask the Brand questions",
         "{plans.company.limits.deepChecks} deep checks, rewrites or translations",
-        "Custom domain",
+        "Custom domain (coming soon)",
         "Invite your studio for free"
       ]
     },
@@ -172,7 +172,7 @@
             "rows": [
               ["\"Made with Markyos\" badge", "✓", "", ""],
               ["Hub password", "", "✓", "✓"],
-              ["Custom domain before handoff", "", "", "✓"],
+              ["Custom domain before handoff", "", "", "Coming soon"],
               ["Handoff and ownership transfer", "✓", "✓", "✓"]
             ]
           },
@@ -220,7 +220,7 @@
             "title": "Publish and share",
             "rows": [
               ["\"Made with Markyos\" badge", "✓", ""],
-              ["Password and custom domain", "", "✓"],
+              ["Password protection (custom domain coming soon)", "", "✓"],
               ["Partner links", "View only", "Expiry and password"],
               ["Invite a studio, not counted as an editor", "✓", "✓"]
             ]
@@ -290,8 +290,7 @@
       ["More ways to pay:", "coming soon, including Mada cards. When they arrive, we'll tell you first, and your plan and price stay the same."],
       ["Yearly:", "pay for the year upfront and get two months free."],
       ["Upgrades:", "your new limits open right away; the new price starts on your next billing date."],
-      ["Downgrades and cancelling:", "any time, from the end of the period. Nothing is deleted; anything over the limit becomes read only."],
-      ["Beta pricing:", "locked for 12 months after launch for everyone who joined the beta."]
+      ["Downgrades and cancelling:", "any time, from the end of the period. Nothing is deleted; anything over the limit becomes read only."]
     ]
   },
   "faq": {

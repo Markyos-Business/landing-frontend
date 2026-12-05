@@ -65,7 +65,7 @@
       ["Strategy hub", "Turns the analysis into drafts, and thinks it through with you in the strategy assistant."],
       ["Guideline site", "Writes the section copy in both languages, from your strategy and your voice."],
       ["Mockup builder", "Makes the scene, and puts your real identity on it."],
-      ["Tone checker", "Checks every text against your voice and your terms, and rewrites or translates it."],
+      ["Tone check", "Checks every text against your voice and your terms, and rewrites or translates it."],
       ["Ask the Brand", "Answers your team from the hub, and shows where the answer came from."]
     ],
     "mapClosing": "Whatever it learns at one step, it reads at the next. And because it always reads the current version, when you change something, it knows.",
@@ -93,7 +93,7 @@
     "startWith": "You start with",
     "cards": [
       { "audience": "Studios and agencies", "promise": "Every client, every stage, one board.", "outcome": "From the discovery form to the brand hub handoff, your team runs every client project in one place, and sees where each one stands at a glance.", "tools": "Discovery forms, the AI brief analysis and the studio board.", "button": "I design brands for clients", "href": "/start?type=studio" },
-      { "audience": "Freelancers", "promise": "Work alone. Show up as a team.", "outcome": "A form a strategist wrote, an analysis that catches what you missed, and a guide built in minutes. Your client sees a full process, not a zip file.", "tools": "The AI brief analysis, the guideline site and the handoff.", "button": "Start as a freelancer", "href": "/start?type=studio" },
+      { "audience": "Freelancers", "promise": "Work alone. Show up as a team.", "outcome": "A form a strategist wrote, an analysis that catches what you missed, and a guide built in minutes. Your client sees a full process, not a zip file.", "tools": "The AI brief analysis, the guideline site and the handoff.", "button": "Start as a freelancer", "href": "/start?type=freelancer" },
       { "audience": "Companies", "promise": "One brand across the whole company, in both languages.", "outcome": "Your team finds the right logo on their own, asks the brand instead of asking you, and writes in its voice on every channel.", "tools": "The brand hub, the tone checker and Ask the Brand.", "button": "I run my company's brand", "href": "/start?type=company" }
     ]
   },

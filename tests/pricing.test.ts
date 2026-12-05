@@ -160,8 +160,8 @@ test("card bullets and buttons are v5.2's words, both languages", () => {
     },
     studio: {
       tab: "studios",
-      en: ["Up to 10 active brands; handed off ones don't count", "5 members", "150 strategy assistant messages", "100 guideline section drafts", "Custom domain before handoff"],
-      ar: ["حتى 10 علامات نشطة، والمسلّمة لا تُحتسب", "5 أعضاء", "150 رسالة للمساعد الاستراتيجي", "100 نص لأقسام الدليل", "نطاق خاص قبل التسليم"],
+      en: ["Up to 10 active brands; handed off ones don't count", "5 members", "150 strategy assistant messages", "100 guideline section drafts", "Custom domain before handoff (coming soon)"],
+      ar: ["حتى 10 علامات نشطة، والمسلّمة لا تُحتسب", "5 أعضاء", "150 رسالة للمساعد الاستراتيجي", "100 نص لأقسام الدليل", "نطاق خاص قبل التسليم (قريباً)"],
       button: ["Try 14 days free", "جرّب 14 يوماً مجاناً"],
     },
     biggerTeam: {
@@ -178,8 +178,8 @@ test("card bullets and buttons are v5.2's words, both languages", () => {
     },
     company: {
       tab: "companies",
-      en: ["5 editors per brand, unlimited viewers", "1,000 quick tone checks", "500 Ask the Brand questions", "80 deep checks, rewrites or translations", "Custom domain", "Invite your studio for free"],
-      ar: ["5 محرّرين لكل علامة ومشاهدون بلا حدود", "1,000 مراجعة نبرة سريعة", "500 سؤال لـ«اسأل علامتك»", "80 مراجعة معمّقة أو إعادة صياغة أو ترجمة", "نطاق خاص", "دعوة استوديو مجاناً"],
+      en: ["5 editors per brand, unlimited viewers", "1,000 quick tone checks", "500 Ask the Brand questions", "80 deep checks, rewrites or translations", "Custom domain (coming soon)", "Invite your studio for free"],
+      ar: ["5 محرّرين لكل علامة ومشاهدون بلا حدود", "1,000 مراجعة نبرة سريعة", "500 سؤال لـ«اسأل علامتك»", "80 مراجعة معمّقة أو إعادة صياغة أو ترجمة", "نطاق خاص (قريباً)", "دعوة استوديو مجاناً"],
       button: ["Try 14 days free", "جرّب 14 يوماً مجاناً"],
     },
     enterprise: {

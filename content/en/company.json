@@ -10,7 +10,7 @@
     },
     "columns": [
       {
-        "title": "Live at launch, February 2027",
+        "title": "Live now",
         "items": [
           "Forms and AI analysis",
           "Strategy and the strategy assistant",
@@ -126,9 +126,6 @@
       {
         "lead": "Abdullah Saeedan",
         "text": "· Founder and CEO."
-      },
-      {
-        "text": " · Partner, engineering and platform."
       }
     ],
     "lastCall": {
@@ -369,8 +366,13 @@
     "cards": [
       {
         "lead": "I design brands for clients.",
-        "text": "A studio, agency or freelancer.",
+        "text": "A studio or agency, with a team.",
         "type": "studio"
+      },
+      {
+        "lead": "I work alone on client brands.",
+        "text": "A freelance designer or brand strategist.",
+        "type": "freelancer"
       },
       {
         "lead": "I run my company's brand.",

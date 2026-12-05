@@ -428,7 +428,7 @@ export type CompanyCopy = {
   cta: Cta;
 };
 
-// ── §4.10 Tone checker spotlight ────────────────────────────────────────────
+// ── §4.10 Tone check spotlight ────────────────────────────────────────────
 
 export type ToneCheckerCopy = {
   /** The tone checker ships in v2.0, so it is chipped before launch. */

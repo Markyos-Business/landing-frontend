@@ -52,7 +52,7 @@ export function ArticleView({
   return (
     <Section id="post" labelledBy="post-heading" className="pt-[clamp(2rem,5vw,3.5rem)]">
       <JsonLd graph={graph} />
-      <nav aria-label="Breadcrumb" className="mb-8">
+      <nav aria-label={locale === "ar" ? "مسار التنقل" : "Breadcrumb"} className="mb-8">
         <Link
           href={localeHref(locale, `/${PATH[collection]}`)}
           className="mk-bidi inline-flex items-center gap-1.5 text-[length:var(--fs-ui)] font-medium text-[var(--accent-text)] mk-underline-reveal"

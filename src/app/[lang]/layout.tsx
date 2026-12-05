@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { fontVariables } from "../fonts";
 import { Header } from "@/components/navbar";
+import { emptySections } from "@/lib/content/empty-sections";
 import { Footer } from "@/components/public/Footer";
 import { AnnouncementBar } from "@/components/public/AnnouncementBar";
 import { currentLaunchOffer } from "@/content/current-pricing";
@@ -99,7 +100,7 @@ export default async function RootLayout({
 
         <main id="main">{children}</main>
 
-        <Footer copy={copy.footer} locale={lang} />
+        <Footer copy={copy.footer} locale={lang} hidden={await emptySections(lang)} />
 
         {/* Counts page views first-party: no cookie, no stored IP, no banner.
             See src/app/api/track/route.ts. */}
