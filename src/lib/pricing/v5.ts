@@ -172,6 +172,9 @@ const PLAN_OF: Partial<Record<CardId, keyof Plans["plans"]>> = {
 function hrefFor(id: CardId): string {
   if (id === "enterprise") return "/contact?topic=sales";
   if (id === "companyFree" || id === "company") return "/start?type=company";
+  // The app has a freelancer account type (one person, no team); sending
+  // freelancers as studio made them sign up as the wrong type.
+  if (id === "freelancer") return "/start?type=freelancer";
   return "/start?type=studio";
 }
 

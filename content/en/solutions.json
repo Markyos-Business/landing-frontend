@@ -130,7 +130,7 @@
       "sub": "A strategist's read on every client, a guide without the hours of layout, and a handoff your client talks about.",
       "button": {
         "label": "Start your first project free",
-        "href": "/start?type=studio"
+        "href": "/start?type=freelancer"
       }
     },
     "cards": {
@@ -194,7 +194,7 @@
       "headline": "Your next project, at studio level.",
       "button": {
         "label": "Start your first project free",
-        "href": "/start?type=studio"
+        "href": "/start?type=freelancer"
       }
     }
   },

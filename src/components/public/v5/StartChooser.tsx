@@ -7,7 +7,7 @@ import type { Locale } from "@/lib/i18n/locales";
 
 type Card = { lead: string; text: string; type: string };
 
-/* ?type= read on the client: the page is static, and both cards render either way. */
+/* ?type= read on the client: the page is static, and every card renders either way. */
 const readType = () => new URLSearchParams(window.location.search).get("type");
 const subscribe = (cb: () => void) => {
   window.addEventListener("popstate", cb);
@@ -22,7 +22,7 @@ export function StartChooser({ copy, locale }: { copy: { headline: string; cards
         <h1 id="start-h" className="mk-h2 mk-bidi">
           {copy.headline}
         </h1>
-        <ul className="mt-10 grid w-full gap-4 sm:grid-cols-2">
+        <ul className="mt-10 grid w-full gap-4 sm:grid-cols-3">
           {copy.cards.map((c) => (
             <li key={c.type}>
               <Link

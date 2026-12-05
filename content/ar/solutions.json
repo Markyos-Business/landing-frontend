@@ -130,7 +130,7 @@
       "sub": "قراءة استراتيجية لكل عميل، ودليل دون ساعات من التنسيق، وتسليم يتحدث عنه عميلك.",
       "button": {
         "label": "ابدأ مشروعك الأول مجاناً",
-        "href": "/start?type=studio"
+        "href": "/start?type=freelancer"
       }
     },
     "cards": {
@@ -194,7 +194,7 @@
       "headline": "مشروعك القادم، بمستوى استوديو.",
       "button": {
         "label": "ابدأ مشروعك الأول مجاناً",
-        "href": "/start?type=studio"
+        "href": "/start?type=freelancer"
       }
     }
   },

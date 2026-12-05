@@ -369,8 +369,13 @@
     "cards": [
       {
         "lead": "I design brands for clients.",
-        "text": "A studio, agency or freelancer.",
+        "text": "A studio or agency, with a team.",
         "type": "studio"
+      },
+      {
+        "lead": "I work alone on client brands.",
+        "text": "A freelance designer or brand strategist.",
+        "type": "freelancer"
       },
       {
         "lead": "I run my company's brand.",

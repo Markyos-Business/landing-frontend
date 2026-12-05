@@ -3,8 +3,8 @@ import { companyCopy } from "@/components/public/v5/copy";
 import { langOf, staticLangs, v5Metadata, type LangProps } from "@/components/public/v5/route";
 
 /*
- * /start, site copy v5.3 Part E Page 6, screen 1: studio or company.
- * `?type=studio|company` preselects a card; both stay visible. Screens 2 and
+ * /start, site copy v5.3 Part E Page 6, screen 1: studio, freelancer or company.
+ * `?type=studio|freelancer|company` preselects a card; all stay visible. Screens 2 and
  * 3 (name, email, password, workspace, first step) are the app's: each card
  * hands off to its /signup with the type and the page language, so accounts
  * and passwords never pass through the marketing site.
