@@ -39,7 +39,7 @@ const row = (i: number) => ({ "--i": Math.min(i, 9) }) as CSSProperties;
 /** One menu row: the title, and a chip when it names an unshipped feature. */
 function RowLink({ row, locale, chips }: { row: NonNullable<NavItemCopy["groups"]>[number]["items"][number]; locale: Locale; chips?: SiteCopy["chips"] }) {
   return (
-    <Link href={localeHref(locale, row.href)} className="flex items-center gap-2 py-2 text-[length:var(--fs-ui)] text-[var(--text)]">
+    <Link href={localeHref(locale, row.href)} className="flex min-h-11 items-center gap-2 py-2 text-[length:var(--fs-ui)] text-[var(--text)]">
       <span className="mk-bidi">{row.title}</span>
       {row.feature && chips ? <Chip feature={row.feature} chips={chips} /> : null}
     </Link>
@@ -155,7 +155,7 @@ export function MobileNav({ copy, chips, locale }: { copy: NavCopy; chips?: Site
           if ((event.target as Element).closest("a")) setOpen(false);
         }}
       >
-        <nav aria-label="Main" className="mk-container py-6">
+        <nav aria-label={locale === "ar" ? "التنقل الرئيسي" : "Main"} className="mk-container py-6">
           <ul className="divide-y divide-[var(--hairline)]">
             {copy.items.map((item, i) => {
               const hasMenu = Boolean(item.groups?.length || item.links?.length);

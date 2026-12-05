@@ -19,7 +19,7 @@ function Breadcrumbs({ doc, locale }: { doc: PageDoc; locale: Locale }) {
   if (!doc.breadcrumbs?.length) return null;
 
   return (
-    <nav aria-label="Breadcrumb" className="mk-load mk-container pt-7">
+    <nav aria-label={locale === "ar" ? "مسار التنقل" : "Breadcrumb"} className="mk-load mk-container pt-7">
       {/* The separators were `--hairline-strong` — rgba(11,11,15,.07), which is
           a line colour, not an ink: at 1.1:1 on this ground the trail rendered
           as a row of crumbs with nothing between them. */}
