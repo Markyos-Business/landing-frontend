@@ -48,11 +48,16 @@ export function clientIp(request: Request): string {
  * today's anonymous hash so the platform can rate-limit per visitor rather
  * than per server. The IP itself never leaves this server.
  */
-export function siteHeaders(request: Request): Record<string, string> {
+export function siteHeaders(request: Request, { limitByIp = false }: { limitByIp?: boolean } = {}): Record<string, string> {
+  // Writes that send email (contact, waitlist) are limited per IP only: with
+  // the User-Agent in the hash, changing it reset the limit (review SEC-1).
+  // Page views keep IP + User-Agent, which tells visitors behind one office
+  // address apart.
+  const agent = limitByIp ? "" : request.headers.get("user-agent") ?? "";
   return {
     Accept: "application/json",
     "Content-Type": "application/json",
     "X-Content-Key": contentSiteKey(),
-    "X-Visitor": visitorHash(clientIp(request), request.headers.get("user-agent") ?? ""),
+    "X-Visitor": visitorHash(clientIp(request), agent),
   };
 }

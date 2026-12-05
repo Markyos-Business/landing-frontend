@@ -37,7 +37,7 @@ export async function POST(request: Request) {
 
   try {
     const response = await fetch(`${contentApiUrl()}/content/public/signups/`, {
-      method: "POST", headers: siteHeaders(request),
+      method: "POST", headers: siteHeaders(request, { limitByIp: true }),
       body: JSON.stringify(parsed.data), cache: "no-store", signal: AbortSignal.timeout(8000),
     });
     if (response.status === 429) {
