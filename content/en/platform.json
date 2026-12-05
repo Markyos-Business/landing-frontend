@@ -87,7 +87,7 @@
             "href": "/platform/brand-voice"
           },
           {
-            "title": "Tone checker",
+            "title": "Tone check",
             "text": "Your brand, word for word.",
             "href": "/platform/tone-checker",
             "brain": true
@@ -174,7 +174,7 @@
           "text": "Makes the scene; Markyos puts your approved assets on it."
         },
         {
-          "where": "Tone checker",
+          "where": "Tone check",
           "who": "Companies",
           "text": "Scores every text out of 100 with the reason, and rewrites or translates it in your voice."
         },

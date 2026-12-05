@@ -65,7 +65,7 @@
       ["Strategy hub", "Turns the analysis into drafts, and thinks it through with you in the strategy assistant."],
       ["Guideline site", "Writes the section copy in both languages, from your strategy and your voice."],
       ["Mockup builder", "Makes the scene, and puts your real identity on it."],
-      ["Tone checker", "Checks every text against your voice and your terms, and rewrites or translates it."],
+      ["Tone check", "Checks every text against your voice and your terms, and rewrites or translates it."],
       ["Ask the Brand", "Answers your team from the hub, and shows where the answer came from."]
     ],
     "mapClosing": "Whatever it learns at one step, it reads at the next. And because it always reads the current version, when you change something, it knows.",

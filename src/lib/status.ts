@@ -91,7 +91,7 @@ export const FEATURES = [
   { id: "call-notes", label: "Call notes", status: "mvp", shipsIn: "v2.0" },
   { id: "brief-analysis", label: "AI Brief Analysis (first one free per project)", status: "mvp", shipsIn: "v2.0" },
   { id: "voice-profile", label: "Voice profile and bilingual term base", status: "mvp", shipsIn: "v2.0" },
-  { id: "tone-checker", label: "Tone checker: quick, deep, rewrite, translate in brand voice", status: "mvp", shipsIn: "v2.0" },
+  { id: "tone-checker", label: "Tone check: quick, deep, rewrite, translate in brand voice", status: "mvp", shipsIn: "v2.0" },
   { id: "mockups", label: "Mockup builder: the brand's own assets on a template gallery", status: "mvp", shipsIn: "v2.0, ready end of Dec 2026" },
   // Before-you-publish item 7: if this slips past launch, move it to
   // "coming" and it chips itself. Confirm at launch.

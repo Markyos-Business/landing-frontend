@@ -97,7 +97,7 @@ export const copy: SiteCopy = {
             line: "",
             items: [
               { title: "Brand voice", href: "/platform/brand-voice" },
-              { title: "Tone checker", href: "/platform/tone-checker" },
+              { title: "Tone check", href: "/platform/tone-checker" },
               { title: "Leadership alignment", href: "/platform/leadership-alignment" },
               { title: "Viewers and sharing", href: "/platform/team-and-sharing" },
             ],
