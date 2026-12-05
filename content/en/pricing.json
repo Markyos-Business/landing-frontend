@@ -290,8 +290,7 @@
       ["More ways to pay:", "coming soon, including Mada cards. When they arrive, we'll tell you first, and your plan and price stay the same."],
       ["Yearly:", "pay for the year upfront and get two months free."],
       ["Upgrades:", "your new limits open right away; the new price starts on your next billing date."],
-      ["Downgrades and cancelling:", "any time, from the end of the period. Nothing is deleted; anything over the limit becomes read only."],
-      ["Beta pricing:", "locked for 12 months after launch for everyone who joined the beta."]
+      ["Downgrades and cancelling:", "any time, from the end of the period. Nothing is deleted; anything over the limit becomes read only."]
     ]
   },
   "faq": {
