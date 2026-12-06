@@ -15,14 +15,14 @@ export const generateStaticParams = staticLangs;
 
 export async function generateMetadata({ params }: LangProps) {
   const locale = await langOf(params);
-  const c = platformCopy(locale).hub;
+  const c = (await platformCopy(locale)).hub;
   return v5Metadata(locale, "/platform", c.meta, c.hero.headline);
 }
 
 export default async function Page({ params }: LangProps) {
   const locale = await langOf(params);
   const { chips } = await getCopyFor(locale);
-  const c = platformCopy(locale).hub;
+  const c = (await platformCopy(locale)).hub;
   return (
     <>
       <PageHero eyebrow={c.hero.eyebrow} headline={c.hero.headline} sub={c.hero.sub} locale={locale} />

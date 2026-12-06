@@ -18,8 +18,8 @@ import { platformCopy, UI, type FeatureSlug } from "./copy";
  * `moodboards` list. Handoff anchors
  * its steps (#how), as the deck asks.
  */
-export function FeaturePage({ slug, locale, chips }: { slug: FeatureSlug; locale: Locale; chips: SiteCopy["chips"] }) {
-  const c = platformCopy(locale).features[slug] as {
+export async function FeaturePage({ slug, locale, chips }: { slug: FeatureSlug; locale: Locale; chips: SiteCopy["chips"] }) {
+  const c = (await platformCopy(locale)).features[slug] as {
     hero: { headline: string; sub: string; button: { label: string; href: string }; soon?: boolean };
     steps?: string[];
     inside?: { text: string; soon?: boolean }[];

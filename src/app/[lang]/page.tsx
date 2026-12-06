@@ -39,7 +39,7 @@ type Props = { params: Promise<{ lang: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  const { meta } = homeCopy(lang);
+  const { meta } = (await homeCopy(lang));
   return pageMetadata({
     locale: lang,
     path: "",
@@ -54,7 +54,7 @@ export default async function HomePage({ params }: Props) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const locale = lang;
-  const copy = homeCopy(locale);
+  const copy = (await homeCopy(locale));
   const { chips } = await getCopyFor(locale);
 
   const homeUrl = pageUrl(locale, "");
@@ -94,7 +94,7 @@ export default async function HomePage({ params }: Props) {
       {/* 6 */} <Comparison copy={copy.comparison} chips={chips} locale={locale} />
       {/* 7 */} <NotReplaced copy={copy.notReplaced} />
       {/* 8 */} <Bilingual copy={copy.bilingual} locale={locale} />
-      {/* 9 */} <Pricing copy={copy.pricing} cards={teaserCards(locale)} locale={locale} />
+      {/* 9 */} <Pricing copy={copy.pricing} cards={(await teaserCards(locale))} locale={locale} />
       {/* 10 */} <Questions copy={copy.faq} locale={locale} />
       {/* 11 */}
       <LastCall copy={copy.lastCall} buttons={{ studio: copy.hero.studio, company: copy.hero.company }} locale={locale} />

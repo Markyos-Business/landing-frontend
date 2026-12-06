@@ -1,0 +1,123 @@
+{
+  "currency": "usd",
+  "interval": "month",
+  "perBrand": true,
+  "free": {
+    "brands": 1,
+    "editors": 0,
+    "editorsByType": {
+      "company": 1
+    },
+    "publishedSites": 1
+  },
+  "freeRulesApply": true,
+  "paypal": {
+    "clientId": null,
+    "env": "sandbox"
+  },
+  "launchOffer": null,
+  "launchTerms": {
+    "percentOff": 30,
+    "months": 3
+  },
+  "trialDays": 14,
+  "ai": {
+    "free": {
+      "analysis_first": 1,
+      "analysis_rerun": 0,
+      "section_copy": 5,
+      "expert": 0,
+      "mockup": 3
+    },
+    "freelancer": {
+      "analysis_first": 3,
+      "analysis_rerun": 5,
+      "section_copy": 30,
+      "expert": 40,
+      "mockup": 15
+    },
+    "studio": {
+      "analysis_first": 10,
+      "analysis_rerun": 15,
+      "section_copy": 100,
+      "expert": 150,
+      "mockup": 40
+    },
+    "company_free": {
+      "analysis_first": null,
+      "analysis_rerun": 0,
+      "writing": 5,
+      "expert": 0,
+      "ask": 20,
+      "quick_check": 25,
+      "mockup": 3
+    },
+    "company": {
+      "analysis_first": null,
+      "analysis_rerun": 3,
+      "writing": 80,
+      "expert": 50,
+      "ask": 500,
+      "quick_check": 1000,
+      "mockup": 30
+    }
+  },
+  "types": {
+    "studio": {
+      "scope": "account",
+      "monthly": 2900,
+      "yearly": 29000,
+      "yearlyOnSale": false,
+      "limits": {
+        "brands": 10,
+        "editors": 4
+      },
+      "addons": {
+        "brands": {
+          "monthly": 1000,
+          "limit": "brands",
+          "adds": 5,
+          "maxUnits": 20,
+          "onSale": true
+        },
+        "seats": {
+          "monthly": 800,
+          "limit": "editors",
+          "adds": 1,
+          "maxUnits": 20,
+          "onSale": true
+        }
+      }
+    },
+    "freelancer": {
+      "scope": "account",
+      "monthly": 1200,
+      "yearly": 12000,
+      "yearlyOnSale": false,
+      "limits": {
+        "brands": 3,
+        "editors": 0
+      },
+      "addons": {}
+    },
+    "company": {
+      "scope": "brand",
+      "monthly": 1900,
+      "yearly": 19000,
+      "yearlyOnSale": false,
+      "limits": {
+        "brands": 1,
+        "editors": 5
+      },
+      "addons": {
+        "editors": {
+          "monthly": 800,
+          "limit": "editors",
+          "adds": 1,
+          "maxUnits": 20,
+          "onSale": true
+        }
+      }
+    }
+  }
+}

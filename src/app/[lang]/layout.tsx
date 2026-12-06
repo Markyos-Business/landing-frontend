@@ -104,7 +104,7 @@ export default async function RootLayout({
 
         {/* Counts page views first-party: no cookie, no stored IP, no banner.
             See src/app/api/track/route.ts. */}
-        <CookieBanner copy={companyCopy(lang).cookies} />
+        <CookieBanner copy={(await companyCopy(lang)).cookies} />
         <Analytics />
       </body>
     </html>

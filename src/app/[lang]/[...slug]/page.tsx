@@ -55,9 +55,9 @@ async function resolve(params: Props["params"]) {
    * language, and a path with no *English* page is a notice, not a 404 —
    * see the registry's header for why.
    */
-  const canonical = getPage(path);
+  const canonical = await getPage(path);
   if (!canonical) notFound();
-  const doc = getPage(path, lang) ?? canonical;
+  const doc = (await getPage(path, lang)) ?? canonical;
   return { locale: lang, doc, path };
 }
 

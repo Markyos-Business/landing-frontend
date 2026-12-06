@@ -13,7 +13,7 @@ export const metadata = { robots: { index: false, follow: false } };
 
 export default async function Page({ params }: LangProps) {
   const locale = await langOf(params);
-  const c = companyCopy(locale).notFound;
+  const c = (await companyCopy(locale)).notFound;
   return (
     <section className="mk-section" aria-labelledby="hub-h">
       <div className="mk-container flex max-w-2xl flex-col items-center text-center">

@@ -13,8 +13,8 @@ import { solutionsCopy, UI, type AudienceKey } from "./copy";
  * none. The companies page is the deck's, which never suggests a studio is
  * needed; tests/pages.test.ts keeps it that way.
  */
-export function AudiencePage({ audience, locale, chips }: { audience: AudienceKey; locale: Locale; chips: SiteCopy["chips"] }) {
-  const c = solutionsCopy(locale)[audience];
+export async function AudiencePage({ audience, locale, chips }: { audience: AudienceKey; locale: Locale; chips: SiteCopy["chips"] }) {
+  const c = (await solutionsCopy(locale))[audience];
   const ui = UI[locale];
   return (
     <>

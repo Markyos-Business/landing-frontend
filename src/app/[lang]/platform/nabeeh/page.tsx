@@ -18,14 +18,14 @@ export const generateStaticParams = staticLangs;
 
 export async function generateMetadata({ params }: LangProps) {
   const locale = await langOf(params);
-  const c = platformCopy(locale)["brand-brain"];
+  const c = (await platformCopy(locale))["brand-brain"];
   return v5Metadata(locale, "/platform/nabeeh", c.meta, c.hero.headline);
 }
 
 export default async function Page({ params }: LangProps) {
   const locale = await langOf(params);
   const { chips } = await getCopyFor(locale);
-  const c = platformCopy(locale)["brand-brain"];
+  const c = (await platformCopy(locale))["brand-brain"];
   const ui = UI[locale];
 
   return (

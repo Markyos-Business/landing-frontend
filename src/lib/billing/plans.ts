@@ -1,6 +1,5 @@
 import "server-only";
 import { z } from "zod";
-import type { BillingPlans } from "@/content/current-pricing";
 import { contentApiUrl } from "@/lib/content/connection";
 
 /*
@@ -31,20 +30,37 @@ const limits = z.object({
   brands: z.number().int().nonnegative().nullable(),
   editors: z.number().int().nonnegative().nullable(),
 });
-const plan = z.object({ monthly: z.number().int().positive(), limits });
+const addon = z.object({ monthly: z.number().int().positive(), adds: z.number().int().positive(), onSale: z.boolean() });
+const plan = z.object({
+  monthly: z.number().int().positive(),
+  limits,
+  // Read by the pricing pages (src/lib/pricing/live.ts); optional so an
+  // older backend still parses for the launch-offer check.
+  scope: z.enum(["account", "brand"]).optional(),
+  yearly: z.number().int().positive().optional(),
+  addons: z.record(z.string(), addon).optional(),
+});
+const cap = z.number().int().nonnegative().nullable();
 
 const schema = z.object({
   currency: z.string().length(3),
   interval: z.literal("month"),
   perBrand: z.boolean(),
-  free: limits.extend({ publishedSites: z.number().int().nonnegative().optional() }),
+  free: limits.extend({
+    publishedSites: z.number().int().nonnegative().optional(),
+    editorsByType: z.record(z.string(), z.number().int().nonnegative()).optional(),
+  }),
   types: z.object({ freelancer: plan, studio: plan, company: plan }),
   launchOffer: z.object({ until: z.string(), percentOff: z.number(), months: z.number() }).nullable().optional(),
+  launchTerms: z.object({ percentOff: z.number(), months: z.number().int() }).optional(),
+  trialDays: z.number().int().positive().optional(),
+  ai: z.record(z.string(), z.record(z.string(), cap)).optional(),
 });
+export type BackendPlansResponse = z.infer<typeof schema>;
 
 const building = () => process.env.NEXT_PHASE === "phase-production-build";
 
-async function read(): Promise<BillingPlans> {
+async function read(): Promise<BackendPlansResponse> {
   const response = await fetch(`${contentApiUrl()}/billing/plans/`, {
     headers: { Accept: "application/json" },
     next: { revalidate: REVALIDATE_SECONDS, tags: [PLANS_TAG] },
@@ -69,9 +85,22 @@ export async function launchOfferOn(): Promise<boolean> {
   }
 }
 
-export async function getPlans(): Promise<BillingPlans | null> {
+/** A build asks many times at once; one dropped request mustn't fail a deploy. */
+async function readWithRetry(): Promise<BackendPlansResponse> {
+  const tries = building() ? 3 : 1;
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await read();
+    } catch (error) {
+      if (attempt >= tries) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 500 * attempt));
+    }
+  }
+}
+
+export async function getPlans(): Promise<BackendPlansResponse | null> {
   try {
-    return await read();
+    return await readWithRetry();
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     console.warn(`[billing] plans unavailable: ${message.slice(0, 160)}`);

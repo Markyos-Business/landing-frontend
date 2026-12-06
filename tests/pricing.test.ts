@@ -1,12 +1,14 @@
 /*
- * Pricing v5.2: every card, limit and add-on against one plans.json.
+ * Pricing v5.2: every card, limit and add-on, as the site builds them from
+ * the backend's /billing/plans/ (tests/fixtures/billing-plans.json, saved
+ * from the backend) merged with content/pricing/features.json.
  *
  *   npm run test:pricing
  *
- * Two kinds of check. The first pins plans.json to the v5.2 deck
+ * Two kinds of check. The first pins the merged plans to the v5.2 deck
  * (markyos_pricing_page_copy_v5_2.md), so a number cannot drift from what was
  * approved without this file changing too. The second renders the cards, the
- * tables and the add-ons the page renders, and compares them with plans.json
+ * tables and the add-ons the page renders, and compares them with the plans
  * and with v5.2's own wording, in both languages: Arabic counted nouns change
  * with the number, so a figure that moves must be read again by a person.
  */
@@ -21,24 +23,29 @@ import {
   compareTable,
   fill,
   launchRows,
+  mergePlans,
   tabFor,
   underPaid,
+  type BackendPlans,
   type Locale,
+  type PlanFeatures,
   type Plans,
   type PricingCopy,
 } from "../src/lib/pricing/v5.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
 const json = <T>(p: string): T => JSON.parse(fs.readFileSync(path.join(root, p), "utf8"));
-const plans = json<Plans>("content/pricing/plans.json");
+const backend = json<BackendPlans>("tests/fixtures/billing-plans.json");
+const features = json<PlanFeatures>("content/pricing/features.json");
+const plans = mergePlans(backend, features);
 const copy: Record<Locale, PricingCopy> = {
   ar: json<PricingCopy>("content/ar/pricing.json"),
   en: json<PricingCopy>("content/en/pricing.json"),
 };
 
-// ── plans.json is v5.2 ────────────────────────────────────────────────────
+// ── the merged plans are v5.2 ─────────────────────────────────────────────────────
 
-test("plans.json holds the v5.2 prices and offers", () => {
+test("the backend's plans give the v5.2 prices and offers", () => {
   assert.equal(plans.plans.freelancer.monthly, 12);
   assert.equal(plans.plans.studio.monthly, 29);
   assert.equal(plans.plans.company.monthly, 19);
@@ -50,7 +57,7 @@ test("plans.json holds the v5.2 prices and offers", () => {
   assert.equal(plans.trialDays, 14);
 });
 
-test("plans.json holds the v5.2 limits", () => {
+test("the backend's plans and features.json give the v5.2 limits", () => {
   const l = (id: keyof Plans["plans"]) => (plans.plans[id] as { limits: Record<string, number | null> }).limits;
   assert.equal(l("free").activeBrands, 1);
   assert.equal(l("free").newProjects, 1, "v5.2: 1 new project every 30 days");
@@ -78,14 +85,16 @@ test("plans.json holds the v5.2 limits", () => {
   assert.deepEqual([l("company").quickToneChecks, l("company").askTheBrand, l("company").deepChecks], [1000, 500, 80]);
 });
 
-test("plans.json holds the add-ons that are sold, each on its tabs", () => {
+test("add-ons show on the tab of the plan that sells them (review INT-2)", () => {
   const a = plans.addOns;
   assert.equal(a.extraMember.monthly, 8);
   assert.deepEqual([a.moreBrands.monthly, a.moreBrands.brands], [10, 5]);
   assert.equal(a.extraEditor.monthly, 8);
-  assert.deepEqual(a.extraMember.tabs, ["freelancers", "studios"]);
-  assert.deepEqual(a.moreBrands.tabs, ["freelancers", "studios"]);
+  // The backend sells them to Studio and Company only: Freelancer has none.
+  assert.deepEqual(a.extraMember.tabs, ["studios"]);
+  assert.deepEqual(a.moreBrands.tabs, ["studios"]);
   assert.deepEqual(a.extraEditor.tabs, ["companies"]);
+  for (const locale of ["ar", "en"] as const) assert.deepEqual(addOnsFor(plans, copy[locale], locale, "freelancers"), []);
   // Packs are held, and a Company brand is a plan of its own, not an add-on.
   assert.deepEqual(Object.keys(a).sort(), ["extraEditor", "extraMember", "moreBrands"]);
 });
@@ -111,7 +120,7 @@ test("?for= preselects a tab, anything else falls back to Freelancers", () => {
   assert.equal(tabFor(undefined), "freelancers");
 });
 
-// ── Cards render v5.2, from plans.json ────────────────────────────────────
+// ── Cards render v5.2, from the merged plans ────────────────────────────────────
 
 const card = (locale: Locale, tab: "freelancers" | "studios" | "companies", id: string, billing: "monthly" | "yearly" = "monthly") => {
   const found = cardsFor(plans, copy[locale], locale, tab, billing).find((c) => c.id === id);
@@ -137,7 +146,7 @@ test("card prices: monthly, yearly (10×) and launch (30% off), both languages",
       assert.equal(m.launchLine, launch, `${locale} ${id} launch line`);
       assert.equal(y.launchLine, undefined, "the launch offer is monthly only");
     }
-  // The price is plans.json, not a literal: 10× and 0.7× of each monthly figure.
+  // The price is the backend's, not a literal: 10× and 0.7× of each monthly figure.
   for (const id of ["freelancer", "studio", "company"] as const) {
     const p = plans.plans[id].monthly;
     assert.equal(card("en", tabOf[id], id, "yearly").amount, `$${p * 10}`);
@@ -227,7 +236,7 @@ test("the lines under every paid card are v5.2 §4", () => {
 
 test("'When you need more' shows the rows that match the active tab", () => {
   const ids = (tab: "freelancers" | "studios" | "companies") => addOnsFor(plans, copy.en, "en", tab).map((r) => r.id);
-  assert.deepEqual(ids("freelancers"), ["extraMember", "moreBrands"]);
+  assert.deepEqual(ids("freelancers"), [], "Freelancer sells no add-ons (review INT-2)");
   assert.deepEqual(ids("studios"), ["extraMember", "moreBrands"]);
   assert.deepEqual(ids("companies"), ["extraEditor"]);
   const price = (tab: "freelancers" | "studios" | "companies", locale: Locale) =>
@@ -239,9 +248,9 @@ test("'When you need more' shows the rows that match the active tab", () => {
   });
 });
 
-// ── Comparison tables read plans.json ─────────────────────────────────────
+// ── Comparison tables read the merged plans ─────────────────────────────────────
 
-test("comparison cells are plans.json: number, ✓, blank, ∞ or Coming soon", () => {
+test("comparison cells are the plans: number, ✓, blank, ∞ or Coming soon", () => {
   for (const locale of ["ar", "en"] as const) {
     const b = compareTable(plans, copy[locale], locale, "builders");
     assert.deepEqual(b.columns, ["free", "freelancer", "studio"]);
@@ -262,7 +271,7 @@ test("comparison cells are plans.json: number, ✓, blank, ∞ or Coming soon", 
   assert.doesNotMatch(JSON.stringify(copy.en.compare.tables.companies), /Discovery forms/i);
 });
 
-test("the launch table is derived from plans.json", () => {
+test("the launch table is derived from the plans", () => {
   assert.deepEqual(
     launchRows(plans, copy.en, "en").map((r) => [r.usual, r.launch]),
     [["$12", "$8.40"], ["$29", "$20.30"], ["$19", "$13.30"]],
@@ -309,4 +318,44 @@ test("Arabic dollars follow the counted-noun rule v5.2 uses", () => {
   assert.equal(arDollars(12), "12 دولاراً");
   assert.equal(arDollars(20.3), "20.30 دولاراً");
   assert.equal(arDollars(100), "100 دولار");
+});
+
+// ── Every figure is the backend's (review CODE-1) ─────────────────────────
+
+test("a price or limit changed on the backend is what the site shows", () => {
+  const changed = structuredClone(backend);
+  changed.types.studio.monthly = 3500;
+  changed.types.studio.yearly = 35000;
+  changed.types.studio.limits.brands = 12;
+  changed.ai.studio.expert = 200;
+  changed.trialDays = 21;
+  const p = mergePlans(changed, features);
+  assert.equal(p.plans.studio.monthly, 35);
+  assert.equal(p.plans.studio.limits.activeBrands, 12);
+  assert.equal(p.plans.studio.limits.strategyMessages, 200);
+  assert.equal(p.trialDays, 21);
+  const studio = cardsFor(p, copy.en, "en", "studios", "monthly").find((c) => c.id === "studio")!;
+  assert.match(studio.amount, /\$35/);
+});
+
+test("an add-on checkout doesn't sell yet is on no tab", () => {
+  const off = structuredClone(backend);
+  off.types.studio.addons.seats.onSale = false;
+  assert.deepEqual(mergePlans(off, features).addOns.extraMember.tabs, []);
+});
+
+test("features.json keeps no figure the backend owns", () => {
+  const owned = ["monthly", "yearly", "trialDays", "yearlyMonths", "percent", "months", "activeBrands", "seats", "brands", "editors",
+    "newProjects", "analysisReruns", "sectionCopy", "strategyMessages", "mockups", "alignmentReruns", "quickToneChecks", "askTheBrand", "deepChecks"];
+  const found: string[] = [];
+  const walk = (node: unknown, at: string) => {
+    if (!node || typeof node !== "object") return;
+    for (const [k, v] of Object.entries(node)) {
+      if (at.startsWith("trialLimits")) continue; // trial allowances aren't modelled on the backend yet
+      if (owned.includes(k)) found.push(`${at}${k}`);
+      walk(v, `${at}${k}.`);
+    }
+  };
+  walk(features, "");
+  assert.deepEqual(found, []);
 });

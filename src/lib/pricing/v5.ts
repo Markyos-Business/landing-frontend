@@ -1,9 +1,12 @@
 /*
  * Pricing v5.2, as data.
  *
- * Every figure on /pricing and on the homepage's pricing section comes from
- * content/pricing/plans.json. Copy (content/{ar,en}/pricing.json) never
- * types a figure: it writes a token, and this file fills it in.
+ * Every figure on the site comes from the backend's /billing/plans/ (prices,
+ * brand and seat limits, AI allowances, add-ons, trial, launch terms),
+ * merged with content/pricing/features.json for what the backend doesn't
+ * model (storage, guideline looks, viewers). `mergePlans` builds the one
+ * `Plans` object; copy never types a figure: it writes a token, and this
+ * file fills it in.
  *
  *   {plans.studio.limits.activeBrands}   a number: 10, 1,000, or ∞ for null
  *   {$addOns.extraMember.monthly}        a price: "$8" or «8 دولارات»
@@ -44,6 +47,7 @@ export type Plans = {
     company: PaidPlan;
     enterprise: { comingSoon: true };
   };
+  /** `tabs`: where the add-on is offered; empty while checkout doesn't sell it. */
   addOns: Record<AddOnId, { monthly?: number; once?: number; tabs: Tab[]; [k: string]: unknown }>;
   packValidMonths: number;
   trialLimits: Record<string, Record<string, number>>;
@@ -65,7 +69,7 @@ export type PricingCopy = {
   };
   cards: Record<CardId, CardCopy>;
   underPaid: string[];
-  addOns: { monthly: string; once: string; items: Record<AddOnId, { name: string; text: string }>; note: string };
+  addOns: { monthly: string; once: string; items: Record<AddOnId, { name: string; text: string }>; note: string; none: string };
   compare: {
     tables: Record<"builders" | "companies", { title: string; groups: { title: string; rows: string[][] }[] }>;
   };
@@ -119,16 +123,141 @@ export function money(n: number, locale: Locale): string {
 export const yearly = (plans: Plans, monthly: number) => cents(monthly * plans.yearlyMonths);
 export const launchPrice = (plans: Plans, monthly: number) => cents(monthly * (1 - plans.launch.percent / 100));
 
+// ── From the backend ──────────────────────────────────────────────────────
+
+type Cap = number | null;
+/** The parts of GET /billing/plans/ the site reads (amounts in cents). */
+export type BackendPlans = {
+  free: { brands: number; editors: number; editorsByType?: Record<string, number> };
+  trialDays: number;
+  launchTerms: { percentOff: number; months: number };
+  ai: Record<"free" | "freelancer" | "studio" | "company_free" | "company", Record<string, Cap>>;
+  types: Record<
+    "freelancer" | "studio" | "company",
+    {
+      scope: "account" | "brand";
+      monthly: number;
+      yearly: number;
+      limits: { brands: Cap; editors: Cap };
+      addons: Record<string, { monthly: number; adds: number; onSale: boolean }>;
+    }
+  >;
+};
+
+/** What the backend doesn't model (content/pricing/features.json). */
+export type PlanFeatures = {
+  version: string;
+  currency: "USD";
+  launch: { monthlyOnly: boolean };
+  plans: Record<"free" | "freelancer" | "studio" | "companyFree" | "company", { limits: Limits; badge: boolean }> & {
+    enterprise: { comingSoon: true };
+  };
+  addOns: { moreBrands: { storageGB: number } };
+  packValidMonths: number;
+  trialLimits: Plans["trialLimits"];
+  layout: Plans["layout"];
+  highlighted: number;
+};
+
+const dollars = (cents: number) => cents / 100;
+// A seat is the owner plus the editors the plan allows.
+const seats = (editors: Cap) => (editors === null ? null : editors + 1);
+const cap = (table: Record<string, Cap>, tool: string): Cap => (tool in table ? table[tool] : 0);
+
+const builderAi = (t: Record<string, Cap>) => ({
+  newProjects: cap(t, "analysis_first"),
+  analysisReruns: cap(t, "analysis_rerun"),
+  sectionCopy: cap(t, "section_copy"),
+  strategyMessages: cap(t, "expert"),
+  mockups: cap(t, "mockup"),
+});
+const companyAi = (t: Record<string, Cap>) => ({
+  alignmentReruns: cap(t, "analysis_rerun"),
+  quickToneChecks: cap(t, "quick_check"),
+  askTheBrand: cap(t, "ask"),
+  deepChecks: cap(t, "writing"),
+  strategyMessages: cap(t, "expert"),
+  mockups: cap(t, "mockup"),
+});
+
+/**
+ * The one `Plans` the site renders: the backend's figures with the
+ * features file's extras. An add-on is offered on the tab of the plan that
+ * sells it (Studio's on Studios, Company's on Companies), and only while
+ * checkout has it on sale (review INT-2).
+ */
+export function mergePlans(b: BackendPlans, f: PlanFeatures): Plans {
+  const { freelancer, studio, company } = b.types;
+  const yearlyMonths = studio.yearly / studio.monthly;
+  for (const t of [freelancer, company]) {
+    if (t.yearly / t.monthly !== yearlyMonths) throw new Error("/billing/plans/: yearly isn't the same months for every plan");
+  }
+  const paid = (t: typeof studio) => ({ monthly: dollars(t.monthly), perBrand: t.scope === "brand" || undefined });
+  const addOn = (sold: { monthly: number; adds: number; onSale: boolean } | undefined, tab: Tab, extra = {}) => {
+    if (!sold) throw new Error(`/billing/plans/ has no add-on for ${tab}`);
+    return { monthly: dollars(sold.monthly), tabs: sold.onSale ? [tab] : [], ...extra };
+  };
+  return {
+    version: f.version,
+    currency: f.currency,
+    yearlyMonths,
+    trialDays: b.trialDays,
+    launch: { percent: b.launchTerms.percentOff, months: b.launchTerms.months, monthlyOnly: f.launch.monthlyOnly },
+    plans: {
+      free: {
+        monthly: 0,
+        badge: f.plans.free.badge,
+        limits: { activeBrands: b.free.brands, seats: seats(b.free.editors), ...builderAi(b.ai.free), ...f.plans.free.limits },
+      },
+      freelancer: {
+        ...paid(freelancer),
+        badge: f.plans.freelancer.badge,
+        limits: { activeBrands: freelancer.limits.brands, seats: seats(freelancer.limits.editors), ...builderAi(b.ai.freelancer), ...f.plans.freelancer.limits },
+      },
+      studio: {
+        ...paid(studio),
+        badge: f.plans.studio.badge,
+        limits: { activeBrands: studio.limits.brands, seats: seats(studio.limits.editors), ...builderAi(b.ai.studio), ...f.plans.studio.limits },
+      },
+      companyFree: {
+        monthly: 0,
+        badge: f.plans.companyFree.badge,
+        limits: {
+          brands: b.free.brands,
+          editors: b.free.editorsByType?.company ?? b.free.editors,
+          ...companyAi(b.ai.company_free),
+          ...f.plans.companyFree.limits,
+        },
+      },
+      company: {
+        ...paid(company),
+        badge: f.plans.company.badge,
+        limits: { brands: company.limits.brands, editors: company.limits.editors, ...companyAi(b.ai.company), ...f.plans.company.limits },
+      },
+      enterprise: f.plans.enterprise,
+    },
+    addOns: {
+      extraMember: addOn(studio.addons.seats, "studios"),
+      moreBrands: addOn(studio.addons.brands, "studios", { brands: studio.addons.brands?.adds, storageGB: f.addOns.moreBrands.storageGB }),
+      extraEditor: addOn(company.addons.editors, "companies"),
+    },
+    packValidMonths: f.packValidMonths,
+    trialLimits: f.trialLimits,
+    layout: f.layout,
+    highlighted: f.highlighted,
+  };
+}
+
 // ── Tokens ────────────────────────────────────────────────────────────────
 
 function at(root: unknown, path: string): unknown {
   return path.split(".").reduce<unknown>((node, key) => {
     if (node && typeof node === "object" && key in (node as object)) return (node as Record<string, unknown>)[key];
-    throw new Error(`plans.json has no "${path}"`);
+    throw new Error(`the plans have no "${path}"`);
   }, root);
 }
 
-/** Fill `{path}` and `{$path}` tokens from plans.json; `extra` fills named slots. */
+/** Fill `{path}` and `{$path}` tokens from the plans; `extra` fills named slots. */
 export function fill(template: string, plans: Plans, locale: Locale, extra: Record<string, string> = {}): string {
   return template.replace(/\{(\$?)([A-Za-z][\w.]*)\}/g, (_, isMoney: string, path: string) => {
     if (path in extra) return extra[path];
@@ -306,7 +435,7 @@ export function launchRows(plans: Plans, copy: PricingCopy, locale: Locale) {
   });
 }
 
-/** Fill every string in a copy tree (a page's JSON) from plans.json. */
+/** Fill every string in a copy tree (a page's JSON) from the plans. */
 export function fillDeep<T>(node: T, plans: Plans, locale: Locale): T {
   if (typeof node === "string") return fill(node, plans, locale) as T;
   if (Array.isArray(node)) return node.map((n) => fillDeep(n, plans, locale)) as T;

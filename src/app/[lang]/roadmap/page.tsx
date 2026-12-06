@@ -11,14 +11,14 @@ export const generateStaticParams = staticLangs;
 
 export async function generateMetadata({ params }: LangProps) {
   const locale = await langOf(params);
-  const c = companyCopy(locale).roadmap;
+  const c = (await companyCopy(locale)).roadmap;
   return v5Metadata(locale, "/roadmap", c.meta, c.hero.headline);
 }
 
 export default async function Page({ params }: LangProps) {
   const locale = await langOf(params);
   const { chips } = await getCopyFor(locale);
-  const c = companyCopy(locale).roadmap;
+  const c = (await companyCopy(locale)).roadmap;
   return (
     <>
       <PageHero headline={c.hero.headline} sub={c.hero.sub} locale={locale} />

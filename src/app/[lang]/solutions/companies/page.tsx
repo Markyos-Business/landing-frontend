@@ -8,7 +8,7 @@ export const generateStaticParams = staticLangs;
 
 export async function generateMetadata({ params }: LangProps) {
   const locale = await langOf(params);
-  const c = solutionsCopy(locale).companies;
+  const c = (await solutionsCopy(locale)).companies;
   return v5Metadata(locale, "/solutions/companies", c.meta, c.hero.headline);
 }
 
