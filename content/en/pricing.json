@@ -135,7 +135,7 @@
     ]
   },
   "launch": {
-    "headline": "Launch offer: {launch.percent}% off your first three months on any paid monthly plan.",
+    "headline": "Launch offer: {launch.percent}% off your first three months on these monthly plans.",
     "columns": [
       "Plan",
       "Usual price",
@@ -531,7 +531,8 @@
       }
     },
     "note": "Add-ons are billed monthly, on paid plans only.",
-    "none": "The Freelancer plan has no add-ons. For more brands or a team, Studio has them."
+    "none": "The Freelancer plan has no add-ons. For more brands or a team, Studio has them.",
+    "noneNow": "No add-ons are on sale right now."
   },
   "badge": {
     "headline": "Free, with our small signature.",

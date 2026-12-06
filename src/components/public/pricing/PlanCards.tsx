@@ -121,11 +121,11 @@ export function PlanCard({ card, pickIf, chips, locale }: { card: Card; pickIf?:
 
 /* ── When you need more: the rows that match the active tab ─────────────── */
 
-export function AddOns({ view, none }: { view: PlansView; none: string }) {
+export function AddOns({ view, none, noneNow }: { view: PlansView; none: string; noneNow: string }) {
   const { tab } = usePricing();
   const rows: AddOnRow[] = view.addOns[tab];
-  // A tab whose plan sells none (Freelancer): say so and point to Studio.
-  if (!rows.length) return <p className="mk-bidi text-[var(--text-muted)]">{none}</p>;
+  // Freelancer sells none: say so and point to Studio. Elsewhere none are on sale right now.
+  if (!rows.length) return <p className="mk-bidi text-[var(--text-muted)]">{tab === "freelancers" ? none : noneNow}</p>;
   return (
     <ul className="mk-table-shell divide-y divide-[var(--hairline)]">
       {rows.map((r) => (

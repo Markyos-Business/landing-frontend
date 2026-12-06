@@ -405,3 +405,12 @@ test("plans whose yearly isn't the same months are refused", () => {
   odd.types.company.yearly = odd.types.company.monthly * 11;
   assert.throws(() => mergePlans(odd, features), /yearly/);
 });
+
+test("a partial launch offer keeps the general launch line off the cards' footer (QA)", () => {
+  const some = structuredClone(backend);
+  some.launchOffer = { monthly: { studio: 2030 } };
+  const p = mergePlans(some, features);
+  const full = underPaid(plans, copy.en, "en").some((l) => /launch/i.test(l));
+  assert.equal(full, true, "full offer: the general line is there in the copy");
+  assert.deepEqual(Object.keys(p.launchMonthly ?? {}), ["studio"]);
+});

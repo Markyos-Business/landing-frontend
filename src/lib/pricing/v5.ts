@@ -73,7 +73,7 @@ export type PricingCopy = {
   };
   cards: Record<CardId, CardCopy>;
   underPaid: string[];
-  addOns: { monthly: string; once: string; items: Record<AddOnId, { name: string; text: string }>; note: string; none: string };
+  addOns: { monthly: string; once: string; items: Record<AddOnId, { name: string; text: string }>; note: string; none: string; noneNow: string };
   compare: {
     tables: Record<"builders" | "companies", { title: string; groups: { title: string; rows: string[][] }[] }>;
   };

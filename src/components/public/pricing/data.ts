@@ -63,9 +63,13 @@ export async function plansView(locale: Locale, launch = true): Promise<PlansVie
   const base = COPY[locale];
   // Lines under the cards about an offer or a period checkout doesn't sell now are left out.
   const yearlyLine = /yearly|السنوي|سنوي/i;
+  const fullLaunch = (["freelancer", "studio", "company"] as const).every((k) => p.launchMonthly?.[k] !== undefined);
   const copy = {
     ...base,
-    underPaid: base.underPaid.filter((line) => (launch || !line.includes("{launch.")) && (p.yearlyOnSale || !yearlyLine.test(line))),
+    // The general launch line only when every paid plan is in the offer; a partial offer shows on its cards.
+    underPaid: base.underPaid.filter(
+      (line) => ((launch && fullLaunch) || !line.includes("{launch.")) && (p.yearlyOnSale || !yearlyLine.test(line)),
+    ),
   };
   const each = <T,>(f: (tab: Tab) => T) => Object.fromEntries(TABS.map((tab) => [tab, f(tab)])) as Record<Tab, T>;
   const cards = (tab: Tab, billing: "monthly" | "yearly") =>
