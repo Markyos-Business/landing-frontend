@@ -17,10 +17,10 @@ import { contentApiUrl } from "@/lib/content/connection";
  *   - On a revalidation, the error is thrown. Next keeps serving the last
  *     successfully generated page and retries on the next request, so a
  *     backend blip never replaces real prices with nothing.
- *   - During `next build` there is no last good page, and a sleeping backend
- *     must not fail a deploy, so this returns `null`. The pricing sections
- *     then render without figures, with their sign-up links and a line saying
- *     the price is shown at sign-up. Nothing is ever guessed.
+ *   - During `next build` it tries three times, then returns `null`; the
+ *     pages' figures come through src/lib/pricing/live.ts, which then fails
+ *     the build, so Vercel keeps serving the last good deployment. Nothing is
+ *     ever guessed (review CODE-1).
  */
 
 export const PLANS_TAG = "billing-plans";
@@ -38,6 +38,7 @@ const plan = z.object({
   // older backend still parses for the launch-offer check.
   scope: z.enum(["account", "brand"]).optional(),
   yearly: z.number().int().positive().optional(),
+  yearlyOnSale: z.boolean().optional(),
   addons: z.record(z.string(), addon).optional(),
 });
 const cap = z.number().int().nonnegative().nullable();
@@ -51,8 +52,17 @@ const schema = z.object({
     editorsByType: z.record(z.string(), z.number().int().nonnegative()).optional(),
   }),
   types: z.object({ freelancer: plan, studio: plan, company: plan }),
-  launchOffer: z.object({ until: z.string(), percentOff: z.number(), months: z.number() }).nullable().optional(),
-  launchTerms: z.object({ percentOff: z.number(), months: z.number().int() }).optional(),
+  launchOffer: z
+    .object({
+      until: z.string(),
+      percentOff: z.number().gt(0).lt(100),
+      months: z.number(),
+      // What checkout charges per plan in the offer, in cents.
+      monthly: z.record(z.string(), z.number().int().positive()).optional(),
+    })
+    .nullable()
+    .optional(),
+  launchTerms: z.object({ percentOff: z.number().gt(0).lt(100), months: z.number().int().positive() }).optional(),
   trialDays: z.number().int().positive().optional(),
   ai: z.record(z.string(), z.record(z.string(), cap)).optional(),
 });

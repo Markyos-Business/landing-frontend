@@ -36,7 +36,7 @@ export function PlanCards({ view, labels, chips, locale }: { view: PlansView; la
           controls="plans-panel"
           options={(["freelancers", "studios", "companies"] as const).map((id) => ({ id, label: labels.tabs[id] }))}
         />
-        <Segmented
+        {view.yearly ? <Segmented
           role="radiogroup"
           label={labels.billing.label}
           value={billing}
@@ -52,7 +52,7 @@ export function PlanCards({ view, labels, chips, locale }: { view: PlansView; la
               ),
             },
           ]}
-        />
+        /> : null}
       </div>
 
       <div id="plans-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="mt-10 grid gap-5 lg:grid-cols-3">

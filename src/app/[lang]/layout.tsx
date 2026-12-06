@@ -8,7 +8,7 @@ import { AnnouncementBar } from "@/components/public/AnnouncementBar";
 import { currentLaunchOffer } from "@/content/current-pricing";
 import { Analytics } from "@/components/public/Analytics";
 import { CookieBanner } from "@/components/public/CookieBanner";
-import { companyCopy } from "@/components/public/v5/copy";
+import { companyText } from "@/components/public/v5/copy";
 import { getCopyFor } from "@/lib/i18n/dictionary";
 import { isLocale, LOCALES, LOCALE_DIR } from "@/lib/i18n/locales";
 import { pageMetadata } from "@/lib/seo";
@@ -104,7 +104,7 @@ export default async function RootLayout({
 
         {/* Counts page views first-party: no cookie, no stored IP, no banner.
             See src/app/api/track/route.ts. */}
-        <CookieBanner copy={(await companyCopy(lang)).cookies} />
+        <CookieBanner copy={companyText(lang).cookies} />
         <Analytics />
       </body>
     </html>

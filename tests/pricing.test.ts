@@ -359,3 +359,49 @@ test("features.json keeps no figure the backend owns", () => {
   walk(features, "");
   assert.deepEqual(found, []);
 });
+
+// ── Only what checkout sells (payments security review) ───────────────────
+
+test("no yearly figures while checkout sells monthly only (H1)", () => {
+  const monthlyOnly = structuredClone(backend);
+  for (const t of Object.values(monthlyOnly.types)) t.yearlyOnSale = false;
+  const p = mergePlans(monthlyOnly, features);
+  assert.equal(p.yearlyOnSale, false);
+  for (const locale of ["ar", "en"] as const)
+    for (const card of cardsFor(p, copy[locale], locale, "studios", "monthly")) assert.equal(card.priceLine, undefined, `${locale} ${card.id}`);
+  // One plan without yearly is enough to hold yearly back everywhere.
+  const one = structuredClone(backend);
+  one.types.company.yearlyOnSale = false;
+  assert.equal(mergePlans(one, features).yearlyOnSale, false);
+});
+
+test("'Bigger team' shows only while Studio's add-ons are on sale (H2)", () => {
+  const ids = (b: BackendPlans) => cardsFor(mergePlans(b, features), copy.en, "en", "studios", "monthly").map((c) => c.id);
+  assert.deepEqual(ids(backend), ["free", "studio", "biggerTeam"]);
+  const off = structuredClone(backend);
+  off.types.studio.addons.brands.onSale = false;
+  assert.deepEqual(ids(off), ["free", "studio"]);
+});
+
+test("launch prices are checkout's, per plan, and only for plans it sells (M1, M2)", () => {
+  const some = structuredClone(backend);
+  some.launchOffer = { monthly: { studio: 2030 } };
+  const p = mergePlans(some, features);
+  assert.deepEqual(launchRows(p, copy.en, "en").map((r) => [r.id, r.launch]), [["studio", "$20.30"]]);
+  const cards = Object.fromEntries(
+    [...cardsFor(p, copy.en, "en", "freelancers", "monthly"), ...cardsFor(p, copy.en, "en", "companies", "monthly")].map((c) => [c.id, c]),
+  );
+  assert.equal(cards.freelancer.launchLine, undefined, "no Freelancer launch plan: no launch price");
+  assert.equal(cards.company.launchLine, undefined);
+  assert.match(cards.studio.launchLine!, /\$20\.30/);
+  // No offer running: no launch figures at all.
+  const none = structuredClone(backend);
+  none.launchOffer = null;
+  assert.deepEqual(launchRows(mergePlans(none, features), copy.en, "en"), []);
+});
+
+test("plans whose yearly isn't the same months are refused", () => {
+  const odd = structuredClone(backend);
+  odd.types.company.yearly = odd.types.company.monthly * 11;
+  assert.throws(() => mergePlans(odd, features), /yearly/);
+});

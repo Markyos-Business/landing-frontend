@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { localeHref } from "@/lib/i18n/href";
-import { companyCopy } from "@/components/public/v5/copy";
+import { companyText } from "@/components/public/v5/copy";
 import { langOf, staticLangs, type LangProps } from "@/components/public/v5/route";
 
 /*
@@ -13,7 +13,7 @@ export const metadata = { robots: { index: false, follow: false } };
 
 export default async function Page({ params }: LangProps) {
   const locale = await langOf(params);
-  const c = (await companyCopy(locale)).notFound;
+  const c = companyText(locale).notFound;
   return (
     <section className="mk-section" aria-labelledby="hub-h">
       <div className="mk-container flex max-w-2xl flex-col items-center text-center">

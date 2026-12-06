@@ -45,6 +45,8 @@ export async function t(locale: Locale, s: string, extra?: Record<string, string
 }
 
 export type PlansView = {
+  /** False hides the billing toggle: checkout sells monthly only. */
+  yearly: boolean;
   cards: Record<Tab, Record<Billing, Card[]>>;
   addOns: Record<Tab, AddOnRow[]>;
   tables: Record<"builders" | "companies", CompareTable>;
@@ -59,14 +61,20 @@ export type PlansView = {
 export async function plansView(locale: Locale, launch = true): Promise<PlansView> {
   const p = await plans();
   const base = COPY[locale];
-  const copy = launch ? base : { ...base, underPaid: base.underPaid.filter((line) => !line.includes("{launch.")) };
+  // Lines under the cards about an offer or a period checkout doesn't sell now are left out.
+  const yearlyLine = /yearly|السنوي|سنوي/i;
+  const copy = {
+    ...base,
+    underPaid: base.underPaid.filter((line) => (launch || !line.includes("{launch.")) && (p.yearlyOnSale || !yearlyLine.test(line))),
+  };
   const each = <T,>(f: (tab: Tab) => T) => Object.fromEntries(TABS.map((tab) => [tab, f(tab)])) as Record<Tab, T>;
   const cards = (tab: Tab, billing: "monthly" | "yearly") =>
     cardsFor(p, copy, locale, tab, billing).map((card) => (launch ? card : { ...card, launchLine: undefined }));
   return {
+    yearly: p.yearlyOnSale,
     cards: each((tab) => ({
       monthly: cards(tab, "monthly"),
-      yearly: cards(tab, "yearly"),
+      yearly: p.yearlyOnSale ? cards(tab, "yearly") : cards(tab, "monthly"),
     })),
     addOns: each((tab) => addOnsFor(p, copy, locale, tab)),
     tables: {

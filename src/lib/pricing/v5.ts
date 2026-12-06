@@ -38,7 +38,11 @@ export type Plans = {
   currency: "USD";
   yearlyMonths: number;
   trialDays: number;
+  /** Whether checkout sells yearly plans; without it the site shows monthly only (security review H1). */
+  yearlyOnSale: boolean;
   launch: { percent: number; months: number; monthlyOnly: boolean };
+  /** The launch price per plan, in dollars, as checkout charges it; only the plans it's set for, null when no offer runs (M1, M2). */
+  launchMonthly: Partial<Record<"freelancer" | "studio" | "company", number>> | null;
   plans: {
     free: PaidPlan;
     freelancer: PaidPlan;
@@ -121,7 +125,8 @@ export function money(n: number, locale: Locale): string {
 }
 
 export const yearly = (plans: Plans, monthly: number) => cents(monthly * plans.yearlyMonths);
-export const launchPrice = (plans: Plans, monthly: number) => cents(monthly * (1 - plans.launch.percent / 100));
+/** The launch price checkout charges for a plan, or undefined where it sells none. */
+export const launchPrice = (plans: Plans, kind: "freelancer" | "studio" | "company") => plans.launchMonthly?.[kind];
 
 // ── From the backend ──────────────────────────────────────────────────────
 
@@ -131,6 +136,7 @@ export type BackendPlans = {
   free: { brands: number; editors: number; editorsByType?: Record<string, number> };
   trialDays: number;
   launchTerms: { percentOff: number; months: number };
+  launchOffer?: { monthly?: Partial<Record<"freelancer" | "studio" | "company", number>> } | null;
   ai: Record<"free" | "freelancer" | "studio" | "company_free" | "company", Record<string, Cap>>;
   types: Record<
     "freelancer" | "studio" | "company",
@@ -138,6 +144,7 @@ export type BackendPlans = {
       scope: "account" | "brand";
       monthly: number;
       yearly: number;
+      yearlyOnSale?: boolean;
       limits: { brands: Cap; editors: Cap };
       addons: Record<string, { monthly: number; adds: number; onSale: boolean }>;
     }
@@ -202,6 +209,14 @@ export function mergePlans(b: BackendPlans, f: PlanFeatures): Plans {
     currency: f.currency,
     yearlyMonths,
     trialDays: b.trialDays,
+    yearlyOnSale: [freelancer, studio, company].every((t) => t.yearlyOnSale === true),
+    launchMonthly: b.launchOffer
+      ? Object.fromEntries(
+          Object.entries(b.launchOffer.monthly ?? {})
+            .filter(([, cents]) => typeof cents === "number" && cents > 0)
+            .map(([kind, cents]) => [kind, dollars(cents as number)]),
+        )
+      : null,
     launch: { percent: b.launchTerms.percentOff, months: b.launchTerms.months, monthlyOnly: f.launch.monthlyOnly },
     plans: {
       free: {
@@ -336,8 +351,9 @@ export function buildCard(plans: Plans, copy: PricingCopy, locale: Locale, id: C
   if (perBrand) unit = `${unit} ${copy.price.perBrand}`;
   if (id === "biggerTeam") unit = `${unit} ${copy.price.addOns}`;
 
+  // Yearly only where checkout sells it (security review H1).
   const priceLine =
-    id === "biggerTeam"
+    id === "biggerTeam" || !plans.yearlyOnSale
       ? undefined
       : t(perBrand ? copy.price.linePerBrand : copy.price.line, {
           monthly: money(plan.monthly, locale),
@@ -345,9 +361,10 @@ export function buildCard(plans: Plans, copy: PricingCopy, locale: Locale, id: C
           yearlyNumber: formatNumber(year),
         });
 
+  const launchAt = id === "freelancer" || id === "studio" || id === "company" ? launchPrice(plans, id) : undefined;
   const launchLine =
-    billing === "monthly" && id !== "biggerTeam"
-      ? t(copy.price.launch, { price: money(launchPrice(plans, plan.monthly), locale) })
+    billing === "monthly" && launchAt !== undefined
+      ? t(copy.price.launch, { price: money(launchAt, locale) })
       : undefined;
 
   return { ...base, amount, unit, priceLine, launchLine, comingSoon: false, paid: true };
@@ -355,7 +372,11 @@ export function buildCard(plans: Plans, copy: PricingCopy, locale: Locale, id: C
 
 /** The three cards of one tab, the middle one highlighted (v5.2 §1). */
 export function cardsFor(plans: Plans, copy: PricingCopy, locale: Locale, tab: Tab, billing: Billing): Card[] {
-  return plans.layout[tab].map((id, i) => buildCard(plans, copy, locale, id, billing, i === plans.highlighted));
+  return plans.layout[tab]
+    .map((id, i) => ({ id, highlighted: i === plans.highlighted }))
+    // "Bigger team" is Studio plus its add-ons: shown only while checkout sells them (security review H2).
+    .filter(({ id }) => id !== "biggerTeam" || (plans.addOns.extraMember.tabs.length > 0 && plans.addOns.moreBrands.tabs.length > 0))
+    .map(({ id, highlighted }) => buildCard(plans, copy, locale, id, billing, highlighted));
 }
 
 /** The three lines under every paid card (v5.2 §4). */
@@ -423,15 +444,11 @@ export const tableFor = (tab: Tab) => (tab === "companies" ? "companies" : "buil
 // ── Derived tables: launch prices ─────────────────────────────────────────
 
 export function launchRows(plans: Plans, copy: PricingCopy, locale: Locale) {
-  return (["freelancer", "studio", "company"] as const).map((id) => {
+  return (["freelancer", "studio", "company"] as const).flatMap((id) => {
     const p = plans.plans[id];
-    return {
-      id,
-      name: copy.cards[id].name,
-      perBrand: Boolean(p.perBrand),
-      usual: money(p.monthly, locale),
-      launch: money(launchPrice(plans, p.monthly), locale),
-    };
+    const at = launchPrice(plans, id);
+    if (at === undefined) return [];
+    return [{ id, name: copy.cards[id].name, perBrand: Boolean(p.perBrand), usual: money(p.monthly, locale), launch: money(at, locale) }];
   });
 }
 

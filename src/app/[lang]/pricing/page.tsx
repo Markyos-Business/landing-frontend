@@ -84,7 +84,13 @@ export default async function PricingPage({ params }: Props) {
   const launch = await launchOfferOn();
   const view = (await plansView(locale, launch));
   const offerFaq = /launch offer|عرض الإطلاق/i;
-  const faqGroups = c.faq.groups.map((g) => ({ ...g, items: launch ? g.items : g.items.filter(([q, a]) => !offerFaq.test(q) && !offerFaq.test(a)) }));
+  // Yearly lines only while checkout sells yearly (security review H1).
+  const yearlyLine = /yearly|السنوي|سنوي/i;
+  const faqGroups = c.faq.groups.map((g) => ({
+    ...g,
+    items: g.items.filter(([q, a]) => (launch || (!offerFaq.test(q) && !offerFaq.test(a))) && (view.yearly || (!yearlyLine.test(q) && !yearlyLine.test(a)))),
+  }));
+  const billingRows = view.yearly ? c.billingInfo.rows : c.billingInfo.rows.filter(([term]) => !yearlyLine.test(term));
 
   return (
     <PricingProvider>
@@ -254,7 +260,7 @@ export default async function PricingPage({ params }: Props) {
         <div className="mk-container">
           <H2 id="billing-h">{c.billingInfo.headline}</H2>
           <dl className="mt-8 grid gap-x-8 gap-y-4 sm:grid-cols-2">
-            {c.billingInfo.rows.map(([term, def]) => (
+            {billingRows.map(([term, def]) => (
               <div key={term}>
                 <dt className="inline font-medium">{term}</dt> <dd className="inline text-[var(--text-muted)]">{def}</dd>
               </div>

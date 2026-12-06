@@ -40,3 +40,5 @@ export type CompanyCopy = typeof enCompany;
 const COMPANY: Record<Locale, CompanyCopy> = { ar: arCompany as unknown as CompanyCopy, en: enCompany };
 /** Parts D and E: roadmap, security, about, contact, resources, start, 404, legal, cookies. */
 export const companyCopy = async (locale: Locale) => fillDeep(COMPANY[locale], await livePlans(), locale);
+/** Sections with no figure ({token}) in them: the cookie banner and the 404s, so a plans outage can't break every page. */
+export const companyText = (locale: Locale) => ({ cookies: COMPANY[locale].cookies, notFound: COMPANY[locale].notFound });
