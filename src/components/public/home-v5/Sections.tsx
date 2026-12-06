@@ -52,10 +52,10 @@ export function Problem({ copy }: { copy: { headline: string; intro: string; col
                     {stop}
                   </th>
                   {/* Latin tool names, aligned with their column (`.mk-page-dir`). */}
-                  <td className="mk-page-dir text-[var(--text-muted)]">
+                  <td data-label={copy.columns[1]} className="mk-page-dir text-[var(--text-muted)]">
                     {tool}
                   </td>
-                  <td className="mk-bidi">{what}</td>
+                  <td data-label={copy.columns[2]} className="mk-bidi">{what}</td>
                 </tr>
               ))}
             </tbody>
@@ -120,8 +120,8 @@ export function BrandBrain({ copy, locale }: { copy: BrainCopy; locale: Locale }
                   <th scope="row" className="mk-bidi font-medium">
                     {verb}
                   </th>
-                  <td className="mk-bidi">{a}</td>
-                  <td className="mk-bidi">{b}</td>
+                  <td data-label={copy.forYou.columns[1]} className="mk-bidi">{a}</td>
+                  <td data-label={copy.forYou.columns[2]} className="mk-bidi">{b}</td>
                 </tr>
               ))}
             </tbody>
@@ -217,12 +217,12 @@ export function Comparison({
                       {task}
                     </th>
                     {/* Page direction, not first-strong: «ChatGPT وClaude، …» is Arabic. */}
-                    <td className="mk-page-dir text-[var(--text-muted)]">{today}</td>
-                    <td className="mk-bidi">
+                    <td data-label={copy.columns[1]} className="mk-page-dir text-[var(--text-muted)]">{today}</td>
+                    <td data-label={copy.columns[2]} className="mk-bidi">
                       {soon ? <Chip chips={chips} className="me-2" /> : null}
                       {soon ? inMarkyos.slice(5) : inMarkyos}
                     </td>
-                    <td className="mk-bidi">{change}</td>
+                    <td data-label={copy.columns[3]} className="mk-bidi">{change}</td>
                   </tr>
                 );
               })}
