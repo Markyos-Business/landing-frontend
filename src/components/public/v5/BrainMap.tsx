@@ -5,7 +5,7 @@ import type { SiteCopy } from "@/content/types";
 import { Chip, Mark } from "@/components/ui";
 
 /*
- * /platform/brand-brain #every-part: the Brand Brain mark in the centre, the
+ * /platform/nabeeh #every-part: Nabeeh mark in the centre, the
  * parts of the platform around it, a line to each. Hovering or focusing a
  * part lights its line and shows its row (where, for whom, what it does).
  * Parts are buttons, so the map works by keyboard; the row is a polite live

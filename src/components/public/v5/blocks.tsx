@@ -124,7 +124,7 @@ export function LinkedCards({
   );
 }
 
-/** "Brand Brain with you" / "Brand Brain here": the engine, on this page. */
+/** "Nabeeh with you" / "Nabeeh here": the engine, on this page. */
 export function BrainBlock({ title, body, link, locale, chip }: { title: string; body: string; link?: L; locale: Locale; chip?: ReactNode }) {
   return (
     <section className="mk-section pt-0" aria-label={title}>

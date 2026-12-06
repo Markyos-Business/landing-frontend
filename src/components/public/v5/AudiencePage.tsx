@@ -5,7 +5,7 @@ import { solutionsCopy, UI, type AudienceKey } from "./copy";
 
 /*
  * One template for the three audience pages (site copy v5.3 Part B):
- * hero · four linked cards · "Brand Brain with you" · the page's own blocks
+ * hero · four linked cards · "Nabeeh with you" · the page's own blocks
  * (what makes the difference, the problem, start where you are) · pricing
  * strip · three questions · last call.
  *

@@ -177,7 +177,7 @@
             ]
           },
           {
-            "title": "Brand Brain, each month",
+            "title": "Nabeeh, each month",
             "rows": [
               ["First analysis on every new project", "✓", "✓", "✓"],
               ["Analysis re-runs", "{plans.free.limits.analysisReruns}", "{plans.freelancer.limits.analysisReruns}", "{plans.studio.limits.analysisReruns}"],
@@ -226,7 +226,7 @@
             ]
           },
           {
-            "title": "Brand Brain, each month, per brand",
+            "title": "Nabeeh, each month, per brand",
             "rows": [
               ["First alignment report", "✓", "✓"],
               ["Alignment report re-runs", "{plans.companyFree.limits.alignmentReruns}", "{plans.company.limits.alignmentReruns}"],
@@ -246,7 +246,7 @@
         ]
       }
     },
-    "soonStrip": "Coming soon: moodboards, art direction from Brand Brain, department playbooks, a Chrome extension, and turning an old PDF guide into a hub."
+    "soonStrip": "Coming soon: moodboards, art direction from Nabeeh, department playbooks, a Chrome extension, and turning an old PDF guide into a hub."
   },
   "limits": {
     "headline": "Every tool has its own limit. No surprise bills.",

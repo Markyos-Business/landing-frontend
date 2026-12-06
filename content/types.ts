@@ -145,7 +145,7 @@ export type NavItemCopy = {
   /** The rail at the start edge of a mega menu. Mega menus only. */
   intro?: NavIntro;
   /**
-   * The featured card, full height beside the columns (v5 §1.3: Brand Brain,
+   * The featured card, full height beside the columns (v5 §1.3: Nabeeh,
    * the engine behind every feature). Mega menus only. When present it takes
    * the rail's place.
    */
@@ -490,16 +490,16 @@ export type AiRulesCopy = {
  */
 
 /*
- * The brand brain — §1.7, as rewritten at copy v2.1.
+ * Nabeeh — §1.7, as rewritten at copy v2.1.
  *
  * ── What changed, and why the shape changed with it ──────────────────────
  *
- * v2.0's section was a claim ("ChatGPT knows the world, the brand brain
+ * v2.0's section was a claim ("ChatGPT knows the world, Nabeeh
  * knows your brand"), a list of the sources it reads, and three articles
  * about what the reading turns into. The copy deck's note on the rewrite is
  * that buyers "ask whether the AI makes the brand better, not just what it
  * generates" — so the capabilities, the costs and the full explanation moved
- * to `/platform/brand-brain`, and what is left on the homepage answers the
+ * to `/platform/nabeeh`, and what is left on the homepage answers the
  * question twice over: once for somebody starting a brand and once for
  * somebody who already has one.
  *
@@ -515,7 +515,7 @@ export type AiRulesCopy = {
  * and the three articles are the feature pages the modules link to.
  */
 export type AiAlongsideCopy = {
-  /** "The brand brain" — the overline, since the headline no longer names it. */
+  /** "Nabeeh" — the overline, since the headline no longer names it. */
   eyebrow?: string;
   headline: string;
   /** The headline's second clause, set in the blue gradient. */
