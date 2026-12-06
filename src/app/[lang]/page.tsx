@@ -26,7 +26,7 @@ import {
  *   1 Hero (§2.2, built to the §3 spec)   7 What it doesn't replace
  *   2 Problem: brands drift               8 Built in both languages
  *   3 One home (pinned story)             9 Pricing (figures: plans.json)
- *   4 Brand Brain, the engine            10 Questions
+ *   4 Nabeeh, the engine            10 Questions
  *   5 Three ways in                      11 Last call
  *   6 Comparison
  *

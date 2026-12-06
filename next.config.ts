@@ -87,6 +87,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/admin/:path*", destination: `${APP_URL}/admin/cms`, permanent: false },
+      // The AI was renamed Nabeeh (decided 1 Dec 2026); its page moved with it.
+      ...["", "/en", "/ar"].map(prefix => ({
+        source: `${prefix}/platform/brand-brain`,
+        destination: `${prefix === "/ar" ? "" : prefix}/platform/nabeeh`,
+        permanent: true,
+      })),
       // Keep bookmarked website auth paths working. New CTAs link directly
       // to the platform; incoming query strings (lang/type/plan) pass through.
       // `/start` is the site's own first sign-up screen since v5.3.

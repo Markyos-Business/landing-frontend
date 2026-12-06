@@ -620,7 +620,7 @@ export const editorialStyles = [
     },
   } },
   /*
-   * The brand brain's effect table.
+   * Nabeeh's effect table.
    *
    * Four rows, each said twice — once for a new brand and once for one that
    * already exists. The pairing is the comparison, so it is a row and not two

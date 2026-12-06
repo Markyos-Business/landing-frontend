@@ -275,7 +275,7 @@ export const homeV5Styles = [
     "line-height": "1.55",
   } },
 
-  /* ── 2.5 Brand Brain: one mark, a line to every part ───────────────── */
+  /* ── 2.5 Nabeeh: one mark, a line to every part ───────────────── */
   { ".mk-v5-brain": {
     "display": "grid",
     "grid-template-columns": "12rem minmax(0, 1fr)",
@@ -352,7 +352,7 @@ export const homeV5Styles = [
     "background": "var(--surface-2)",
     "box-shadow": "inset 0 0 0 1px color-mix(in oklab, var(--accent) 45%, transparent)",
   } },
-  /* "Brand Brain with you" / "Brand Brain here": the engine on this page. */
+  /* "Nabeeh with you" / "Nabeeh here": the engine on this page. */
   { ".mk-v5-brainblock": {
     "display": "flex",
     "align-items": "flex-start",
@@ -374,7 +374,7 @@ export const homeV5Styles = [
     "color": "var(--accent-on-soft)",
     "font-weight": "600",
   } },
-  /* The small "Brand Brain" tag on the features it works in (/platform). */
+  /* The small "Nabeeh" tag on the features it works in (/platform). */
   { ".mk-v5-braintag": {
     "display": "inline-flex",
     "padding-block": "0.125rem",
@@ -394,7 +394,7 @@ export const homeV5Styles = [
     "border-end-end-radius": "var(--radius-card)",
   } },
 
-  /* ── The Brand Brain map (/platform/brand-brain #every-part) ───────── */
+  /* ── Nabeeh map (/platform/nabeeh #every-part) ───────── */
   { ".mk-v5-map": {
     "display": "grid",
     "grid-template-columns": "minmax(0, 1fr) auto minmax(0, 1fr)",

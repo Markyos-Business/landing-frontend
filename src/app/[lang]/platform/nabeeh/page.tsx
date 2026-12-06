@@ -8,7 +8,7 @@ import { platformCopy, UI } from "@/components/public/v5/copy";
 import { langOf, staticLangs, v5Metadata, type LangProps } from "@/components/public/v5/route";
 
 /*
- * /platform/brand-brain, site copy v5.3 Part C Page 2: the page that sells
+ * /platform/nabeeh, site copy v5.3 Part C Page 2: the page that sells
  * the engine. Anchors #every-part (the interactive map), #agents, #versus.
  * It never names an AI model or provider: the agents are named by their
  * job, and the copy's "runs on …" line was taken out at build time
@@ -19,7 +19,7 @@ export const generateStaticParams = staticLangs;
 export async function generateMetadata({ params }: LangProps) {
   const locale = await langOf(params);
   const c = platformCopy(locale)["brand-brain"];
-  return v5Metadata(locale, "/platform/brand-brain", c.meta, c.hero.headline);
+  return v5Metadata(locale, "/platform/nabeeh", c.meta, c.hero.headline);
 }
 
 export default async function Page({ params }: LangProps) {

@@ -85,8 +85,8 @@ export const overrides: DeepPartial<SiteCopy> = {
   nav: {
     /*
      * v5 §1.1 to §1.3. Solutions is one row per audience; Platform is three
-     * stage columns and the Brand Brain card. Pages that don't exist yet
-     * (/platform/brand-brain and the per-module pages of Part B) point at
+     * stage columns and Nabeeh card. Pages that don't exist yet
+     * (/platform/nabeeh and the per-module pages of Part B) point at
      * their nearest live page until they ship.
      */
     tagline: "علامتك في بيتها، بلغتيها.",
@@ -110,7 +110,7 @@ export const overrides: DeepPartial<SiteCopy> = {
       {
         label: "المنصة",
         href: "/platform",
-        featured: { title: "عقل العلامة", line: "المحرك خلف كل ميزة.", href: "/platform/brand-brain" },
+        featured: { title: "نبيه", line: "المحرك خلف كل ميزة.", href: "/platform/nabeeh" },
         groups: [
           {
             heading: "اكتشف وفكّر",
@@ -145,7 +145,7 @@ export const overrides: DeepPartial<SiteCopy> = {
           },
         ],
       },
-      { label: "عقل العلامة", href: "/platform/brand-brain" },
+      { label: "نبيه", href: "/platform/nabeeh" },
       { label: "الأسعار", href: "/pricing" },
       { label: "الموارد", href: "/resources" },
     ],
@@ -163,7 +163,7 @@ export const overrides: DeepPartial<SiteCopy> = {
         heading: "المنتج",
         links: [
           { label: "كل المزايا", href: "/platform" },
-          { label: "عقل العلامة", href: "/platform/brand-brain" },
+          { label: "نبيه", href: "/platform/nabeeh" },
           { label: "الأسعار", href: "/pricing" },
           { label: "خريطة الطريق", href: "/roadmap" },
         ],
@@ -411,7 +411,7 @@ export const overrides: DeepPartial<SiteCopy> = {
           coming: {
             feature: "art-direction",
             headline: "التوجيه الفني الذكي.",
-            body: "يقرأ عقل العلامة لوحتك، فيحوّلها إلى كلمات للمزاج العام، ومنطق لاختيار الألوان، وثنائيات خطوط عربية ولاتينية.",
+            body: "يقرأ نبيه لوحتك، فيحوّلها إلى كلمات للمزاج العام، ومنطق لاختيار الألوان، وثنائيات خطوط عربية ولاتينية.",
           },
         },
         {
@@ -642,7 +642,7 @@ export const overrides: DeepPartial<SiteCopy> = {
       headline: "هنا مكانها،",
       headlineAccent: "وفي كل مكانٍ بيانها.",
       body:
-        "في ماركيوس، لا تنتقل العلامة من أداة إلى أخرى. تكبر في مكان واحد: إجابات الاستبيان تصبح تحليلاً. والتحليل يصبح مسودات للاستراتيجية. والاستراتيجية تصبح صوتاً تكتب به الشركة. والملفات النهائية تصبح موقع دليل. والموقع يصبح المركز الذي يعيش فيه فريق العميل كل يوم. وكل خطوة من هذه يتعلّمها عقل العلامة، فيعرف علامتك أكثر كلما عملت.",
+        "في ماركيوس، لا تنتقل العلامة من أداة إلى أخرى. تكبر في مكان واحد: إجابات الاستبيان تصبح تحليلاً. والتحليل يصبح مسودات للاستراتيجية. والاستراتيجية تصبح صوتاً تكتب به الشركة. والملفات النهائية تصبح موقع دليل. والموقع يصبح المركز الذي يعيش فيه فريق العميل كل يوم. وكل خطوة من هذه يتعلّمها نبيه، فيعرف علامتك أكثر كلما عملت.",
       /* Five tools, not six. Deck v4.1 §2.2 drops the Moodboards card and
          its Milanote caption until moodboards ship: the arc is the list of
          things Markyos replaces today, and naming one it does not replace
@@ -655,7 +655,7 @@ export const overrides: DeepPartial<SiteCopy> = {
         { label: "دليل", tool: "PDF", icon: "filePdf" },
         { label: "محادثة", tool: "ChatGPT", icon: "commentDots" },
       ],
-      brainLabel: "عقل العلامة",
+      brainLabel: "نبيه",
       stages: [
         {
           name: "اصنع",
@@ -677,7 +677,7 @@ export const overrides: DeepPartial<SiteCopy> = {
         },
       ],
       closing:
-        "وفي المنتصف شيئان لا يتغيّران: مصدر واحد للحقيقة، فلكل شعار ولون وقاعدة نسخة واحدة تظهر حيث تلزم، وعقل العلامة الذي يقرأ منها.",
+        "وفي المنتصف شيئان لا يتغيّران: مصدر واحد للحقيقة، فلكل شعار ولون وقاعدة نسخة واحدة تظهر حيث تلزم، ونبيه الذي يقرأ منها.",
       link: { label: "كل المزايا", href: "/platform" },
     },
 
@@ -689,16 +689,16 @@ export const overrides: DeepPartial<SiteCopy> = {
      * of the body now — but it is no longer the headline, because the deck's
      * stated reason for the rewrite is that buyers ask whether the AI makes
      * the brand better, not what it can generate. The capabilities and the
-     * costs moved to /platform/brand-brain.
+     * costs moved to /platform/nabeeh.
      */
     aiAlongside: {
-      eyebrow: "عقل العلامة",
+      eyebrow: "نبيه",
       headline: "يقرأ",
       headlineAccent: "قبل أن يكتب.",
       body: [
         "كل علامة تتكوّن من أجزاء: ما قاله العميل، والاستراتيجية، والصوت، والاتجاه البصري، والمحتوى الذي يُكتب كل يوم، باللغتين. وفي معظم المشاريع، لا يرى هذه الأجزاء معاً أحد. كل جزء في أداة، وكل أداة عند شخص.",
-        "عقل العلامة هو الذكاء الاصطناعي داخل ماركيوس، والمكان الذي تلتقي فيه هذه الأجزاء. يقرأ علامتك أنت، لا معلومات عامة، فيلاحظ ما يفوت الجميع: عميلاً يناقض نفسه، وقيادة لا تتفق، ونصاً يبتعد عن الصوت، ونسخة عربية تقول غير ما تقوله الإنجليزية.",
-        "ChatGPT يعرف كل شيء عن العالم. عقل العلامة يعرف علامتك.",
+        "نبيه هو الذكاء الاصطناعي داخل ماركيوس، والمكان الذي تلتقي فيه هذه الأجزاء. يقرأ علامتك أنت، لا معلومات عامة، فيلاحظ ما يفوت الجميع: عميلاً يناقض نفسه، وقيادة لا تتفق، ونصاً يبتعد عن الصوت، ونسخة عربية تقول غير ما تقوله الإنجليزية.",
+        "ChatGPT يعرف كل شيء عن العالم. نبيه يعرف علامتك.",
       ],
       effect: {
         headline: "أثره على النتيجة",
@@ -772,7 +772,7 @@ export const overrides: DeepPartial<SiteCopy> = {
         chip: "ai-connector",
       },
       cta: {
-        label: "كيف يعمل عقل العلامة",
+        label: "كيف يعمل نبيه",
         href: "/platform",
       },
     },
@@ -882,7 +882,7 @@ export const overrides: DeepPartial<SiteCopy> = {
             },
             {
               name: "التوجيه الفني الذكي",
-              line: "يقرأ عقل العلامة اللوحة، ويقترح كلمات للمزاج، وألواناً، وثنائيات خطوط عربية ولاتينية.",
+              line: "يقرأ نبيه اللوحة، ويقترح كلمات للمزاج، وألواناً، وثنائيات خطوط عربية ولاتينية.",
               chip: "art-direction",
             },
           ],
@@ -1235,7 +1235,7 @@ export const overrides: DeepPartial<SiteCopy> = {
           theme: "قيد البناء الآن",
           items: [
             "لوحات الإلهام، والألوان مستخرجة من صورك الحقيقية",
-            "التوجيه الفني من عقل العلامة",
+            "التوجيه الفني من نبيه",
             "أدلّة الأقسام",
             "تحويل دليل PDF قديم إلى مركز حيّ",
             "مراجعة كتاباتك في أي مكان عبر إضافة Chrome",
@@ -1268,9 +1268,9 @@ export const overrides: DeepPartial<SiteCopy> = {
             "لكل ما يخص العلامة، نعم: الاستبيان، والإلهام، والملفات، والدليل، والتسليم في مكان واحد ومتصلة ببعضها. وإن كنت تستخدم أداة منها لأمور أخرى لا علاقة لها بالعلامة، فقد تبقى لها.",
         },
         {
-          question: "ما «عقل العلامة»؟ وهل هو ChatGPT؟",
+          question: "ما «نبيه»؟ وهل هو ChatGPT؟",
           answer:
-            "عقل العلامة هو الذكاء الاصطناعي داخل ماركيوس، ويجيب من علامتك أنت: استبياناتك، واستراتيجيتك، وصوتك، ومصطلحاتك. يحلّل، ويقارن، ويراجع، ويكتب مسودات تنتظر موافقتك. لا يرسم شعارات، ولا يغيّر شيئاً وحده.",
+            "نبيه هو الذكاء الاصطناعي داخل ماركيوس، ويجيب من علامتك أنت: استبياناتك، واستراتيجيتك، وصوتك، ومصطلحاتك. يحلّل، ويقارن، ويراجع، ويكتب مسودات تنتظر موافقتك. لا يرسم شعارات، ولا يغيّر شيئاً وحده.",
         },
         {
           question: "هل أستطيع ربط ChatGPT أو Claude بعلامتي؟",

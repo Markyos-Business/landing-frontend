@@ -44,8 +44,8 @@ export const copy: SiteCopy = {
   nav: {
     /*
      * v5 §1.1 to §1.3. Solutions is one row per audience; Platform is three
-     * stage columns and the Brand Brain card. Pages that don't exist yet
-     * (/platform/brand-brain and the per-module pages of Part B) point at
+     * stage columns and Nabeeh card. Pages that don't exist yet
+     * (/platform/nabeeh and the per-module pages of Part B) point at
      * their nearest live page until they ship.
      */
     tagline: "At home in both languages.",
@@ -69,7 +69,7 @@ export const copy: SiteCopy = {
       {
         label: "Platform",
         href: "/platform",
-        featured: { title: "Brand Brain", line: "The engine behind every feature.", href: "/platform/brand-brain" },
+        featured: { title: "Nabeeh", line: "The engine behind every feature.", href: "/platform/nabeeh" },
         groups: [
           {
             heading: "Discover and think",
@@ -104,7 +104,7 @@ export const copy: SiteCopy = {
           },
         ],
       },
-      { label: "Brand Brain", href: "/platform/brand-brain" },
+      { label: "Nabeeh", href: "/platform/nabeeh" },
       { label: "Pricing", href: "/pricing" },
       { label: "Resources", href: "/resources" },
     ],
@@ -122,7 +122,7 @@ export const copy: SiteCopy = {
         heading: "Product",
         links: [
           { label: "All features", href: "/platform" },
-          { label: "Brand Brain", href: "/platform/brand-brain" },
+          { label: "Nabeeh", href: "/platform/nabeeh" },
           { label: "Pricing", href: "/pricing" },
           { label: "Roadmap", href: "/roadmap" },
         ],
@@ -394,7 +394,7 @@ export const copy: SiteCopy = {
           coming: {
             feature: "art-direction",
             headline: "AI art direction.",
-            body: "Brand Brain reads your board and turns it into mood words, a rationale for the palette, and Arabic and Latin type pairings.",
+            body: "Nabeeh reads your board and turns it into mood words, a rationale for the palette, and Arabic and Latin type pairings.",
           },
         },
         {
@@ -652,7 +652,7 @@ export const copy: SiteCopy = {
         { label: "Guideline", tool: "PDF", icon: "filePdf" },
         { label: "Chat", tool: "ChatGPT", icon: "commentDots" },
       ],
-      brainLabel: "Brand Brain",
+      brainLabel: "Nabeeh",
       stages: [
         {
           name: "Create",
@@ -674,7 +674,7 @@ export const copy: SiteCopy = {
         },
       ],
       closing:
-        "And two things in the middle never change: one source of truth, so every logo, colour and rule has a single version that shows up wherever it's needed, and Brand Brain reading from it.",
+        "And two things in the middle never change: one source of truth, so every logo, colour and rule has a single version that shows up wherever it's needed, and Nabeeh reading from it.",
       link: { label: "All features", href: "/platform" },
     },
 
@@ -682,12 +682,12 @@ export const copy: SiteCopy = {
      * §1.7, rewritten at copy v2.1.
      *
      * The capabilities, the costs and the full explanation moved to
-     * /platform/brand-brain. What is left here answers the question a buyer
+     * /platform/nabeeh. What is left here answers the question a buyer
      * actually has — "will my brand come out better?" — once for a new brand
      * and once for one that already exists.
      */
     aiAlongside: {
-      eyebrow: "Brand Brain",
+      eyebrow: "Nabeeh",
       headline: "It reads",
       headlineAccent: "before it writes.",
       /*
@@ -697,9 +697,9 @@ export const copy: SiteCopy = {
        * skimming should hit them, not wade to them.
        */
       body: [
-        "Brand Brain is the AI inside Markyos. It reads your brand, not the internet, so it sees what everyone else misses. It suggests. You decide.",
+        "Nabeeh is the AI inside Markyos. It reads your brand, not the internet, so it sees what everyone else misses. It suggests. You decide.",
         "A client who contradicts themselves. Leaders who don't agree. A post that drifted from your voice.",
-        "ChatGPT knows everything about the world. Brand Brain knows your brand.",
+        "ChatGPT knows everything about the world. Nabeeh knows your brand.",
       ],
       effect: {
         headline: "What it does to the result",
@@ -769,7 +769,7 @@ export const copy: SiteCopy = {
         line: "And your own AI tools, like ChatGPT and Claude, can read your brand before they write, through the AI Connector. They read only, and change nothing.",
         chip: "ai-connector",
       },
-      cta: { label: "How Brand Brain works", href: "/platform" },
+      cta: { label: "How Nabeeh works", href: "/platform" },
     },
 
     /*
@@ -893,7 +893,7 @@ export const copy: SiteCopy = {
             },
             {
               name: "AI art direction",
-              line: "The brand brain reads the board and suggests mood words, colours, and Arabic/Latin font pairings.",
+              line: "Nabeeh reads the board and suggests mood words, colours, and Arabic/Latin font pairings.",
               chip: "art-direction",
             },
           ],
@@ -1260,7 +1260,7 @@ export const copy: SiteCopy = {
           theme: "Already being built",
           items: [
             "Moodboards, with the palette pulled from your real images",
-            "Art direction from Brand Brain",
+            "Art direction from Nabeeh",
             "Department playbooks",
             "Turn an old PDF guideline into a living hub",
             "Check your writing anywhere with a Chrome extension",

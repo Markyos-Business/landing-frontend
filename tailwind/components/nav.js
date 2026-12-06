@@ -455,7 +455,7 @@ export const navStyles = [
    * the columns tighten instead of the panel overflowing the gutter.
    */
   /*
-   * v5 §1.3: the featured card (Brand Brain) at the end edge of the Platform
+   * v5 §1.3: the featured card (Nabeeh) at the end edge of the Platform
    * panel, full height. It is the one place in the menu the accent shows: a
    * soft blue ground, so it reads as the engine under the columns rather
    * than as a fourth column.

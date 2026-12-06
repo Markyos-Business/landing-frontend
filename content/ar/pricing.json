@@ -177,7 +177,7 @@
             ]
           },
           {
-            "title": "عقل العلامة، شهرياً",
+            "title": "نبيه، شهرياً",
             "rows": [
               ["التحليل الأول لكل مشروع جديد", "✓", "✓", "✓"],
               ["إعادة التحليل", "{plans.free.limits.analysisReruns}", "{plans.freelancer.limits.analysisReruns}", "{plans.studio.limits.analysisReruns}"],
@@ -226,7 +226,7 @@
             ]
           },
           {
-            "title": "عقل العلامة، شهرياً لكل علامة",
+            "title": "نبيه، شهرياً لكل علامة",
             "rows": [
               ["تقرير التوافق الأول", "✓", "✓"],
               ["إعادة تقرير التوافق", "{plans.companyFree.limits.alignmentReruns}", "{plans.company.limits.alignmentReruns}"],
@@ -246,7 +246,7 @@
         ]
       }
     },
-    "soonStrip": "قريباً: لوحات الإلهام، والتوجيه الفني من عقل العلامة، وأدلّة الأقسام، وإضافة Chrome، وتحويل دليل PDF قديم إلى مركز."
+    "soonStrip": "قريباً: لوحات الإلهام، والتوجيه الفني من نبيه، وأدلّة الأقسام، وإضافة Chrome، وتحويل دليل PDF قديم إلى مركز."
   },
   "limits": {
     "headline": "لكل أداة حدّها. ولا فاتورة مفاجئة.",

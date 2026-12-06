@@ -10,7 +10,7 @@ import { platformCopy, UI, type FeatureSlug } from "./copy";
 /*
  * One template for the thirteen feature pages (site copy v5.3 Part C):
  * hero (headline, sub, button) · how it works (three steps) · what's inside
- * (up to five) · the plans line · "Brand Brain here" · the hero's button
+ * (up to five) · the plans line · "Nabeeh here" · the hero's button
  * again at the bottom.
  *
  * Moodboards is not live: the hero carries the Coming soon chip and its

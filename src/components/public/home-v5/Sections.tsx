@@ -10,7 +10,7 @@ import { BrandBrainMap } from "./BrandBrainMap";
  * The homepage's static sections, site copy v5.3 §2.3 and §2.5 to §2.12,
  * server-rendered. Copy comes from content/{ar,en}/home.json word for word;
  * the two motion pieces (the hero, the pinned "one home" story and the
- * Brand Brain map) are client islands beside these.
+ * Nabeeh map) are client islands beside these.
  */
 
 type Chips = SiteCopy["chips"];
@@ -74,7 +74,7 @@ export function Problem({ copy }: { copy: { headline: string; intro: string; col
   );
 }
 
-/* 2.5 Brand Brain: the engine ──────────────────────────────────────────── */
+/* 2.5 Nabeeh: the engine ──────────────────────────────────────────── */
 
 type BrainCopy = {
   eyebrow: string;
@@ -141,7 +141,7 @@ export function BrandBrain({ copy, locale }: { copy: BrainCopy; locale: Locale }
         <p className="mk-h3 mk-page-dir mt-10">{copy.closing}</p>
         <p className="mk-bidi mt-4 max-w-3xl text-[var(--text-muted)]">{copy.limits}</p>
         <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
-          <Link href={localeHref(locale, "/platform/brand-brain")} className="mk-btn mk-outline">
+          <Link href={localeHref(locale, "/platform/nabeeh")} className="mk-btn mk-outline">
             <span className="mk-bidi">{copy.button}</span>
           </Link>
           <p className="mk-bidi text-[length:var(--fs-ui)] text-[var(--text-muted)]">{copy.connector}</p>

@@ -99,7 +99,7 @@ export const FEATURES = [
 
   // ── Coming: always chipped, and the chip never names a date ────────────
   { id: "moodboard", label: "Moodboards with colour extraction from real pixels", status: "coming", shipsIn: "After launch" },
-  { id: "art-direction", label: "Art direction from Brand Brain", status: "coming", shipsIn: "After launch" },
+  { id: "art-direction", label: "Art direction from Nabeeh", status: "coming", shipsIn: "After launch" },
   { id: "department-playbooks", label: "Department playbooks (voice dial, key messages)", status: "coming", shipsIn: "After launch" },
   { id: "strategy-ai", label: "Strategy assistant and brainstorm", status: "current", shipsIn: "Built Dec 2026" },
   { id: "ask-the-brand", label: "Ask the Brand", status: "mvp", shipsIn: "v2.0" },
