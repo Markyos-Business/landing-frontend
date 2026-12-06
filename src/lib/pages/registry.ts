@@ -4,7 +4,7 @@ import { pages as englishPages } from "@/content/pages/en";
 import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/lib/i18n/locales";
 import arCompany from "@/content/ar/company.json";
 import enCompany from "@/content/en/company.json";
-import plans from "@/content/pricing/plans.json";
+import { livePlans } from "@/lib/pricing/live";
 
 /*
  * The page registry.
@@ -95,7 +95,7 @@ export const PUBLISHED_PATHS: readonly { path: string; priority: number }[] = ar
  * the *path* is real — the catch-all route's 404 check — reads the same as
  * it did before there were two sets.
  */
-export function getPage(path: string, locale: Locale = DEFAULT_LOCALE): PageDoc | undefined {
+export async function getPage(path: string, locale: Locale = DEFAULT_LOCALE): Promise<PageDoc | undefined> {
   return withSummary(BY_LOCALE[locale].get(path), locale);
 }
 
@@ -108,10 +108,9 @@ const SUMMARY: Record<Locale, { label: string; privacy: string[]; terms: string[
   ar: { label: arCompany.legal.summaryLabel, privacy: arCompany.legal.privacy, terms: arCompany.legal.terms },
   en: { label: enCompany.legal.summaryLabel, privacy: enCompany.legal.privacy, terms: enCompany.legal.terms },
 };
-const TRIAL_DAYS = String(plans.trialDays);
-
-function withSummary(doc: PageDoc | undefined, locale: Locale): PageDoc | undefined {
+async function withSummary(doc: PageDoc | undefined, locale: Locale): Promise<PageDoc | undefined> {
   if (!doc || (doc.path !== "/privacy" && doc.path !== "/terms")) return doc;
+  const TRIAL_DAYS = String((await livePlans()).trialDays);
   const lines = SUMMARY[locale][doc.path === "/privacy" ? "privacy" : "terms"].map((l) => l.replace("{trialDays}", TRIAL_DAYS));
   const box = { kind: "callout" as const, id: "summary", title: SUMMARY[locale].label, body: lines };
   const [hero, ...rest] = doc.blocks;

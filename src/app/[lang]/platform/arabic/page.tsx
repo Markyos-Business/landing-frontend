@@ -7,13 +7,13 @@ export const generateStaticParams = staticLangs;
 
 export async function generateMetadata({ params }: LangProps) {
   const locale = await langOf(params);
-  const c = platformCopy(locale).arabic;
+  const c = (await platformCopy(locale)).arabic;
   return v5Metadata(locale, "/platform/arabic", c.meta, c.hero.headline);
 }
 
 export default async function Page({ params }: LangProps) {
   const locale = await langOf(params);
-  const c = platformCopy(locale).arabic as ReturnType<typeof platformCopy>["arabic"] & { englishToday?: string };
+  const c = (await platformCopy(locale)).arabic as Awaited<ReturnType<typeof platformCopy>>["arabic"] & { englishToday?: string };
   return (
     <>
       <PageHero headline={c.hero.headline} sub={c.hero.sub} button={c.hero.button} locale={locale} />

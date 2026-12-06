@@ -52,25 +52,33 @@ const shipped = (file) => {
 };
 
 /*
- * v5 mode. Pricing v5.2 (markyos_pricing_page_copy_v5_2.md) gives /pricing
- * and the homepage one figure source of their own: content/pricing/plans.json,
- * which tests/pricing.test.ts holds to the deck (npm run test:pricing). It is
- * built on a branch held back until checkout sells v5.2; while it exists,
- * this check also proves that v5 copy never types a figure, and stops
- * treating the Enterprise card v5.2 brings back as retired. The partner
- * reward stays retired: billing has no credits.
+ * v5: every figure the site shows comes from the backend's /billing/plans/
+ * (review CODE-1), merged in src/lib/pricing/live.ts with
+ * content/pricing/features.json for what the backend doesn't model. This
+ * proves the pages take that path: no copy types a figure, the old
+ * plans.json is gone, only the live loader reads features.json, and every
+ * page fills its copy through it. tests/pricing.test.ts runs the merge.
  */
-const V5_PLANS = path.join(root, "content/pricing/plans.json");
-const V5 = fs.existsSync(V5_PLANS);
-if (V5) {
+const V5 = true; // v5.2 is what the site sells
+const V5_FEATURES = path.join(root, "content/pricing/features.json");
+assert(!fs.existsSync(path.join(root, "content/pricing/plans.json")), "content/pricing/plans.json is back: prices and limits come from /billing/plans/");
+assert(fs.existsSync(V5_FEATURES), "content/pricing/features.json is missing");
+{
   const V5_FILES = [
     "content/ar/pricing.json",
     "content/en/pricing.json",
     "content/ar/home.json",
     "content/en/home.json",
+    "content/ar/platform.json",
+    "content/en/platform.json",
+    "content/ar/solutions.json",
+    "content/en/solutions.json",
+    "content/ar/company.json",
+    "content/en/company.json",
     "src/components/public/pricing",
     "src/components/public/home-v5",
-    "src/app/[lang]/pricing",
+    "src/components/public/v5",
+    "src/app/[lang]",
   ]
     .map((p) => path.join(root, p))
     .filter((p) => fs.existsSync(p))
@@ -85,8 +93,18 @@ if (V5) {
     for (const hit of text.matchAll(/\/start\?[^"'\s]*/g))
       assert(!/[?&]plan=/.test(hit[0]), `${rel(file)}: a sign-up link implies a purchase: ${hit[0]}`);
   }
-  assert.deepEqual(typed, [], `v5 copy types a figure; write a {token} from plans.json:\n${typed.join("\n")}`);
+  assert.deepEqual(typed, [], `v5 copy types a figure; write a {token} the live plans fill:\n${typed.join("\n")}`);
   assert(fs.existsSync(path.join(root, "src/app/[lang]/pricing/page.tsx")), "v5: /pricing has its own route");
+
+  // Only the live loader reads features.json, and nothing reads a price file of its own.
+  const readers = walk(path.join(root, "src"))
+    .filter((f) => /\.(ts|tsx)$/.test(f))
+    .filter((f) => /content\/pricing\/(features|plans)\.json/.test(shipped(f)))
+    .map(rel);
+  assert.deepEqual(readers, ["src/lib/pricing/live.ts"], "only src/lib/pricing/live.ts may read content/pricing/features.json");
+  // The copy accessors fill from the live plans, not a file.
+  for (const f of ["src/components/public/v5/copy.ts", "src/components/public/home-v5/data.ts", "src/components/public/pricing/data.ts"])
+    assert(/livePlans/.test(shipped(path.join(root, f))), `${f} must fill figures from livePlans()`);
 }
 
 const pricing = load(path.join(root, "content/current-pricing.ts"));

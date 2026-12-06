@@ -5,9 +5,9 @@ import { getCopyFor } from "@/lib/i18n/dictionary";
 import { isLocale, LOCALES, type Locale } from "@/lib/i18n/locales";
 import { localeHref } from "@/lib/i18n/href";
 import { pageMetadata } from "@/lib/seo";
-import { launchOfferOn } from "@/lib/billing/plans";
 import { Icon } from "@/components/ui";
-import { launchTable, plansView, pricingCopy, t } from "@/components/public/pricing/data";
+import { launchTable, plans, plansView, pricingCopy, t } from "@/components/public/pricing/data";
+import { fill } from "@/lib/pricing/v5";
 import { PricingProvider } from "@/components/public/pricing/PricingState";
 import { AddOns, Compare, PlanCards } from "@/components/public/pricing/PlanCards";
 
@@ -20,8 +20,9 @@ import { AddOns, Compare, PlanCards } from "@/components/public/pricing/PlanCard
  *   hero · #trial · launch offer · #plans · which plan · #compare · #limits ·
  *   #add-ons · free badge · #billing · #faq · last call
  *
- * Every figure comes from content/pricing/plans.json through
- * src/lib/pricing/v5.ts; tests/pricing.test.ts holds both to v5.2.
+ * Every figure comes from the backend's /billing/plans/ (src/lib/pricing/live.ts,
+ * merged with content/pricing/features.json in src/lib/pricing/v5.ts), and the
+ * page shows only what checkout sells now; tests/pricing.test.ts holds it to v5.2.
  */
 
 type Props = { params: Promise<{ lang: string }> };
@@ -38,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     locale: lang,
     path: "/pricing",
     title: copy.meta.title,
-    description: t(lang, copy.meta.description),
+    description: await t(lang, copy.meta.description),
     ogTitle: copy.hero.headline,
     available: LOCALES,
   });
@@ -56,7 +57,7 @@ type Copy = {
   which: { headline: string; rows: [string, string][]; link: string };
   compare: { headline: string; feature: string; included: string; notIncluded: string; unlimited: string; soonStrip: string };
   limits: { headline: string; points: string[]; trialTitle: string; trialColumns: string[]; trialRows: string[][] };
-  addOns: { headline: string; note: string };
+  addOns: { headline: string; note: string; none: string; noneNow: string };
   badge: { headline: string; body: string };
   billingInfo: { headline: string; rows: [string, string][] };
   faq: { headline: string; groups: { title: string; items: [string, string, string?][] }[]; securityLink: string };
@@ -77,12 +78,20 @@ export default async function PricingPage({ params }: Props) {
   const locale: Locale = lang;
   const site = await getCopyFor(locale);
   const c = pricingCopy(locale) as unknown as Copy;
-  const f = (s: string) => t(locale, s);
-  // The offer shows only while checkout sells it (scheduled on the backend).
-  const launch = await launchOfferOn();
-  const view = plansView(locale, launch);
+  const live = await plans();
+  const f = (s: string) => fill(s, live, locale);
+  // The offer shows only while checkout sells it (scheduled on the backend),
+  // and only for the plans it has a launch price for (QA: partial offers).
+  const launch = Object.keys(live.launchMonthly ?? {}).length > 0;
+  const view = (await plansView(locale, launch));
   const offerFaq = /launch offer|عرض الإطلاق/i;
-  const faqGroups = c.faq.groups.map((g) => ({ ...g, items: launch ? g.items : g.items.filter(([q, a]) => !offerFaq.test(q) && !offerFaq.test(a)) }));
+  // Yearly lines only while checkout sells yearly (security review H1).
+  const yearlyLine = /yearly|السنوي|سنوي/i;
+  const faqGroups = c.faq.groups.map((g) => ({
+    ...g,
+    items: g.items.filter(([q, a]) => (launch || (!offerFaq.test(q) && !offerFaq.test(a))) && (view.yearly || (!yearlyLine.test(q) && !yearlyLine.test(a)))),
+  }));
+  const billingRows = view.yearly ? c.billingInfo.rows : c.billingInfo.rows.filter(([term]) => !yearlyLine.test(term));
 
   return (
     <PricingProvider>
@@ -141,7 +150,7 @@ export default async function PricingPage({ params }: Props) {
                 </tr>
               </thead>
               <tbody>
-                {launchTable(locale).map((r) => (
+                {(await launchTable(locale)).map((r) => (
                   <tr key={r.id}>
                     <th scope="row" className="mk-bidi">
                       {r.name} {r.perBrand ? c.launch.perBrand : ""}
@@ -233,7 +242,7 @@ export default async function PricingPage({ params }: Props) {
         <div className="mk-container">
           <H2 id="addons-h">{c.addOns.headline}</H2>
           <div className="mt-8">
-            <AddOns view={view} />
+            <AddOns view={view} none={c.addOns.none} noneNow={c.addOns.noneNow} />
           </div>
           <p className="mk-bidi mt-4 text-[length:var(--fs-ui)] text-[var(--text-muted)]">{f(c.addOns.note)}</p>
         </div>
@@ -252,7 +261,7 @@ export default async function PricingPage({ params }: Props) {
         <div className="mk-container">
           <H2 id="billing-h">{c.billingInfo.headline}</H2>
           <dl className="mt-8 grid gap-x-8 gap-y-4 sm:grid-cols-2">
-            {c.billingInfo.rows.map(([term, def]) => (
+            {billingRows.map(([term, def]) => (
               <div key={term}>
                 <dt className="inline font-medium">{term}</dt> <dd className="inline text-[var(--text-muted)]">{def}</dd>
               </div>

@@ -13,11 +13,11 @@ export const generateStaticParams = staticLangs;
 
 export async function generateMetadata({ params }: LangProps) {
   const locale = await langOf(params);
-  const c = companyCopy(locale).start;
+  const c = (await companyCopy(locale)).start;
   return { ...v5Metadata(locale, "/start", c.meta, c.headline), robots: { index: false, follow: true } };
 }
 
 export default async function Page({ params }: LangProps) {
   const locale = await langOf(params);
-  return <StartChooser copy={companyCopy(locale).start} locale={locale} />;
+  return <StartChooser copy={(await companyCopy(locale)).start} locale={locale} />;
 }

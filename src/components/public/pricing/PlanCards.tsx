@@ -36,7 +36,7 @@ export function PlanCards({ view, labels, chips, locale }: { view: PlansView; la
           controls="plans-panel"
           options={(["freelancers", "studios", "companies"] as const).map((id) => ({ id, label: labels.tabs[id] }))}
         />
-        <Segmented
+        {view.yearly ? <Segmented
           role="radiogroup"
           label={labels.billing.label}
           value={billing}
@@ -52,7 +52,7 @@ export function PlanCards({ view, labels, chips, locale }: { view: PlansView; la
               ),
             },
           ]}
-        />
+        /> : null}
       </div>
 
       <div id="plans-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="mt-10 grid gap-5 lg:grid-cols-3">
@@ -121,9 +121,11 @@ export function PlanCard({ card, pickIf, chips, locale }: { card: Card; pickIf?:
 
 /* ── When you need more: the rows that match the active tab ─────────────── */
 
-export function AddOns({ view }: { view: PlansView }) {
+export function AddOns({ view, none, noneNow }: { view: PlansView; none: string; noneNow: string }) {
   const { tab } = usePricing();
   const rows: AddOnRow[] = view.addOns[tab];
+  // Freelancer sells none: say so and point to Studio. Elsewhere none are on sale right now.
+  if (!rows.length) return <p className="mk-bidi text-[var(--text-muted)]">{tab === "freelancers" ? none : noneNow}</p>;
   return (
     <ul className="mk-table-shell divide-y divide-[var(--hairline)]">
       {rows.map((r) => (

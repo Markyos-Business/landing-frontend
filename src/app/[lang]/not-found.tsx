@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getLocale } from "@/lib/i18n/dictionary";
 import { localeHref } from "@/lib/i18n/href";
-import { companyCopy } from "@/components/public/v5/copy";
+import { companyText } from "@/components/public/v5/copy";
 import { Eyebrow, Glow, Section } from "@/components/ui";
 
 /*
@@ -22,7 +22,7 @@ import { Eyebrow, Glow, Section } from "@/components/ui";
 export default async function NotFound() {
   const locale = await getLocale();
   // Site copy v5.3 Part E Page 7: one line, a way home, two links.
-  const copy = companyCopy(locale).notFound;
+  const copy = companyText(locale).notFound;
 
   return (
     <Section id="not-found" labelledBy="not-found-heading" className="relative overflow-clip">
