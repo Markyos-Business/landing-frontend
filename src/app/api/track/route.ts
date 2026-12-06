@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { contentApiUrl, contentSiteKey } from "@/lib/content/djangoClient";
 import { LOCALES } from "@/lib/i18n/locales";
-import { visitorHash } from "@/lib/visitor";
+import { siteHeaders, visitorHash } from "@/lib/visitor";
 
 /*
  * The tracking endpoint.
@@ -94,7 +94,9 @@ export async function POST(request: Request) {
     if (!contentSiteKey()) return ok; // Analytics is opt-in via a shared server key.
     const response = await fetch(`${api}/content/public/pageviews/`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "X-Content-Key": contentSiteKey() },
+      // X-Visitor is an IP-only hash: the platform limits page views per
+      // visitor with it, so one flood can't push out real views (SEC-3).
+      headers: siteHeaders(request, { limitByIp: true }),
       body: JSON.stringify(Object.fromEntries(Object.entries(view).filter(([, v]) => v !== undefined))),
       cache: "no-store",
       signal: AbortSignal.timeout(3000),
