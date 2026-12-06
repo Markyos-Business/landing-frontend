@@ -44,10 +44,17 @@ export function Analytics() {
     // appears twice in the dashboard and neither row is the real total.
     const segments = pathname.split("/").filter(Boolean);
     const maybeLocale = segments[0];
-    const locale = (LOCALES as readonly string[]).includes(maybeLocale ?? "")
+    const inPath = (LOCALES as readonly string[]).includes(maybeLocale ?? "");
+    // Arabic URLs carry no /ar segment in the browser, so the page's own
+    // language is the fallback; without it Arabic views were stored with an
+    // empty locale (review INT-3).
+    const pageLang = document.documentElement.lang;
+    const locale = inPath
       ? (maybeLocale as Locale)
-      : undefined;
-    const path = `/${(locale ? segments.slice(1) : segments).join("/")}`;
+      : (LOCALES as readonly string[]).includes(pageLang)
+        ? (pageLang as Locale)
+        : undefined;
+    const path = `/${(inPath ? segments.slice(1) : segments).join("/")}`;
 
     const body = JSON.stringify({
       path,
