@@ -60,8 +60,8 @@ export default async function Page({ params }: LangProps) {
                     <th scope="row" className="mk-bidi font-medium">
                       {p.where}
                     </th>
-                    <td className="mk-bidi text-[var(--text-muted)]">{p.who}</td>
-                    <td className="mk-bidi">
+                    <td data-label={c.mapColumns[1]} className="mk-bidi text-[var(--text-muted)]">{p.who}</td>
+                    <td data-label={c.mapColumns[2]} className="mk-bidi">
                       {"soon" in p && p.soon ? <Chip chips={chips} className="me-2" /> : null}
                       {p.text}
                     </td>
@@ -135,8 +135,8 @@ export default async function Page({ params }: LangProps) {
               <tbody>
                 {c.versus.rows.map(([general, brain]) => (
                   <tr key={general}>
-                    <td className="mk-bidi text-[var(--text-muted)]">{general}</td>
-                    <td className="mk-bidi font-medium">{brain}</td>
+                    <td data-label={c.versus.columns[0]} className="mk-bidi text-[var(--text-muted)]">{general}</td>
+                    <td data-label={c.versus.columns[1]} className="mk-bidi font-medium">{brain}</td>
                   </tr>
                 ))}
               </tbody>

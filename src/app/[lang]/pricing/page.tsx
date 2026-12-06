@@ -155,8 +155,8 @@ export default async function PricingPage({ params }: Props) {
                     <th scope="row" className="mk-bidi">
                       {r.name} {r.perBrand ? c.launch.perBrand : ""}
                     </th>
-                    <td className="mk-bidi tabular-nums">{r.usual}</td>
-                    <td className="mk-bidi tabular-nums font-medium">{r.launch}</td>
+                    <td data-label={c.launch.columns[1]} className="mk-bidi tabular-nums">{r.usual}</td>
+                    <td data-label={c.launch.columns[2]} className="mk-bidi tabular-nums font-medium">{r.launch}</td>
                   </tr>
                 ))}
               </tbody>
@@ -225,7 +225,7 @@ export default async function PricingPage({ params }: Props) {
                       {label}
                     </th>
                     {cells.map((cell, i) => (
-                      <td key={i} className="tabular-nums">
+                      <td key={i} data-label={c.limits.trialColumns[i + 1]} className="tabular-nums">
                         {cell ? f(cell) : ""}
                       </td>
                     ))}
