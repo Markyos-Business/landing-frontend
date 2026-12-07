@@ -17,7 +17,7 @@ import { LOCALES } from "./i18n/locales";
  *
  * These are not invented here. Six of the seven are already in the site's
  * copy as `/contact?topic=…` links — `content/pages/{ar,en}/_shared.ts` and
- * the enterprise CTA in `content/current-pricing.ts` — and those links have
+ * the Enterprise card on /pricing — and those links have
  * been landing on a form that had no topic field to receive them. `other` is
  * the seventh, for somebody who arrived at /contact by themselves.
  */
@@ -46,8 +46,8 @@ export function topicFromParam(value: string | null | undefined): ContactTopic {
  * journalist is none of them and a form that forces them to claim to be a
  * studio has collected a wrong answer rather than no answer.
  *
- * Deliberately *not* imported from `content/current-pricing.ts`, which is the
- * one file `check:pricing` guards against the platform's billing contracts. A
+ * Deliberately *not* derived from the pricing types (`src/lib/pricing/v5.ts`),
+ * which `check:pricing` guards against the platform's billing contracts. A
  * contact form has no business widening that type's blast radius; if a fourth
  * plan ever appears, this list should be reconsidered on its own terms rather
  * than silently gaining an option.

@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import vm from "node:vm";
 import ts from "typescript";
 
 /*
@@ -13,30 +12,13 @@ import ts from "typescript";
  *      billing, no `?plan=` on a sign-up link.
  *   3. The account types the site lays out are the backend's PRICES keys
  *      (when ../markyos-backend is checked out beside this repo).
- *   4. The builders render both locales with figures from a sample payload,
- *      and without any when the backend was unreachable.
+ *   4. There is one pricing path (src/lib/pricing); the pre-v5 module and
+ *      its CMS block stay deleted. tests/pricing.test.ts renders both
+ *      locales from a sample payload.
  */
 
 const root = path.resolve(import.meta.dirname, "..");
 const rel = (file) => path.relative(root, file);
-const cache = new Map();
-function load(file) {
-  file = path.resolve(file);
-  if (cache.has(file)) return cache.get(file).exports;
-  const loadedModule = { exports: {} };
-  cache.set(file, loadedModule);
-  const code = ts.transpileModule(fs.readFileSync(file, "utf8"), {
-    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
-  }).outputText;
-  const requireLocal = (name) => {
-    assert(name.startsWith("."), `Unexpected runtime dependency: ${name}`);
-    let target = path.resolve(path.dirname(file), name);
-    if (!fs.existsSync(target)) target += ".ts";
-    return load(target);
-  };
-  vm.runInNewContext(`(function(require,module,exports){${code}\n})`, { Intl }, { filename: file })(requireLocal, loadedModule, loadedModule.exports);
-  return loadedModule.exports;
-}
 // Comments may still explain history; only shipped strings count.
 const withoutComments = (code) =>
   ts.transpileModule(code, { compilerOptions: { removeComments: true, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.Preserve } }).outputText;
@@ -107,20 +89,19 @@ assert(fs.existsSync(V5_FEATURES), "content/pricing/features.json is missing");
     assert(/livePlans/.test(shipped(path.join(root, f))), `${f} must fill figures from livePlans()`);
 }
 
-const pricing = load(path.join(root, "content/current-pricing.ts"));
-const { ACCOUNT_TYPES, currentPricingPage, currentPricingTeaser, resolvePriced, teaserPlans } = pricing;
-assert.equal(pricing.CURRENT_PRICES, undefined, "CURRENT_PRICES is back: prices come from /billing/plans/");
-assert.equal(pricing.CURRENT_LIMITS, undefined, "CURRENT_LIMITS is back: limits come from /billing/plans/");
+// The pre-v5 pricing module (one plan per brand, the homepage teaser, CMS
+// "priced" blocks) was removed with CODE-2; nothing may bring a second
+// pricing path back beside src/lib/pricing.
+for (const gone of ["content/current-pricing.ts", "src/components/public/pages/blocks/PricedBlock.tsx"])
+  assert(!fs.existsSync(path.join(root, gone)), `${gone} is back: the site has one pricing path, src/lib/pricing`);
 
 // 1. No hard-coded price figures where pricing is written or drawn.
 const PRICING_FILES = [
-  "content/current-pricing.ts",
   "content/pages/en/pricing.ts",
   "content/pages/ar/pricing.ts",
   // v5: the home page's teaser is gone; the pricing page's own components.
   "src/components/public/pricing",
   "src/components/public/pages/blocks/PlansBlock.tsx",
-  "src/components/public/pages/blocks/PricedBlock.tsx",
   "src/lib/billing",
 ].flatMap((p) => {
   const full = path.join(root, p);
@@ -197,71 +178,11 @@ if (backendSource) {
   assert(literal, "The price table (CATALOG in catalog.py, or PRICES in billing.py) not found in markyos-backend");
   const keys = [...literal[1].matchAll(/^\s{4}"([a-z_]+)":/gm)].map((m) => m[1]);
   assert.deepEqual([...keys].sort(), ["company", "freelancer", "studio"], "backend PRICES keys must be studio/freelancer/company");
-  assert.deepEqual([...ACCOUNT_TYPES].sort(), [...keys].sort(), "site account types drift from backend PRICES");
   compared = true;
 }
 
-// 4. Both locales render from a payload, and without one.
-const serial = (value) => JSON.parse(JSON.stringify(value));
-const SAMPLE = {
-  currency: "usd",
-  interval: "month",
-  perBrand: true,
-  free: { brands: 1, editors: 0 },
-  types: {
-    studio: { monthly: 4100, limits: { brands: null, editors: null } },
-    freelancer: { monthly: 3100, limits: { brands: 3, editors: 0 } },
-    company: { monthly: 13100, limits: { brands: 1, editors: null } },
-  },
-};
-const asText = (value) => JSON.stringify(value);
-for (const locale of ["en", "ar"]) {
-  const { pricingPages } = load(path.join(root, `content/pages/${locale}/pricing.ts`));
-  const page = pricingPages.find((p) => p.path === "/pricing") ?? (V5 ? currentPricingPage(locale) : undefined);
-  if (!V5) assert.deepEqual(serial(page), serial(currentPricingPage(locale)));
-  const home = load(path.join(root, `content/${locale}/${locale === "en" ? "index" : "overrides"}.ts`));
-  const teaser = (home.copy ?? home.overrides).home.pricingTeaser;
-  assert.deepEqual(serial(teaser), serial(currentPricingTeaser(locale)));
-
-  const priced = page.blocks.filter((b) => b.kind === "priced");
-  assert.deepEqual(serial(priced.map((b) => b.part).sort()), ["compare", "plans"], "/pricing shows the plans and the free-vs-paid comparison");
-  for (const block of priced) {
-    const withFigures = asText(resolvePriced(block, locale, SAMPLE));
-    const without = asText(resolvePriced(block, locale, null));
-    for (const figure of ["$41", "$31", "$131"]) {
-      assert(withFigures.includes(figure), `${locale} ${block.part}: ${figure} from the payload is not shown`);
-      assert(!without.includes(figure), `${locale} ${block.part}: a figure shown without plans`);
-    }
-    assert(!/[$]\s?\d/.test(without), `${locale} ${block.part}: a figure shown without plans`);
-  }
-
-  const plans = resolvePriced(priced.find((b) => b.part === "plans"), locale, SAMPLE);
-  assert.equal(plans.plans.length, 3);
-  assert.equal(plans.billing, undefined, "Do not advertise annual billing without backend support");
-  for (const plan of plans.plans) {
-    const url = new URL(plan.cta.href, "https://markyos.test");
-    const type = url.searchParams.get("type");
-    assert(ACCOUNT_TYPES.includes(type));
-    assert.equal(url.searchParams.has("plan"), false, "Signup must not imply a paid purchase");
-    assert.equal(plan.price, `$${SAMPLE.types[type].monthly / 100}`);
-    assert.equal(plan.annual, undefined);
-  }
-
-  const compare = resolvePriced(priced.find((b) => b.part === "compare"), locale, SAMPLE);
-  assert.equal(compare.head.length, 2 + ACCOUNT_TYPES.length, "free column plus one per account type");
-  assert.equal(compare.rows[1][1], String(SAMPLE.free.brands), "free brands come from the payload");
-
-  for (const plans of [SAMPLE, null]) {
-    const cards = teaserPlans(locale, plans);
-    for (const plan of [...cards.studioPlans, ...cards.companyPlans]) {
-      assert.equal(new URL(plan.cta.href, "https://markyos.test").searchParams.has("plan"), false);
-      assert.equal(Boolean(plan.price), Boolean(plans));
-    }
-  }
-}
-
 console.log(
-  `Pricing: no hard-coded figures, no retired products; both locales render from /billing/plans/ and without it; ${
+  `Pricing: no hard-coded figures, no retired products; one pricing path; ${
     compared ? "account types match backend PRICES" : "markyos-backend not found, PRICES keys skipped"
   }.`,
 );

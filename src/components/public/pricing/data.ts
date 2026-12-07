@@ -54,8 +54,8 @@ export type PlansView = {
 };
 
 /**
- * `launch`: whether checkout sells the launch offer now (the backend's word,
- * `launchOfferOn`). Without it the cards carry no launch price and the lines
+ * `launch`: whether checkout sells the launch offer now (the backend's
+ * `launchOffer`, via `live.launchMonthly`). Without it the cards carry no launch price and the lines
  * under them no launch line.
  */
 export async function plansView(locale: Locale, launch = true): Promise<PlansView> {

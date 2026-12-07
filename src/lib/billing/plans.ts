@@ -80,21 +80,6 @@ async function read(): Promise<BackendPlansResponse> {
   return schema.parse(await response.json());
 }
 
-/** The current plans, or `null` only while building without a backend. */
-/**
- * Whether checkout sells the launch offer right now. The site shows the offer
- * only then: it is scheduled on the backend (LAUNCH_OFFER_FROM/UNTIL), so a
- * page never advertises a price checkout won't charge. Unknown (no backend)
- * reads as no offer.
- */
-export async function launchOfferOn(): Promise<boolean> {
-  try {
-    return Boolean((await getPlans())?.launchOffer);
-  } catch {
-    return false;
-  }
-}
-
 /** A build asks many times at once; one dropped request mustn't fail a deploy. */
 async function readWithRetry(): Promise<BackendPlansResponse> {
   const tries = building() ? 3 : 1;
@@ -108,6 +93,7 @@ async function readWithRetry(): Promise<BackendPlansResponse> {
   }
 }
 
+/** The current plans, or `null` only while building without a backend. */
 export async function getPlans(): Promise<BackendPlansResponse | null> {
   try {
     return await readWithRetry();

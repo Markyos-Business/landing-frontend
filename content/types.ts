@@ -673,95 +673,6 @@ export type ComingNextCopy = {
   link: Cta;
 };
 
-// ── §4.16 Pricing teaser ────────────────────────────────────────────────────
-
-export type PlanCopy = {
-  name: string;
-  /** Absent when the backend's plans could not be read; see current-pricing.ts. */
-  price?: string;
-  /**
-   * The unit, kept out of the amount.
-   *
-   * It used to be glued onto the end of `price` by the teaser's own mapper,
-   * and the card sets `price` at 44px with `white-space: nowrap` so that an
-   * amount never breaks from its currency. That made the whole phrase
-   * unbreakable too: once v5.2 priced Company per brand, "$19 a month per
-   * brand" was one 44px line in a 280px card, and it hung out of the card
-   * and over the card beside it.
-   *
-   * Two fields, because the number and its unit are not the same size, the
-   * same weight or the same ink -- which is what the design system asks for
-   * in SS11, and what /pricing has always done with these same cards.
-   */
-  period?: string;
-  /** Plan-shape rows: "Active projects: 3" / "Editors: 5". */
-  rows: { label: string; value: string }[];
-  line: string;
-  recommended?: boolean;
-  /**
-   * The button on the plan's own card.
-   *
-   * Per plan rather than one shared "Start free" under the grid, because the
-   * label is the plan — "Start with Pro" tells somebody what they are about
-   * to choose, where three identical buttons make them scroll back up to
-   * check which column they were in.
-   */
-  cta: Cta;
-};
-
-/**
- * The launch offer, as the announcement bar above the nav.
- *
- * Copy deck v4.1 §1.1 moved this. In 4.0 the offer was an announcement pill
- * above the hero headline, on the homepage only, and that pill had already
- * been removed from this site by the owner on 19 Nov 2026. 4.1 puts it on
- * every page instead, as a full-width bar above the floating nav, which is
- * both a better place for it and the one surface that does not re-open a
- * decision that was already made.
- *
- * `short` is the deck's own below-810px wording, not a truncation.
- *
- * Optional, so there is simply no bar when no offer is running -- which is
- * the state this site is in for most of its life.
- */
-export type OfferBarCopy = {
-  label: string;
-  /** The deck's short form, for narrow screens. */
-  short: string;
-  opens: string;
-  closes: string;
-  window: string;
-  countdown: {
-    before: string;
-    during: string;
-    after: string;
-    units: { days: string; hours: string; minutes: string; seconds: string };
-  };
-  link: Cta;
-  /** Accessible name for the dismiss control. */
-  close: string;
-};
-
-export type PricingTeaserCopy = {
-  headline: string;
-  /** v3 §2.9: what is free, in one line, above the toggle and the cards. */
-  body?: string;
-  studioToggle: string;
-  companyToggle: string;
-  /** The badge under the recommended plan's price. */
-  recommendedLabel: string;
-  studioNote: string;
-  companyNote: string;
-  underBoth: string;
-  link: Cta;
-};
-
-/** The teaser's cards, built from the backend's plans at render time. */
-export type PricingTeaserPlans = {
-  studioPlans: PlanCopy[];
-  companyPlans: PlanCopy[];
-};
-
 // ── §4.17 Founder note ──────────────────────────────────────────────────────
 
 export type FounderNoteCopy = {
@@ -820,7 +731,6 @@ export type SiteCopy = {
     platformGrid: PlatformGridCopy;
     replaceStack: ReplaceStackCopy;
     comingNext: ComingNextCopy;
-    pricingTeaser: PricingTeaserCopy;
     founderNote: FounderNoteCopy;
     faq: FaqCopy;
     finalCta: HeroCopy;

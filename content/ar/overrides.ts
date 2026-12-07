@@ -1,4 +1,3 @@
-import { currentPricingTeaser } from "../current-pricing.ts";
 import type { DeepPartial, SiteCopy } from "../types";
 
 /*
@@ -1247,8 +1246,6 @@ export const overrides: DeepPartial<SiteCopy> = {
       ],
       link: { label: "اطّلع على خريطة الطريق كاملة", href: "/roadmap" },
     },
-
-    pricingTeaser: currentPricingTeaser("ar"),
 
     founderNote: {
       headline: "لماذا بنيت ماركيوس",

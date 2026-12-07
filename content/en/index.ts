@@ -1,4 +1,3 @@
-import { currentPricingTeaser } from "../current-pricing.ts";
 import type { SiteCopy } from "../types";
 
 /*
@@ -1272,9 +1271,6 @@ export const copy: SiteCopy = {
       ],
       link: { label: "See the full roadmap", href: "/roadmap" },
     },
-
-    // Keep the homepage offer aligned with the pricing page and current checkout.
-    pricingTeaser: currentPricingTeaser("en"),
 
     // CONFIRM: Abdullah to rewrite in his own words, and correct the regions
     // to match his real client history. Do not publish as drafted.

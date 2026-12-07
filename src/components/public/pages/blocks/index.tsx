@@ -18,7 +18,6 @@ import { WebBlock } from "./WebBlock";
 import { ExplorerBlock } from "./ExplorerBlock";
 import { FaqBlock } from "./FaqBlock";
 import { PlansBlock } from "./PlansBlock";
-import { PricedBlock } from "./PricedBlock";
 import { CtaBlock } from "./CtaBlock";
 import { OfferBlock } from "./OfferBlock";
 
@@ -89,8 +88,6 @@ export function Block({
       return <FaqBlock block={block} ctx={ctx} headingId={headingId} white={white} />;
     case "plans":
       return <PlansBlock block={block} ctx={ctx} headingId={headingId} white={white} />;
-    case "priced":
-      return <PricedBlock block={block} ctx={ctx} headingId={headingId} white={white} />;
     case "cta":
       return <CtaBlock block={block} ctx={ctx} headingId={headingId} />;
     case "offer":
