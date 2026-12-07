@@ -415,7 +415,7 @@
       "What the AI writes is a suggestion. The decision and responsibility are yours.",
       "Upload only what you have the right to use, especially fonts and images.",
       "Subscriptions renew automatically; cancel any time. Payments run through PayPal today. When we add more ways to pay, we'll tell you first, and your plan and price stay the same.",
-      "The trial lasts {trialDays} days with no card. After it, you move to the free plan if you don't subscribe, and nothing is deleted.",
+      "The trial lasts {days:trialDays} with no card. After it, you move to the free plan if you don't subscribe, and nothing is deleted.",
       "An upgrade opens your new plan's limits right away; its price starts on your next billing date.",
       "AI tools you connect read only what you can see, and change nothing."
     ],

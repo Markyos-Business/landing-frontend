@@ -11,6 +11,9 @@
  *   {plans.studio.limits.activeBrands}   a number: 10, 1,000, or ∞ for null
  *   {$addOns.extraMember.monthly}        a price: "$8" or «8 دولارات»
  *   {trialDays}, {launch.percent}        any number at that path
+ *   {days:trialDays}, {months:launch.months}
+ *                                        a count with its noun: "14 days",
+ *                                        «14 يوماً», «3 أشهر», «يومين»
  *
  * Pure functions with relative imports only, so `node --test` runs them as
  * they are (tests/pricing.test.ts) and the page renders exactly what the
@@ -37,6 +40,8 @@ export type Plans = {
   version: string;
   currency: "USD";
   yearlyMonths: number;
+  /** What yearly saves, in months: 12 − yearlyMonths ("two months free"). */
+  yearlyFreeMonths: number;
   trialDays: number;
   /** Whether checkout sells yearly plans; without it the site shows monthly only (security review H1). */
   yearlyOnSale: boolean;
@@ -208,6 +213,7 @@ export function mergePlans(b: BackendPlans, f: PlanFeatures): Plans {
     version: f.version,
     currency: f.currency,
     yearlyMonths,
+    yearlyFreeMonths: 12 - yearlyMonths,
     trialDays: b.trialDays,
     yearlyOnSale: [freelancer, studio, company].every((t) => t.yearlyOnSale === true),
     launchMonthly: b.launchOffer
@@ -272,13 +278,44 @@ function at(root: unknown, path: string): unknown {
   }, root);
 }
 
-/** Fill `{path}` and `{$path}` tokens from the plans; `extra` fills named slots. */
+type Unit = "days" | "months";
+const NOUNS: Record<Unit, { en: [string, string]; ar: { one: string; two: string; few: string; many: string; hundred: string } }> = {
+  days: { en: ["day", "days"], ar: { one: "يوماً واحداً", two: "يومين", few: "أيام", many: "يوماً", hundred: "يوم" } },
+  months: { en: ["month", "months"], ar: { one: "شهراً واحداً", two: "شهرين", few: "أشهر", many: "شهراً", hundred: "شهر" } },
+};
+
+/**
+ * A count with its noun. Arabic picks the noun by the number: 1 and 2 are
+ * the noun alone (يوماً واحداً, يومين), 3–10 the plural (3 أيام), 11–99 the
+ * singular accusative (14 يوماً), and a round hundred the singular (100 يوم).
+ * The forms are the accusative/genitive ones the copy uses ("try for", "after",
+ * "the first"), so a sentence reads right whatever the backend's number is.
+ */
+export function count(n: number, unit: Unit, locale: Locale): string {
+  if (locale === "en") return `${formatNumber(n)} ${NOUNS[unit].en[n === 1 ? 0 : 1]}`;
+  const ar = NOUNS[unit].ar;
+  if (n === 1) return ar.one;
+  if (n === 2) return ar.two;
+  const r = n % 100;
+  const noun = r >= 3 && r <= 10 ? ar.few : r >= 11 ? ar.many : ar.hundred;
+  return `${formatNumber(n)} ${noun}`;
+}
+
+/**
+ * Fill `{path}`, `{$path}` and `{days:path}` / `{months:path}` tokens from the
+ * plans; `extra` fills named slots.
+ */
 export function fill(template: string, plans: Plans, locale: Locale, extra: Record<string, string> = {}): string {
-  return template.replace(/\{(\$?)([A-Za-z][\w.]*)\}/g, (_, isMoney: string, path: string) => {
-    if (path in extra) return extra[path];
+  return template.replace(/\{(\$|days:|months:)?([A-Za-z][\w.]*)\}/g, (_, kind: string | undefined, path: string) => {
+    if ((!kind || kind === "$") && path in extra) return extra[path];
     const value = at(plans, path);
     if (value !== null && typeof value !== "number") throw new Error(`"${path}" is not a number`);
-    return isMoney ? money(value as number, locale) : formatNumber(value as number | null);
+    if (kind === "$") return money(value as number, locale);
+    if (kind) {
+      if (typeof value !== "number") throw new Error(`"${path}" can't be counted`);
+      return count(value, kind === "days:" ? "days" : "months", locale);
+    }
+    return formatNumber(value as number | null);
   });
 }
 

@@ -1,13 +1,13 @@
 {
   "meta": {
     "title": "Pricing and Plans · Markyos",
-    "description": "Try any plan free for {trialDays} days, no card needed. Freelancer {$plans.freelancer.monthly}, Studio {$plans.studio.monthly}, Company {$plans.company.monthly} per brand, and a free plan, always."
+    "description": "Try any plan free for {days:trialDays}, no card needed. Freelancer {$plans.freelancer.monthly}, Studio {$plans.studio.monthly}, Company {$plans.company.monthly} per brand, and a free plan, always."
   },
   "hero": {
     "headline": "Start free. Pay when it's working.",
     "sub": "One plan for each way of working, every limit in plain sight."
   },
-  "launchStrip": "Launch offer: {launch.percent}% off your first three months.",
+  "launchStrip": "Launch offer: {launch.percent}% off your first {months:launch.months}.",
   "tabs": {
     "label": "Choose how you work",
     "freelancers": "Freelancers",
@@ -18,7 +18,7 @@
     "label": "Billing period",
     "monthly": "Monthly",
     "yearly": "Yearly",
-    "yearlyNote": "two months free"
+    "yearlyNote": "{months:yearlyFreeMonths} free"
   },
   "price": {
     "free": "Free",
@@ -28,7 +28,7 @@
     "line": "{monthly} a month · {yearly} a year",
     "linePerBrand": "{monthly} a month per brand · {yearly} a year",
     "addOns": "+ add-ons",
-    "launch": "{price} a month for the first three months",
+    "launch": "{price} a month for the first {months:launch.months}",
     "highlighted": "Best fit on this tab",
     "pickIf": "Pick it if"
   },
@@ -50,7 +50,7 @@
       "name": "Freelancer",
       "line": "You work alone. Your clients don't.",
       "pickIf": "You work alone, with one to three clients at a time.",
-      "button": "Try {trialDays} days free",
+      "button": "Try {days:trialDays} free",
       "bullets": [
         "Up to {plans.freelancer.limits.activeBrands} active brands",
         "{plans.freelancer.limits.strategyMessages} strategy assistant messages",
@@ -62,7 +62,7 @@
       "name": "Studio",
       "line": "Your team builds. Your clients take over.",
       "pickIf": "You have a team of up to five, and up to ten live brands.",
-      "button": "Try {trialDays} days free",
+      "button": "Try {days:trialDays} free",
       "bullets": [
         "Up to {plans.studio.limits.activeBrands} active brands; handed off ones don't count",
         "{plans.studio.limits.seats} members",
@@ -75,7 +75,7 @@
       "name": "Bigger team",
       "line": "Team growing? Studio grows with it.",
       "pickIf": "You have more than five members or more than ten live brands.",
-      "button": "Try Studio for {trialDays} days",
+      "button": "Try Studio for {days:trialDays}",
       "bullets": [
         "+{addOns.moreBrands.brands} active brands for {$addOns.moreBrands.monthly} a month",
         "Extra member for {$addOns.extraMember.monthly} a month"
@@ -99,7 +99,7 @@
       "name": "Company",
       "line": "Your whole company, one voice.",
       "pickIf": "You run your company's brand and want everyone to use it.",
-      "button": "Try {trialDays} days free",
+      "button": "Try {days:trialDays} free",
       "bullets": [
         "{plans.company.limits.editors} editors per brand, unlimited viewers",
         "{plans.company.limits.quickToneChecks} quick tone checks",
@@ -121,28 +121,28 @@
     }
   },
   "underPaid": [
-    "No card needed. After {trialDays} days you move to Free unless you subscribe. Nothing is deleted.",
-    "Launch offer: {launch.percent}% off your first three months.",
-    "Yearly: two months free."
+    "No card needed. After {days:trialDays} you move to Free unless you subscribe. Nothing is deleted.",
+    "Launch offer: {launch.percent}% off your first {months:launch.months}.",
+    "Yearly: {months:yearlyFreeMonths} free."
   ],
   "trial": {
-    "headline": "Try any paid plan for {trialDays} days. No card needed.",
+    "headline": "Try any paid plan for {days:trialDays}. No card needed.",
     "points": [
       "Your new workspace starts on the plan that fits you: Freelancer, Studio or Company.",
-      "We remind you on day 10 and day 13.",
-      "If you don't subscribe, you move to the free plan on day 15. Nothing you built is deleted.",
+      "We email you a few days before it ends.",
+      "If you don't subscribe, you move to the free plan when it ends. Nothing you built is deleted.",
       "No \"Made with Markyos\" badge during the trial."
     ]
   },
   "launch": {
-    "headline": "Launch offer: {launch.percent}% off your first three months on these monthly plans.",
+    "headline": "Launch offer: {launch.percent}% off your first {months:launch.months} on these monthly plans.",
     "columns": [
       "Plan",
       "Usual price",
       "Launch price, first 3 months"
     ],
     "perBrand": "(per brand)",
-    "note": "The discount applies automatically when you subscribe monthly. After three months the plan returns to its usual price, and you can cancel before then."
+    "note": "The discount applies automatically when you subscribe monthly. After {months:launch.months} the plan returns to its usual price, and you can cancel before then."
   },
   "which": {
     "headline": "Which plan is yours?",
@@ -472,7 +472,7 @@
       "On the Company plan, limits belong to the whole brand, and each viewer has a small daily limit so no one person uses them up.",
       "Nothing is charged unless you ask for it."
     ],
-    "trialTitle": "During the {trialDays} day trial",
+    "trialTitle": "During the {trialDays}-day trial",
     "trialColumns": [
       "Trial limit",
       "Freelancer",
@@ -555,7 +555,7 @@
       ],
       [
         "Yearly:",
-        "pay for the year upfront and get two months free."
+        "pay for the year upfront and get {months:yearlyFreeMonths} free."
       ],
       [
         "Upgrades:",
@@ -608,7 +608,7 @@
           ],
           [
             "Does the launch offer work with the trial?",
-            "Yes. Try it for {trialDays} days, then subscribe monthly before the offer ends, and pay {launch.percent}% less for your first three months."
+            "Yes. Try it for {days:trialDays}, then subscribe monthly before the offer ends, and pay {launch.percent}% less for your first {months:launch.months}."
           ]
         ]
       },
@@ -625,7 +625,7 @@
           ],
           [
             "Does the launch offer cover yearly billing?",
-            "No. The offer is for monthly plans; yearly already gives you two months free."
+            "No. The offer is for monthly plans; yearly already gives you {months:yearlyFreeMonths} free."
           ],
           [
             "What if my client never pays?",
@@ -674,6 +674,6 @@
   "lastCall": {
     "studio": "I design brands for clients",
     "company": "I run my company's brand",
-    "note": "Try it free for {trialDays} days. No card needed."
+    "note": "Try it free for {days:trialDays}. No card needed."
   }
 }

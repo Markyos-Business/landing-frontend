@@ -5,6 +5,7 @@ import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/lib/i18n/locales";
 import arCompany from "@/content/ar/company.json";
 import enCompany from "@/content/en/company.json";
 import { livePlans } from "@/lib/pricing/live";
+import { fill } from "@/lib/pricing/v5";
 
 /*
  * The page registry.
@@ -110,8 +111,8 @@ const SUMMARY: Record<Locale, { label: string; privacy: string[]; terms: string[
 };
 async function withSummary(doc: PageDoc | undefined, locale: Locale): Promise<PageDoc | undefined> {
   if (!doc || (doc.path !== "/privacy" && doc.path !== "/terms")) return doc;
-  const TRIAL_DAYS = String((await livePlans()).trialDays);
-  const lines = SUMMARY[locale][doc.path === "/privacy" ? "privacy" : "terms"].map((l) => l.replace("{trialDays}", TRIAL_DAYS));
+  const plans = await livePlans();
+  const lines = SUMMARY[locale][doc.path === "/privacy" ? "privacy" : "terms"].map((l) => fill(l, plans, locale));
   const box = { kind: "callout" as const, id: "summary", title: SUMMARY[locale].label, body: lines };
   const [hero, ...rest] = doc.blocks;
   return { ...doc, blocks: hero?.kind === "hero" ? [hero, box, ...rest] : [box, ...doc.blocks] };

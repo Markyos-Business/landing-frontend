@@ -91,7 +91,7 @@
     "pricing": {
       "lines": [
         "One brand free. Three on your own. Ten with a team.",
-        "Studio is {$plans.studio.monthly} a month for 10 active brands and 5 members, and brands you hand off don't count. Try it free for {trialDays} days."
+        "Studio is {$plans.studio.monthly} a month for 10 active brands and 5 members, and brands you hand off don't count. Try it free for {days:trialDays}."
       ],
       "link": {
         "label": "Compare plans",
@@ -201,7 +201,7 @@
   "companies": {
     "meta": {
       "title": "Markyos for Companies · On Brand, On Time, In Both Languages",
-      "description": "One hub for your brand's files, guidelines and voice, a tone checker that knows you, and unlimited viewers. Try it free for {trialDays} days."
+      "description": "One hub for your brand's files, guidelines and voice, a tone checker that knows you, and unlimited viewers. Try it free for {days:trialDays}."
     },
     "hero": {
       "headline": "On brand. On time. In both languages.",
