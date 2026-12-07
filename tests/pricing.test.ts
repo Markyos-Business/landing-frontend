@@ -23,6 +23,7 @@ import {
   compareTable,
   count,
   fill,
+  fillDeep,
   launchRows,
   mergePlans,
   tabFor,
@@ -463,4 +464,13 @@ test("no copy types a count the backend owns", () => {
       for (const line of text.split("\n")) if (words.test(line)) typed.push(`${loc}/${f}: ${line.trim().slice(0, 80)}`);
     }
   assert.deepEqual(typed, []);
+});
+
+test("the whole pricing copy fills, leaving only the per-card slots", () => {
+  for (const locale of ["ar", "en"] as const) {
+    const slots = ["price", "monthly", "yearly", "yearlyNumber"];
+    const text = JSON.stringify(fillDeep(copy[locale], plans, locale, slots));
+    const left = [...new Set(text.match(/\{[^}"]*\}/g) ?? [])];
+    assert.deepEqual(left.filter((t) => !slots.includes(t.slice(1, -1))), [], `${locale}: a token the plans didn't fill`);
+  }
 });

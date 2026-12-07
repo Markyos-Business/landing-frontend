@@ -6,8 +6,8 @@ import { isLocale, LOCALES, type Locale } from "@/lib/i18n/locales";
 import { localeHref } from "@/lib/i18n/href";
 import { pageMetadata } from "@/lib/seo";
 import { Icon } from "@/components/ui";
-import { launchTable, plans, plansView, pricingCopy, t } from "@/components/public/pricing/data";
-import { fill } from "@/lib/pricing/v5";
+import { launchTable, plans, plansView, pricingCopy, PRICING_SLOTS, t } from "@/components/public/pricing/data";
+import { fill, fillDeep } from "@/lib/pricing/v5";
 import { PricingProvider } from "@/components/public/pricing/PricingState";
 import { AddOns, Compare, PlanCards } from "@/components/public/pricing/PlanCards";
 
@@ -77,8 +77,10 @@ export default async function PricingPage({ params }: Props) {
   if (!isLocale(lang)) notFound();
   const locale: Locale = lang;
   const site = await getCopyFor(locale);
-  const c = pricingCopy(locale) as unknown as Copy;
   const live = await plans();
+  // Every string filled once, so no section can print a raw token; `{price}`
+  // and the price line's `{monthly}` / `{yearly}` are per-card slots.
+  const c = fillDeep(pricingCopy(locale), live, locale, PRICING_SLOTS) as unknown as Copy;
   const f = (s: string) => fill(s, live, locale);
   // The offer shows only while checkout sells it (scheduled on the backend),
   // and only for the plans it has a launch price for (QA: partial offers).
@@ -113,7 +115,7 @@ export default async function PricingPage({ params }: Props) {
             view={view}
             chips={site.chips}
             locale={locale}
-            labels={{ tabs: c.tabs, billing: { ...c.billing, yearlyNote: f(c.billing.yearlyNote) }, pickIf: c.price.pickIf, launchStrip: f(c.launchStrip) }}
+            labels={{ tabs: c.tabs, billing: c.billing, pickIf: c.price.pickIf, launchStrip: f(c.launchStrip) }}
           />
         </div>
       </section>

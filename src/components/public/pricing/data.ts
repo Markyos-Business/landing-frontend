@@ -35,6 +35,9 @@ const COPY: Record<Locale, PricingCopy> = {
   en: enCopy as unknown as PricingCopy,
 };
 
+/** Slots in pricing.json that a card or row fills, not the plans. */
+export const PRICING_SLOTS = ["price", "monthly", "yearly", "yearlyNumber"] as const;
+
 export function pricingCopy(locale: Locale) {
   return COPY[locale];
 }
