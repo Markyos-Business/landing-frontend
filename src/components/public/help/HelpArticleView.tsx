@@ -3,7 +3,7 @@ import type { HelpArticle, HelpCard } from "@/lib/content/help";
 import { helpPath } from "@/lib/content/help";
 import { localeHref } from "@/lib/i18n/href";
 import type { Locale } from "@/lib/i18n/locales";
-import { Icon, Section, wrapTables } from "@/components/ui";
+import { Icon, Section, bodyHtml } from "@/components/ui";
 import { Bidi } from "./Bidi";
 import type { TocItem } from "./body";
 import { HELP_COPY } from "./copy";
@@ -77,7 +77,7 @@ export function HelpArticleView({
             </details>
           ) : null}
 
-          <div className="mk-prose mk-help-body mt-8" dangerouslySetInnerHTML={{ __html: wrapTables(html, locale) }} />
+          <div className="mk-prose mk-help-body mt-8" dangerouslySetInnerHTML={{ __html: bodyHtml(html, locale) }} />
 
           <HelpFeedback locale={locale} articleId={article.id} />
         </article>

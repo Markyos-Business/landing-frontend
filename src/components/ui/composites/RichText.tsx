@@ -1,4 +1,4 @@
-import { wrapTables, type TableLocale } from "./tables";
+import { bodyHtml, type TableLocale } from "./body-html";
 
 /*
  * Renders an article body.
@@ -29,5 +29,5 @@ export function RichText({
   // An unpublished or empty body is a normal state, not an error — a draft
   // with only a title is a thing people make.
   if (typeof data !== "string" || !data) return null;
-  return <div className={`mk-prose ${className}`} dangerouslySetInnerHTML={{ __html: wrapTables(data, locale) }} />;
+  return <div className={`mk-prose ${className}`} dangerouslySetInnerHTML={{ __html: bodyHtml(data, locale) }} />;
 }
