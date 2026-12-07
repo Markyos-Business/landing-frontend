@@ -1,7 +1,7 @@
 {
   "hub": {
     "meta": {
-      "title": "Platform · Every Markyos Feature",
+      "title": "Platform · Every Markyos feature",
       "description": "Forms, strategy, boards, files, guidelines, handoff, voice, and an AI that knows your brand. One platform, two languages."
     },
     "hero": {
@@ -129,8 +129,8 @@
   },
   "brand-brain": {
     "meta": {
-      "title": "Nabeeh · The AI That Knows Your Brand",
-      "description": "An AI connected to every part of Markyos: it analyses the brief, drafts the strategy and the guideline copy, and checks every text in your brand's voice, in both languages."
+      "title": "Nabeeh · The AI that knows your brand · Markyos",
+      "description": "An AI connected to every part of Markyos: it analyses the brief, drafts the strategy and guideline copy, and checks every text in your brand's voice."
     },
     "hero": {
       "eyebrow": "The engine behind every feature",
@@ -329,7 +329,7 @@
   },
   "arabic": {
     "meta": {
-      "title": "An Arabic-First Brand Platform · Markyos",
+      "title": "An Arabic-first brand platform · Markyos",
       "description": "An interface that fully mirrors, logos and type in both scripts, and a voice that understands Arabic register."
     },
     "hero": {
@@ -381,7 +381,7 @@
   "features": {
     "discovery-forms": {
       "meta": {
-        "title": "Bilingual Brand Discovery Forms · Markyos",
+        "title": "Bilingual brand discovery forms · Markyos",
         "description": "A bilingual brand brief your client answers from a link, no account needed. The answers become work, not a spreadsheet to copy from."
       },
       "hero": {
@@ -427,7 +427,7 @@
     },
     "brief-analysis": {
       "meta": {
-        "title": "AI Brand Brief Analysis · Markyos",
+        "title": "AI brand brief analysis · Markyos",
         "description": "A ten-part report that reads the answers like a senior strategist. The first analysis in every project is free."
       },
       "hero": {
@@ -473,7 +473,7 @@
     },
     "strategy-hub": {
       "meta": {
-        "title": "A Bilingual Brand Strategy Hub · Markyos",
+        "title": "A bilingual brand strategy hub · Markyos",
         "description": "The brand's foundations in both languages, where the brand lives. They flow into the guide and the voice on their own."
       },
       "hero": {
@@ -519,7 +519,7 @@
     },
     "moodboards": {
       "meta": {
-        "title": "Moodboards for Brand Designers · Markyos",
+        "title": "Moodboards for brand designers · Markyos",
         "description": "Collect references inside the project, and let Markyos pull the colours from your real images."
       },
       "hero": {
@@ -564,7 +564,7 @@
     },
     "asset-library": {
       "meta": {
-        "title": "Brand Asset Library · Markyos",
+        "title": "Brand asset library · Markyos",
         "description": "Drop in the identity folder, and Markyos sorts the logos, fonts and colours on its own."
       },
       "hero": {
@@ -611,7 +611,7 @@
     },
     "guideline-sites": {
       "meta": {
-        "title": "Bilingual Brand Guideline Sites · Markyos",
+        "title": "Bilingual brand guideline sites · Markyos",
         "description": "Pick one of 8 looks, and the guide builds from the project's files, in both languages, in minutes."
       },
       "hero": {
@@ -657,7 +657,7 @@
     },
     "studio-board": {
       "meta": {
-        "title": "Brand Project Management · Studio Board · Markyos",
+        "title": "Brand project management · Studio board · Markyos",
         "description": "Each project has a path from discovery to handoff, and every project sits on one board, by stage."
       },
       "hero": {
@@ -698,7 +698,7 @@
     },
     "handoff": {
       "meta": {
-        "title": "Brand Handoff · A Live Hub Instead of a PDF · Markyos",
+        "title": "Brand handoff · A live hub instead of a PDF · Markyos",
         "description": "Your client gets a hub with their name on it, opened by their team every day. You keep your role."
       },
       "hero": {
@@ -726,7 +726,7 @@
     },
     "brand-voice": {
       "meta": {
-        "title": "Brand Voice and Term Base, in Two Languages · Markyos",
+        "title": "Brand voice and term base, in two languages · Markyos",
         "description": "Write down how your brand speaks once, and Arabic and English say the same thing everywhere."
       },
       "hero": {
@@ -773,7 +773,7 @@
     },
     "tone-checker": {
       "meta": {
-        "title": "Bilingual Brand Tone Checker · Markyos",
+        "title": "Bilingual brand tone check · Markyos",
         "description": "Paste any text, and know in seconds if it sounds like your brand, and why."
       },
       "hero": {
@@ -820,7 +820,7 @@
     },
     "leadership-alignment": {
       "meta": {
-        "title": "Leadership Questionnaire and Brand Alignment Report · Markyos",
+        "title": "Leadership questionnaire and brand alignment report · Markyos",
         "description": "The same questions for every leader, and a report that shows where they agree, where they don't, and what nobody knows."
       },
       "hero": {
@@ -863,7 +863,7 @@
     },
     "team-and-sharing": {
       "meta": {
-        "title": "Bring Your Whole Company Into the Brand Hub · Markyos",
+        "title": "Bring your whole company into the brand hub · Markyos",
         "description": "On the Company plan, viewers are unlimited and each brand has {plans.company.limits.editors} editors. The whole company comes in, and you pay per brand, not for everyone who views it."
       },
       "hero": {
@@ -905,7 +905,7 @@
     },
     "mockups": {
       "meta": {
-        "title": "Brand Identity Mockup Builder · Markyos",
+        "title": "Brand identity mockup builder · Markyos",
         "description": "Pick a template, and Markyos puts your identity on it: logo, colours and type, in Arabic and English."
       },
       "hero": {

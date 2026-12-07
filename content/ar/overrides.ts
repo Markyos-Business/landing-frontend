@@ -54,7 +54,9 @@ export const overrides: DeepPartial<SiteCopy> = {
   // from the English — the share title is the hero headline, not the page
   // title, because a link preview is read on its own.
   meta: {
-    title: "ماركيوس · منصة واحدة للعلامة التجارية، بالعربية والإنجليزية",
+    // The layout default, seen only where a page sets none (the 404, a
+    // closed hub): the homepage's title, so the two never disagree (SEO-3).
+    title: "ماركيوس · مركز علامتك التجارية، بالعربية والإنجليزية",
     description:
       "استبيان الاكتشاف، والاستراتيجية، ولوحات الإلهام، والأصول، وموقع دليل الهوية، وذكاء يعرف علامتك، في منصة واحدة. ابدأ مجاناً.",
     ogTitle: "علامتك كلها في مكان واحد. من أول سؤال، إلى آخر منشور.",

@@ -31,7 +31,7 @@
   },
   "studios": {
     "meta": {
-      "title": "Markyos for Studios · From the First Question to the Final Handoff",
+      "title": "Markyos for studios · From the first question to the final handoff",
       "description": "Bilingual briefs, an AI read of every brief, guideline sites that build themselves, and a handoff that pays you back. Start free."
     },
     "hero": {
@@ -122,7 +122,7 @@
   },
   "freelancers": {
     "meta": {
-      "title": "Markyos for Freelance Designers · Work Alone, Show Up as a Team",
+      "title": "Markyos for freelance designers · Work alone, show up as a team",
       "description": "A strategist's read on every client, guidelines without the layout hours, and a handoff that matches your work. Your first project is free."
     },
     "hero": {
@@ -200,7 +200,7 @@
   },
   "companies": {
     "meta": {
-      "title": "Markyos for Companies · On Brand, On Time, In Both Languages",
+      "title": "Markyos for companies · On brand, on time, in both languages",
       "description": "One hub for your brand's files, guidelines and voice, a tone checker that knows you, and unlimited viewers. Try it free for {days:trialDays}."
     },
     "hero": {
