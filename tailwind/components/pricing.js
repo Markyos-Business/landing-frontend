@@ -556,6 +556,10 @@ export const pricingStyles = [
     "color": "var(--text)",
     "cursor": "pointer",
   } },
+  /* 44px on a touch screen: the group toggles were 36px (A11Y-4). */
+  { "@media (pointer: coarse)": {
+    ".mk-compare-group": { "min-block-size": "2.75rem" },
+  } },
   { ".mk-compare-row th, .mk-compare-row td": {
     "padding-block": "0.75rem",
     "padding-inline": "0.5rem",

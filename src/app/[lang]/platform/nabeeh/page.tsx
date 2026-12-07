@@ -31,7 +31,7 @@ export default async function Page({ params }: LangProps) {
   return (
     <>
       <PageHero eyebrow={c.hero.eyebrow} headline={c.hero.headline} sub={c.hero.sub} button={c.hero.button} locale={locale}>
-        <a href={c.hero.link.href} className="mk-v5-link mt-4">
+        <a href={c.hero.link.href} className="mk-v5-link mk-tap-block mt-4">
           {c.hero.link.label}
         </a>
       </PageHero>

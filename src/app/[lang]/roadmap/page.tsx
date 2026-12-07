@@ -45,7 +45,7 @@ export default async function Page({ params }: LangProps) {
       <section className="mk-section pt-0" aria-label={c.wontBuild.link.label}>
         <div className="mk-container">
           <p className="mk-lead mk-bidi max-w-3xl">{c.wontBuild.text}</p>
-          <Link href={localeHref(locale, c.wontBuild.link.href)} className="mk-v5-link mt-4 inline-block">
+          <Link href={localeHref(locale, c.wontBuild.link.href)} className="mk-v5-link mk-tap-block mt-4">
             {c.wontBuild.link.label}
           </Link>
         </div>

@@ -202,11 +202,20 @@ export const homeV5Styles = [
     "gap": "0.25rem",
     "padding-inline-start": "1rem",
     "border-inline-start": "2px solid var(--hairline-strong)",
-    "opacity": "0.45",
-    "transition": "opacity var(--mk-dur-base) var(--mk-ease), border-color var(--mk-dur-base) var(--mk-ease)",
+    "transition": "border-color var(--mk-dur-base) var(--mk-ease)",
+  } },
+  /* Inactive stages recede by colour, not opacity (A11Y-5, 5 Dec review).
+     At opacity 0.45 the white title measured 4.49:1 and the muted line under
+     it 2.1:1; no opacity that still reads as "dimmed" gets the muted line
+     past 4.5:1. The muted ink alone is 6.2:1 on the canvas, and the active
+     stage keeps white text and the blue edge. */
+  { ".mk-v5-stage-text > *": {
+    "transition": "color var(--mk-dur-base) var(--mk-ease)",
+  } },
+  { ".mk-v5-stage-text:not([data-active=\"true\"]) > *": {
+    "color": "var(--text-muted)",
   } },
   { ".mk-v5-stage-text[data-active=\"true\"]": {
-    "opacity": "1",
     "border-inline-start-color": "var(--accent)",
   } },
   { ".mk-v5-window-story": {
