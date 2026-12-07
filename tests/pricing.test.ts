@@ -160,7 +160,7 @@ test("card bullets and buttons are v5.2's words, both languages", () => {
     free: {
       tab: "freelancers",
       en: ["1 active brand", "Unlimited discovery forms", "Free first analysis", "5 guideline section drafts", "\"Made with Markyos\" badge shown"],
-      ar: ["علامة نشطة واحدة", "نماذج استكشاف بلا حدود", "تحليل أول مجاني للمشروع", "5 نصوص لأقسام الدليل", "شارة «صُنع بماركيوس» ظاهرة"],
+      ar: ["علامة نشطة واحدة", "استبيانات اكتشاف بلا حدود", "تحليل أول مجاني للمشروع", "5 نصوص لأقسام الدليل", "شارة «صُنع بماركيوس» ظاهرة"],
       button: ["Start free", "ابدأ مجاناً"],
     },
     freelancer: {

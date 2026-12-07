@@ -76,6 +76,9 @@ const nextConfig: NextConfig = {
   // The marketing site is almost entirely static. Keeping `trailingSlash` off
   // and the default output means one canonical URL per page, which is the
   // thing SEO cares about most here.
+  // src/proxy.ts drops trailing slashes itself, in the same hop as the
+  // /ar → / redirect (review UI-10).
+  skipTrailingSlashRedirect: true,
   async redirects() {
     return [
       { source: "/admin/:path*", destination: `${APP_URL}/admin/cms`, permanent: false },

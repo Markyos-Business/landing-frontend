@@ -100,7 +100,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...ROUTES.filter((r) => r.path !== "/help"),
     ...indexes,
     ...editorialEntries.map((entry) => ({ ...entry, priority: 0.6 })),
-    ...help,
+    // The Help Center lists its home even when nothing is published yet, and
+    // that page is noindex until an article is (review SEO-2): only list it
+    // with at least one article beside it.
+    ...(help.length > 1 ? help : []),
   ];
   const lastModified = new Date();
 
