@@ -297,7 +297,7 @@
       "Every draft shows its source.",
       "It never draws a logo.",
       "Your text isn't kept unless you choose.",
-      "The first analysis on every new project and the first alignment report for every brand are free on every plan."
+      "Every plan includes first analyses for new projects ({plans.free.limits.newProjects} a month on Free, {plans.freelancer.limits.newProjects} on Freelancer, {plans.studio.limits.newProjects} on Studio), and every Company brand gets its first alignment report free."
     ],
     "limits": {
       "text": "Every tool has its own monthly limit on every plan, and if one runs out, the rest keep working.",
@@ -460,7 +460,7 @@
           "text": "A share link you can revoke, and PDF export."
         }
       ],
-      "plans": "Reads the form and writes drafts into the strategy. The first analysis on every new project is free on every plan. Re-runs: {plans.freelancer.limits.analysisReruns} a month on Freelancer, {plans.studio.limits.analysisReruns} on Studio.",
+      "plans": "Reads the form and writes drafts into the strategy. First analyses of new projects: {plans.freelancer.limits.newProjects} a month on Freelancer, {plans.studio.limits.newProjects} on Studio. Re-runs: {plans.freelancer.limits.analysisReruns} a month on Freelancer, {plans.studio.limits.analysisReruns} on Studio.",
       "brain": {
         "title": "Nabeeh here",
         "body": "Nabeeh writes this report, and what it finds here it reads in everything it writes next: the strategy, the guideline copy, the voice.",

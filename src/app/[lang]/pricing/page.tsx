@@ -56,7 +56,7 @@ type Copy = {
   launch: { headline: string; columns: string[]; perBrand: string; note: string };
   which: { headline: string; rows: [string, string][]; link: string };
   compare: { headline: string; feature: string; included: string; notIncluded: string; unlimited: string; soonStrip: string };
-  limits: { headline: string; points: string[]; trialTitle: string; trialColumns: string[]; trialRows: string[][] };
+  limits: { headline: string; points: string[] };
   addOns: { headline: string; note: string; none: string; noneNow: string };
   badge: { headline: string; body: string };
   billingInfo: { headline: string; rows: [string, string][] };
@@ -208,34 +208,6 @@ export default async function PricingPage({ params }: Props) {
               </li>
             ))}
           </ul>
-          <h3 className="mk-h3 mk-bidi mt-10">{f(c.limits.trialTitle)}</h3>
-          <div className="mk-table-shell mt-4 overflow-x-auto">
-            <table className="mk-simple-table w-full">
-              <thead>
-                <tr>
-                  {c.limits.trialColumns.map((h) => (
-                    <th key={h} scope="col" className="mk-bidi">
-                      {h}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {c.limits.trialRows.map(([label, ...cells]) => (
-                  <tr key={label}>
-                    <th scope="row" className="mk-bidi">
-                      {label}
-                    </th>
-                    {cells.map((cell, i) => (
-                      <td key={i} data-label={c.limits.trialColumns[i + 1]} className="tabular-nums">
-                        {cell ? f(cell) : ""}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
         </div>
       </section>
 

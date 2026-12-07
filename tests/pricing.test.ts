@@ -353,7 +353,6 @@ test("features.json keeps no figure the backend owns", () => {
   const walk = (node: unknown, at: string) => {
     if (!node || typeof node !== "object") return;
     for (const [k, v] of Object.entries(node)) {
-      if (at.startsWith("trialLimits")) continue; // trial allowances aren't modelled on the backend yet
       if (owned.includes(k)) found.push(`${at}${k}`);
       walk(v, `${at}${k}.`);
     }

@@ -128,7 +128,7 @@
   "trial": {
     "headline": "Try any paid plan for {days:trialDays}. No card needed.",
     "points": [
-      "Your new workspace starts on the plan that fits you: Freelancer, Studio or Company.",
+      "You get the full plan that fits you, Freelancer, Studio or Company, with all of its monthly limits.",
       "We email you a few days before it ends.",
       "If you don't subscribe, you move to the free plan when it ends. Nothing you built is deleted.",
       "No \"Made with Markyos\" badge during the trial."
@@ -281,10 +281,10 @@
             "title": "Nabeeh, each month",
             "rows": [
               [
-                "First analysis on every new project",
-                "✓",
-                "✓",
-                "✓"
+                "First analyses of new projects",
+                "{plans.free.limits.newProjects}",
+                "{plans.freelancer.limits.newProjects}",
+                "{plans.studio.limits.newProjects}"
               ],
               [
                 "Analysis re-runs",
@@ -467,49 +467,10 @@
     "headline": "Every tool has its own limit. No surprise bills.",
     "points": [
       "Every AI tool has its own monthly limit. If one runs out, only that tool stops; the rest keep working.",
-      "The basics are free on every plan: the first analysis on every new project, and the first alignment report for every brand.",
+      "Every plan includes first analyses for new projects: {plans.free.limits.newProjects} a month on Free, {plans.freelancer.limits.newProjects} on Freelancer, {plans.studio.limits.newProjects} on Studio. Every Company brand gets its first alignment report free.",
       "Limits renew every month. What you don't use doesn't roll over.",
       "On the Company plan, limits belong to the whole brand, and each viewer has a small daily limit so no one person uses them up.",
       "Nothing is charged unless you ask for it."
-    ],
-    "trialTitle": "During the {trialDays}-day trial",
-    "trialColumns": [
-      "Trial limit",
-      "Freelancer",
-      "Studio",
-      "Company"
-    ],
-    "trialRows": [
-      [
-        "First analyses and re-runs",
-        "{trialLimits.freelancer.analyses} + {trialLimits.freelancer.analysisReruns}",
-        "{trialLimits.studio.analyses} + {trialLimits.studio.analysisReruns}",
-        ""
-      ],
-      [
-        "Alignment report re-runs",
-        "",
-        "",
-        "{trialLimits.company.alignmentReruns}"
-      ],
-      [
-        "Section copy or writing tasks",
-        "{trialLimits.freelancer.writing}",
-        "{trialLimits.studio.writing}",
-        "{trialLimits.company.writing}"
-      ],
-      [
-        "Quick tone checks",
-        "",
-        "",
-        "{trialLimits.company.quickToneChecks}"
-      ],
-      [
-        "Ask the Brand",
-        "",
-        "",
-        "{trialLimits.company.askTheBrand}"
-      ]
     ]
   },
   "addOns": {
