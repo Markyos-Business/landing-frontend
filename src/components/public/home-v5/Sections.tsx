@@ -278,7 +278,7 @@ export function Bilingual({ copy, locale }: { copy: { headline: string; body: st
               {p}
             </p>
           ))}
-          <Link href={localeHref(locale, "/platform/arabic")} className="mk-v5-link mt-6 inline-block">
+          <Link href={localeHref(locale, "/platform/arabic")} className="mk-v5-link mk-tap-block mt-6">
             {copy.link}
           </Link>
         </div>

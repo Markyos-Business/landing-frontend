@@ -50,6 +50,23 @@ export const foundationStyles = [
     },
   } },
   /*
+   * A standalone link that is its own 44px target on a touch screen (A11Y-4,
+   * 5 Dec review): "All features", "Compare every limit", the header logo.
+   * `.mk-tap` grows an invisible hit area instead, which is right inside a
+   * dense row but let these overlap whatever sat 8-20px below them. Growing
+   * the box itself can't overlap anything. Mouse layouts are unchanged.
+   */
+  { ".mk-tap-block": {
+    "display": "inline-block",
+  } },
+  { "@media (pointer: coarse)": {
+    ".mk-tap-block": {
+      "display": "inline-flex",
+      "align-items": "center",
+      "min-block-size": "2.75rem",
+    },
+  } },
+  /*
    * The ecosystem funnel, at two sizes.
    *
    * The arc is an absolutely-positioned composition in a 1000-unit space: six

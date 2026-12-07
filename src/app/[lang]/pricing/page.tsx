@@ -183,7 +183,7 @@ export default async function PricingPage({ params }: Props) {
               </li>
             ))}
           </ul>
-          <Link href="#compare" className="mk-bidi mt-6 inline-block font-medium text-[var(--mk-blue-ink)]">
+          <Link href="#compare" className="mk-bidi mk-tap-block mt-6 font-medium text-[var(--mk-blue-ink)]">
             {c.which.link}
           </Link>
         </div>
