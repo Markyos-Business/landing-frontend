@@ -21,6 +21,7 @@ import {
   arDollars,
   cardsFor,
   compareTable,
+  count,
   fill,
   launchRows,
   mergePlans,
@@ -130,9 +131,9 @@ const card = (locale: Locale, tab: "freelancers" | "studios" | "companies", id: 
 
 test("card prices: monthly, yearly (10×) and launch (30% off), both languages", () => {
   const expect = {
-    freelancer: { en: ["$12", "$120", "$12 a month · $120 a year", "$8.40 a month for the first three months"], ar: ["12 دولاراً", "120 دولاراً", "12 دولاراً شهرياً · 120 سنوياً", "8.40 دولارات شهرياً لأول ثلاثة أشهر"] },
-    studio: { en: ["$29", "$290", "$29 a month · $290 a year", "$20.30 a month for the first three months"], ar: ["29 دولاراً", "290 دولاراً", "29 دولاراً شهرياً · 290 سنوياً", "20.30 دولاراً شهرياً لأول ثلاثة أشهر"] },
-    company: { en: ["$19", "$190", "$19 a month per brand · $190 a year", "$13.30 a month for the first three months"], ar: ["19 دولاراً", "190 دولاراً", "19 دولاراً شهرياً لكل علامة · 190 سنوياً", "13.30 دولاراً شهرياً لأول ثلاثة أشهر"] },
+    freelancer: { en: ["$12", "$120", "$12 a month · $120 a year", "$8.40 a month for the first 3 months"], ar: ["12 دولاراً", "120 دولاراً", "12 دولاراً شهرياً · 120 سنوياً", "8.40 دولارات شهرياً لأول 3 أشهر"] },
+    studio: { en: ["$29", "$290", "$29 a month · $290 a year", "$20.30 a month for the first 3 months"], ar: ["29 دولاراً", "290 دولاراً", "29 دولاراً شهرياً · 290 سنوياً", "20.30 دولاراً شهرياً لأول 3 أشهر"] },
+    company: { en: ["$19", "$190", "$19 a month per brand · $190 a year", "$13.30 a month for the first 3 months"], ar: ["19 دولاراً", "190 دولاراً", "19 دولاراً شهرياً لكل علامة · 190 سنوياً", "13.30 دولاراً شهرياً لأول 3 أشهر"] },
   } as const;
   const tabOf = { freelancer: "freelancers", studio: "studios", company: "companies" } as const;
   for (const [id, byLocale] of Object.entries(expect) as [keyof typeof expect, (typeof expect)[keyof typeof expect]][])
@@ -222,13 +223,13 @@ test("the Free and Studio cards are the same on the Freelancers and Studios tabs
 test("the lines under every paid card are v5.2 §4", () => {
   assert.deepEqual(underPaid(plans, copy.en, "en"), [
     "No card needed. After 14 days you move to Free unless you subscribe. Nothing is deleted.",
-    "Launch offer: 30% off your first three months.",
-    "Yearly: two months free.",
+    "Launch offer: 30% off your first 3 months.",
+    "Yearly: 2 months free.",
   ]);
   assert.deepEqual(underPaid(plans, copy.ar, "ar"), [
     "بدون بطاقة. بعد 14 يوماً تنتقل إلى المجانية إن لم تشترك، ولا يُحذف شيء.",
-    "عرض الإطلاق: خصم 30% على أول ثلاثة أشهر.",
-    "سنوياً: شهران مجاناً.",
+    "عرض الإطلاق: خصم 30% على أول 3 أشهر.",
+    "سنوياً: تحصل على شهرين مجاناً.",
   ]);
 });
 
@@ -413,4 +414,53 @@ test("a partial launch offer keeps the general launch line off the cards' footer
   const full = underPaid(plans, copy.en, "en").some((l) => /launch/i.test(l));
   assert.equal(full, true, "full offer: the general line is there in the copy");
   assert.deepEqual(Object.keys(p.launchMonthly ?? {}), ["studio"]);
+});
+
+// ── counts: a number the backend owns, with its noun ─────────────────────────
+
+test("a count reads right in both languages for any number", () => {
+  const cases: [number, string, string][] = [
+    [1, "1 day", "يوماً واحداً"],
+    [2, "2 days", "يومين"],
+    [3, "3 days", "3 أيام"],
+    [10, "10 days", "10 أيام"],
+    [11, "11 days", "11 يوماً"],
+    [14, "14 days", "14 يوماً"],
+    [30, "30 days", "30 يوماً"],
+    [100, "100 days", "100 يوم"],
+    [103, "103 days", "103 أيام"],
+  ];
+  for (const [n, en, ar] of cases) {
+    assert.equal(count(n, "days", "en"), en);
+    assert.equal(count(n, "days", "ar"), ar);
+  }
+  assert.equal(count(3, "months", "ar"), "3 أشهر");
+  assert.equal(count(2, "months", "ar"), "شهرين");
+  assert.equal(count(12, "months", "ar"), "12 شهراً");
+  assert.equal(count(1, "months", "en"), "1 month");
+});
+
+test("count tokens follow the backend's trial, offer and yearly terms", () => {
+  assert.equal(plans.yearlyFreeMonths, 2);
+  assert.equal(fill("{days:trialDays}", plans, "ar"), "14 يوماً");
+  assert.equal(fill("{months:launch.months}", plans, "en"), "3 months");
+  const changed = structuredClone(backend);
+  changed.trialDays = 7;
+  changed.launchTerms.months = 2;
+  for (const t of Object.values(changed.types)) t.yearly = t.monthly * 9;
+  const p = mergePlans(changed, features);
+  assert.equal(fill("جرّب {days:trialDays} مجاناً", p, "ar"), "جرّب 7 أيام مجاناً");
+  assert.equal(fill("لأول {months:launch.months}", p, "ar"), "لأول شهرين");
+  assert.equal(fill("{months:yearlyFreeMonths} free", p, "en"), "3 months free");
+});
+
+test("no copy types a count the backend owns", () => {
+  const typed: string[] = [];
+  const words = /\{trialDays\} (days|يوم)|\b(one|two|three|four|six|twelve) months?\b|(شهران|شهرين|ثلاثة أشهر)|\bday \d+\b|اليوم (العاشر|الثالث عشر|الخامس عشر)/;
+  for (const loc of ["ar", "en"])
+    for (const f of fs.readdirSync(path.join(root, "content", loc)).filter((n) => n.endsWith(".json"))) {
+      const text = fs.readFileSync(path.join(root, "content", loc, f), "utf8");
+      for (const line of text.split("\n")) if (words.test(line)) typed.push(`${loc}/${f}: ${line.trim().slice(0, 80)}`);
+    }
+  assert.deepEqual(typed, []);
 });

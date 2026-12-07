@@ -113,7 +113,7 @@ export default async function PricingPage({ params }: Props) {
             view={view}
             chips={site.chips}
             locale={locale}
-            labels={{ tabs: c.tabs, billing: c.billing, pickIf: c.price.pickIf, launchStrip: f(c.launchStrip) }}
+            labels={{ tabs: c.tabs, billing: { ...c.billing, yearlyNote: f(c.billing.yearlyNote) }, pickIf: c.price.pickIf, launchStrip: f(c.launchStrip) }}
           />
         </div>
       </section>

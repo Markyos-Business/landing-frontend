@@ -11,7 +11,7 @@
     "sub": "From the first question you ask a client to the last post the company writes, the whole brand lives in one place, with Nabeeh: an AI that knows it and works with you at every step. In Arabic and English, as equals.",
     "studio": "I design brands for clients",
     "company": "I run my company's brand",
-    "under": "Try it free for {trialDays} days. No card needed.",
+    "under": "Try it free for {days:trialDays}. No card needed.",
     "sample": "Or explore a sample brand hub",
     "cardOne": { "file": "logo-ar.svg", "tag": "Naqsh Studio" },
     "cardTwo": { "post": "Morning from Nakhla. Our new roast is in every branch today.", "score": "86", "badge": "On brand", "tag": "Marketing team" }
@@ -142,7 +142,7 @@
   },
   "pricing": {
     "headline": "Start free. Pay when it's working.",
-    "sub": "Try any paid plan for {trialDays} days, no card needed. Then subscribe, or stay on the free plan. Nothing is deleted.",
+    "sub": "Try any paid plan for {days:trialDays}, no card needed. Then subscribe, or stay on the free plan. Nothing is deleted.",
     "limits": {
       "freelancer": ["Up to {plans.freelancer.limits.activeBrands} active brands", "You work alone"],
       "studio": ["Up to {plans.studio.limits.activeBrands} active brands", "{plans.studio.limits.seats} team members"],
@@ -153,7 +153,7 @@
       "studio": "For studios running client brands with a team. Brands you hand off don't count.",
       "company": "For a company running its own brand, with the tone checker and Ask the Brand."
     },
-    "under": "And a free plan, always, with one brand and the \"Made with Markyos\" badge. Prices in US dollars, paid through PayPal. Yearly: two months free.",
+    "under": "And a free plan, always, with one brand and the \"Made with Markyos\" badge. Prices in US dollars, paid through PayPal. Yearly: {months:yearlyFreeMonths} free.",
     "link": "Every detail and limit"
   },
   "faq": {
@@ -177,6 +177,6 @@
     "eyebrow": "Start today",
     "headline": "Build it. Hand it over. Keep it alive.",
     "sub": "Your whole brand in one place, in Arabic and English. Open it a year from now, and it's exactly as you left it. Not a copy of a copy.",
-    "note": "Try it free for {trialDays} days. No card needed."
+    "note": "Try it free for {days:trialDays}. No card needed."
   }
 }
