@@ -1,5 +1,5 @@
 {
-  "$comment": "What the plans include that the backend doesn't model: storage, guideline looks, viewers, guests, trial allowances, the card layout. Every price, brand/seat/editor limit, monthly AI allowance, add-on, trial length and launch term comes from the backend's /billing/plans/ (src/lib/pricing/live.ts); check:pricing refuses those keys here. null = unlimited, 0 or absent = not included.",
+  "$comment": "What the plans include that the backend doesn't model: storage, guideline looks, viewers, guests, the card layout. Every price, brand/seat/editor limit, monthly AI allowance, add-on, trial length and launch term comes from the backend's /billing/plans/ (src/lib/pricing/live.ts); check:pricing refuses those keys here. null = unlimited, 0 or absent = not included.",
   "version": "5.2",
   "currency": "USD",
   "launch": {
@@ -61,30 +61,6 @@
     }
   },
   "packValidMonths": 12,
-  "trialLimits": {
-    "freelancer": {
-      "analyses": 3,
-      "analysisReruns": 2,
-      "writing": 15,
-      "strategyMessages": 15,
-      "mockups": 5
-    },
-    "studio": {
-      "analyses": 5,
-      "analysisReruns": 3,
-      "writing": 25,
-      "strategyMessages": 40,
-      "mockups": 10
-    },
-    "company": {
-      "alignmentReruns": 1,
-      "writing": 20,
-      "strategyMessages": 15,
-      "mockups": 8,
-      "quickToneChecks": 250,
-      "askTheBrand": 125
-    }
-  },
   "layout": {
     "freelancers": [
       "free",

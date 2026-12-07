@@ -110,6 +110,8 @@ type PageMetaInput = {
   paths?: Partial<Record<Locale, string>>;
   /** Open Graph type: "article" for articles. */
   ogType?: "website" | "article";
+  /** An article's first publication (ISO), for `article:published_time`. */
+  publishedTime?: string;
   /** Keep the page out of the index — placeholders and legal frames. */
   noindex?: boolean;
 };
@@ -129,6 +131,7 @@ export function pageMetadata({
   available,
   paths,
   ogType = "website",
+  publishedTime,
   noindex,
 }: PageMetaInput): Metadata {
   const url = pageUrl(locale, paths?.[locale] ?? path);
@@ -145,6 +148,7 @@ export function pageMetadata({
     ...(noindex ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       type: ogType,
+      ...(ogType === "article" && publishedTime ? { publishedTime } : {}),
       url,
       siteName: "Markyos",
       title: ogTitle ?? title,

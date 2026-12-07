@@ -197,7 +197,7 @@ test("card bullets and buttons are v5.2's words, both languages", () => {
       tab: "companies",
       en: ["Single sign-on", "Brand health dashboard", "Dedicated support"],
       ar: ["دخول موحّد", "لوحة صحة العلامة", "دعم مخصّص"],
-      button: ["Join the waitlist", "انضم لقائمة الانتظار"],
+      button: ["Talk to sales", "تحدّث إلى المبيعات"],
     },
   };
   for (const [id, want] of Object.entries(v52)) {
@@ -353,7 +353,6 @@ test("features.json keeps no figure the backend owns", () => {
   const walk = (node: unknown, at: string) => {
     if (!node || typeof node !== "object") return;
     for (const [k, v] of Object.entries(node)) {
-      if (at.startsWith("trialLimits")) continue; // trial allowances aren't modelled on the backend yet
       if (owned.includes(k)) found.push(`${at}${k}`);
       walk(v, `${at}${k}.`);
     }

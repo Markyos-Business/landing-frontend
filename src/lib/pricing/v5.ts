@@ -59,7 +59,6 @@ export type Plans = {
   /** `tabs`: where the add-on is offered; empty while checkout doesn't sell it. */
   addOns: Record<AddOnId, { monthly?: number; once?: number; tabs: Tab[]; [k: string]: unknown }>;
   packValidMonths: number;
-  trialLimits: Record<string, Record<string, number>>;
   layout: Record<Tab, CardId[]>;
   highlighted: number;
 };
@@ -166,7 +165,6 @@ export type PlanFeatures = {
   };
   addOns: { moreBrands: { storageGB: number } };
   packValidMonths: number;
-  trialLimits: Plans["trialLimits"];
   layout: Plans["layout"];
   highlighted: number;
 };
@@ -263,7 +261,6 @@ export function mergePlans(b: BackendPlans, f: PlanFeatures): Plans {
       extraEditor: addOn(company.addons.editors, "companies"),
     },
     packValidMonths: f.packValidMonths,
-    trialLimits: f.trialLimits,
     layout: f.layout,
     highlighted: f.highlighted,
   };

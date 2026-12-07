@@ -53,6 +53,9 @@ export async function generateMetadata({
     ogTitle: post.title,
     ogImage: post.ogImage,
     available,
+    // SEO-5: shared as an article, with its date.
+    ogType: "article",
+    publishedTime: post.publishedAt || undefined,
     // Placeholder prose that ranks is placeholder prose that gets cited, and
     // an untranslated notice must never be indexed at all.
     noindex: post.provisional || !available.includes(lang),
