@@ -69,3 +69,15 @@ test("reading time is words / 200, at least a minute", () => {
   assert.equal(readingMinutes(50), 1);
   assert.equal(readingMinutes(1000), 5);
 });
+
+/* A11Y-3: article and help tables are named, focusable scroll regions. */
+import { wrapTables } from "../src/components/ui/composites/tables.ts";
+
+test("every body table becomes a labelled, focusable scroll region", () => {
+  const html = "<p>a</p><table><tr><td>1</td></tr></table><table class=\"x\"></table>";
+  const ar = wrapTables(html, "ar");
+  assert.equal(ar.match(/<div class="mk-prose-table" role="region" tabindex="0" aria-label="جدول، مرّره جانبياً"><table/g)?.length, 2);
+  assert.equal(ar.match(/<\/table><\/div>/g)?.length, 2);
+  assert.match(wrapTables(html, "en"), /aria-label="Table, scrolls sideways"/);
+  assert.equal(wrapTables("<p>no tables</p>", "en"), "<p>no tables</p>");
+});

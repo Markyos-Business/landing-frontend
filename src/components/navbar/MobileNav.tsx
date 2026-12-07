@@ -77,8 +77,36 @@ export function MobileNav({ copy, chips, locale }: { copy: NavCopy; chips?: Site
   useEffect(() => {
     if (!open) return;
 
+    /*
+     * The open sheet behaves as a modal (A11Y-1, 5 Dec review).
+     *
+     * Body scroll is locked behind it, so a focused link in the page under it
+     * is a focused link nobody can see: Tab used to walk 32 steps through the
+     * hidden page. Tab and Shift+Tab now cycle through the close button and
+     * the sheet's visible controls (a closed <details> hides its rows), and
+     * Escape hands focus back to the button that opened the sheet rather than
+     * leaving it on a link that has just disappeared.
+     */
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const toggle = toggleRef.current;
+      const panel = document.getElementById(panelId);
+      if (!toggle || !panel) return;
+      const inPanel = Array.from(
+        panel.querySelectorAll<HTMLElement>("a[href], button:not([disabled]), summary, [tabindex]:not([tabindex='-1'])"),
+      ).filter((el) => el.getClientRects().length > 0);
+      const ring = [toggle, ...inPanel];
+      const at = ring.indexOf(document.activeElement as HTMLElement);
+      const last = ring.length - 1;
+      if (at === -1 || (event.shiftKey ? at === 0 : at === last)) {
+        event.preventDefault();
+        ring[event.shiftKey ? last : 0].focus();
+      }
     };
     document.addEventListener("keydown", onKeyDown);
 
@@ -91,7 +119,7 @@ export function MobileNav({ copy, chips, locale }: { copy: NavCopy; chips?: Site
       document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = previous;
     };
-  }, [open]);
+  }, [open, panelId]);
 
   return (
     <>

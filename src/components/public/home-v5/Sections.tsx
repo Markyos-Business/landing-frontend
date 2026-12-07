@@ -196,7 +196,10 @@ export function Comparison({
     <section className="mk-section" aria-labelledby="compare-home-h">
       <div className="mk-container">
         <Head id="compare-home-h" title={copy.headline} intro={copy.intro} />
-        <div className="mk-table-shell mt-10 overflow-x-auto">
+        {/* The one simple table that still scrolls: four columns need 48rem,
+            and it only stacks below 40rem. Between the two it swipes, so it
+            is a named, focusable region a keyboard can scroll (A11Y-3). */}
+        <div role="region" aria-labelledby="compare-home-h" tabIndex={0} className="mk-table-shell mt-10 overflow-x-auto">
           <table className="mk-simple-table mk-v5-compare w-full">
             <thead>
               <tr>
