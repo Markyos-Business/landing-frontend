@@ -138,7 +138,7 @@ export function ArticleView({
             </div>
           ) : null}
 
-          <RichText data={post.body} />
+          <RichText data={post.body} locale={locale} />
         </article>
       </div>
     </Section>

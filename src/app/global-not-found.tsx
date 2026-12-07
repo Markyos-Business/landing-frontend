@@ -19,7 +19,16 @@ import "./tailwind.css";
  * after it, each block with its own `lang` and `dir`, each linking into its
  * own edition. Known routes that call notFound() still get the single-language
  * page in src/app/[lang]/not-found.tsx; both read content/not-found.ts.
+ *
+ * Shown, one edition at a time (UX-8 / UI-9, 5 Dec review). This page is
+ * built once and cannot see the address, so an unknown `/en/...` URL was
+ * answered in Arabic, right to left. A one-line script reads the path before
+ * first paint, sets `lang`/`dir` on <html> and `data-nf`, and the edition that
+ * doesn't match hides. Without JavaScript both still show, as before. Each
+ * section has its own h1 because only one is ever visible.
  */
+
+const PICK_EDITION = `(function(){var h=document.documentElement,en=/^\\/en(\\/|$)/.test(location.pathname);h.setAttribute("data-nf",en?"en":"ar");if(en){h.lang="en";h.dir="ltr"}})()`;
 
 export const metadata: Metadata = {
   title: "404 · Markyos",
@@ -28,24 +37,29 @@ export const metadata: Metadata = {
 
 export default function GlobalNotFound() {
   return (
-    <html lang="ar" dir="rtl" className={fontVariables}>
+    <html lang="ar" dir="rtl" className={fontVariables} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: PICK_EDITION }} />
+      </head>
       <body>
         <main className="mk-container relative overflow-clip py-24">
-          {(["ar", "en"] as const).map((locale, i) => {
+          {(["ar", "en"] as const).map((locale) => {
             const copy = NOT_FOUND_COPY[locale];
-            const Heading = i === 0 ? "h1" : "h2";
             return (
               <section
                 key={locale}
                 lang={locale}
                 dir={LOCALE_DIR[locale]}
                 aria-labelledby={`not-found-${locale}`}
-                className="mk-measure relative py-10"
+                className={
+                  "mk-measure relative py-10 " +
+                  (locale === "ar" ? "[html[data-nf=en]_&]:hidden" : "[html[data-nf=ar]_&]:hidden")
+                }
               >
-                {i === 0 ? <p className="mk-eyebrow">404</p> : null}
-                <Heading id={`not-found-${locale}`} className="mk-h2 mk-bidi mt-4">
+                <p className="mk-eyebrow">404</p>
+                <h1 id={`not-found-${locale}`} className="mk-h2 mk-bidi mt-4">
                   {copy.title}
-                </Heading>
+                </h1>
                 {copy.body ? <p className="mk-lead mk-bidi mt-5">{copy.body}</p> : null}
                 <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
                   <a href={localeHref(locale, "/")} className="mk-btn mk-solid">
