@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { APP_URL } from "./src/lib/appUrls";
+import { mediaPatterns } from "./src/lib/content/media-hosts";
 
 /*
  * Every Vercel deploy that is not production — staging and each preview —
@@ -36,17 +37,8 @@ const nextConfig: NextConfig = {
    * (localhost:8010) is a private address Next refuses to fetch anyway.
    */
   images: {
-    remotePatterns: [
-      { protocol: "https", hostname: "api.markyos.com", pathname: "/media/**", search: "" },
-      { protocol: "https", hostname: "api-staging.markyos.com", pathname: "/media/**", search: "" },
-      // Where the platform serves media when cloud storage is on (a Spaces or
-      // CDN host): CONTENT_MEDIA_HOSTS=cdn.example.com,other.example.com
-      ...(process.env.CONTENT_MEDIA_HOSTS ?? "")
-        .split(",")
-        .map((host) => host.trim())
-        .filter(Boolean)
-        .map((hostname) => ({ protocol: "https" as const, hostname, pathname: "/**", search: "" })),
-    ],
+    // The hosts live in one list the article body transform also reads.
+    remotePatterns: mediaPatterns(),
   },
   experimental: {
     agentUpgrade: "security",
