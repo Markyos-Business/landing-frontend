@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Pricing and Plans · Markyos",
+    "title": "Pricing and plans · Markyos",
     "description": "Try any plan free for {days:trialDays}, no card needed. Freelancer {$plans.freelancer.monthly}, Studio {$plans.studio.monthly}, Company {$plans.company.monthly} per brand, and a free plan, always."
   },
   "hero": {

@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { content } from "@/lib/content";
 import { isLocale } from "@/lib/i18n/locales";
 import { pageMetadata } from "@/lib/seo";
-import { ArticleIndex, COLLECTIONS } from "@/components/public/editorial";
+import { companyCopy } from "@/components/public/v5/copy";
+import { ArticleIndex } from "@/components/public/editorial";
 
 /*
  * Comparisons — the index.
@@ -29,14 +30,15 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
 
-  const copy = COLLECTIONS[COLLECTION][lang];
+  const meta = (await companyCopy(lang)).compare.meta;
   const posts = await content.listArticles({ locale: lang, collection: COLLECTION });
 
   return pageMetadata({
     locale: lang,
     path: PATH,
-    title: `${copy.title.replace(/\.$/, "")} — Markyos`,
-    description: copy.lead,
+    // The hub's own meta (content/<lang>/company.json), not its headline (SEO-3/4).
+    title: meta.title,
+    description: meta.description,
     // Out of the index while every piece on it is placeholder content: the
     // list would otherwise rank for titles that lead nowhere useful. It
     // becomes indexable on its own the moment one real piece is published,

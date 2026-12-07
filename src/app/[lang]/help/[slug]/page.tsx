@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { isLocale } from "@/lib/i18n/locales";
 import { routeSlug } from "@/lib/pages/params";
-import { pageMetadata } from "@/lib/seo";
+import { brandTitle, pageMetadata } from "@/lib/seo";
 import { getHelpCategory, getHelpHome, helpPath } from "@/lib/content/help";
 import { localeHref } from "@/lib/i18n/href";
 import type { Locale } from "@/lib/i18n/locales";
@@ -33,7 +33,7 @@ export async function generateMetadata({
   return pageMetadata({
     locale: lang,
     path: `/help/${slug}`,
-    title: `${topic.title} — ${HELP_COPY[lang].category.breadcrumb} — Markyos`,
+    title: brandTitle(lang, topic.title, HELP_COPY[lang].category.breadcrumb),
     description: topic.description || HELP_COPY[lang].meta.description,
     // A topic's slug differs per language, so it declares no pair yet;
     // C4 links the two editions through the API.

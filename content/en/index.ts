@@ -27,7 +27,9 @@ import type { SiteCopy } from "../types";
 
 export const copy: SiteCopy = {
   meta: {
-    title: "Markyos · At home in both languages",
+    // The layout default, seen only where a page sets none (the 404, a
+    // closed hub): the homepage's title, so the two never disagree (SEO-3).
+    title: "Markyos · The bilingual brand hub for studios and companies",
     description:
       "One platform for your brand in Arabic and English: discovery, strategy, a guideline site that builds itself, handoff, and an AI that knows your brand.",
     ogTitle: "Studios build it. Companies live it.",

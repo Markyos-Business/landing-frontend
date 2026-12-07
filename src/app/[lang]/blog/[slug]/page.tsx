@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { articleLocales, content } from "@/lib/content";
 import { DEFAULT_LOCALE, isLocale, LOCALES } from "@/lib/i18n/locales";
 import { routeSlug } from "@/lib/pages/params";
-import { pageMetadata } from "@/lib/seo";
+import { brandTitle, pageMetadata } from "@/lib/seo";
 import { ArticleView } from "@/components/public/editorial";
 import { NotTranslated } from "@/components/public/pages/NotTranslated";
 
@@ -48,7 +48,7 @@ export async function generateMetadata({
   return pageMetadata({
     locale: lang,
     path: `/blog/${slug}`,
-    title: post.seoTitle ?? `${post.title} — Markyos`,
+    title: post.seoTitle ?? brandTitle(lang, post.title),
     description: post.seoDescription ?? post.excerpt,
     ogTitle: post.title,
     ogImage: post.ogImage,

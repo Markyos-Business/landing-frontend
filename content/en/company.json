@@ -54,8 +54,8 @@
   },
   "whatsNew": {
     "meta": {
-      "title": "What's New in Markyos",
-      "description": "Every update in a line: what changed, and why it matters."
+      "title": "What's new · Markyos",
+      "description": "Every Markyos update in a line: what changed, and why it matters to you. A record of what we ship, in Arabic and English."
     },
     "hero": {
       "headline": "What's new.",
@@ -70,7 +70,7 @@
   },
   "security": {
     "meta": {
-      "title": "Security and Privacy · Markyos",
+      "title": "Security and privacy · Markyos",
       "description": "How we protect your files and your words, and what we never do with them."
     },
     "hero": {
@@ -103,7 +103,7 @@
   "about": {
     "meta": {
       "title": "About · Markyos",
-      "description": "I've designed brands and built their strategies since 2019. Every time, the brand went out as a file, then drifted within a year. Arabic was always the weakest part, because every tool was built for English first. So I built the place I'd wanted on every project."
+      "description": "A brand designer since 2019 built Markyos because brands left as files and drifted, and Arabic was always the weakest part. The story, and who's behind it."
     },
     "hero": {
       "headline": "Built from inside the problem."
@@ -139,7 +139,7 @@
   "contact": {
     "meta": {
       "title": "Contact · Markyos",
-      "description": "A small team that reads every message."
+      "description": "A small team that reads every message. Ask about plans, get help with your account, or talk to sales about companies. We reply in Arabic or English."
     },
     "hero": {
       "headline": "Talk to us.",
@@ -189,7 +189,7 @@
   "resources": {
     "meta": {
       "title": "Resources · Markyos",
-      "description": "Articles, guides and free templates. In Arabic and English."
+      "description": "Articles, guides and free brand templates, in Arabic and English. What we've learned building and handing off identities, ready for your next project."
     },
     "hero": {
       "headline": "How brands are built. And how they last.",
@@ -232,7 +232,7 @@
   "blog": {
     "meta": {
       "title": "Blog · Markyos",
-      "description": "What building brands taught us."
+      "description": "What building brands taught us: articles on identity, strategy, handoff and writing a brand in Arabic and English."
     },
     "hero": {
       "headline": "What building brands taught us."
@@ -247,8 +247,8 @@
   },
   "guides": {
     "meta": {
-      "title": "Free Brand Guides and Templates · Markyos",
-      "description": "Take it free. Use it tomorrow."
+      "title": "Free brand guides and templates · Markyos",
+      "description": "Free guides and templates for people who build brands, in Arabic and English. Take them free, and use them on your next project tomorrow."
     },
     "hero": {
       "headline": "Take it free. Use it tomorrow."
@@ -261,7 +261,7 @@
   },
   "help": {
     "meta": {
-      "title": "Help Centre · Markyos",
+      "title": "Help Center · Markyos",
       "description": "How can we help?"
     },
     "hero": {
@@ -316,7 +316,7 @@
   },
   "compare": {
     "meta": {
-      "title": "Markyos Compared · Markyos",
+      "title": "Honest comparisons · Markyos",
       "description": "What we do better, what your tools do better, and when you don't need us at all."
     },
     "hero": {
@@ -360,7 +360,7 @@
   "start": {
     "meta": {
       "title": "Start free · Markyos",
-      "description": "Welcome to Markyos. What do you do with brands?"
+      "description": "Welcome to Markyos. Tell us what you do with brands, as a freelancer, studio or company, and we'll start you free on the plan that fits."
     },
     "headline": "Welcome to Markyos. What do you do with brands?",
     "cards": [
