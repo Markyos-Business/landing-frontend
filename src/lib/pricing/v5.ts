@@ -305,9 +305,17 @@ export function count(n: number, unit: Unit, locale: Locale): string {
  * Fill `{path}`, `{$path}` and `{days:path}` / `{months:path}` tokens from the
  * plans; `extra` fills named slots.
  */
-export function fill(template: string, plans: Plans, locale: Locale, extra: Record<string, string> = {}): string {
-  return template.replace(/\{(\$|days:|months:)?([A-Za-z][\w.]*)\}/g, (_, kind: string | undefined, path: string) => {
+export function fill(
+  template: string,
+  plans: Plans,
+  locale: Locale,
+  extra: Record<string, string> = {},
+  keep: readonly string[] = [],
+): string {
+  return template.replace(/\{(\$|days:|months:)?([A-Za-z][\w.]*)\}/g, (token: string, kind: string | undefined, path: string) => {
     if ((!kind || kind === "$") && path in extra) return extra[path];
+    // A slot filled later, per card or row (`{price}`), stays as written.
+    if (!kind && keep.includes(path)) return token;
     const value = at(plans, path);
     if (value !== null && typeof value !== "number") throw new Error(`"${path}" is not a number`);
     if (kind === "$") return money(value as number, locale);
@@ -489,11 +497,14 @@ export function launchRows(plans: Plans, copy: PricingCopy, locale: Locale) {
   });
 }
 
-/** Fill every string in a copy tree (a page's JSON) from the plans. */
-export function fillDeep<T>(node: T, plans: Plans, locale: Locale): T {
-  if (typeof node === "string") return fill(node, plans, locale) as T;
-  if (Array.isArray(node)) return node.map((n) => fillDeep(n, plans, locale)) as T;
+/**
+ * Fill every string in a copy tree (a page's JSON) from the plans. `keep`
+ * names slots a component fills later (`{price}`), left as written.
+ */
+export function fillDeep<T>(node: T, plans: Plans, locale: Locale, keep: readonly string[] = []): T {
+  if (typeof node === "string") return fill(node, plans, locale, {}, keep) as T;
+  if (Array.isArray(node)) return node.map((n) => fillDeep(n, plans, locale, keep)) as T;
   if (node && typeof node === "object")
-    return Object.fromEntries(Object.entries(node).map(([k, v]) => [k, fillDeep(v, plans, locale)])) as T;
+    return Object.fromEntries(Object.entries(node).map(([k, v]) => [k, fillDeep(v, plans, locale, keep)])) as T;
   return node;
 }
