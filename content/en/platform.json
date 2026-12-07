@@ -1,20 +1,20 @@
 {
   "hub": {
     "meta": {
-      "title": "Platform · Every Markyos Feature",
+      "title": "Platform · Every Markyos feature",
       "description": "Forms, strategy, boards, files, guidelines, handoff, voice, and an AI that knows your brand. One platform, two languages."
     },
     "hero": {
       "eyebrow": "Every asset. Every instruction. Both directions.",
       "headline": "Create. Deliver. Run.",
-      "sub": "Everything a brand needs, in one platform, and every part feeds the next. At its heart: Brand Brain."
+      "sub": "Everything a brand needs, in one platform, and every part feeds the next. At its heart: Nabeeh."
     },
     "brain": {
       "title": "The engine behind every feature.",
-      "body": "Brand Brain is the AI inside Markyos. It reads your whole brand, and works inside seven features on this list: the analysis, the strategy, the guideline copy, mockups, leadership alignment, the tone checker and Ask the Brand.",
+      "body": "Nabeeh is the AI inside Markyos. It reads your whole brand, and works inside seven features on this list: the analysis, the strategy, the guideline copy, mockups, leadership alignment, the tone checker and Ask the Brand.",
       "link": {
-        "label": "How Brand Brain works",
-        "href": "/platform/brand-brain"
+        "label": "How Nabeeh works",
+        "href": "/platform/nabeeh"
       }
     },
     "columns": [
@@ -87,7 +87,7 @@
             "href": "/platform/brand-voice"
           },
           {
-            "title": "Tone checker",
+            "title": "Tone check",
             "text": "Your brand, word for word.",
             "href": "/platform/tone-checker",
             "brain": true
@@ -125,17 +125,17 @@
         "href": "/start?type=company"
       }
     ],
-    "brainTag": "Brand Brain"
+    "brainTag": "Nabeeh"
   },
   "brand-brain": {
     "meta": {
-      "title": "Brand Brain · The AI That Knows Your Brand",
-      "description": "An AI connected to every part of Markyos: it analyses the brief, drafts the strategy and the guideline copy, and checks every text in your brand's voice, in both languages."
+      "title": "Nabeeh · The AI that knows your brand · Markyos",
+      "description": "An AI connected to every part of Markyos: it analyses the brief, drafts the strategy and guideline copy, and checks every text in your brand's voice."
     },
     "hero": {
       "eyebrow": "The engine behind every feature",
       "headline": "It sees the whole brand. So it sees the cracks.",
-      "sub": "Brand Brain is the AI inside Markyos, and it's connected to every part of it. It reads your brand, not general knowledge, so it notices what everyone else misses, and writes in your voice in both languages.",
+      "sub": "Nabeeh is the AI inside Markyos, and it's connected to every part of it. It reads your brand, not general knowledge, so it notices what everyone else misses, and writes in your voice in both languages.",
       "button": {
         "label": "Try your first analysis free",
         "href": "/start?type=studio"
@@ -146,7 +146,7 @@
       }
     },
     "everyPart": {
-      "headline": "One brain. At every step.",
+      "headline": "Nabeeh. At every step.",
       "parts": [
         {
           "where": "Discovery forms",
@@ -174,7 +174,7 @@
           "text": "Makes the scene; Markyos puts your approved assets on it."
         },
         {
-          "where": "Tone checker",
+          "where": "Tone check",
           "who": "Companies",
           "text": "Scores every text out of 100 with the reason, and rewrites or translates it in your voice."
         },
@@ -222,8 +222,8 @@
       ]
     },
     "agents": {
-      "headline": "One brain. A specialist for every task.",
-      "body": "Behind Brand Brain are AI agents, each chosen for its task: a deep one for analysis, a fast one for checks. So a check comes back in seconds, and an analysis comes back with a strategist's depth. The brain that brings them together knows your whole brand.",
+      "headline": "One Nabeeh. A specialist for every task.",
+      "body": "Behind Nabeeh are AI agents, each chosen for its task: a deep one for analysis, a fast one for checks. So a check comes back in seconds, and an analysis comes back with a strategist's depth. Nabeeh, who brings them together, knows your whole brand.",
       "items": [
         {
           "name": "Analysis agent",
@@ -267,10 +267,10 @@
       "example": "A café in Riyadh calls its brand \"premium\", then says its audience is \"university students\". The report puts the contradiction in front of you, with the question that settles it."
     },
     "versus": {
-      "headline": "General AI knows the world. Brand Brain knows your brand.",
+      "headline": "General AI knows the world. Nabeeh knows your brand.",
       "columns": [
         "A general AI tool",
-        "Brand Brain"
+        "Nabeeh"
       ],
       "rows": [
         [
@@ -290,14 +290,14 @@
           "It gives you a draft in place, showing its source."
         ]
       ],
-      "closing": "Your general tools, like ChatGPT and Claude, can read your brand too, through the AI Connector on paid plans. They only read, and they don't run Brand Brain."
+      "closing": "Your general tools, like ChatGPT and Claude, can read your brand too, through the AI Connector on paid plans. They only read, and they don't run Nabeeh."
     },
     "promises": [
       "Drafts, not decisions.",
       "Every draft shows its source.",
       "It never draws a logo.",
       "Your text isn't kept unless you choose.",
-      "The first analysis on every new project and the first alignment report for every brand are free on every plan."
+      "Every plan includes first analyses for new projects ({plans.free.limits.newProjects} a month on Free, {plans.freelancer.limits.newProjects} on Freelancer, {plans.studio.limits.newProjects} on Studio), and every Company brand gets its first alignment report free."
     ],
     "limits": {
       "text": "Every tool has its own monthly limit on every plan, and if one runs out, the rest keep working.",
@@ -320,7 +320,7 @@
         "It writes and checks in Standard Arabic, or in a dialect you set for each channel."
       ]
     ],
-    "mapLabel": "Brand Brain",
+    "mapLabel": "Nabeeh",
     "mapColumns": [
       "Where",
       "For",
@@ -329,7 +329,7 @@
   },
   "arabic": {
     "meta": {
-      "title": "An Arabic-First Brand Platform · Markyos",
+      "title": "An Arabic-first brand platform · Markyos",
       "description": "An interface that fully mirrors, logos and type in both scripts, and a voice that understands Arabic register."
     },
     "hero": {
@@ -381,7 +381,7 @@
   "features": {
     "discovery-forms": {
       "meta": {
-        "title": "Bilingual Brand Discovery Forms · Markyos",
+        "title": "Bilingual brand discovery forms · Markyos",
         "description": "A bilingual brand brief your client answers from a link, no account needed. The answers become work, not a spreadsheet to copy from."
       },
       "hero": {
@@ -416,18 +416,18 @@
       ],
       "plans": "Feeds the analysis and the strategy. Free and unlimited on every plan. On the free plan, the form carries the \"Made with Markyos\" badge.",
       "brain": {
-        "title": "Brand Brain here",
+        "title": "Nabeeh here",
         "body": "When the form is complete, it reads every answer and turns it into an analysis and strategy drafts.",
         "soon": false,
         "link": {
-          "label": "Brand Brain",
-          "href": "/platform/brand-brain"
+          "label": "Nabeeh",
+          "href": "/platform/nabeeh"
         }
       }
     },
     "brief-analysis": {
       "meta": {
-        "title": "AI Brand Brief Analysis · Markyos",
+        "title": "AI brand brief analysis · Markyos",
         "description": "A ten-part report that reads the answers like a senior strategist. The first analysis in every project is free."
       },
       "hero": {
@@ -460,20 +460,20 @@
           "text": "A share link you can revoke, and PDF export."
         }
       ],
-      "plans": "Reads the form and writes drafts into the strategy. The first analysis on every new project is free on every plan. Re-runs: {plans.freelancer.limits.analysisReruns} a month on Freelancer, {plans.studio.limits.analysisReruns} on Studio.",
+      "plans": "Reads the form and writes drafts into the strategy. First analyses of new projects: {plans.freelancer.limits.newProjects} a month on Freelancer, {plans.studio.limits.newProjects} on Studio. Re-runs: {plans.freelancer.limits.analysisReruns} a month on Freelancer, {plans.studio.limits.analysisReruns} on Studio.",
       "brain": {
-        "title": "Brand Brain here",
-        "body": "Brand Brain writes this report, and what it finds here it reads in everything it writes next: the strategy, the guideline copy, the voice.",
+        "title": "Nabeeh here",
+        "body": "Nabeeh writes this report, and what it finds here it reads in everything it writes next: the strategy, the guideline copy, the voice.",
         "soon": false,
         "link": {
-          "label": "Brand Brain",
-          "href": "/platform/brand-brain"
+          "label": "Nabeeh",
+          "href": "/platform/nabeeh"
         }
       }
     },
     "strategy-hub": {
       "meta": {
-        "title": "A Bilingual Brand Strategy Hub · Markyos",
+        "title": "A bilingual brand strategy hub · Markyos",
         "description": "The brand's foundations in both languages, where the brand lives. They flow into the guide and the voice on their own."
       },
       "hero": {
@@ -508,18 +508,18 @@
       ],
       "plans": "The hub is on every plan. The strategy assistant is on paid plans: {plans.freelancer.limits.strategyMessages} messages a month on Freelancer, {plans.studio.limits.strategyMessages} on Studio, {plans.company.limits.strategyMessages} per brand on Company.",
       "brain": {
-        "title": "Brand Brain here",
+        "title": "Nabeeh here",
         "body": "It turns the analysis into section drafts, thinks it through with you in the strategy assistant, and reads your strategy whenever it writes anything after it.",
         "soon": false,
         "link": {
-          "label": "Brand Brain",
-          "href": "/platform/brand-brain"
+          "label": "Nabeeh",
+          "href": "/platform/nabeeh"
         }
       }
     },
     "moodboards": {
       "meta": {
-        "title": "Moodboards for Brand Designers · Markyos",
+        "title": "Moodboards for brand designers · Markyos",
         "description": "Collect references inside the project, and let Markyos pull the colours from your real images."
       },
       "hero": {
@@ -547,24 +547,24 @@
           "text": "References stay private, on no public page."
         },
         {
-          "text": "Art direction from Brand Brain.",
+          "text": "Art direction from Nabeeh.",
           "soon": true
         }
       ],
       "plans": "Limits for each plan are announced when it ships.",
       "brain": {
-        "title": "Brand Brain here",
+        "title": "Nabeeh here",
         "body": "Art direction: it reads your board and your strategy, and suggests a visual direction.",
         "soon": true,
         "link": {
-          "label": "Brand Brain",
-          "href": "/platform/brand-brain"
+          "label": "Nabeeh",
+          "href": "/platform/nabeeh"
         }
       }
     },
     "asset-library": {
       "meta": {
-        "title": "Brand Asset Library · Markyos",
+        "title": "Brand asset library · Markyos",
         "description": "Drop in the identity folder, and Markyos sorts the logos, fonts and colours on its own."
       },
       "hero": {
@@ -600,18 +600,18 @@
       ],
       "plans": "The guide builds from it, everyone downloads from it. Storage from {plans.free.limits.storageGB} GB free.",
       "brain": {
-        "title": "Brand Brain here",
+        "title": "Nabeeh here",
         "body": "It reads only the approved assets, so an old logo never ends up in a mockup or a text.",
         "soon": false,
         "link": {
-          "label": "Brand Brain",
-          "href": "/platform/brand-brain"
+          "label": "Nabeeh",
+          "href": "/platform/nabeeh"
         }
       }
     },
     "guideline-sites": {
       "meta": {
-        "title": "Bilingual Brand Guideline Sites · Markyos",
+        "title": "Bilingual brand guideline sites · Markyos",
         "description": "Pick one of 8 looks, and the guide builds from the project's files, in both languages, in minutes."
       },
       "hero": {
@@ -638,26 +638,26 @@
           "text": "Change a colour, and every page changes."
         },
         {
-          "text": "Publish on your link or domain, or behind a password."
+          "text": "Publish on your Markyos link or behind a password. Your own domain is coming soon."
         },
         {
-          "text": "Section copy from Brand Brain."
+          "text": "Section copy from Nabeeh."
         }
       ],
-      "plans": "Two looks on the free plan, with the \"Made with Markyos\" badge. All eight, with no badge, on paid plans. Section copy from Brand Brain: {plans.free.limits.sectionCopy} a month free, {plans.freelancer.limits.sectionCopy} on Freelancer, {plans.studio.limits.sectionCopy} on Studio.",
+      "plans": "Two looks on the free plan, with the \"Made with Markyos\" badge. All eight, with no badge, on paid plans. Section copy from Nabeeh: {plans.free.limits.sectionCopy} a month free, {plans.freelancer.limits.sectionCopy} on Freelancer, {plans.studio.limits.sectionCopy} on Studio.",
       "brain": {
-        "title": "Brand Brain here",
+        "title": "Nabeeh here",
         "body": "It writes the section copy in both languages from your strategy and your voice, and you review it before you publish.",
         "soon": false,
         "link": {
-          "label": "Brand Brain",
-          "href": "/platform/brand-brain"
+          "label": "Nabeeh",
+          "href": "/platform/nabeeh"
         }
       }
     },
     "studio-board": {
       "meta": {
-        "title": "Brand Project Management · Studio Board · Markyos",
+        "title": "Brand project management · Studio board · Markyos",
         "description": "Each project has a path from discovery to handoff, and every project sits on one board, by stage."
       },
       "hero": {
@@ -687,18 +687,18 @@
       ],
       "plans": "Handoff frees the brand's slot. {plans.free.limits.activeBrands} active brand free · {plans.freelancer.limits.activeBrands} on Freelancer · {plans.studio.limits.activeBrands} on Studio, plus {addOns.moreBrands.brands} more for {$addOns.moreBrands.monthly}.",
       "brain": {
-        "title": "Brand Brain here",
-        "body": "Brand Brain's drafts for every project wait for your review in one queue, so no suggestion gets lost.",
+        "title": "Nabeeh here",
+        "body": "Nabeeh's drafts for every project wait for your review in one queue, so no suggestion gets lost.",
         "soon": false,
         "link": {
-          "label": "Brand Brain",
-          "href": "/platform/brand-brain"
+          "label": "Nabeeh",
+          "href": "/platform/nabeeh"
         }
       }
     },
     "handoff": {
       "meta": {
-        "title": "Brand Handoff · A Live Hub Instead of a PDF · Markyos",
+        "title": "Brand handoff · A live hub instead of a PDF · Markyos",
         "description": "Your client gets a hub with their name on it, opened by their team every day. You keep your role."
       },
       "hero": {
@@ -715,18 +715,18 @@
         "You keep your role, and the slot frees up."
       ],
       "brain": {
-        "title": "Brand Brain here",
-        "body": "When your client takes the hub, they take everything Brand Brain reads with it: the strategy, the voice, the terms. Their team starts where you left off.",
+        "title": "Nabeeh here",
+        "body": "When your client takes the hub, they take everything Nabeeh reads with it: the strategy, the voice, the terms. Their team starts where you left off.",
         "soon": false,
         "link": {
-          "label": "Brand Brain",
-          "href": "/platform/brand-brain"
+          "label": "Nabeeh",
+          "href": "/platform/nabeeh"
         }
       }
     },
     "brand-voice": {
       "meta": {
-        "title": "Brand Voice and Term Base, in Two Languages · Markyos",
+        "title": "Brand voice and term base, in two languages · Markyos",
         "description": "Write down how your brand speaks once, and Arabic and English say the same thing everywhere."
       },
       "hero": {
@@ -762,18 +762,18 @@
       ],
       "plans": "Powers the tone checker. On the company plans, free and paid.",
       "brain": {
-        "title": "Brand Brain here",
-        "body": "This voice is what Brand Brain writes in, in every feature, and what it measures every text against.",
+        "title": "Nabeeh here",
+        "body": "This voice is what Nabeeh writes in, in every feature, and what it measures every text against.",
         "soon": false,
         "link": {
-          "label": "Brand Brain",
-          "href": "/platform/brand-brain"
+          "label": "Nabeeh",
+          "href": "/platform/nabeeh"
         }
       }
     },
     "tone-checker": {
       "meta": {
-        "title": "Bilingual Brand Tone Checker · Markyos",
+        "title": "Bilingual brand tone check · Markyos",
         "description": "Paste any text, and know in seconds if it sounds like your brand, and why."
       },
       "hero": {
@@ -809,18 +809,18 @@
       ],
       "plans": "For companies. {plans.companyFree.limits.quickToneChecks} quick checks a month free · {plans.company.limits.quickToneChecks} per brand on Company. Deep checks, rewrites and translations: {plans.companyFree.limits.deepChecks} free, {plans.company.limits.deepChecks} per brand on Company.",
       "brain": {
-        "title": "Brand Brain here",
+        "title": "Nabeeh here",
         "body": "Every score comes from your voice traits and your terms, not general rules. Every note shows its reason.",
         "soon": false,
         "link": {
-          "label": "Brand Brain",
-          "href": "/platform/brand-brain"
+          "label": "Nabeeh",
+          "href": "/platform/nabeeh"
         }
       }
     },
     "leadership-alignment": {
       "meta": {
-        "title": "Leadership Questionnaire and Brand Alignment Report · Markyos",
+        "title": "Leadership questionnaire and brand alignment report · Markyos",
         "description": "The same questions for every leader, and a report that shows where they agree, where they don't, and what nobody knows."
       },
       "hero": {
@@ -852,18 +852,18 @@
       ],
       "plans": "The first report per brand is free. Re-runs: {plans.company.limits.alignmentReruns} a month on Company.",
       "brain": {
-        "title": "Brand Brain here",
+        "title": "Nabeeh here",
         "body": "It compares your leaders' answers, writes the alignment report, and turns the possible directions into strategy drafts.",
         "soon": false,
         "link": {
-          "label": "Brand Brain",
-          "href": "/platform/brand-brain"
+          "label": "Nabeeh",
+          "href": "/platform/nabeeh"
         }
       }
     },
     "team-and-sharing": {
       "meta": {
-        "title": "Bring Your Whole Company Into the Brand Hub · Markyos",
+        "title": "Bring your whole company into the brand hub · Markyos",
         "description": "On the Company plan, viewers are unlimited and each brand has {plans.company.limits.editors} editors. The whole company comes in, and you pay per brand, not for everyone who views it."
       },
       "hero": {
@@ -894,18 +894,18 @@
       ],
       "plans": "Bring everyone in. Pay for the brand.",
       "brain": {
-        "title": "Brand Brain here",
+        "title": "Nabeeh here",
         "body": "In Ask the Brand, it answers your team from the hub, and names the page the answer came from.",
         "soon": false,
         "link": {
-          "label": "Brand Brain",
-          "href": "/platform/brand-brain"
+          "label": "Nabeeh",
+          "href": "/platform/nabeeh"
         }
       }
     },
     "mockups": {
       "meta": {
-        "title": "Brand Identity Mockup Builder · Markyos",
+        "title": "Brand identity mockup builder · Markyos",
         "description": "Pick a template, and Markyos puts your identity on it: logo, colours and type, in Arabic and English."
       },
       "hero": {
@@ -937,12 +937,12 @@
       ],
       "plans": "The AI makes the scene, and Markyos puts your real identity on it. It never draws a logo. {plans.free.limits.mockups} a month free, {plans.freelancer.limits.mockups} on Freelancer, {plans.studio.limits.mockups} on Studio, {plans.company.limits.mockups} per brand on Company.",
       "brain": {
-        "title": "Brand Brain here",
-        "body": "Brand Brain's image agent makes the scene, and Markyos puts your approved assets on it.",
+        "title": "Nabeeh here",
+        "body": "Nabeeh's image agent makes the scene, and Markyos puts your approved assets on it.",
         "soon": false,
         "link": {
-          "label": "Brand Brain",
-          "href": "/platform/brand-brain"
+          "label": "Nabeeh",
+          "href": "/platform/nabeeh"
         }
       }
     }

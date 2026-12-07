@@ -21,7 +21,7 @@ async function resolve(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props) {
   const { locale, slug } = await resolve(params);
-  const c = platformCopy(locale).features[slug];
+  const c = (await platformCopy(locale)).features[slug];
   return v5Metadata(locale, `/platform/${slug}`, c.meta, c.hero.headline);
 }
 

@@ -4,6 +4,7 @@ import { localeHref } from "@/lib/i18n/href";
 import type { Locale } from "@/lib/i18n/locales";
 import { pageUrl } from "@/lib/seo";
 import { Section, Icon, type IconName, Mark, RichText } from "@/components/ui";
+import { Bidi } from "@/components/public/help/Bidi";
 import { PATH, COLLECTIONS, UI } from "./copy";
 import { formatDate, Cover, ProvisionalNote } from "./shared";
 import { JsonLd } from "@/components/public/seo/JsonLd";
@@ -52,7 +53,7 @@ export function ArticleView({
   return (
     <Section id="post" labelledBy="post-heading" className="pt-[clamp(2rem,5vw,3.5rem)]">
       <JsonLd graph={graph} />
-      <nav aria-label="Breadcrumb" className="mb-8">
+      <nav aria-label={locale === "ar" ? "مسار التنقل" : "Breadcrumb"} className="mb-8">
         <Link
           href={localeHref(locale, `/${PATH[collection]}`)}
           className="mk-bidi inline-flex items-center gap-1.5 text-[length:var(--fs-ui)] font-medium text-[var(--accent-text)] mk-underline-reveal"
@@ -97,12 +98,14 @@ export function ArticleView({
           ) : null}
         </dl>
 
+        {/* Latin runs are isolated (RTL-1): «RTL ليس قلباً…» resolved left to
+            right from its first letter and set the Arabic title backwards. */}
         <h1 id="post-heading" className="mk-load-move mk-h2 mk-bidi mt-7 max-w-[22ch]">
-          {post.title}
+          <Bidi text={post.title} locale={locale} />
         </h1>
 
         {post.excerpt ? (
-          <p className="mk-load-move mk-lead mk-bidi mt-5 max-w-[54ch]">{post.excerpt}</p>
+          <p className="mk-load-move mk-lead mk-bidi mt-5 max-w-[54ch]"><Bidi text={post.excerpt} locale={locale} /></p>
         ) : null}
 
         {post.author?.name ? (
@@ -138,7 +141,7 @@ export function ArticleView({
             </div>
           ) : null}
 
-          <RichText data={post.body} />
+          <RichText data={post.body} locale={locale} />
         </article>
       </div>
     </Section>

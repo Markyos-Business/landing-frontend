@@ -10,7 +10,7 @@ import { BrandBrainMap } from "./BrandBrainMap";
  * The homepage's static sections, site copy v5.3 §2.3 and §2.5 to §2.12,
  * server-rendered. Copy comes from content/{ar,en}/home.json word for word;
  * the two motion pieces (the hero, the pinned "one home" story and the
- * Brand Brain map) are client islands beside these.
+ * Nabeeh map) are client islands beside these.
  */
 
 type Chips = SiteCopy["chips"];
@@ -52,10 +52,10 @@ export function Problem({ copy }: { copy: { headline: string; intro: string; col
                     {stop}
                   </th>
                   {/* Latin tool names, aligned with their column (`.mk-page-dir`). */}
-                  <td className="mk-page-dir text-[var(--text-muted)]">
+                  <td data-label={copy.columns[1]} className="mk-page-dir text-[var(--text-muted)]">
                     {tool}
                   </td>
-                  <td className="mk-bidi">{what}</td>
+                  <td data-label={copy.columns[2]} className="mk-bidi">{what}</td>
                 </tr>
               ))}
             </tbody>
@@ -74,7 +74,7 @@ export function Problem({ copy }: { copy: { headline: string; intro: string; col
   );
 }
 
-/* 2.5 Brand Brain: the engine ──────────────────────────────────────────── */
+/* 2.5 Nabeeh: the engine ──────────────────────────────────────────── */
 
 type BrainCopy = {
   eyebrow: string;
@@ -107,9 +107,11 @@ export function BrandBrain({ copy, locale }: { copy: BrainCopy; locale: Locale }
           <table className="mk-simple-table w-full">
             <thead>
               <tr>
+                {/* The row headers are verbs; the corner names them for a
+                    screen reader and stays out of sight (A11Y-7). */}
                 {copy.forYou.columns.map((c, i) => (
                   <th key={i} scope="col" className="mk-bidi">
-                    {c}
+                    {i === 0 ? <span className="mk-sr-only">{c}</span> : c}
                   </th>
                 ))}
               </tr>
@@ -120,8 +122,8 @@ export function BrandBrain({ copy, locale }: { copy: BrainCopy; locale: Locale }
                   <th scope="row" className="mk-bidi font-medium">
                     {verb}
                   </th>
-                  <td className="mk-bidi">{a}</td>
-                  <td className="mk-bidi">{b}</td>
+                  <td data-label={copy.forYou.columns[1]} className="mk-bidi">{a}</td>
+                  <td data-label={copy.forYou.columns[2]} className="mk-bidi">{b}</td>
                 </tr>
               ))}
             </tbody>
@@ -141,7 +143,7 @@ export function BrandBrain({ copy, locale }: { copy: BrainCopy; locale: Locale }
         <p className="mk-h3 mk-page-dir mt-10">{copy.closing}</p>
         <p className="mk-bidi mt-4 max-w-3xl text-[var(--text-muted)]">{copy.limits}</p>
         <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
-          <Link href={localeHref(locale, "/platform/brand-brain")} className="mk-btn mk-outline">
+          <Link href={localeHref(locale, "/platform/nabeeh")} className="mk-btn mk-outline">
             <span className="mk-bidi">{copy.button}</span>
           </Link>
           <p className="mk-bidi text-[length:var(--fs-ui)] text-[var(--text-muted)]">{copy.connector}</p>
@@ -196,7 +198,10 @@ export function Comparison({
     <section className="mk-section" aria-labelledby="compare-home-h">
       <div className="mk-container">
         <Head id="compare-home-h" title={copy.headline} intro={copy.intro} />
-        <div className="mk-table-shell mt-10 overflow-x-auto">
+        {/* The one simple table that still scrolls: four columns need 48rem,
+            and it only stacks below 40rem. Between the two it swipes, so it
+            is a named, focusable region a keyboard can scroll (A11Y-3). */}
+        <div role="region" aria-labelledby="compare-home-h" tabIndex={0} className="mk-table-shell mt-10 overflow-x-auto">
           <table className="mk-simple-table mk-v5-compare w-full">
             <thead>
               <tr>
@@ -217,12 +222,12 @@ export function Comparison({
                       {task}
                     </th>
                     {/* Page direction, not first-strong: «ChatGPT وClaude، …» is Arabic. */}
-                    <td className="mk-page-dir text-[var(--text-muted)]">{today}</td>
-                    <td className="mk-bidi">
+                    <td data-label={copy.columns[1]} className="mk-page-dir text-[var(--text-muted)]">{today}</td>
+                    <td data-label={copy.columns[2]} className="mk-bidi">
                       {soon ? <Chip chips={chips} className="me-2" /> : null}
                       {soon ? inMarkyos.slice(5) : inMarkyos}
                     </td>
-                    <td className="mk-bidi">{change}</td>
+                    <td data-label={copy.columns[3]} className="mk-bidi">{change}</td>
                   </tr>
                 );
               })}
@@ -273,7 +278,7 @@ export function Bilingual({ copy, locale }: { copy: { headline: string; body: st
               {p}
             </p>
           ))}
-          <Link href={localeHref(locale, "/platform/arabic")} className="mk-v5-link mt-6 inline-block">
+          <Link href={localeHref(locale, "/platform/arabic")} className="mk-v5-link mk-tap-block mt-6">
             {copy.link}
           </Link>
         </div>

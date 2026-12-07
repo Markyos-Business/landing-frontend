@@ -5,7 +5,9 @@ import ts from "typescript";
 const code = ts.transpileModule(fs.readFileSync(new URL("../src/lib/content/connection.ts", import.meta.url),"utf8"),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText;
 for(const [env,expected] of [
   [{NODE_ENV:"development"},"http://localhost:8010/api/v1"],
-  [{NODE_ENV:"production"},"https://api.markyos.com/api/v1"],
+  // Only Vercel production may fall back to production (review INT-5).
+  [{NODE_ENV:"production",VERCEL_ENV:"production"},"https://api.markyos.com/api/v1"],
+  [{NODE_ENV:"production"},"https://api-staging.markyos.com/api/v1"],
   [{NODE_ENV:"production",VERCEL_ENV:"preview"},"https://api-staging.markyos.com/api/v1"],
   [{NODE_ENV:"production",CONTENT_API_URL:" http://localhost:8010/api/v1/ "},"http://localhost:8010/api/v1"],
 ]) {

@@ -139,7 +139,10 @@ export const baseStyles = [
   { ":where(a, button, input, textarea, select, summary, [tabindex]):focus-visible": {
     /* Blue, because focus is light — not `--accent-text`, which is now white
      and would be invisible as a ring against white type. */
-    "outline": "2px solid var(--accent)",
+    // --mk-blue-ink, the accent solved for a dark ground: --accent itself is
+    // 2.76:1 on the canvas, under the 3:1 a focus indicator needs (WCAG
+    // 1.4.11, landing review A11Y-2).
+    "outline": "2px solid var(--mk-blue-ink)",
     "outline-offset": "2px",
     "border-radius": "var(--mk-r-chip)",
   } },

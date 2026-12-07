@@ -5,7 +5,7 @@ import { getHelpArticle, helpPath, type HelpArticle } from "@/lib/content/help";
 import { localeHref } from "@/lib/i18n/href";
 import { isLocale, LOCALES, type Locale } from "@/lib/i18n/locales";
 import { routeSlug } from "@/lib/pages/params";
-import { pageMetadata } from "@/lib/seo";
+import { brandTitle, pageMetadata } from "@/lib/seo";
 import { HELP_COPY } from "@/components/public/help";
 import { HelpArticleView } from "@/components/public/help/HelpArticleView";
 import { HelpNotTranslated } from "@/components/public/help/HelpNotTranslated";
@@ -60,7 +60,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     return pageMetadata({
       locale: lang,
       path: helpPath(found.missing.categorySlug, found.missing.slug),
-      title: `${c.title} — Markyos`,
+      title: brandTitle(lang, c.title),
       description: c.body,
       available: [other(lang)],
       paths: pathsOf(found.missing),
@@ -73,7 +73,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return pageMetadata({
     locale: lang,
     path: paths[lang] ?? helpPath(article.categorySlug, article.slug),
-    title: article.seoTitle || `${article.title} — ${HELP_COPY[lang].category.breadcrumb} — Markyos`,
+    title: article.seoTitle || brandTitle(lang, article.title, HELP_COPY[lang].category.breadcrumb),
     description: article.seoDescription || article.summary,
     ogTitle: article.title,
     ogImage: article.ogImage?.url,

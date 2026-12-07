@@ -31,7 +31,7 @@
   },
   "studios": {
     "meta": {
-      "title": "Markyos for Studios · From the First Question to the Final Handoff",
+      "title": "Markyos for studios · From the first question to the final handoff",
       "description": "Bilingual briefs, an AI read of every brief, guideline sites that build themselves, and a handoff that pays you back. Start free."
     },
     "hero": {
@@ -72,7 +72,7 @@
       }
     },
     "brain": {
-      "title": "Brand Brain with you",
+      "title": "Nabeeh with you",
       "body": "It reads every brief before you do, and writes the first drafts of the strategy and the guideline copy. You spend your time designing, not formatting."
     },
     "blocks": [
@@ -91,7 +91,7 @@
     "pricing": {
       "lines": [
         "One brand free. Three on your own. Ten with a team.",
-        "Studio is {$plans.studio.monthly} a month for 10 active brands and 5 members, and brands you hand off don't count. Try it free for {trialDays} days."
+        "Studio is {$plans.studio.monthly} a month for {plans.studio.limits.activeBrands} active brands and {plans.studio.limits.seats} members, and brands you hand off don't count. Try it free for {days:trialDays}."
       ],
       "link": {
         "label": "Compare plans",
@@ -122,7 +122,7 @@
   },
   "freelancers": {
     "meta": {
-      "title": "Markyos for Freelance Designers · Work Alone, Show Up as a Team",
+      "title": "Markyos for freelance designers · Work alone, show up as a team",
       "description": "A strategist's read on every client, guidelines without the layout hours, and a handoff that matches your work. Your first project is free."
     },
     "hero": {
@@ -130,7 +130,7 @@
       "sub": "A strategist's read on every client, a guide without the hours of layout, and a handoff your client talks about.",
       "button": {
         "label": "Start your first project free",
-        "href": "/start?type=studio"
+        "href": "/start?type=freelancer"
       }
     },
     "cards": {
@@ -159,17 +159,17 @@
       ]
     },
     "brain": {
-      "title": "Brand Brain with you",
+      "title": "Nabeeh with you",
       "body": "The strategist a freelancer doesn't have: it catches what you missed in the client's answers, thinks it through with you, and writes the first draft.",
       "link": {
-        "label": "Brand Brain",
-        "href": "/platform/brand-brain"
+        "label": "Nabeeh",
+        "href": "/platform/nabeeh"
       }
     },
     "blocks": [],
     "pricing": {
       "lines": [
-        "Your first brand is free, always. The Freelancer plan is {$plans.freelancer.monthly} a month for three active brands, and brands you hand off don't count."
+        "Your first brand is free, always. The Freelancer plan is {$plans.freelancer.monthly} a month for {plans.freelancer.limits.activeBrands} active brands, and brands you hand off don't count."
       ],
       "link": {
         "label": "Compare plans",
@@ -194,14 +194,14 @@
       "headline": "Your next project, at studio level.",
       "button": {
         "label": "Start your first project free",
-        "href": "/start?type=studio"
+        "href": "/start?type=freelancer"
       }
     }
   },
   "companies": {
     "meta": {
-      "title": "Markyos for Companies · On Brand, On Time, In Both Languages",
-      "description": "One hub for your brand's files, guidelines and voice, a tone checker that knows you, and unlimited viewers. Try it free for {trialDays} days."
+      "title": "Markyos for companies · On brand, on time, in both languages",
+      "description": "One hub for your brand's files, guidelines and voice, a tone checker that knows you, and unlimited viewers. Try it free for {days:trialDays}."
     },
     "hero": {
       "headline": "On brand. On time. In both languages.",
@@ -220,7 +220,7 @@
           "href": "/platform/asset-library"
         },
         {
-          "title": "Tone checker",
+          "title": "Tone check",
           "text": "Know in seconds if it sounds like you.",
           "href": "/platform/tone-checker"
         },
@@ -239,11 +239,11 @@
       "noteSoon": "Department playbooks."
     },
     "brain": {
-      "title": "Brand Brain with you",
+      "title": "Nabeeh with you",
       "body": "It checks every text before it goes out, answers your team instead of you, and compares your leaders' views. A brand editor working with everyone, at the same time.",
       "link": {
-        "label": "Brand Brain",
-        "href": "/platform/brand-brain"
+        "label": "Nabeeh",
+        "href": "/platform/nabeeh"
       }
     },
     "blocks": [

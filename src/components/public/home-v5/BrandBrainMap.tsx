@@ -5,7 +5,7 @@ import { Mark } from "@/components/ui";
 
 /*
  * 2.5 "One brain, every part": the mirror of the problem section. There,
- * five tools each held a piece; here one Brand Brain mark sits at the start
+ * five tools each held a piece; here one Nabeeh mark sits at the start
  * and a line runs out to each part of the platform. Each line lights up as
  * its row scrolls into view, once (`viewport.once`), so scrolling back up
  * does not replay it. Reduced motion: every line is already lit.

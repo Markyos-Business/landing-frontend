@@ -1,0 +1,82 @@
+{
+  "$comment": "What the plans include that the backend doesn't model: storage, guideline looks, viewers, guests, the card layout. Every price, brand/seat/editor limit, monthly AI allowance, add-on, trial length and launch term comes from the backend's /billing/plans/ (src/lib/pricing/live.ts); check:pricing refuses those keys here. null = unlimited, 0 or absent = not included.",
+  "version": "5.2",
+  "currency": "USD",
+  "launch": {
+    "monthlyOnly": true
+  },
+  "plans": {
+    "free": {
+      "limits": {
+        "storageGB": 2,
+        "clientGuests": null,
+        "discoveryForms": null,
+        "guidelineLooks": 2
+      },
+      "badge": true
+    },
+    "freelancer": {
+      "limits": {
+        "storageGB": 20,
+        "clientGuests": null,
+        "discoveryForms": null,
+        "guidelineLooks": 8
+      },
+      "badge": false
+    },
+    "studio": {
+      "limits": {
+        "storageGB": 100,
+        "clientGuests": null,
+        "discoveryForms": null,
+        "guidelineLooks": 8
+      },
+      "badge": false
+    },
+    "companyFree": {
+      "limits": {
+        "viewers": 25,
+        "studioCollaborators": 1,
+        "storageGB": 2,
+        "guidelineLooks": 2
+      },
+      "badge": true
+    },
+    "company": {
+      "limits": {
+        "viewers": null,
+        "studioCollaborators": 1,
+        "storageGB": 25,
+        "guidelineLooks": 8
+      },
+      "badge": false
+    },
+    "enterprise": {
+      "comingSoon": true
+    }
+  },
+  "addOns": {
+    "moreBrands": {
+      "storageGB": 50
+    }
+  },
+  "packValidMonths": 12,
+  "layout": {
+    "freelancers": [
+      "free",
+      "freelancer",
+      "studio"
+    ],
+    "studios": [
+      "free",
+      "studio",
+      "biggerTeam"
+    ],
+    "companies": [
+      "companyFree",
+      "company",
+      "enterprise"
+    ]
+  },
+  "highlighted": 1
+}

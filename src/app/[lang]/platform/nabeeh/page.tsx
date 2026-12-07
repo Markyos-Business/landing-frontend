@@ -8,7 +8,7 @@ import { platformCopy, UI } from "@/components/public/v5/copy";
 import { langOf, staticLangs, v5Metadata, type LangProps } from "@/components/public/v5/route";
 
 /*
- * /platform/brand-brain, site copy v5.3 Part C Page 2: the page that sells
+ * /platform/nabeeh, site copy v5.3 Part C Page 2: the page that sells
  * the engine. Anchors #every-part (the interactive map), #agents, #versus.
  * It never names an AI model or provider: the agents are named by their
  * job, and the copy's "runs on …" line was taken out at build time
@@ -18,20 +18,20 @@ export const generateStaticParams = staticLangs;
 
 export async function generateMetadata({ params }: LangProps) {
   const locale = await langOf(params);
-  const c = platformCopy(locale)["brand-brain"];
-  return v5Metadata(locale, "/platform/brand-brain", c.meta, c.hero.headline);
+  const c = (await platformCopy(locale))["brand-brain"];
+  return v5Metadata(locale, "/platform/nabeeh", c.meta, c.hero.headline);
 }
 
 export default async function Page({ params }: LangProps) {
   const locale = await langOf(params);
   const { chips } = await getCopyFor(locale);
-  const c = platformCopy(locale)["brand-brain"];
+  const c = (await platformCopy(locale))["brand-brain"];
   const ui = UI[locale];
 
   return (
     <>
       <PageHero eyebrow={c.hero.eyebrow} headline={c.hero.headline} sub={c.hero.sub} button={c.hero.button} locale={locale}>
-        <a href={c.hero.link.href} className="mk-v5-link mt-4">
+        <a href={c.hero.link.href} className="mk-v5-link mk-tap-block mt-4">
           {c.hero.link.label}
         </a>
       </PageHero>
@@ -60,8 +60,8 @@ export default async function Page({ params }: LangProps) {
                     <th scope="row" className="mk-bidi font-medium">
                       {p.where}
                     </th>
-                    <td className="mk-bidi text-[var(--text-muted)]">{p.who}</td>
-                    <td className="mk-bidi">
+                    <td data-label={c.mapColumns[1]} className="mk-bidi text-[var(--text-muted)]">{p.who}</td>
+                    <td data-label={c.mapColumns[2]} className="mk-bidi">
                       {"soon" in p && p.soon ? <Chip chips={chips} className="me-2" /> : null}
                       {p.text}
                     </td>
@@ -135,8 +135,8 @@ export default async function Page({ params }: LangProps) {
               <tbody>
                 {c.versus.rows.map(([general, brain]) => (
                   <tr key={general}>
-                    <td className="mk-bidi text-[var(--text-muted)]">{general}</td>
-                    <td className="mk-bidi font-medium">{brain}</td>
+                    <td data-label={c.versus.columns[0]} className="mk-bidi text-[var(--text-muted)]">{general}</td>
+                    <td data-label={c.versus.columns[1]} className="mk-bidi font-medium">{brain}</td>
                   </tr>
                 ))}
               </tbody>

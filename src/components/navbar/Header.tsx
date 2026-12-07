@@ -51,7 +51,7 @@ export function Header({ copy, chips, locale }: { copy: NavCopy; chips: SiteCopy
        */}
       <div className="mk-container">
         <div className="mk-nav-pill flex h-[var(--mk-header-h)] items-center gap-3 lg:gap-6">
-          <Link href={localeHref(locale, "/")} className="flex shrink-0 items-center gap-3" aria-label="Markyos">
+          <Link href={localeHref(locale, "/")} className="flex shrink-0 items-center gap-3 [@media(pointer:coarse)]:min-h-11" aria-label={locale === "ar" ? "ماركيوس" : "Markyos"}>
             {/* Masked `currentColor`; `locale` picks the Arabic lockup (§12). */}
             <Logo locale={locale} height={24} className="text-[var(--text)]" title="" />
             {/* Hidden below 810px (v5 §1.1), and between 1024 and 1280,
@@ -61,7 +61,7 @@ export function Header({ copy, chips, locale }: { copy: NavCopy; chips: SiteCopy
             </span>
           </Link>
 
-          <nav aria-label="Main" className="-mx-3 hidden lg:block">
+          <nav aria-label={locale === "ar" ? "التنقل الرئيسي" : "Main"} className="-mx-3 hidden lg:block">
             <Nav items={copy.items} chips={chips} locale={locale} />
           </nav>
 

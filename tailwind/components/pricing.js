@@ -556,6 +556,10 @@ export const pricingStyles = [
     "color": "var(--text)",
     "cursor": "pointer",
   } },
+  /* 44px on a touch screen: the group toggles were 36px (A11Y-4). */
+  { "@media (pointer: coarse)": {
+    ".mk-compare-group": { "min-block-size": "2.75rem" },
+  } },
   { ".mk-compare-row th, .mk-compare-row td": {
     "padding-block": "0.75rem",
     "padding-inline": "0.5rem",
@@ -599,6 +603,53 @@ export const pricingStyles = [
   } },
   { ".mk-simple-table tbody tr:last-child > *": {
     "border-block-end": "0",
+  } },
+  /* On a phone three columns squeeze each cell to two words a line. Each
+     row becomes a block instead: the row header first, then every cell
+     full width under its column name (`data-label`). The header row is
+     hidden from the eye only, so screen readers still announce columns. */
+  { "@media (width < 40rem)": {
+    ".mk-simple-table.mk-simple-table": { "min-inline-size": "0" },
+    ".mk-simple-table thead": {
+      "position": "absolute",
+      "inline-size": "1px",
+      "block-size": "1px",
+      "overflow": "hidden",
+      "clip-path": "inset(50%)",
+      "white-space": "nowrap",
+    },
+    ".mk-simple-table, .mk-simple-table tbody, .mk-simple-table tr": { "display": "block" },
+    ".mk-simple-table tr": {
+      "padding-block": "0.875rem",
+      "padding-inline": "1rem",
+      "border-block-end": "1px solid var(--hairline)",
+    },
+    ".mk-simple-table tbody tr:last-child": { "border-block-end": "0" },
+    ".mk-simple-table tbody th, .mk-simple-table tbody td": {
+      "display": "block",
+      "padding": "0",
+      "border-block-end": "0",
+    },
+    ".mk-simple-table tbody td": { "margin-block-start": "0.5rem" },
+    ".mk-simple-table tbody td:first-child": { "margin-block-start": "0" },
+    /* A number reads beside its column name, not under it: one line,
+       name at the start, value at the end, in either direction. */
+    ".mk-simple-table tbody td.tabular-nums": {
+      "display": "flex",
+      "justify-content": "space-between",
+      "align-items": "baseline",
+      "gap": "1rem",
+    },
+    ".mk-simple-table tbody td.tabular-nums::before": { "margin-block-end": "0" },
+    ".mk-simple-table tbody td:empty": { "display": "none" },
+    ".mk-simple-table tbody td[data-label]::before": {
+      "content": "attr(data-label)",
+      "display": "block",
+      "margin-block-end": "0.125rem",
+      "font-size": "var(--fs-eyebrow)",
+      "font-weight": "500",
+      "color": "var(--text-muted)",
+    },
   } },
 
   /* A section reached by an in-page link (#plans, #compare, ...) lands

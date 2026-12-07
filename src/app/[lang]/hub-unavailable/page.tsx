@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { localeHref } from "@/lib/i18n/href";
-import { companyCopy } from "@/components/public/v5/copy";
+import { companyText } from "@/components/public/v5/copy";
 import { langOf, staticLangs, type LangProps } from "@/components/public/v5/route";
 
 /*
@@ -9,11 +9,13 @@ import { langOf, staticLangs, type LangProps } from "@/components/public/v5/rout
  * sends readers here; it is never indexed.
  */
 export const generateStaticParams = staticLangs;
-export const metadata = { robots: { index: false, follow: false } };
+// Never indexed, and not the homepage: without this it inherited the
+// layout's canonical and hreflang pointing at `/` (SEO-7).
+export const metadata = { robots: { index: false, follow: false }, alternates: { canonical: null, languages: {} } };
 
 export default async function Page({ params }: LangProps) {
   const locale = await langOf(params);
-  const c = companyCopy(locale).notFound;
+  const c = companyText(locale).notFound;
   return (
     <section className="mk-section" aria-labelledby="hub-h">
       <div className="mk-container flex max-w-2xl flex-col items-center text-center">

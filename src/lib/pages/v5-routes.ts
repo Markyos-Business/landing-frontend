@@ -15,7 +15,7 @@ export const V5_ROUTES: readonly { path: string; priority: number }[] = [
   { path: "/solutions/freelancers", priority: 0.8 },
   { path: "/solutions/companies", priority: 0.8 },
   { path: "/platform", priority: 0.8 },
-  { path: "/platform/brand-brain", priority: 0.8 },
+  { path: "/platform/nabeeh", priority: 0.8 },
   { path: "/platform/arabic", priority: 0.7 },
   ...[
     "discovery-forms", "brief-analysis", "strategy-hub", "moodboards", "asset-library", "guideline-sites", "studio-board",

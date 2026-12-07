@@ -21,7 +21,7 @@ import { FooterLogo } from "./FooterLogo";
  * navigable as a list rather than as sixteen loose links.
  */
 
-export function Footer({ copy, locale }: { copy: FooterCopy; locale: Locale }) {
+export function Footer({ copy, locale, hidden }: { copy: FooterCopy; locale: Locale; hidden?: Set<string> }) {
   return (
     <footer>
       <div className="mk-container mk-rule py-11 sm:py-14">
@@ -76,11 +76,13 @@ export function Footer({ copy, locale }: { copy: FooterCopy; locale: Locale }) {
               </h2>
               {/* The padding below adds 14px to each link and the spacing
                   drops by the same, so the column looks identical and every
-                  link is a 33px target instead of a 19px one. A 44px target
-                  would overlap its neighbour on this pitch — see `.mk-tap`
-                  in tailwind/. */}
+                  link is a 33px target instead of a 19px one. On a touch
+                  screen the padding grows to make each row 44px, because
+                  `.mk-tap`'s 44px hit area overlapped its neighbour by 8px
+                  on the desktop pitch (A11Y-4). */}
               <ul className="space-y-0">
-                {column.links.map((link) => (
+                {/* Pages with nothing published yet are left out (emptySections). */}
+                {column.links.filter((link) => !hidden?.has(link.href)).map((link) => (
                   <li key={`${column.heading}-${link.label}`}>
                     <Link
                       href={localeHref(locale, link.href)}
@@ -91,7 +93,7 @@ export function Footer({ copy, locale }: { copy: FooterCopy; locale: Locale }) {
                          to. `--mk-blue-ink` is the accent solved for a dark
                          ground, which is what the rest of the site hovers
                          links to. */
-                      className="mk-bidi mk-tap block py-[0.4375rem] text-[length:var(--fs-ui)] font-medium text-[var(--text)] transition-colors hover:text-[var(--mk-blue-ink)]"
+                      className="mk-bidi mk-tap block py-[0.4375rem] [@media(pointer:coarse)]:py-3 text-[length:var(--fs-ui)] font-medium text-[var(--text)] transition-colors hover:text-[var(--mk-blue-ink)]"
                     >
                       {link.label}
                     </Link>

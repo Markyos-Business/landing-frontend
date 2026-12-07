@@ -91,7 +91,7 @@ export const FEATURES = [
   { id: "call-notes", label: "Call notes", status: "mvp", shipsIn: "v2.0" },
   { id: "brief-analysis", label: "AI Brief Analysis (first one free per project)", status: "mvp", shipsIn: "v2.0" },
   { id: "voice-profile", label: "Voice profile and bilingual term base", status: "mvp", shipsIn: "v2.0" },
-  { id: "tone-checker", label: "Tone checker: quick, deep, rewrite, translate in brand voice", status: "mvp", shipsIn: "v2.0" },
+  { id: "tone-checker", label: "Tone check: quick, deep, rewrite, translate in brand voice", status: "mvp", shipsIn: "v2.0" },
   { id: "mockups", label: "Mockup builder: the brand's own assets on a template gallery", status: "mvp", shipsIn: "v2.0, ready end of Dec 2026" },
   // Before-you-publish item 7: if this slips past launch, move it to
   // "coming" and it chips itself. Confirm at launch.
@@ -99,7 +99,7 @@ export const FEATURES = [
 
   // ── Coming: always chipped, and the chip never names a date ────────────
   { id: "moodboard", label: "Moodboards with colour extraction from real pixels", status: "coming", shipsIn: "After launch" },
-  { id: "art-direction", label: "Art direction from Brand Brain", status: "coming", shipsIn: "After launch" },
+  { id: "art-direction", label: "Art direction from Nabeeh", status: "coming", shipsIn: "After launch" },
   { id: "department-playbooks", label: "Department playbooks (voice dial, key messages)", status: "coming", shipsIn: "After launch" },
   { id: "strategy-ai", label: "Strategy assistant and brainstorm", status: "current", shipsIn: "Built Dec 2026" },
   { id: "ask-the-brand", label: "Ask the Brand", status: "mvp", shipsIn: "v2.0" },

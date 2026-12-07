@@ -15,17 +15,18 @@ export const generateStaticParams = staticLangs;
 
 export async function generateMetadata({ params }: LangProps) {
   const locale = await langOf(params);
-  const c = companyCopy(locale).contact;
+  const c = (await companyCopy(locale)).contact;
   return v5Metadata(locale, "/contact", c.meta, c.hero.headline);
 }
 
 export default async function Page({ params }: LangProps) {
   const locale = await langOf(params);
-  const c = companyCopy(locale).contact;
+  const c = (await companyCopy(locale)).contact;
   return (
     <>
       <PageHero headline={c.hero.headline} sub={c.hero.sub} locale={locale} />
-      <section className="mk-section pt-0" aria-label={c.hero.headline}>
+      {/* Unnamed on purpose: named, it was a second landmark repeating the hero's headline (A11Y-7). */}
+      <section className="mk-section pt-0">
         <div className="mk-container grid gap-10 lg:grid-cols-[1fr_1.4fr]">
           <ul className="grid content-start gap-3">
             {c.topics.map((t) => (

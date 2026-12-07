@@ -115,7 +115,7 @@ export function LinkedCards({
           </p>
         ) : null}
         {more ? (
-          <Link href={localeHref(locale, more.href)} className="mk-v5-link mt-6 inline-block">
+          <Link href={localeHref(locale, more.href)} className="mk-v5-link mk-tap-block mt-6">
             {more.label}
           </Link>
         ) : null}
@@ -124,7 +124,7 @@ export function LinkedCards({
   );
 }
 
-/** "Brand Brain with you" / "Brand Brain here": the engine, on this page. */
+/** "Nabeeh with you" / "Nabeeh here": the engine, on this page. */
 export function BrainBlock({ title, body, link, locale, chip }: { title: string; body: string; link?: L; locale: Locale; chip?: ReactNode }) {
   return (
     <section className="mk-section pt-0" aria-label={title}>
@@ -138,7 +138,7 @@ export function BrainBlock({ title, body, link, locale, chip }: { title: string;
               {body}
             </p>
             {link ? (
-              <Link href={localeHref(locale, link.href)} className="mk-v5-link mt-3 inline-block">
+              <Link href={localeHref(locale, link.href)} className="mk-v5-link mk-tap-block mt-3">
                 {link.label}
               </Link>
             ) : null}
@@ -197,7 +197,7 @@ export function TextBlock({
           </ul>
         ) : null}
         {link ? (
-          <Link href={localeHref(locale, link.href)} className="mk-v5-link mt-6 inline-block">
+          <Link href={localeHref(locale, link.href)} className="mk-v5-link mk-tap-block mt-6">
             {link.label}
           </Link>
         ) : null}

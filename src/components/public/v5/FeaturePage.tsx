@@ -10,7 +10,7 @@ import { platformCopy, UI, type FeatureSlug } from "./copy";
 /*
  * One template for the thirteen feature pages (site copy v5.3 Part C):
  * hero (headline, sub, button) · how it works (three steps) · what's inside
- * (up to five) · the plans line · "Brand Brain here" · the hero's button
+ * (up to five) · the plans line · "Nabeeh here" · the hero's button
  * again at the bottom.
  *
  * Moodboards is not live: the hero carries the Coming soon chip and its
@@ -18,8 +18,8 @@ import { platformCopy, UI, type FeatureSlug } from "./copy";
  * `moodboards` list. Handoff anchors
  * its steps (#how), as the deck asks.
  */
-export function FeaturePage({ slug, locale, chips }: { slug: FeatureSlug; locale: Locale; chips: SiteCopy["chips"] }) {
-  const c = platformCopy(locale).features[slug] as {
+export async function FeaturePage({ slug, locale, chips }: { slug: FeatureSlug; locale: Locale; chips: SiteCopy["chips"] }) {
+  const c = (await platformCopy(locale)).features[slug] as {
     hero: { headline: string; sub: string; button: { label: string; href: string }; soon?: boolean };
     steps?: string[];
     inside?: { text: string; soon?: boolean }[];

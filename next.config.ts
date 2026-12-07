@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { APP_URL } from "./src/lib/appUrls";
+import { mediaPatterns } from "./src/lib/content/media-hosts";
 
 /*
  * Every Vercel deploy that is not production — staging and each preview —
@@ -36,17 +37,8 @@ const nextConfig: NextConfig = {
    * (localhost:8010) is a private address Next refuses to fetch anyway.
    */
   images: {
-    remotePatterns: [
-      { protocol: "https", hostname: "api.markyos.com", pathname: "/media/**", search: "" },
-      { protocol: "https", hostname: "api-staging.markyos.com", pathname: "/media/**", search: "" },
-      // Where the platform serves media when cloud storage is on (a Spaces or
-      // CDN host): CONTENT_MEDIA_HOSTS=cdn.example.com,other.example.com
-      ...(process.env.CONTENT_MEDIA_HOSTS ?? "")
-        .split(",")
-        .map((host) => host.trim())
-        .filter(Boolean)
-        .map((hostname) => ({ protocol: "https" as const, hostname, pathname: "/**", search: "" })),
-    ],
+    // The hosts live in one list the article body transform also reads.
+    remotePatterns: mediaPatterns(),
   },
   experimental: {
     agentUpgrade: "security",
@@ -84,9 +76,18 @@ const nextConfig: NextConfig = {
   // The marketing site is almost entirely static. Keeping `trailingSlash` off
   // and the default output means one canonical URL per page, which is the
   // thing SEO cares about most here.
+  // src/proxy.ts drops trailing slashes itself, in the same hop as the
+  // /ar → / redirect (review UI-10).
+  skipTrailingSlashRedirect: true,
   async redirects() {
     return [
       { source: "/admin/:path*", destination: `${APP_URL}/admin/cms`, permanent: false },
+      // The AI was renamed Nabeeh (decided 1 Dec 2026); its page moved with it.
+      ...["", "/en", "/ar"].map(prefix => ({
+        source: `${prefix}/platform/brand-brain`,
+        destination: `${prefix === "/ar" ? "" : prefix}/platform/nabeeh`,
+        permanent: true,
+      })),
       // Keep bookmarked website auth paths working. New CTAs link directly
       // to the platform; incoming query strings (lang/type/plan) pass through.
       // `/start` is the site's own first sign-up screen since v5.3.

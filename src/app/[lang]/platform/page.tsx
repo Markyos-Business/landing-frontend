@@ -8,21 +8,21 @@ import { langOf, staticLangs, v5Metadata, type LangProps } from "@/components/pu
 
 /*
  * /platform, site copy v5.3 Part C Page 1: Create · Deliver · Run, every
- * feature a link, the Brand Brain block above the columns and a small
- * "Brand Brain" tag on each feature it works in (the deck's DESIGN note).
+ * feature a link, Nabeeh block above the columns and a small
+ * "Nabeeh" tag on each feature it works in (the deck's DESIGN note).
  */
 export const generateStaticParams = staticLangs;
 
 export async function generateMetadata({ params }: LangProps) {
   const locale = await langOf(params);
-  const c = platformCopy(locale).hub;
+  const c = (await platformCopy(locale)).hub;
   return v5Metadata(locale, "/platform", c.meta, c.hero.headline);
 }
 
 export default async function Page({ params }: LangProps) {
   const locale = await langOf(params);
   const { chips } = await getCopyFor(locale);
-  const c = platformCopy(locale).hub;
+  const c = (await platformCopy(locale)).hub;
   return (
     <>
       <PageHero eyebrow={c.hero.eyebrow} headline={c.hero.headline} sub={c.hero.sub} locale={locale} />

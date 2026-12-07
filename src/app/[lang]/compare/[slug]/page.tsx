@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { articleLocales, content } from "@/lib/content";
 import { DEFAULT_LOCALE, isLocale, LOCALES } from "@/lib/i18n/locales";
 import { routeSlug } from "@/lib/pages/params";
-import { pageMetadata } from "@/lib/seo";
+import { brandTitle, pageMetadata } from "@/lib/seo";
 import { ArticleView } from "@/components/public/editorial";
 import { NotTranslated } from "@/components/public/pages/NotTranslated";
 
@@ -48,11 +48,14 @@ export async function generateMetadata({
   return pageMetadata({
     locale: lang,
     path: `${PATH}/${slug}`,
-    title: post.seoTitle ?? `${post.title} — Markyos`,
+    title: post.seoTitle ?? brandTitle(lang, post.title),
     description: post.seoDescription ?? post.excerpt,
     ogTitle: post.title,
     ogImage: post.ogImage,
     available,
+    // SEO-5: shared as an article, with its date.
+    ogType: "article",
+    publishedTime: post.publishedAt || undefined,
     // Placeholder prose that ranks is placeholder prose that gets cited, and
     // an untranslated notice must never be indexed at all.
     noindex: post.provisional || !available.includes(lang),

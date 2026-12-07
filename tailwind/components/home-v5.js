@@ -202,11 +202,20 @@ export const homeV5Styles = [
     "gap": "0.25rem",
     "padding-inline-start": "1rem",
     "border-inline-start": "2px solid var(--hairline-strong)",
-    "opacity": "0.45",
-    "transition": "opacity var(--mk-dur-base) var(--mk-ease), border-color var(--mk-dur-base) var(--mk-ease)",
+    "transition": "border-color var(--mk-dur-base) var(--mk-ease)",
+  } },
+  /* Inactive stages recede by colour, not opacity (A11Y-5, 5 Dec review).
+     At opacity 0.45 the white title measured 4.49:1 and the muted line under
+     it 2.1:1; no opacity that still reads as "dimmed" gets the muted line
+     past 4.5:1. The muted ink alone is 6.2:1 on the canvas, and the active
+     stage keeps white text and the blue edge. */
+  { ".mk-v5-stage-text > *": {
+    "transition": "color var(--mk-dur-base) var(--mk-ease)",
+  } },
+  { ".mk-v5-stage-text:not([data-active=\"true\"]) > *": {
+    "color": "var(--text-muted)",
   } },
   { ".mk-v5-stage-text[data-active=\"true\"]": {
-    "opacity": "1",
     "border-inline-start-color": "var(--accent)",
   } },
   { ".mk-v5-window-story": {
@@ -275,7 +284,7 @@ export const homeV5Styles = [
     "line-height": "1.55",
   } },
 
-  /* ── 2.5 Brand Brain: one mark, a line to every part ───────────────── */
+  /* ── 2.5 Nabeeh: one mark, a line to every part ───────────────── */
   { ".mk-v5-brain": {
     "display": "grid",
     "grid-template-columns": "12rem minmax(0, 1fr)",
@@ -352,7 +361,7 @@ export const homeV5Styles = [
     "background": "var(--surface-2)",
     "box-shadow": "inset 0 0 0 1px color-mix(in oklab, var(--accent) 45%, transparent)",
   } },
-  /* "Brand Brain with you" / "Brand Brain here": the engine on this page. */
+  /* "Nabeeh with you" / "Nabeeh here": the engine on this page. */
   { ".mk-v5-brainblock": {
     "display": "flex",
     "align-items": "flex-start",
@@ -374,7 +383,7 @@ export const homeV5Styles = [
     "color": "var(--accent-on-soft)",
     "font-weight": "600",
   } },
-  /* The small "Brand Brain" tag on the features it works in (/platform). */
+  /* The small "Nabeeh" tag on the features it works in (/platform). */
   { ".mk-v5-braintag": {
     "display": "inline-flex",
     "padding-block": "0.125rem",
@@ -394,7 +403,7 @@ export const homeV5Styles = [
     "border-end-end-radius": "var(--radius-card)",
   } },
 
-  /* ── The Brand Brain map (/platform/brand-brain #every-part) ───────── */
+  /* ── Nabeeh map (/platform/nabeeh #every-part) ───────── */
   { ".mk-v5-map": {
     "display": "grid",
     "grid-template-columns": "minmax(0, 1fr) auto minmax(0, 1fr)",
@@ -509,5 +518,24 @@ export const homeV5Styles = [
   { ".mk-cookie-row input": {
     "margin-block-start": "0.25rem",
     "accent-color": "var(--accent)",
+  } },
+  /*
+   * Phones (review UI-8): the floating card took a fifth of the screen. It
+   * sits flush on the bottom edge instead, with less padding, tighter text
+   * and the three buttons sharing one row.
+   */
+  { "@media (width < 810px)": {
+    ".mk-cookie": {
+      "inset-block-end": "0",
+      "inset-inline": "0",
+      "max-inline-size": "none",
+      "gap": "0.5rem",
+      "padding": "0.625rem 0.75rem calc(0.625rem + env(safe-area-inset-bottom))",
+      "border-radius": "var(--radius-card) var(--radius-card) 0 0",
+      "font-size": "0.8125rem",
+      "line-height": "1.35",
+    },
+    ".mk-cookie-actions": { "flex-wrap": "nowrap" },
+    ".mk-cookie-actions > .mk-btn": { "flex": "1 1 0", "min-inline-size": "0", "padding-inline": "0.5rem" },
   } },
 ];

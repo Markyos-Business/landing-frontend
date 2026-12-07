@@ -5,7 +5,6 @@ import type { Locale } from "@/lib/i18n/locales";
 import { Section } from "@/components/ui";
 import { PATH, type CollectionCopy, COLLECTIONS, UI } from "./copy";
 import { formatDate, Cover, IndexHero } from "./shared";
-import { HelpIndex } from "./HelpIndex";
 
 /* ── the index ────────────────────────────────────────────────────────────── */
 
@@ -20,10 +19,6 @@ export function ArticleIndex({
 }) {
   const copy = COLLECTIONS[collection][locale];
   const ui = UI[locale];
-
-  if (collection === "help") {
-    return <HelpIndex locale={locale} posts={posts} copy={copy} ui={ui} />;
-  }
 
   return (
     <>

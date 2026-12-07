@@ -1,4 +1,3 @@
-import plansJson from "@/content/pricing/plans.json";
 import arCopy from "@/content/ar/pricing.json";
 import enCopy from "@/content/en/pricing.json";
 import {
@@ -18,32 +17,39 @@ import {
   type PricingCopy,
   type Tab,
 } from "@/lib/pricing/v5";
+import { livePlans } from "@/lib/pricing/live";
 
 /*
  * The pricing page's data, worked out on the server.
  *
- * Every figure here is computed by src/lib/pricing/v5.ts from plans.json,
+ * Every figure here is computed by src/lib/pricing/v5.ts from the live plans
+ * (the backend's /billing/plans/ with features.json, src/lib/pricing/live.ts),
  * the same functions tests/pricing.test.ts runs, and handed to the client
  * islands as finished strings: the tabs and the billing toggle only choose
  * between versions that already exist, they never compute a price.
  */
 
-export const plans = plansJson as unknown as Plans;
+export const plans = (): Promise<Plans> => livePlans();
 const COPY: Record<Locale, PricingCopy> = {
   ar: arCopy as unknown as PricingCopy,
   en: enCopy as unknown as PricingCopy,
 };
 
+/** Slots in pricing.json that a card or row fills, not the plans. */
+export const PRICING_SLOTS = ["price", "monthly", "yearly", "yearlyNumber"] as const;
+
 export function pricingCopy(locale: Locale) {
   return COPY[locale];
 }
 
-/** Fill a copy string's tokens from plans.json. */
-export function t(locale: Locale, s: string, extra?: Record<string, string>) {
-  return fill(s, plans, locale, extra);
+/** Fill a copy string's tokens from the live plans. */
+export async function t(locale: Locale, s: string, extra?: Record<string, string>) {
+  return fill(s, await plans(), locale, extra);
 }
 
 export type PlansView = {
+  /** False hides the billing toggle: checkout sells monthly only. */
+  yearly: boolean;
   cards: Record<Tab, Record<Billing, Card[]>>;
   addOns: Record<Tab, AddOnRow[]>;
   tables: Record<"builders" | "companies", CompareTable>;
@@ -51,35 +57,47 @@ export type PlansView = {
 };
 
 /**
- * `launch`: whether checkout sells the launch offer now (the backend's word,
- * `launchOfferOn`). Without it the cards carry no launch price and the lines
+ * `launch`: whether checkout sells the launch offer now (the backend's
+ * `launchOffer`, via `live.launchMonthly`). Without it the cards carry no launch price and the lines
  * under them no launch line.
  */
-export function plansView(locale: Locale, launch = true): PlansView {
+export async function plansView(locale: Locale, launch = true): Promise<PlansView> {
+  const p = await plans();
   const base = COPY[locale];
-  const copy = launch ? base : { ...base, underPaid: base.underPaid.filter((line) => !line.includes("{launch.")) };
+  // Lines under the cards about an offer or a period checkout doesn't sell now are left out.
+  const yearlyLine = /yearly|السنوي|سنوي/i;
+  const fullLaunch = (["freelancer", "studio", "company"] as const).every((k) => p.launchMonthly?.[k] !== undefined);
+  const copy = {
+    ...base,
+    // The general launch line only when every paid plan is in the offer; a partial offer shows on its cards.
+    underPaid: base.underPaid.filter(
+      (line) => ((launch && fullLaunch) || !line.includes("{launch.")) && (p.yearlyOnSale || !yearlyLine.test(line)),
+    ),
+  };
   const each = <T,>(f: (tab: Tab) => T) => Object.fromEntries(TABS.map((tab) => [tab, f(tab)])) as Record<Tab, T>;
   const cards = (tab: Tab, billing: "monthly" | "yearly") =>
-    cardsFor(plans, copy, locale, tab, billing).map((card) => (launch ? card : { ...card, launchLine: undefined }));
+    cardsFor(p, copy, locale, tab, billing).map((card) => (launch ? card : { ...card, launchLine: undefined }));
   return {
+    yearly: p.yearlyOnSale,
     cards: each((tab) => ({
       monthly: cards(tab, "monthly"),
-      yearly: cards(tab, "yearly"),
+      yearly: p.yearlyOnSale ? cards(tab, "yearly") : cards(tab, "monthly"),
     })),
-    addOns: each((tab) => addOnsFor(plans, copy, locale, tab)),
+    addOns: each((tab) => addOnsFor(p, copy, locale, tab)),
     tables: {
-      builders: compareTable(plans, copy, locale, "builders"),
-      companies: compareTable(plans, copy, locale, "companies"),
+      builders: compareTable(p, copy, locale, "builders"),
+      companies: compareTable(p, copy, locale, "companies"),
     },
-    underPaid: underPaid(plans, copy, locale),
+    underPaid: underPaid(p, copy, locale),
   };
 }
 
-export const launchTable = (locale: Locale) => launchRows(plans, COPY[locale], locale);
+export const launchTable = async (locale: Locale) => launchRows(await plans(), COPY[locale], locale);
 
 /** The homepage's three cards (§2.10): Freelancer, Studio, Company, monthly. */
-export function teaserCards(locale: Locale): Card[] {
+export async function teaserCards(locale: Locale): Promise<Card[]> {
   const copy = COPY[locale];
-  const pick = (tab: Tab, id: string) => cardsFor(plans, copy, locale, tab, "monthly").find((c) => c.id === id)!;
+  const p = await plans();
+  const pick = (tab: Tab, id: string) => cardsFor(p, copy, locale, tab, "monthly").find((c) => c.id === id)!;
   return [pick("freelancers", "freelancer"), pick("studios", "studio"), pick("companies", "company")];
 }

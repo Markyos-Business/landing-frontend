@@ -82,7 +82,7 @@ export const LINK = {
   } satisfies Cta,
   handoff: { label: "سلّم العلامة لعميلك", href: "/platform/handoff" } satisfies Cta,
   brandHub: { label: "ابنِ بيت علامتك", href: "/platform/asset-library" } satisfies Cta,
-  toneChecker: { label: "جرّب مدقّق النبرة", href: "/platform/tone-checker" } satisfies Cta,
+  toneChecker: { label: "جرّب فحص النبرة", href: "/platform/tone-checker" } satisfies Cta,
   rollout: { label: "ضمّ الشركة كلها", href: "/platform/team-and-sharing" } satisfies Cta,
   leadership: {
     label: "قارن إجابات قياداتك",

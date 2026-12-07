@@ -129,7 +129,7 @@ export function OneHome({ copy, cards, locale }: { copy: OneHomeCopy; cards: Car
 
       <div className="mk-container mt-10">
         <p className="mk-v5-middle mk-bidi">{copy.middle}</p>
-        <Link href={localeHref(locale, "/platform")} className="mk-v5-link mt-3 inline-block">
+        <Link href={localeHref(locale, "/platform")} className="mk-v5-link mk-tap-block mt-3">
           {copy.link}
         </Link>
       </div>

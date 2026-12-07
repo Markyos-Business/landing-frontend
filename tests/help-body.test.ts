@@ -69,3 +69,38 @@ test("reading time is words / 200, at least a minute", () => {
   assert.equal(readingMinutes(50), 1);
   assert.equal(readingMinutes(1000), 5);
 });
+
+/* A11Y-3: article and help tables are named, focusable scroll regions. */
+import { wrapTables } from "../src/components/ui/composites/body-html.ts";
+
+test("every body table becomes a labelled, focusable scroll region", () => {
+  const html = "<p>a</p><table><tr><td>1</td></tr></table><table class=\"x\"></table>";
+  const ar = wrapTables(html, "ar");
+  assert.equal(ar.match(/<div class="mk-prose-table" role="region" tabindex="0" aria-label="جدول، مرّره جانبياً"><table/g)?.length, 2);
+  assert.equal(ar.match(/<\/table><\/div>/g)?.length, 2);
+  assert.match(wrapTables(html, "en"), /aria-label="Table, scrolls sideways"/);
+  assert.equal(wrapTables("<p>no tables</p>", "en"), "<p>no tables</p>");
+});
+
+/* PERF-2: body images go through the optimiser when its host allows them. */
+import { optimiseImages } from "../src/components/ui/composites/body-html.ts";
+import { optimisable } from "../src/lib/content/media-hosts.ts";
+
+test("body images from the API's /media/ get a srcset and load lazily", () => {
+  const src = "https://api-staging.markyos.com/media/content/abc.png";
+  const out = optimiseImages(`<p>x</p><img src="${src}" alt="مخطط" width="1600" height="900">`);
+  const enc = encodeURIComponent(src);
+  assert.match(out, new RegExp(`<img src="/_next/image\\?url=${enc.replace(/[.%]/g, "\\$&")}&amp;w=1080&amp;q=75"`));
+  for (const w of [640, 828, 1080, 1200]) assert.ok(out.includes(`&amp;w=${w}&amp;q=75 ${w}w`), `${w}w`);
+  assert.match(out, / alt="مخطط" width="1600" height="900" loading="lazy" decoding="async">/);
+  assert.equal((out.match(/<img/g) ?? []).length, 1);
+});
+
+test("images the optimiser would refuse stay as written, still lazy", () => {
+  for (const src of ["https://example.com/a.png", "http://api.markyos.com/media/a.png", "https://api.markyos.com/media/a.png?x=1", "https://api.markyos.com/static/a.png", "/local.png"]) {
+    assert.equal(optimisable(src), false, src);
+    assert.equal(optimiseImages(`<img src="${src.replace(/&/g, "&amp;")}" alt="">`), `<img src="${src.replace(/&/g, "&amp;")}" alt="" loading="lazy" decoding="async">`);
+  }
+  assert.equal(optimisable("https://api.markyos.com/media/x/y.webp"), true);
+  assert.equal(optimisable("https://cdn.example.com/a.png", [{ protocol: "https", hostname: "cdn.example.com", pathname: "/**", search: "" }]), true);
+});
