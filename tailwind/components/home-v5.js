@@ -519,4 +519,23 @@ export const homeV5Styles = [
     "margin-block-start": "0.25rem",
     "accent-color": "var(--accent)",
   } },
+  /*
+   * Phones (review UI-8): the floating card took a fifth of the screen. It
+   * sits flush on the bottom edge instead, with less padding, tighter text
+   * and the three buttons sharing one row.
+   */
+  { "@media (width < 810px)": {
+    ".mk-cookie": {
+      "inset-block-end": "0",
+      "inset-inline": "0",
+      "max-inline-size": "none",
+      "gap": "0.5rem",
+      "padding": "0.625rem 0.75rem calc(0.625rem + env(safe-area-inset-bottom))",
+      "border-radius": "var(--radius-card) var(--radius-card) 0 0",
+      "font-size": "0.8125rem",
+      "line-height": "1.35",
+    },
+    ".mk-cookie-actions": { "flex-wrap": "nowrap" },
+    ".mk-cookie-actions > .mk-btn": { "flex": "1 1 0", "min-inline-size": "0", "padding-inline": "0.5rem" },
+  } },
 ];
