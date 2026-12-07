@@ -109,8 +109,11 @@ export default async function PricingPage({ params }: Props) {
       </section>
 
       {/* Plans: three tabs × three cards, the lines under every paid card */}
-      <section id="plans" className="mk-section mk-target" aria-label={c.tabs.label}>
+      <section id="plans" className="mk-section mk-target" aria-labelledby="plans-h">
         <div className="mk-container">
+          {/* The cards are h3s; without an h2 above them the outline jumped
+              from the page title straight to a plan name (A11Y-6). */}
+          <h2 id="plans-h" className="mk-sr-only">{c.tabs.label}</h2>
           <PlanCards
             view={view}
             chips={site.chips}

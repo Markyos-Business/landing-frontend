@@ -70,7 +70,7 @@
     ],
     "mapClosing": "Whatever it learns at one step, it reads at the next. And because it always reads the current version, when you change something, it knows.",
     "forYou": {
-      "columns": ["", "When you build a new brand", "When you run an existing brand"],
+      "columns": ["What Nabeeh does", "When you build a new brand", "When you run an existing brand"],
       "rows": [
         ["Reads", "The client's answers to the form", "Your leaders' answers, your content and your voice"],
         ["Shows you", "Contradictions and missing questions, before you start designing", "Where content drifted from your voice, and where leaders disagree"],

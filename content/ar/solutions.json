@@ -91,7 +91,7 @@
     "pricing": {
       "lines": [
         "علامة مجاناً. ثلاث وحدك. عشر بفريق.",
-        "الاستوديو {$plans.studio.monthly} شهرياً لعشر علامات نشطة وخمسة أعضاء، والعلامة التي تسلّمها لا تُحتسب. وجرّبه {days:trialDays} مجاناً."
+        "الاستوديو {$plans.studio.monthly} شهرياً لـ{plans.studio.limits.activeBrands} علامات نشطة و{plans.studio.limits.seats} أعضاء، والعلامة التي تسلّمها لا تُحتسب. وجرّبه {days:trialDays} مجاناً."
       ],
       "link": {
         "label": "قارن الخطط",
@@ -169,7 +169,7 @@
     "blocks": [],
     "pricing": {
       "lines": [
-        "علامتك الأولى مجانية دائماً. وخطة المستقل {$plans.freelancer.monthly} شهرياً لثلاث علامات نشطة، والعلامة التي تسلّمها لا تُحتسب."
+        "علامتك الأولى مجانية دائماً. وخطة المستقل {$plans.freelancer.monthly} شهرياً لـ{plans.freelancer.limits.activeBrands} علامات نشطة، والعلامة التي تسلّمها لا تُحتسب."
       ],
       "link": {
         "label": "قارن الخطط",

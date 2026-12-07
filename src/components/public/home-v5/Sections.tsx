@@ -107,9 +107,11 @@ export function BrandBrain({ copy, locale }: { copy: BrainCopy; locale: Locale }
           <table className="mk-simple-table w-full">
             <thead>
               <tr>
+                {/* The row headers are verbs; the corner names them for a
+                    screen reader and stays out of sight (A11Y-7). */}
                 {copy.forYou.columns.map((c, i) => (
                   <th key={i} scope="col" className="mk-bidi">
-                    {c}
+                    {i === 0 ? <span className="mk-sr-only">{c}</span> : c}
                   </th>
                 ))}
               </tr>
