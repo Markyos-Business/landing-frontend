@@ -1,5 +1,6 @@
 import type { Cta } from "../../types";
 import type { Breadcrumb } from "../types";
+import type { Common } from "../v6";
 
 /*
  * Shared pieces of the English page set.
@@ -31,7 +32,7 @@ export const SOLUTION_TRAIL: Breadcrumb[] = [HOME, SOLUTIONS];
 
 export const CTA = {
   /** The hero fork. These two are always equal weight and always together. */
-  studio: { label: "I make brands for clients", href: "/start?type=studio" } satisfies Cta,
+  studio: { label: "I design brands for clients", href: "/start?type=studio" } satisfies Cta,
   company: { label: "I run my company's brand", href: "/start?type=company" } satisfies Cta,
 
   startFree: { label: "Start free", href: "/start" } satisfies Cta,
@@ -66,6 +67,7 @@ export const CTA = {
 export const LINK = {
   pricing: { label: "Compare all plans", href: "/pricing" } satisfies Cta,
   seePricing: { label: "See pricing", href: "/pricing" } satisfies Cta,
+  nabeeh: { label: "Meet Nabeeh", href: "/platform/nabeeh" } satisfies Cta,
   arabic: { label: "Built in Arabic", href: "/platform/arabic" } satisfies Cta,
   security: { label: "Read about security", href: "/security" } satisfies Cta,
   privacy: { label: "Privacy policy", href: "/privacy" } satisfies Cta,
@@ -75,27 +77,26 @@ export const LINK = {
   help: { label: "Help Center", href: "/help" } satisfies Cta,
   about: { label: "About us", href: "/about" } satisfies Cta,
   contact: { label: "Contact us", href: "/contact" } satisfies Cta,
-  platform: { label: "Browse every feature", href: "/platform" } satisfies Cta,
 
-  projects: { label: "Organise your client work", href: "/solutions/client-projects" } satisfies Cta,
-  discovery: { label: "Try the smart brief", href: "/solutions/discovery" } satisfies Cta,
-  analysis: { label: "See the AI analysis", href: "/solutions/discovery#analysis" } satisfies Cta,
+  projects: { label: "Organise your client work", href: "/platform/studio-board" } satisfies Cta,
+  discovery: { label: "Try the smart brief", href: "/platform/discovery-forms" } satisfies Cta,
+  analysis: { label: "See the AI analysis", href: "/platform/ai-analysis" } satisfies Cta,
   guidelineSites: {
     label: "Build a living guide",
-    href: "/solutions/guideline-sites",
+    href: "/platform/guideline-site",
   } satisfies Cta,
-  handoff: { label: "Hand the brand over", href: "/solutions/client-handoff" } satisfies Cta,
-  brandHub: { label: "Build your brand's home", href: "/solutions/brand-hub" } satisfies Cta,
-  toneChecker: { label: "Try the tone checker", href: "/solutions/tone-checker" } satisfies Cta,
-  rollout: { label: "Bring the whole company in", href: "/solutions/company-rollout" } satisfies Cta,
+  handoff: { label: "Hand the brand over", href: "/platform/handoff" } satisfies Cta,
+  brandHub: { label: "Build your brand's home", href: "/platform/asset-library" } satisfies Cta,
+  toneChecker: { label: "Try the tone checker", href: "/platform/tone-checker" } satisfies Cta,
+  rollout: { label: "Bring the whole company in", href: "/platform/viewers-sharing" } satisfies Cta,
   leadership: {
     label: "Compare your leaders' answers",
-    href: "/solutions/leadership-alignment",
+    href: "/platform/leadership-alignment",
   } satisfies Cta,
-  brandVoice: { label: "Settle your brand voice", href: "/solutions/brand-voice" } satisfies Cta,
-  studios: { label: "For studios", href: "/solutions/studios" } satisfies Cta,
-  freelancers: { label: "For freelancers", href: "/solutions/freelancers" } satisfies Cta,
-  companies: { label: "For companies", href: "/solutions/companies" } satisfies Cta,
+  brandVoice: { label: "Settle your brand voice", href: "/platform/brand-voice" } satisfies Cta,
+  studios: { label: "Explore solutions for studios", href: "/solutions/studios" } satisfies Cta,
+  freelancers: { label: "Explore solutions for freelancers", href: "/solutions/freelancers" } satisfies Cta,
+  companies: { label: "Explore solutions for companies", href: "/solutions/companies" } satisfies Cta,
 } as const;
 
 /**
@@ -105,3 +106,21 @@ export const LINK = {
  * they match the sign-up fork word for word.
  */
 export const FORK: Cta[] = [CTA.studio, CTA.company];
+
+/** The words every v6 page shares (content/pages/v6.ts). */
+export const COMMON: Common = {
+  home: HOME,
+  solutions: SOLUTIONS,
+  platform: PLATFORM,
+  company: { label: "Company", href: "/about" },
+  startFree: CTA.startFree,
+  contact: LINK.contact,
+  finalTitle: "Build it. Hand it over. Keep it alive.",
+  nabeehWith: "Nabeeh with you",
+  nabeehHere: "Nabeeh here",
+  priceLabel: "Price",
+  plansLabel: "Plans",
+  compare: { label: "Compare every limit", href: "/pricing#compare" },
+  questions: "Questions",
+  details: "Details",
+};

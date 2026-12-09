@@ -38,9 +38,11 @@ export function Limits({ copy, chips }: { copy: AiAlongsideCopy; chips: SiteCopy
           className="mk-bidi"
           style={{ margin: "14px 0 0", fontSize: 15.5, lineHeight: 1.85, color: INK_62 }}
         >
-          <span style={{ marginInlineEnd: 8, display: "inline-block" }}>
-            <Chip feature={copy.connector.chip} chips={chips} />
-          </span>
+          {copy.connector.chip ? (
+            <span style={{ marginInlineEnd: 8, display: "inline-block" }}>
+              <Chip feature={copy.connector.chip} chips={chips} />
+            </span>
+          ) : null}
           {copy.connector.line}
         </p>
       ) : null}

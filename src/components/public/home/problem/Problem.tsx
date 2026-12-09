@@ -97,7 +97,7 @@ export function Problem({ copy, locale }: { copy: ProblemCopy; locale: Locale })
           other rather than together: the second is the line the section is
           making, and it should land after the reader has had the first. */}
       <div
-        className="mk-seq"
+        className="mk-still mk-seq"
         style={{
           display: "grid",
           gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,420px),1fr))",

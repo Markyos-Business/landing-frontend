@@ -1,7 +1,9 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 import type { ArticleSummary } from "@/lib/content";
 import type { Locale } from "@/lib/i18n/locales";
-import { Eyebrow, Glow, Icon, Mark } from "@/components/ui";
+import { Eyebrow, Icon, Mark } from "@/components/ui";
+import { HeroShader } from "@/components/public/home/story/HeroShader";
 import type { CollectionCopy } from "./copy";
 
 export function formatDate(value: string, locale: Locale): string | null {
@@ -106,25 +108,43 @@ export function ProvisionalNote({ text }: { text: string }) {
   );
 }
 
-export function IndexHero({ copy }: { copy: CollectionCopy }) {
+/*
+ * The resources' hero: the blog, the guides, the comparisons, what's new and
+ * the help centre.
+ *
+ * Laid out like every content page's hero (HeroBlock): eyebrow, display
+ * title and lead on the start edge, so the articles below line up under the
+ * title rather than under a centred block. The ground is the homepage's blue
+ * shader, with the same glow underneath as its fallback when WebGL does not
+ * draw (10 Dec 2026: the aurora was a dim band cut off by a short hero).
+ */
+export function IndexHero({
+  copy,
+  headingId = "coll-heading",
+  marker,
+  children,
+}: {
+  copy: Pick<CollectionCopy, "eyebrow" | "title" | "lead">;
+  headingId?: string;
+  /** Sets `data-help-center`, which the help checks look for. */
+  marker?: boolean;
+  children?: ReactNode;
+}) {
   return (
     <section
-      aria-labelledby="coll-heading"
-      className="relative overflow-clip pt-[clamp(3rem,7vw,5rem)] pb-[clamp(2.5rem,5vw,4rem)]"
+      aria-labelledby={headingId}
+      className="mk-index-hero"
+      {...(marker ? { "data-help-center": "" } : {})}
     >
-      {/* The site-wide hero background. The blog, guides and help hubs are
-          heroes too, and were the one set of pages still opening on flat
-          canvas after HeroBlock took the aurora. */}
-      <div className="mk-aurora" aria-hidden="true" />
-      <Glow className="mk-hero-wash mk-center-x -top-32 w-[min(54rem,110%)]" />
-      {/* Centred, like every other hub on the site. The articles below stay
-          on the start edge, where long-form belongs. */}
-      <div className="mk-seq-load mk-container relative flex flex-col items-center text-center">
+      <div className="mk-hs-hero-glow" aria-hidden="true" />
+      <HeroShader className="mk-hs-hero-shader" />
+      <div className="mk-seq-load mk-container relative z-[1] flex flex-col items-start">
         <Eyebrow>{copy.eyebrow}</Eyebrow>
-        <h1 id="coll-heading" className="mk-load-move mk-h2-lg mk-bidi mt-4 max-w-[46rem]">
+        <h1 id={headingId} className="mk-load-move mk-display mk-page-hero-title mk-bidi mt-5 max-w-[48rem]">
           {copy.title}
         </h1>
-        <p className="mk-load-move mk-lead mk-bidi mt-5 max-w-[40rem]">{copy.lead}</p>
+        <p className="mk-load-move mk-hs-hero-line mk-bidi">{copy.lead}</p>
+        {children}
       </div>
     </section>
   );

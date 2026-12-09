@@ -113,4 +113,160 @@ export const transitionStyles = [
       "animation-delay": "0s !important",
     },
   } },
+
+  /* ── Cross-browser Page Transition Stage & Cobalt Route Beam ───────── */
+  { "@keyframes mk-page-stage-in": {
+    "from": {
+      "opacity": "0",
+      "translate": "0 1rem",
+      "filter": "blur(4px)",
+    },
+    "to": {
+      "opacity": "1",
+      "translate": "0 0",
+      "filter": "blur(0px)",
+    },
+  } },
+  { "@keyframes mk-route-beam-sweep": {
+    "0%": {
+      "opacity": "0.95",
+      "scale": "0.08 1",
+    },
+    "65%": {
+      "opacity": "0.85",
+      "scale": "1 1",
+    },
+    "100%": {
+      "opacity": "0",
+      "scale": "1 1",
+    },
+  } },
+  { "@keyframes mk-stagger-up": {
+    "from": {
+      "opacity": "0",
+      "translate": "0 1.125rem",
+      "filter": "blur(3px)",
+    },
+  } },
+  { "@keyframes mk-price-flip": {
+    "from": {
+      "opacity": "0",
+      "translate": "0 0.5rem",
+      "filter": "blur(2px)",
+    },
+  } },
+  { "@keyframes mk-aurora-breathe": {
+    "0%, 100%": {
+      "opacity": "0.78",
+      "scale": "1",
+    },
+    "50%": {
+      "opacity": "1",
+      "scale": "1.06",
+    },
+  } },
+  { "@keyframes mk-disclosure-reveal": {
+    "from": {
+      "opacity": "0",
+      "translate": "0 -0.35rem",
+    },
+  } },
+
+  { ".mk-page-stage": {
+    "position": "relative",
+  } },
+  { ".mk-route-beam": {
+    "position": "fixed",
+    "inset-block-start": "0",
+    "inset-inline": "0",
+    "z-index": "60",
+    "block-size": "2px",
+    "pointer-events": "none",
+    "background":
+      "linear-gradient(90deg, transparent 0%, var(--accent-edge) 50%, var(--mk-blue-ink) 100%)",
+    "box-shadow": "0 0 14px var(--accent-edge)",
+    "transform-origin": "0 50%",
+    "opacity": "0",
+  } },
+  { "[dir=\"rtl\"] .mk-route-beam": {
+    "transform-origin": "100% 50%",
+  } },
+
+  { "@media (prefers-reduced-motion: no-preference)": [
+    { ".mk-page-stage": {
+      "animation": "mk-page-stage-in 480ms cubic-bezier(0.22, 1, 0.36, 1) backwards",
+    } },
+    { ".mk-route-beam": {
+      "animation": "mk-route-beam-sweep 560ms cubic-bezier(0.22, 1, 0.36, 1) both",
+    } },
+    { ".mk-aurora-live": {
+      "animation": "mk-aurora-breathe 12s ease-in-out infinite",
+    } },
+    /* Above-the-fold clock cascades work in every browser, not only view() engines */
+    { ".mk-load, .mk-seq-load > *": {
+      "animation": "mk-stagger-up 540ms cubic-bezier(0.22, 1, 0.36, 1) backwards",
+    } },
+    { ".mk-seq-load > :nth-child(2)": {
+      "animation-delay": "90ms",
+    } },
+    { ".mk-seq-load > :nth-child(3)": {
+      "animation-delay": "180ms",
+    } },
+    { ".mk-seq-load > :nth-child(4)": {
+      "animation-delay": "270ms",
+    } },
+    { ".mk-seq-load > :nth-child(5)": {
+      "animation-delay": "360ms",
+    } },
+    { ".mk-seq-load > :nth-child(n + 6)": {
+      "animation-delay": "450ms",
+    } },
+    /* Staggered tab panel & card swap entrance */
+    { ".mk-stagger-enter > *": {
+      "animation": "mk-stagger-up 440ms cubic-bezier(0.22, 1, 0.36, 1) backwards",
+      "animation-delay": "calc(var(--stagger-i, 0) * 75ms)",
+    } },
+    /* Animated billing cycle price ticker */
+    { ".mk-price-tick": {
+      "animation": "mk-price-flip 320ms cubic-bezier(0.22, 1, 0.36, 1) backwards",
+    } },
+    /* Smooth disclosure open reveal */
+    { "details[open] > :not(summary)": {
+      "animation": "mk-disclosure-reveal 260ms cubic-bezier(0.22, 1, 0.36, 1) backwards",
+    } },
+    /* Progressive cross-browser scroll reveals (safe default visible without JS) */
+    { "html[data-motion-ready=\"true\"] :is([data-reveal], [data-p52-reveal])": {
+      "opacity": "0",
+      "translate": "0 1.5rem",
+      "filter": "blur(4px)",
+      "transition":
+        "opacity 640ms cubic-bezier(0.22, 1, 0.36, 1), translate 640ms cubic-bezier(0.22, 1, 0.36, 1), filter 640ms cubic-bezier(0.22, 1, 0.36, 1)",
+    } },
+    { "html[data-motion-ready=\"true\"] :is([data-reveal], [data-p52-reveal])[data-revealed=\"true\"]": {
+      "opacity": "1",
+      "translate": "0 0",
+      "filter": "blur(0px)",
+    } },
+  ] },
+
+  /* ── Interactive Cobalt Cursor Spotlight on Dark Surfaces ──────────── */
+  { ".mk-spot, .mk-plan, .mk-card, .mk-p52-addon, .mk-nabeeh-card, .mk-nabeeh-stage": {
+    "position": "relative",
+  } },
+  { "@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)": [
+    { ":where(.mk-spot, .mk-plan, .mk-card, .mk-p52-addon, .mk-nabeeh-card, .mk-nabeeh-stage)::before": {
+      "content": "\"\"",
+      "position": "absolute",
+      "inset": "0",
+      "border-radius": "inherit",
+      "pointer-events": "none",
+      "opacity": "0",
+      "background":
+        "radial-gradient(360px circle at var(--mx, 50%) var(--my, 20%), oklch(0.62 0.2 258 / 0.13), transparent 72%)",
+      "transition": "opacity 280ms var(--ease-smooth)",
+    } },
+    { ":where(.mk-spot, .mk-plan, .mk-card, .mk-p52-addon, .mk-nabeeh-card, .mk-nabeeh-stage):hover::before": {
+      "opacity": "1",
+    } },
+  ] },
 ];

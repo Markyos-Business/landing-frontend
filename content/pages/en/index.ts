@@ -1,6 +1,6 @@
 import type { PageDoc } from "../types";
 import { audiencePages } from "./solutions-audience";
-import { solutionPages } from "./solutions-detail";
+import { featurePages } from "./features";
 import { platformPages } from "./platform";
 import { pricingPages } from "./pricing";
 import { resourcePages } from "./resources";
@@ -9,11 +9,13 @@ import { legalPages } from "./legal";
 /*
  * The English page set.
  *
- * Twenty-five pages, from `Landing Copy/markyos_landing_page_copy.md` —
- * Site Copy v3, the full site in English, 8 Nov 2026. Until that file
- * arrived these pages existed in Arabic only and `/en/<path>` served a
- * notice; `src/lib/pages/registry.ts` works out which locales a path has from
- * these two lists, so adding a page here is the whole job.
+ * Twenty-four pages, one for each in `../ar`. Arabic leads and English
+ * follows it: the same blocks in the same order, with the same items, links,
+ * chips, mocks and figures. `npm run check:parity` fails the build when the
+ * two drift, and `node scripts/check-page-parity.mjs --report` lists every
+ * gap. A change goes to the Arabic file first and comes here after.
+ * `src/lib/pages/registry.ts` works out which locales a path has from these
+ * two lists, so adding a page here is the whole job.
  *
  * ── Every path here must exist in ../ar ──────────────────────────────────
  *
@@ -21,14 +23,12 @@ import { legalPages } from "./legal";
  * not have would have no canonical, no breadcrumb parent and no pair, so
  * the registry throws on it in development rather than letting it ship.
  *
- * ── It is not a translation ──────────────────────────────────────────────
+ * ── Same structure, English voice ────────────────────────────────────────
  *
- * v3's English file says it plainly: "the English is written for English
- * readers, not translated line by line". Where the Arabic leans on rhyme,
- * the English leans on rhythm or simply says the thing. So these pages are
- * shorter than their Arabic counterparts in places and differently shaped
- * in others — the Arabic set is still on the v2 documents, and will shorten
- * when it moves to v3.
+ * The structure is shared, the sentences are not: the English says the thing
+ * in English, and where the Arabic leans on rhyme the English leans on
+ * rhythm. What it may not do is add, drop or reorder a block, an item, a
+ * link or a figure.
  *
  * ── What is deliberately not in this list ────────────────────────────────
  *
@@ -41,7 +41,7 @@ import { legalPages } from "./legal";
 
 export const pages: PageDoc[] = [
   ...audiencePages,
-  ...solutionPages,
+  ...featurePages,
   ...platformPages,
   ...pricingPages,
   ...resourcePages,

@@ -160,7 +160,7 @@ export function HelpSearch({
           id="help-search-q"
           name="q"
           type="search"
-          dir="auto"
+          dir={locale === "ar" ? "rtl" : "ltr"}
           role="combobox"
           aria-expanded={results.length > 0}
           aria-controls={listId}
@@ -173,8 +173,7 @@ export function HelpSearch({
           placeholder={s.placeholder}
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={onKeyDown}
-          className="mk-bidi"
-          // The reader came here to type.
+                    // The reader came here to type.
           autoFocus={!initialQuery}
         />
         {query ? (
@@ -338,7 +337,7 @@ function CardList({ title, cards, locale }: { title: string; cards: HelpCard[]; 
           <li key={card.id} className="flex">
             <Link href={localeHref(locale, path(card))} className="mk-help-row group">
               <span className="min-w-0">
-                <span className="mk-bidi block text-[length:var(--fs-ui)] font-medium text-[var(--text)] mk-underline-reveal">{card.title}</span>
+                <span className="mk-bidi block text-[length:var(--fs-ui)] font-medium mk-res-title">{card.title}</span>
                 <span className="mk-bidi mt-1.5 block text-[length:var(--fs-eyebrow)] text-[var(--text-muted)]">
                   {[card.categoryTitle, c.articleType[card.type]].filter(Boolean).join(" · ")}
                 </span>

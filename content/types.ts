@@ -172,6 +172,10 @@ export type FooterCopy = {
   /** The closing line: "Markyos. Every asset. Every instruction. Both directions." */
   line: string;
   legal: { label: string; href: string }[];
+  /** The heading over the legal links, which are the fifth column since v6. */
+  legalHeading?: string;
+  /** "© 2026 Markyos", at the foot beside the language switch. */
+  copyright?: string;
 };
 
 export type AnnouncementCopy = {
@@ -499,28 +503,51 @@ export type AiRulesCopy = {
  * and the three articles are the feature pages the modules link to.
  */
 export type AiAlongsideCopy = {
-  /** "The brand brain" — the overline, since the headline no longer names it. */
+  /** "The AI behind every feature" — overline for Nabeeh. */
   eyebrow?: string;
   headline: string;
   /** The headline's second clause, set in the blue gradient. */
   headlineAccent?: string;
-  /** Three paragraphs: the parts a brand is made of, what this is, the ChatGPT line. */
+  /** Core intro copy + closing line. */
   body: string[];
-  /** Its effect on the result, for a new brand and for an existing one. */
+  /** Interactive 3-step teaching moment in Nabeeh's own voice (Sara's café). */
+  dialogue?: {
+    speaker: string;
+    badge: string;
+    steps: { label: string; text: string }[];
+  };
+  /** One Nabeeh across the 7 live parts of the platform. */
+  places?: {
+    headline: string;
+    rows: { where: string; what: string }[];
+    closing: string;
+  };
+  /** Three people, one Nabeeh (Freelancer · Founder · Company team). */
+  threePeople?: {
+    headline: string;
+    cards: { who: string; lead: string; text: string }[];
+  };
+  /** Why not just ChatGPT? */
+  whyNot?: {
+    headline: string;
+    points: string[];
+    closing: string;
+  };
+  /** Legacy effect table (optional). */
   effect?: {
     headline: string;
     newBrand: string;
     existingBrand: string;
     rows: { label: string; newBrand: string; existingBrand: string }[];
   };
-  /** The seams — the places brands come apart, and what watches each one. */
+  /** Legacy seams (optional). */
   seamsHeadline?: string;
   seams?: { title: string; line: string; chip?: FeatureId }[];
-  /** "Clear limits": it suggests, it does not decide, and it never draws a logo. */
+  /** "Clear limits": suggests, never decides, never draws a logo. */
   limitsHeadline?: string;
   limits?: string[];
-  /** The AI connector, which is a different thing and has to stay one. */
-  connector?: { line: string; chip: FeatureId };
+  /** The AI connector (live on paid plans). */
+  connector?: { line: string; chip?: FeatureId };
   cta: Cta;
 };
 
@@ -678,6 +705,10 @@ export type PlanCopy = {
    * in SS11, and what /pricing has always done with these same cards.
    */
   period?: string;
+  /** Live annual price from /billing/plans/, matching /pricing. */
+  yearlyPrice?: string;
+  yearlyPeriod?: string;
+  launchNote?: string;
   /** Plan-shape rows: "Active projects: 3" / "Editors: 5". */
   rows: { label: string; value: string }[];
   line: string;
@@ -712,10 +743,15 @@ export type OfferBarCopy = {
   label: string;
   /** The deck's short form, for narrow screens. */
   short: string;
-  opens: string;
-  closes: string;
-  window: string;
-  countdown: {
+  /*
+   * The dated window and its clock. Optional since copy v6: the launch offer
+   * runs until checkout says otherwise, so the bar can carry the offer with
+   * no countdown at all.
+   */
+  opens?: string;
+  closes?: string;
+  window?: string;
+  countdown?: {
     before: string;
     during: string;
     after: string;
@@ -732,6 +768,10 @@ export type PricingTeaserCopy = {
   body?: string;
   studioToggle: string;
   companyToggle: string;
+  billingLabel: string;
+  monthlyLabel: string;
+  yearlyLabel: string;
+  yearlyBadge: string;
   /** The badge under the recommended plan's price. */
   recommendedLabel: string;
   studioNote: string;

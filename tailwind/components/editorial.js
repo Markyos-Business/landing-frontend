@@ -269,12 +269,11 @@ export const editorialStyles = [
    * panel appeared as a sliver. The clipping moved to the one child that needs
    * it, and nothing else in here reaches an edge.
    */
+  /* No panel any more (10 Dec 2026): the light gradient card read as a white
+     rectangle on the dark page. The hero is the page's own ground now, the
+     same as every other hero; IndexHero carries the help home's. */
   { ".mk-help-hero": {
     "position": "relative",
-    "border-radius": "var(--mk-r-feature)",
-    "padding": "clamp(28px, 4.5vw, 56px)",
-    "background": "linear-gradient(135deg, #e9f0ff 0%, #f7faff 52%, #eaf1fb 100%)",
-    "box-shadow": "0 0 0 1px var(--hairline-strong)",
   } },
   /*
    * The watermark.
@@ -300,9 +299,34 @@ export const editorialStyles = [
     "color": "var(--mk-blue-ink)",
     "opacity": "0.12",
   } },
-  { "@media (width < 56rem)": {
-    ".mk-help-hero-glyph": {
-      "display": "none",
+  { ".mk-help-hero-glyph": {
+    "display": "none",
+  } },
+  /* ── The resources' hover (10 Dec 2026) ──────────────────────────────────
+   *
+   * No underline. A card that leads to a piece answers the pointer with its
+   * title turning to the blue ink and its cover easing in a little, inside a
+   * frame that clips it, so nothing outside the card moves. The colour is on
+   * this class and not on a `text-` utility, because a utility would win over
+   * the hover rule. */
+  { ".mk-res-title": {
+    "color": "var(--text)",
+    "transition": "color var(--mk-dur-base) var(--mk-ease)",
+  } },
+  { ":is(.mk-feature-post-art, .mk-post-card-art, .mk-cover-frame)": {
+    "overflow": "clip",
+  } },
+  { ":is(.mk-feature-post-art, .mk-post-card-art, .mk-cover-frame) > *": {
+    "transition": "scale 700ms cubic-bezier(0.22, 1, 0.36, 1)",
+  } },
+  { "@media (hover: hover)": {
+    ".group:hover .mk-res-title, .group:focus-visible .mk-res-title": {
+      "color": "var(--mk-blue-ink)",
+    },
+  } },
+  { "@media (hover: hover) and (prefers-reduced-motion: no-preference)": {
+    ".group:hover :is(.mk-feature-post-art, .mk-post-card-art, .mk-cover-frame) > *": {
+      "scale": "1.05",
     },
   } },
   { ".mk-help-search": {
@@ -520,6 +544,14 @@ export const editorialStyles = [
     "margin": "0",
     "max-inline-size": "52rem",
   } },
+  /* One row on a phone too (10 Dec 2026): stacked, the three facts took a
+     third of the screen above the title they describe. */
+  { "@media (width < 40rem)": {
+    ".mk-article-meta": {
+      "grid-template-columns": "repeat(3, minmax(0, 1fr))",
+      "gap": "10px 14px",
+    },
+  } },
   { ".mk-article-meta > div": {
     "border-block-start": "1px solid var(--hairline-strong)",
     "padding-block-start": "12px",
@@ -680,10 +712,22 @@ export const editorialStyles = [
    * that are links with a description, the contact card, and the crumbs.
    */
   { ".mk-help-search-lg": {
+    /* Full width up to the cap: inside the hero's start-aligned column a
+       flex item would otherwise shrink to its placeholder. */
+    "inline-size": "100%",
     "max-inline-size": "40rem",
-    "padding-block": "8px",
-    "padding-inline-start": "20px",
-    "padding-inline-end": "8px",
+    /* Concentric with the button inside it (10 Dec 2026): a pill around a
+       10px rectangle left the button's corners pressing into the curve. The
+       field's radius is the button's plus the 6px inset, so the gap between
+       them is the same all the way round. */
+    "border-radius": "16px",
+    "padding": "6px",
+    "padding-inline-start": "18px",
+  } },
+  { ".mk-help-search-lg .mk-btn": {
+    "min-block-size": "2.75rem",
+    "padding-inline": "1.25rem",
+    "border-radius": "10px",
   } },
   { ".mk-help-search-lg input": {
     "font-size": "var(--fs-body)",

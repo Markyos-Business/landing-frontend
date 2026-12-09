@@ -158,6 +158,11 @@ export type PageBlock =
       /** Microcopy under the buttons. */
       note?: string;
       feature?: FeatureId;
+      /**
+       * The product under the hero, lying at an angle the way the homepage
+       * shows it (copy v6). Names a view in the mock registry.
+       */
+      mock?: MockName;
     }
   /** A heading and prose. The workhorse. */
   | {

@@ -68,7 +68,7 @@ export function MegaPanel({ id, hidden, item, locale, panelRef }: PanelProps) {
                   <li key={solution.title}>
                     <Link href={localeHref(locale, solution.href)} className="mk-nav-row">
                       <span className="mk-nav-row-title mk-bidi">{solution.title}</span>
-                      <span className="mk-nav-row-line mk-bidi">{solution.line}</span>
+                      {solution.line ? <span className="mk-nav-row-line mk-bidi">{solution.line}</span> : null}
                     </Link>
                   </li>
                 ))}

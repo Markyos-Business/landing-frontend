@@ -10,18 +10,6 @@ import { contentApiUrl } from "@/lib/content/connection";
  * `GET {CONTENT_API_URL}/billing/plans/` is public and the backend marks it
  * cacheable for five minutes, so the site revalidates on the same clock.
  * Amounts are cents; `null` limits are no limit.
- *
- * ── When the backend can't be reached ─────────────────────────────────────
- *
- * The same rule as the CMS reads (src/lib/content/django.ts):
- *
- *   - On a revalidation, the error is thrown. Next keeps serving the last
- *     successfully generated page and retries on the next request, so a
- *     backend blip never replaces real prices with nothing.
- *   - During `next build` there is no last good page, and a sleeping backend
- *     must not fail a deploy, so this returns `null`. The pricing sections
- *     then render without figures, with their sign-up links and a line saying
- *     the price is shown at sign-up. Nothing is ever guessed.
  */
 
 export const PLANS_TAG = "billing-plans";
@@ -31,13 +19,59 @@ const limits = z.object({
   brands: z.number().int().nonnegative().nullable(),
   editors: z.number().int().nonnegative().nullable(),
 });
-const plan = z.object({ monthly: z.number().int().positive(), limits });
+
+const addonSchema = z.object({
+  monthly: z.number().int().positive(),
+  limit: z.string(),
+  adds: z.number().int().positive(),
+  maxUnits: z.number().int().positive().optional(),
+  onSale: z.boolean().optional(),
+});
+
+const plan = z.object({
+  scope: z.enum(["account", "brand"]).optional(),
+  monthly: z.number().int().positive(),
+  yearly: z.number().int().positive().optional(),
+  yearlyOnSale: z.boolean().optional(),
+  limits,
+  addons: z.record(z.string(), addonSchema).optional(),
+});
+
+const aiLimits = z.record(z.string(), z.number().int().nonnegative().nullable());
 
 const schema = z.object({
   currency: z.string().length(3),
   interval: z.literal("month"),
   perBrand: z.boolean(),
-  free: limits.extend({ publishedSites: z.number().int().nonnegative().optional() }),
+  trialDays: z.number().int().nonnegative().optional(),
+  launchOffer: z
+    .object({
+      percentOff: z.number().positive(),
+      months: z.number().int().positive(),
+      endsAt: z.string().nullable().optional(),
+      plans: z.record(z.string(), z.number().int().positive()).optional(),
+    })
+    .nullable()
+    .optional(),
+  launchTerms: z
+    .object({
+      percentOff: z.number().positive(),
+      months: z.number().int().positive(),
+    })
+    .optional(),
+  free: limits.extend({
+    publishedSites: z.number().int().nonnegative().optional(),
+    editorsByType: z.record(z.string(), z.number().int().nonnegative()).optional(),
+  }),
+  ai: z
+    .object({
+      free: aiLimits.optional(),
+      freelancer: aiLimits.optional(),
+      studio: aiLimits.optional(),
+      company_free: aiLimits.optional(),
+      company: aiLimits.optional(),
+    })
+    .optional(),
   types: z.object({ freelancer: plan, studio: plan, company: plan }),
 });
 

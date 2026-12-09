@@ -297,6 +297,8 @@ interface Effect {
     p: Props
     letters: Letter[]
     order: number[]
+    /** Per letter: the letter it belongs to (itself for a body; a body's index for its dots or inner shapes). */
+    root: Int32Array
     fontDev: number
     reduced: boolean
     hoverK: Float32Array
@@ -709,11 +711,49 @@ function bakeEffect(stage: Stage, mask: GlyphMask, p: Props): Effect {
     const N = letters.length
     const order = [0.8, 0.4, 0.2, 0].map((f) => clamp(Math.round(f * (N - 1)), 0, Math.max(0, N - 1)))
 
+    /*
+     * Which body each outline belongs to (10 Dec 2026). The trace makes one
+     * "letter" per filled outline, so the dots of «ي» and the shape inside
+     * the mark's ring were letters of their own, and the hover, which lights
+     * the one letter under the pointer, lit the body without them or them
+     * without the body. A small outline whose centre sits over a body at
+     * least 1.6 times its width now belongs to that body (the narrowest such
+     * body, so a dot goes to its own letter and not to a long neighbour),
+     * and the hover lights the whole group.
+     */
+    const root = new Int32Array(N)
+    for (let j = 0; j < N; j++) {
+        const a = letters[j]
+        const cx = (a.x0 + a.x1) / 2
+        const w = a.x1 - a.x0
+        let owner = j
+        let ownerW = Infinity
+        for (let i = 0; i < N; i++) {
+            if (i === j) continue
+            const b = letters[i]
+            const bw = b.x1 - b.x0
+            if (bw < w * 1.6 || cx < b.x0 || cx > b.x1) continue
+            if (a.y1 < b.y0 - fontDev * 0.6 || a.y0 > b.y1 + fontDev * 0.6) continue
+            if (bw < ownerW) {
+                owner = i
+                ownerW = bw
+            }
+        }
+        root[j] = owner
+    }
+    /* Follow the chain, so a dot on a shape inside a ring still reaches the ring. */
+    for (let j = 0; j < N; j++) {
+        let r = root[j]
+        for (let guard = 0; guard < N && root[r] !== r; guard++) r = root[r]
+        root[j] = r
+    }
+
     const reduced = typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
     return {
         p,
         letters,
         order,
+        root,
         fontDev,
         reduced,
         hoverK: new Float32Array(N),
@@ -780,6 +820,10 @@ function drawEffect(stage: Stage, mask: GlyphMask, fx: Effect, t: number, phase:
         const p3 = sec(adv.beat3PullMs, 5000)
         put(o2, beatK(s, sec(adv.beat3OnMs, 4360), fadeIn, p3, rise, false), pullLift(s, p3, rise, hold, rel))
         put(o3, beatK(s, sec(adv.beat4OnMs, 5930), fadeIn, sec(adv.beat4OffMs, 7040), fadeOut, false), 0)
+        /* A letter lights with its dots and inner shapes, as on hover. */
+        const byRoot = new Float32Array(N)
+        for (let i = 0; i < N; i++) byRoot[fx.root[i]] = Math.max(byRoot[fx.root[i]], lit[i])
+        for (let i = 0; i < N; i++) lit[i] = byRoot[fx.root[i]]
     }
 
     // Pointer: hover lights the letter under it; press and drag pulls its top node up.
@@ -862,8 +906,10 @@ function drawEffect(stage: Stage, mask: GlyphMask, fx: Effect, t: number, phase:
         fx.cursor = cur
     }
     const ah = 1 - Math.exp(-10 * dt)
+    const hoveredRoot = hovered >= 0 ? fx.root[hovered] : -1
     for (let i = 0; i < N; i++) {
-        const target = i === hovered || i === fx.dragLetter || (fx.grab !== null && fx.grab.li === i) ? pt.over * Math.min(1, hs) : 0
+        const target =
+            fx.root[i] === hoveredRoot || i === fx.dragLetter || (fx.grab !== null && fx.grab.li === i) ? pt.over * Math.min(1, hs) : 0
         fx.hoverK[i] += (target - fx.hoverK[i]) * ah
         const dragT = i === fx.dragLetter ? clamp(letters[i].topY - py, 0, fontDev * 0.8) * Math.min(2, hs) : 0
         const rate = dragT > fx.drag[i] ? 16 : 7

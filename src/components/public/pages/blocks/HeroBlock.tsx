@@ -1,5 +1,6 @@
 import type { PageBlock } from "@/content/pages/types";
 import { Chip, Eyebrow, Glow } from "@/components/ui";
+import { MOCKS } from "@/components/public/mock/registry";
 import { T, Buttons, AccentedTitle, Note, type Ctx } from "./shared";
 
 /* ── hero ─────────────────────────────────────────────────────────────────── */
@@ -38,13 +39,13 @@ export function HeroBlock({
        */}
       <div className="mk-aurora" aria-hidden="true" />
       <Glow className="mk-hero-wash mk-center-x -top-40 w-[min(62rem,110%)]" />
-      <div className="mk-seq-load mk-container relative flex flex-col items-center text-center">
+      <div className="mk-seq-load mk-container relative flex flex-col items-start">
         {block.eyebrow ? <Eyebrow className="mb-5">{block.eyebrow}</Eyebrow> : null}
         {block.feature ? (
           <Chip feature={block.feature} chips={ctx.chips} className="mb-5" />
         ) : null}
 
-        <h1 id={headingId} className="mk-load-move mk-display max-w-[44rem]">
+        <h1 id={headingId} className="mk-load-move mk-display mk-page-hero-title max-w-[48rem]">
           <T>
             {/* `load`: the hero is above the fold, where a scroll-driven
                 range has already run out before anybody sees it. */}
@@ -53,22 +54,40 @@ export function HeroBlock({
         </h1>
 
         {block.lead ? (
-          <p className="mk-load-move mk-lead mk-bidi mt-5 max-w-[44rem]">{block.lead}</p>
+          <p className="mk-load-move mk-lead mk-page-dir mt-5 max-w-[40rem]">{block.lead}</p>
         ) : null}
 
         {block.buttons?.length || block.links?.length ? (
-          <div className="mt-8">
+          <div className="mk-cta-row">
             <Buttons
               buttons={block.buttons}
               links={block.links}
               locale={ctx.locale}
-              align="center"
+              align="start"
             />
           </div>
         ) : null}
 
         {block.note ? <Note className="mt-7">{block.note}</Note> : null}
       </div>
+
+      {block.mock ? <HeroMock name={block.mock} ctx={ctx} /> : null}
     </section>
+  );
+}
+
+/*
+ * The product, tilted away from the reader under the hero (copy v6). The
+ * same mock the page used to show in a centred frame further down, now the
+ * first thing under the headline, as on the homepage.
+ */
+function HeroMock({ name, ctx }: { name: NonNullable<Extract<PageBlock, { kind: "hero" }>["mock"]>; ctx: Ctx }) {
+  const Mock = MOCKS[name];
+  return (
+    <div className="mk-page-hero-stage mk-load" aria-hidden="true">
+      <div className="mk-page-hero-shot">
+        <Mock locale={ctx.locale} />
+      </div>
+    </div>
   );
 }

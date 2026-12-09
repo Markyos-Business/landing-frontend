@@ -4,32 +4,30 @@ import type { Locale } from "@/lib/i18n/locales";
 import { Words } from "@/components/ui";
 import { useState } from "react";
 import type { PricingTeaserCopy, PricingTeaserPlans } from "@/content/types";
-import { TextLink, Display, INK_55, Lead, Pool, TRACK } from "../landing";
-import { Toggle } from "./Toggle";
+import { TextLink, Display, INK_55, Lead, Pool } from "../landing";
 import { Plan } from "./Plan";
 
 /*
- * One subscription instead of seven. And start free.
- *
- * ── Two audiences, one grid ──────────────────────────────────────────────
- *
- * Account types determine the current per-brand price. Studios and freelancers
- * share a panel; companies have their own. The cards come from the backend's
- * plans (`teaserPlans`, read by the homepage), like the full pricing page.
- *
- * It is a real radio group, not two buttons: the two options are mutually
- * exclusive states of one control, so arrow keys move between them and a
- * screen reader announces "1 of 2". The sliding knob is a separate
- * absolutely-positioned element behind the labels — that way the labels
- * never move, and only `transform` animates.
- *
+ * Homepage pricing preview — unified with `/pricing` (Pricing v5.2):
+ *   - Reads the exact same live `/billing/plans/` figures as `/pricing`.
+ *   - Shows all three core plans side by side (Freelancer, Studio, Company)
+ *     with the same Monthly / Yearly `.mk-switch` control, `.mk-plan` cards,
+ *     `.mk-btn` actions and `.mk-reach` hover feel.
  */
 
-export function PricingTeaser({ copy, cards, locale }: {
-  locale: Locale; copy: PricingTeaserCopy; cards: PricingTeaserPlans }) {
-  const [audience, setAudience] = useState<"studio" | "company">("studio");
-  const studio = audience === "studio";
-  const plans = studio ? cards.studioPlans : cards.companyPlans;
+export function PricingTeaser({
+  copy,
+  cards,
+  locale,
+}: {
+  locale: Locale;
+  copy: PricingTeaserCopy;
+  cards: PricingTeaserPlans;
+}) {
+  const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
+  const allPlans = [...cards.studioPlans, ...cards.companyPlans];
+  const hasYearly = allPlans.some((p) => Boolean(p.yearlyPrice));
+  const billingIndex = billing === "yearly" ? 1 : 0;
 
   return (
     <section
@@ -40,13 +38,7 @@ export function PricingTeaser({ copy, cards, locale }: {
         padding: "clamp(72px,10vw,120px) 24px",
         background: "var(--surface-1)",
         boxShadow: "0 0 0 1px rgba(255,255,255,0.06)",
-        /* clip, not hidden: `overflow: hidden` makes a scroll container, and
-           a scroll-driven `view()` timeline resolves against the nearest one
-           — so every reveal inside this section was pinned at full progress
-           and silently did nothing. `clip` clips the same pixels without
-           being scrollable, which is also closer to what this was for. */
         overflow: "clip",
-        /* Centred heading, toggle and notes; the plan cards opt back out. */
         textAlign: "center",
       }}
     >
@@ -62,14 +54,14 @@ export function PricingTeaser({ copy, cards, locale }: {
         }}
       />
 
-      <div className="mk-seq" style={{ position: "relative", maxWidth: 1040, margin: "0 auto" }}>
+      <div data-reveal style={{ position: "relative", maxWidth: 1120, margin: "0 auto" }}>
         <div
           style={{
             textAlign: "center",
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            marginBlockEnd: 60,
+            marginBlockEnd: 48,
           }}
         >
           <Display id="pricing-heading">
@@ -78,115 +70,100 @@ export function PricingTeaser({ copy, cards, locale }: {
             </span>
           </Display>
 
-          {/* v3 §2.9. The offer in one line, before the toggle asks the
-              reader to choose a side and the cards spell out the limits. */}
           {copy.body ? (
-            <Lead style={{ marginBlockStart: 20, maxWidth: "34em" }}>
+            <Lead style={{ marginBlockStart: 16, maxWidth: "36em" }}>
               {copy.body}
             </Lead>
           ) : null}
 
-          <div
-            role="radiogroup"
-            aria-label={copy.headline}
-            style={{
-              position: "relative",
-              display: "inline-grid",
-              gridTemplateColumns: "1fr 1fr",
-              marginBlockStart: 40,
-              padding: 4,
-              borderRadius: 999,
-              background: TRACK,
-              inlineSize: 300,
-            }}
-          >
-            {/*
-             * The knob. Placed at the start edge and moved by `--mk-knob`,
-             * which tailwind/ flips for RTL — so it starts at the right in
-             * Arabic and travels leftwards, and this component never has to
-             * know which locale it is in.
-             */}
-            <span
-              aria-hidden="true"
-              style={{
-                position: "absolute",
-                top: 4,
-                insetInlineStart: 4,
-                inlineSize: "calc(50% - 4px)",
-                blockSize: 44,
-                borderRadius: 999,
-                background: "var(--surface-1)",
-                boxShadow: "0 1px 2px rgba(255,255,255,0.12),0 6px 14px -6px rgba(0,0,0,.6)",
-                transition: "transform 420ms cubic-bezier(.32,.72,0,1)",
-                transform: studio ? "none" : "translateX(var(--mk-knob))",
-              }}
-            />
-            <Toggle
-              label={copy.studioToggle}
-              checked={studio}
-              onSelect={() => setAudience("studio")}
-            />
-            <Toggle
-              label={copy.companyToggle}
-              checked={!studio}
-              onSelect={() => setAudience("company")}
-            />
-          </div>
+          {hasYearly ? (
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5">
+              <div
+                role="radiogroup"
+                aria-label={copy.billingLabel}
+                className="mk-bill-switch"
+              >
+                <span
+                  aria-hidden="true"
+                  className="mk-bill-knob"
+                  style={{
+                    transform: `translateX(calc(${billingIndex * 100}% * var(--mk-dir)))`,
+                  }}
+                />
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={billing === "monthly"}
+                  onClick={() => setBilling("monthly")}
+                  className="mk-bill-item mk-bidi"
+                >
+                  {copy.monthlyLabel}
+                </button>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={billing === "yearly"}
+                  onClick={() => setBilling("yearly")}
+                  className="mk-bill-item mk-bidi"
+                >
+                  {copy.yearlyLabel}
+                </button>
+              </div>
+              <span className="mk-p52-save-pill mk-bidi" data-active={billing === "yearly" || undefined}>
+                {copy.yearlyBadge}
+              </span>
+            </div>
+          ) : null}
         </div>
 
         <ul
-          className="mk-still mk-seq-pop"
+          className="mk-still grid items-stretch gap-5 lg:grid-cols-3"
           style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,280px),1fr))",
-            gap: 16,
-            alignItems: "stretch",
             margin: 0,
             padding: 0,
             listStyle: "none",
             textAlign: "start",
           }}
         >
-          {plans.map((plan) => (
+          {allPlans.map((plan) => (
             <Plan
               key={plan.name}
               plan={plan}
+              billing={billing}
               recommendedLabel={copy.recommendedLabel}
               locale={locale}
             />
           ))}
         </ul>
 
-        {/* Capped: at 1040px these notes ran to 69–74em a line. Comfortable
-            reading is nearer 35em, and `em` is the right unit here because
-            Arabic sets more characters into the same width than Latin. */}
-        <Lead
-          style={{
-            marginBlockStart: 32,
-            marginInline: "auto",
-            maxWidth: "38em",
-            textAlign: "center",
-            fontSize: 15,
-            lineHeight: 1.7,
-          }}
-        >
-          {studio ? copy.studioNote : copy.companyNote}
-        </Lead>
-        <p
-          className="mk-bidi"
-          style={{
-            margin: "6px auto 0",
-            maxWidth: "40em",
-            textAlign: "center",
-            fontSize: 14,
-            color: INK_55,
-          }}
-        >
-          {copy.underBoth}{" "}
-          <TextLink locale={locale} href={copy.link.href} style={{ fontSize: 14 }}>
-            {copy.link.label}
-          </TextLink>
-        </p>
+        <div className="mk-still" style={{ marginBlockStart: 32 }}>
+          <Lead
+            style={{
+              marginInline: "auto",
+              maxWidth: "42em",
+              textAlign: "center",
+              fontSize: 15,
+              lineHeight: 1.7,
+            }}
+          >
+            {copy.studioNote}
+          </Lead>
+          <p
+            className="mk-bidi"
+            style={{
+              margin: "8px auto 0",
+              maxWidth: "42em",
+              textAlign: "center",
+              fontSize: 14,
+              color: INK_55,
+            }}
+          >
+            {copy.underBoth}{" "}
+            <TextLink locale={locale} href={copy.link.href} style={{ fontSize: 14 }}>
+              {copy.link.label}
+            </TextLink>
+          </p>
+        </div>
       </div>
     </section>
   );

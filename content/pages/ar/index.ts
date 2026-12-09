@@ -1,6 +1,6 @@
 import type { PageDoc } from "../types";
 import { audiencePages } from "./solutions-audience";
-import { solutionPages } from "./solutions-detail";
+import { featurePages } from "./features";
 import { platformPages } from "./platform";
 import { pricingPages } from "./pricing";
 import { resourcePages } from "./resources";
@@ -39,7 +39,7 @@ import { legalPages } from "./legal";
 
 export const pages: PageDoc[] = [
   ...audiencePages,
-  ...solutionPages,
+  ...featurePages,
   ...platformPages,
   ...pricingPages,
   ...resourcePages,

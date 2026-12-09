@@ -26,7 +26,43 @@ export function RichText({
   // with only a title is a thing people make.
   if (typeof data !== "string" || !data) return null;
   const html = data
+    .replace(/<table\b[\s\S]*?<\/table>/g, labelCells)
     .replace(/<table\b/g, '<div class="mk-prose-table"><table')
     .replace(/<\/table>/g, "</table></div>");
   return <div className={`mk-prose ${className}`} dangerouslySetInnerHTML={{ __html: html }} />;
+}
+
+/*
+ * Gives every body cell its column's name, as `data-label`.
+ *
+ * On a phone a comparison table stacks (see `.mk-prose-table` in prose.js):
+ * each row becomes a block and each value is introduced by the column it came
+ * from. A sideways-scrolling table hid the second column entirely, which on a
+ * comparison page was the column the reader came for (10 Dec 2026).
+ *
+ * The names are the first row's cells with their tags stripped and quotes
+ * escaped, so nothing from the body can break out of the attribute.
+ */
+function labelCells(table: string): string {
+  const rows = table.match(/<tr\b[\s\S]*?<\/tr>/g);
+  if (!rows || rows.length < 2) return table;
+  const names = (rows[0].match(/<t[hd]\b[\s\S]*?<\/t[hd]>/g) ?? []).map((cell) =>
+    cell
+      .replace(/<[^>]*>/g, "")
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .trim(),
+  );
+  let first = true;
+  return table.replace(/<tr\b[\s\S]*?<\/tr>/g, (row) => {
+    if (first) {
+      first = false;
+      return row.replace(/<tr\b/, '<tr data-head=""');
+    }
+    let i = 0;
+    return row.replace(/<t([hd])\b/g, (_m, kind: string) => {
+      const name = names[i++];
+      return name ? `<t${kind} data-label="${name}"` : `<t${kind}`;
+    });
+  });
 }

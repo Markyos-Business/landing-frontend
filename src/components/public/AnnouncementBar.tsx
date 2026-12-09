@@ -57,7 +57,7 @@ function emit() {
   for (const l of listeners) l();
 }
 
-function isHidden(key: string, closes: string): boolean {
+function isHidden(key: string, closes: string | undefined): boolean {
   if (dismissedHere === key) return true;
   /* Private windows, cleared site data and blocked storage all throw or
      return null here. None of them is a reason to hide an offer. */
@@ -70,6 +70,7 @@ function isHidden(key: string, closes: string): boolean {
      the expiry is checked here, on the reader's clock, every render. The
      boolean is stable either side of the instant, which is what
      `getSnapshot` requires. */
+  if (!closes) return false;
   const closesAt = Date.parse(closes);
   return !Number.isNaN(closesAt) && Date.now() > closesAt;
 }
@@ -84,7 +85,7 @@ export function AnnouncementBar({ copy, locale }: { copy: OfferBarCopy; locale: 
    * match what was stored and the bar comes back by itself. There is no
    * version number anybody has to remember to bump.
    */
-  const key = `mk-offer-dismissed:${copy.closes}`;
+  const key = `mk-offer-dismissed:${copy.closes ?? copy.label}`;
 
   const hidden = useSyncExternalStore(
     subscribe,
@@ -113,17 +114,17 @@ export function AnnouncementBar({ copy, locale }: { copy: OfferBarCopy; locale: 
             a width read in JavaScript would paint the wrong one first. */}
         <span className="mk-bidi mk-announce-long">{copy.label}</span>
         <span className="mk-bidi mk-announce-short">{copy.short}</span>
-        <Countdown
+        {copy.opens && copy.closes && copy.countdown ? <Countdown
           opens={copy.opens}
           closes={copy.closes}
           copy={copy.countdown}
-          fallback={copy.window}
+          fallback={copy.window ?? ""}
           compact
           /* The clock is what notices the window closing while somebody is
              sitting on the page. `isHidden` is already true by then; this
              only tells the store to ask again. */
           onEnded={emit}
-        />
+        /> : null}
         {/*
          * The label, where the deck draws an arrow.
          *
@@ -138,7 +139,7 @@ export function AnnouncementBar({ copy, locale }: { copy: OfferBarCopy; locale: 
          * So the affordance is the words. It is also the only part of the
          * bar that says what pressing it does, which the arrow never did.
          */}
-        <span className="mk-bidi mk-announce-cta">{copy.link.label}</span>
+        {copy.link.label ? <span className="mk-bidi mk-announce-cta">{copy.link.label}</span> : null}
       </Link>
       <button type="button" onClick={dismiss} className="mk-announce-close" aria-label={copy.close}>
         <Icon name="close" size={16} />

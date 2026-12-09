@@ -65,7 +65,7 @@ export function ProseBlock({
             </div>
           ) : null}
           {block.cta || block.links?.length ? (
-            <div className="mt-7">
+            <div className="mk-cta-row">
               <Buttons
                 links={[...(block.cta ? [block.cta] : []), ...(block.links ?? [])]}
                 locale={ctx.locale}

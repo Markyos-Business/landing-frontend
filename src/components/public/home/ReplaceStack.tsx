@@ -73,7 +73,7 @@ export function ReplaceStack({
         role="region"
         aria-label={locale === "ar" ? "مقارنة أدوات العمل" : "Workflow tools comparison"}
         tabIndex={0}
-        className="mk-rise-soft"
+        className="mk-still"
         style={{
           background: "var(--surface-1)",
           borderRadius: 28,
@@ -120,7 +120,7 @@ export function ReplaceStack({
           {/* Row by row, in the order the reader takes them — see
               `.mk-seq-rows`, and the note there on why a table row is the one
               thing on this site that fades without moving. */}
-          <tbody className="mk-seq-rows">
+          <tbody>
             {copy.rows.map((row) => (
               <tr key={row.job} style={{ boxShadow: "0 -1px 0 rgba(255,255,255,0.075)" }}>
                 <th scope="row" style={{ ...TD, fontSize: 15, fontWeight: 500 }}>
@@ -203,7 +203,7 @@ export function ReplaceStack({
         <>
           <h3
             className="mk-bidi"
-            style={{ margin: "88px 0 24px", fontWeight: 500, fontSize: 26 }}
+            style={{ margin: "56px 0 20px", fontWeight: 500, fontSize: 26 }}
           >
             {copy.notReplacedHeadline}
           </h3>

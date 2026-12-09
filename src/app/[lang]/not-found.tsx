@@ -31,7 +31,7 @@ export default async function NotFound() {
         <h1 id="not-found-heading" className="mk-h2 mk-bidi mt-4">
           {copy.title}
         </h1>
-        <p className="mk-lead mk-bidi mt-5">{copy.body}</p>
+        {copy.body ? <p className="mk-lead mk-bidi mt-5">{copy.body}</p> : null}
 
         <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
           <Link href={localeHref(locale, "/")} className="mk-btn mk-solid">

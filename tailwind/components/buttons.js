@@ -197,10 +197,14 @@ export const buttonsStyles = [
      * for, so a new one is covered without anybody remembering this rule exists.
      */
     { ".mk-reach, a.mk-card": {
-      "transition": "translate var(--mk-dur-base) var(--mk-ease),\n      filter var(--mk-dur-base) var(--mk-ease)",
+      "transition":
+        "translate var(--mk-dur-base) var(--mk-ease),\n      filter var(--mk-dur-base) var(--mk-ease),\n      box-shadow var(--mk-dur-base) var(--mk-ease)",
     } },
     { ":where(.mk-reach, a.mk-card):hover, :where(.mk-reach, a.mk-card):focus-within": {
       "filter": "drop-shadow(0 18px 30px rgba(0, 0, 0, 0.6))",
+    } },
+    { "a.mk-card:hover, a.mk-card:focus-within": {
+      "box-shadow": "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 32%, var(--hairline-strong))",
     } },
     { "@media (prefers-reduced-motion: no-preference)": {
       ":where(.mk-reach, a.mk-card):hover, :where(.mk-reach, a.mk-card):focus-within": {

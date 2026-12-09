@@ -1,5 +1,6 @@
 import type { Cta } from "../../types";
 import type { Breadcrumb } from "../types";
+import type { Common } from "../v6";
 
 /*
  * Shared pieces of the Arabic page set.
@@ -63,6 +64,7 @@ export const CTA = {
 export const LINK = {
   pricing: { label: "قارن كل الخطط", href: "/pricing" } satisfies Cta,
   seePricing: { label: "شاهد الأسعار", href: "/pricing" } satisfies Cta,
+  nabeeh: { label: "تعرّف على نبيه", href: "/platform/nabeeh" } satisfies Cta,
   arabic: { label: "اقرأ عن العربية", href: "/platform/arabic" } satisfies Cta,
   security: { label: "اطّلع على الأمان", href: "/security" } satisfies Cta,
   privacy: { label: "سياسة الخصوصية", href: "/privacy" } satisfies Cta,
@@ -73,22 +75,22 @@ export const LINK = {
   about: { label: "من نحن", href: "/about" } satisfies Cta,
   contact: { label: "تواصل معنا", href: "/contact" } satisfies Cta,
 
-  projects: { label: "نظّم مشاريع عملائك", href: "/solutions/client-projects" } satisfies Cta,
-  discovery: { label: "جرّب الاستبيان الذكي", href: "/solutions/discovery" } satisfies Cta,
-  analysis: { label: "شاهد التحليل الذكي", href: "/solutions/discovery#analysis" } satisfies Cta,
+  projects: { label: "نظّم مشاريع عملائك", href: "/platform/studio-board" } satisfies Cta,
+  discovery: { label: "جرّب الاستبيان الذكي", href: "/platform/discovery-forms" } satisfies Cta,
+  analysis: { label: "شاهد التحليل الذكي", href: "/platform/ai-analysis" } satisfies Cta,
   guidelineSites: {
     label: "ابنِ دليلاً حيّاً",
-    href: "/solutions/guideline-sites",
+    href: "/platform/guideline-site",
   } satisfies Cta,
-  handoff: { label: "سلّم العلامة لعميلك", href: "/solutions/client-handoff" } satisfies Cta,
-  brandHub: { label: "ابنِ بيت علامتك", href: "/solutions/brand-hub" } satisfies Cta,
-  toneChecker: { label: "جرّب مدقّق النبرة", href: "/solutions/tone-checker" } satisfies Cta,
-  rollout: { label: "ضمّ الشركة كلها", href: "/solutions/company-rollout" } satisfies Cta,
+  handoff: { label: "سلّم العلامة لعميلك", href: "/platform/handoff" } satisfies Cta,
+  brandHub: { label: "ابنِ بيت علامتك", href: "/platform/asset-library" } satisfies Cta,
+  toneChecker: { label: "جرّب مدقّق النبرة", href: "/platform/tone-checker" } satisfies Cta,
+  rollout: { label: "ضمّ الشركة كلها", href: "/platform/viewers-sharing" } satisfies Cta,
   leadership: {
     label: "قارن إجابات قياداتك",
-    href: "/solutions/leadership-alignment",
+    href: "/platform/leadership-alignment",
   } satisfies Cta,
-  brandVoice: { label: "وحّد صوت علامتك", href: "/solutions/brand-voice" } satisfies Cta,
+  brandVoice: { label: "وحّد صوت علامتك", href: "/platform/brand-voice" } satisfies Cta,
   studios: { label: "استكشف حلول الاستوديوهات", href: "/solutions/studios" } satisfies Cta,
   freelancers: { label: "استكشف حلول المستقلين", href: "/solutions/freelancers" } satisfies Cta,
   companies: { label: "استكشف حلول الشركات", href: "/solutions/companies" } satisfies Cta,
@@ -101,3 +103,21 @@ export const LINK = {
  * because they match the sign-up fork word for word.
  */
 export const FORK: Cta[] = [CTA.studio, CTA.company];
+
+/** The words every v6 page shares (content/pages/v6.ts). */
+export const COMMON: Common = {
+  home: HOME,
+  solutions: SOLUTIONS,
+  platform: PLATFORM,
+  company: { label: "الشركة", href: "/about" },
+  startFree: CTA.startFree,
+  contact: LINK.contact,
+  finalTitle: "ابنِ الهوية. سلّمها. وأبقِها حيّة.",
+  nabeehWith: "نبيه معك",
+  nabeehHere: "نبيه هنا",
+  priceLabel: "السعر",
+  plansLabel: "الباقات",
+  compare: { label: "قارن كل الحدود", href: "/pricing#compare" },
+  questions: "أسئلة",
+  details: "التفاصيل",
+};

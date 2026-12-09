@@ -27,7 +27,7 @@ export function SearchBox({
       <input
         id={search.fieldId}
         type="search"
-        dir="auto"
+        dir={locale === "ar" ? "rtl" : "ltr"}
         role="combobox"
         aria-expanded={search.showing}
         aria-controls={search.listId}
@@ -41,9 +41,6 @@ export function SearchBox({
         onFocus={search.onQueryFocus}
         onKeyDown={search.onQueryKeyDown}
         placeholder={labels.placeholder}
-        /* `mk-bidi` so an Arabic query and a Latin one each sit on their
-           own reading edge inside the same field. */
-        className="mk-bidi"
       />
       {search.query ? (
         <button

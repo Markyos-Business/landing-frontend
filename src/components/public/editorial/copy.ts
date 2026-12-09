@@ -73,7 +73,7 @@ export const COLLECTIONS: Record<Collection, Record<Locale, CollectionCopy>> = {
   blog: {
     ar: {
       eyebrow: "الموارد",
-      title: "المدونة.",
+      title: "ما تعلّمناه من بناء العلامات.",
       lead: "عن العلامات التي تُصنع بعناية، وتعيش بالعربية والإنجليزية.",
       empty: "لا توجد مقالات بعد. الأولى قيد الكتابة.",
       back: "المدونة",
@@ -83,7 +83,7 @@ export const COLLECTIONS: Record<Collection, Record<Locale, CollectionCopy>> = {
     },
     en: {
       eyebrow: "Resources",
-      title: "Blog.",
+      title: "What building brands taught us.",
       lead: "On brands made carefully, and kept alive in Arabic and English.",
       empty: "No posts yet. The first one is being written.",
       back: "Blog",
@@ -95,7 +95,7 @@ export const COLLECTIONS: Record<Collection, Record<Locale, CollectionCopy>> = {
   guides: {
     ar: {
       eyebrow: "الموارد",
-      title: "أدلة وقوالب تستخدمها اليوم.",
+      title: "خذها مجاناً. واستخدمها غداً.",
       lead: "مجانية، وعملية، وبالعربية والإنجليزية. خذها إلى مشروعك القادم، سواء استخدمت ماركيوس أم لا.",
       empty: "الأدلة قيد الكتابة.",
       back: "الأدلة",
@@ -105,7 +105,7 @@ export const COLLECTIONS: Record<Collection, Record<Locale, CollectionCopy>> = {
     },
     en: {
       eyebrow: "Resources",
-      title: "Guides and templates you can use today.",
+      title: "Take it free. Use it tomorrow.",
       lead: "Free, practical, and in both languages.",
       empty: "The guides are being written.",
       back: "Guides",
@@ -117,8 +117,8 @@ export const COLLECTIONS: Record<Collection, Record<Locale, CollectionCopy>> = {
   compare: {
     ar: {
       eyebrow: "الموارد",
-      title: "ماركيوس مقابل غيره.",
-      lead: "مقارنات صريحة مع الأدوات التي تستخدمها اليوم، ومتى يكون غيرنا أنسب لك.",
+      title: "مقارنات صريحة.",
+      lead: "ما نفعله أفضل، وما تفعله أدواتك أفضل.",
       empty: "المقارنات قيد الكتابة.",
       back: "المقارنات",
       readingTime: arabicMinutes,
@@ -127,8 +127,8 @@ export const COLLECTIONS: Record<Collection, Record<Locale, CollectionCopy>> = {
     },
     en: {
       eyebrow: "Resources",
-      title: "Markyos compared.",
-      lead: "Straight comparisons with the tools you use today, including when the other one suits you better.",
+      title: "Honest comparisons.",
+      lead: "What we do better, and what your tools do better.",
       empty: "The comparisons are being written.",
       back: "Comparisons",
       readingTime: (m) => `${m} min read`,
@@ -139,8 +139,8 @@ export const COLLECTIONS: Record<Collection, Record<Locale, CollectionCopy>> = {
   whatsNew: {
     ar: {
       eyebrow: "الموارد",
-      title: "الجديد في ماركيوس.",
-      lead: "كل ما أضفناه، بتاريخه، وما يعنيه لك.",
+      title: "كل تحديث بسطر.",
+      lead: "ما تغيّر، ولماذا يهمّك.",
       empty: "لا توجد تحديثات بعد.",
       back: "الجديد",
       readingTime: arabicMinutes,
@@ -149,8 +149,8 @@ export const COLLECTIONS: Record<Collection, Record<Locale, CollectionCopy>> = {
     },
     en: {
       eyebrow: "Resources",
-      title: "What's new in Markyos.",
-      lead: "Everything we have added, dated, and what it means for you.",
+      title: "Every update in a line.",
+      lead: "What changed, and why it matters.",
       empty: "No updates yet.",
       back: "What's new",
       readingTime: (m) => `${m} min read`,

@@ -162,6 +162,32 @@ for (const vp of VIEWPORTS) {
         return false;
       }
 
+      /*
+       * A picture tilted in space: the hero shots and the guide sheet lean
+       * back with rotateX/rotateZ. Their projected boxes overlap vertically,
+       * so a stacked column inside one reads to Rule 2 as a single line, and
+       * the finding is about the projection, not the order (10 Dec 2026).
+       * Only rotation counts: a translate or a scale keeps rows level.
+       */
+      function inTiltedPicture(el) {
+        let n = el;
+        while (n && n !== document.body) {
+          const t = getComputedStyle(n).transform;
+          if (t && t !== "none") {
+            if (t.startsWith("matrix3d")) return true;
+            const m = t.match(/matrix\(([^)]+)\)/);
+            if (m) {
+              const [, b, c] = m[1].split(",").map(Number);
+              if (Math.abs(b) > 1e-3 || Math.abs(c) > 1e-3) return true;
+            }
+          }
+          const r = getComputedStyle(n).rotate;
+          if (r && r !== "none" && parseFloat(r) !== 0) return true;
+          n = n.parentElement;
+        }
+        return false;
+      }
+
       // ── Rules 1 and 2, over every element on the page ──────────────────
       for (const el of document.querySelectorAll("body *")) {
         const st = getComputedStyle(el);
@@ -193,6 +219,7 @@ for (const vp of VIEWPORTS) {
         const grid = st.display === "grid" || st.display === "inline-grid";
         if (st.direction !== "rtl" || !(flex || grid)) continue;
         if (flex && !st.flexDirection.startsWith("row")) continue;
+        if (inTiltedPicture(el)) continue;
 
         const kids = [...el.children].filter((k) => {
           const ks = getComputedStyle(k);

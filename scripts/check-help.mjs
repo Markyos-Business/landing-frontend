@@ -120,7 +120,7 @@ for (const [lang, root] of Object.entries(ROOTS)) {
 // article's title, is never indexed, and the instant-results route answers.
 for (const [lang, root] of Object.entries(ROOTS)) {
   const home = await (await fetch(`${BASE}${root}/help`)).text();
-  const title = home.match(/class="mk-bidi block[^"]*font-medium[^"]*mk-underline-reveal">([^<]+)</)?.[1] ?? "";
+  const title = home.match(/class="mk-bidi block[^"]*font-medium[^"]*mk-res-title">([^<]+)</)?.[1] ?? "";
   const word = title.split(/\s+/).find((w) => w.length > 3) ?? "";
   if (!word) continue;
   const page = await fetch(`${BASE}${root}/help/search?q=${encodeURIComponent(word)}`);

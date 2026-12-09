@@ -60,7 +60,7 @@ export function ExplorerBlock({
                 <div className="mk-explorer-shot mt-6">
                   <Mock locale={ctx.locale} />
                 </div>
-                <div className="mt-6">
+                <div className="mk-cta-row mk-cta-row-sm">
                   <Button cta={item.cta} locale={ctx.locale} variant="outline" size="sm" />
                 </div>
               </div>

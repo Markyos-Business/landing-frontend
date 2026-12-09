@@ -143,13 +143,13 @@ export function HelpFeedback({ locale, articleId }: { locale: Locale; articleId:
             </label>
             <textarea
               id={`${ids}-c`}
-              dir="auto"
+              dir={locale === "ar" ? "rtl" : "ltr"}
               rows={3}
               maxLength={1000}
               value={comment}
               onChange={(e) => setComment(e.target.value)}
               aria-describedby={`${ids}-h`}
-              className="mk-help-textarea mk-bidi"
+              className="mk-help-textarea"
             />
             <p id={`${ids}-h`} className="mk-bidi text-[length:var(--fs-eyebrow)] text-[var(--text-muted)]">
               {c.commentHint}

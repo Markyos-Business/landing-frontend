@@ -6,6 +6,7 @@ import { Footer } from "@/components/public/Footer";
 import { AnnouncementBar } from "@/components/public/AnnouncementBar";
 import { currentLaunchOffer } from "@/content/current-pricing";
 import { Analytics } from "@/components/public/Analytics";
+import { MotionStage } from "@/components/public/MotionStage";
 import { getCopyFor } from "@/lib/i18n/dictionary";
 import { isLocale, LOCALES, LOCALE_DIR } from "@/lib/i18n/locales";
 import { pageMetadata } from "@/lib/seo";
@@ -102,6 +103,7 @@ export default async function RootLayout({
         {/* Counts page views first-party: no cookie, no stored IP, no banner.
             See src/app/api/track/route.ts. */}
         <Analytics />
+        <MotionStage />
       </body>
     </html>
   );

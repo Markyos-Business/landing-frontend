@@ -477,6 +477,10 @@ export function IconTile({
    * near-black -- and `ink` becomes a raised grey rather than the inverted
    * fill, because the glyph on it is set in `--text` and an inverted tile
    * would need an inverted glyph as well for one tone out of three.
+   *
+   * The glyph is `--mk-blue-ink`, the blue solved for contrast on a dark
+   * ground. It was the deep falloff blue (#0055FF), which on a 16% blue tint
+   * over near-black measures about 2:1 and read as a smudge.
    */
   const bg = {
     blue: "rgba(0,153,255,.16)",
@@ -502,7 +506,7 @@ export function IconTile({
       <Icon
         name={name}
         size={Math.round(size * 0.5)}
-        style={{ color: tone === "ink" ? "var(--text)" : BLUE_DEEP }}
+        style={{ color: tone === "ink" ? "var(--text)" : BLUE_INK }}
       />
     </span>
   );
@@ -576,6 +580,7 @@ export function Band({
       aria-labelledby={labelledBy}
       style={{
         position: "relative",
+        overflowX: "clip",
         padding: "clamp(100px,12vw,168px) 24px",
         /* The alternating band. On the light page the page was #F7F8FA and
            the band was white; here the page is the darker of the two and the
@@ -597,7 +602,7 @@ export function Band({
        * children. See the motion block in tailwind/ for why half a viewport
        * is the limit.
        */}
-      <div className="mk-seq" style={{ position: "relative", maxWidth: width, margin: "0 auto" }}>
+      <div data-reveal style={{ position: "relative", maxWidth: width, margin: "0 auto" }}>
         {children}
       </div>
     </section>

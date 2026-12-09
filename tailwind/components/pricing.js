@@ -40,7 +40,20 @@ export const pricingStyles = [
     "border-radius": "22px",
     "background": "var(--surface-1)",
     "box-shadow": "inset 0 0 0 1px var(--hairline-strong)",
+    "transition":
+      "box-shadow var(--mk-dur-base) var(--mk-ease), background-color var(--mk-dur-base) var(--mk-ease), translate var(--mk-dur-base) var(--mk-ease), filter var(--mk-dur-base) var(--mk-ease)",
   } },
+  { "@media (hover: hover) and (pointer: fine)": [
+    { ".mk-plan:hover": {
+      "box-shadow": "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 32%, var(--hairline-strong))",
+    } },
+    { ".mk-plan-lit:hover": {
+      "box-shadow":
+        "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 52%, transparent)," +
+        "0 0 0 5px color-mix(in oklab, var(--accent-edge) 11%, transparent)," +
+        "0 36px 84px -24px color-mix(in oklab, var(--accent-edge) 52%, transparent)",
+    } },
+  ] },
 
   /* -- The recommended card, lit -------------------------------------------
    *
@@ -511,5 +524,827 @@ export const pricingStyles = [
     "box-shadow":
       "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 45%, transparent)," +
       "0 0 0 4px color-mix(in oklab, var(--accent-edge) 8%, transparent)",
+  } },
+
+  /* ── Pricing v5.2 Experience (v2 dark cobalt design system) ─────────── */
+  { ".mk-p52-hero": {
+    "position": "relative",
+    "overflow": "clip",
+    "padding-block": "clamp(2.5rem, 5vw, 4rem) clamp(3.5rem, 6vw, 5rem)",
+  } },
+  { ".mk-p52-band": {
+    "padding-block": "clamp(3.25rem, 6vw, 4.75rem)",
+    "border-block-start": "1px solid var(--hairline)",
+  } },
+  { ".mk-p52-offer-pill": {
+    "border-radius": "var(--radius-pill)",
+    "padding-block": "0.5rem",
+    "padding-inline": "1rem",
+    "background": "color-mix(in oklab, var(--accent-soft) 72%, var(--surface-1))",
+    "box-shadow": "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 38%, transparent)",
+  } },
+  { ".mk-p52-switch-3": {
+    "min-inline-size": "min(100%, 22rem)",
+  } },
+  { ".mk-p52-switch-audience": {
+    "inline-size": "min(100%, 30rem)",
+  } },
+  { ".mk-p52-switch-2": {
+    "min-inline-size": "min(100%, 17.5rem)",
+  } },
+  /* Compact secondary billing switch (Monthly / Yearly) */
+  { ".mk-bill-switch": {
+    "position": "relative",
+    "display": "inline-grid",
+    "grid-template-columns": "repeat(2, minmax(0, 1fr))",
+    "align-items": "center",
+    "padding": "3px",
+    "border-radius": "var(--radius-pill)",
+    "background": "var(--surface-2)",
+    "box-shadow": "inset 0 0 0 1px var(--hairline-strong)",
+    "min-inline-size": "11.5rem",
+  } },
+  { ".mk-bill-knob": {
+    "position": "absolute",
+    "inset-block": "3px",
+    "inset-inline-start": "3px",
+    "inline-size": "calc((100% - 6px) / 2)",
+    "border-radius": "var(--radius-pill)",
+    "background": "var(--surface-1)",
+    "box-shadow": "0 1px 2px oklch(1 0 0 / 0.12), 0 4px 10px -4px oklch(0 0 0 / 0.65)",
+    "transition": "transform 360ms cubic-bezier(0.32, 0.72, 0, 1)",
+  } },
+  { "@media (prefers-reduced-motion: reduce)": {
+    ".mk-bill-knob": {
+      "transition": "none",
+    },
+  } },
+  { ".mk-bill-item": {
+    "position": "relative",
+    "z-index": "1",
+    "display": "inline-flex",
+    "align-items": "center",
+    "justify-content": "center",
+    "min-block-size": "2rem",
+    "padding-inline": "0.875rem",
+    "border": "0",
+    "border-radius": "var(--radius-pill)",
+    "background": "transparent",
+    "font-size": "var(--fs-eyebrow)",
+    "font-weight": "500",
+    "color": "var(--text-muted)",
+    "white-space": "nowrap",
+    "cursor": "pointer",
+    "transition": "color var(--mk-dur-fast) var(--mk-ease)",
+  } },
+  { ".mk-bill-item[aria-checked=\"true\"], .mk-bill-item:hover": {
+    "color": "var(--text)",
+  } },
+  { ".mk-p52-save-pill": {
+    "display": "inline-flex",
+    "align-items": "center",
+    "padding-block": "0.22rem",
+    "padding-inline": "0.625rem",
+    "border-radius": "var(--radius-pill)",
+    "background": "var(--accent-soft)",
+    "color": "var(--accent-on-soft)",
+    "box-shadow": "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 28%, transparent)",
+    "font-size": "var(--fs-eyebrow)",
+    "font-weight": "500",
+    "line-height": "1.2",
+    "transition": "box-shadow var(--mk-dur-fast) var(--mk-ease), background-color var(--mk-dur-fast) var(--mk-ease)",
+  } },
+  { ".mk-p52-save-pill[data-active=\"true\"]": {
+    "background": "color-mix(in oklab, var(--accent) 26%, var(--surface-2))",
+    "box-shadow": "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 60%, transparent)",
+  } },
+  { ".mk-p52-scale-bar": {
+    "display": "flex",
+    "flex-wrap": "wrap",
+    "align-items": "center",
+    "justify-content": "space-between",
+    "gap": "0.75rem 1.5rem",
+    "padding-block": "0.95rem",
+    "padding-inline": "1.375rem",
+    "border-radius": "16px",
+    "background": "var(--surface-1)",
+    "box-shadow": "inset 0 0 0 1px var(--hairline-strong)",
+  } },
+  { ".mk-p52-fit-rule": {
+    "padding-inline-start": "0.75rem",
+    "border-inline-start": "2px solid var(--hairline-strong)",
+  } },
+  { ".mk-plan-lit .mk-p52-fit-rule": {
+    "border-inline-start-color": "color-mix(in oklab, var(--accent-edge) 55%, var(--hairline-strong))",
+  } },
+  { ".mk-p52-launch-tag": {
+    "display": "inline-flex",
+    "align-items": "center",
+    "padding-block": "0.25rem",
+    "padding-inline": "0.625rem",
+    "border-radius": "var(--radius-pill)",
+    "background": "var(--accent-soft)",
+    "color": "var(--accent-on-soft)",
+    "font-size": "var(--fs-eyebrow)",
+    "font-weight": "500",
+    "font-variant-numeric": "tabular-nums",
+  } },
+  { ".mk-p52-soon-chip": {
+    "display": "inline-flex",
+    "align-items": "center",
+    "padding-block": "0.2rem",
+    "padding-inline": "0.55rem",
+    "border-radius": "var(--radius-pill)",
+    "background": "var(--surface-2)",
+    "box-shadow": "inset 0 0 0 1px var(--hairline-strong)",
+    "font-size": "var(--fs-eyebrow)",
+    "font-weight": "500",
+    "color": "var(--text-muted)",
+    "white-space": "nowrap",
+  } },
+  { ".mk-p52-trust-strip": {
+    "display": "flex",
+    "flex-wrap": "wrap",
+    "justify-content": "center",
+    "gap": "0.625rem 1.75rem",
+    "margin-inline": "0",
+    "padding-block": "1rem",
+    "padding-inline": "1rem",
+    "list-style": "none",
+    "border-block": "1px solid var(--hairline)",
+    "font-size": "var(--fs-ui)",
+    "color": "var(--text-muted)",
+  } },
+  { ".mk-p52-link": {
+    "font-size": "var(--fs-ui)",
+    "font-weight": "500",
+    "color": "var(--mk-blue-ink)",
+    "text-decoration": "underline",
+    "text-decoration-color": "transparent",
+    "text-underline-offset": "0.22em",
+    "transition": "text-decoration-color var(--mk-dur-fast) var(--mk-ease), color var(--mk-dur-fast) var(--mk-ease)",
+  } },
+  { "@media (hover: hover)": {
+    ".mk-p52-link:hover": {
+      "text-decoration-color": "currentColor",
+    },
+  } },
+  { ".mk-p52-matcher": {
+    "display": "grid",
+    "border-block-start": "1px solid var(--hairline-strong)",
+  } },
+  { "@media (width >= 768px)": {
+    ".mk-p52-matcher": {
+      "grid-template-columns": "repeat(2, minmax(0, 1fr))",
+      "column-gap": "2.5rem",
+    },
+  } },
+  { ".mk-p52-match-row": {
+    "display": "flex",
+    "flex-wrap": "wrap",
+    "align-items": "baseline",
+    "justify-content": "space-between",
+    "gap": "0.375rem 1rem",
+    "inline-size": "100%",
+    "padding-block": "1rem",
+    "padding-inline": "0.75rem",
+    "border": "0",
+    "border-block-end": "1px solid var(--hairline)",
+    "border-radius": "var(--radius-widget)",
+    "background": "transparent",
+    "text-align": "start",
+    "font-size": "var(--fs-ui)",
+    "cursor": "pointer",
+    "transition":
+      "background-color var(--mk-dur-fast) var(--mk-ease), box-shadow var(--mk-dur-fast) var(--mk-ease)",
+  } },
+  { ".mk-p52-match-row:hover, .mk-p52-match-row[data-active=\"true\"]": {
+    "background": "color-mix(in oklab, var(--accent-soft) 52%, transparent)",
+    "box-shadow": "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 28%, transparent)",
+  } },
+  { ".mk-p52-match-plan": {
+    "font-weight": "500",
+    "color": "var(--text)",
+  } },
+  { ".mk-p52-compare table": {
+    "table-layout": "fixed",
+  } },
+  { ".mk-p52-compare-head th": {
+    "position": "sticky",
+    "inset-block-start": "var(--mk-header-h)",
+    "z-index": "2",
+    "padding-block": "0.875rem",
+    "padding-inline": "0.5rem",
+    "background": "var(--canvas)",
+    "box-shadow": "inset 0 -1px 0 var(--hairline-strong)",
+  } },
+  { ".mk-p52-compare-head th:first-child": {
+    "inline-size": "42%",
+  } },
+  /* On a phone (10 Dec 2026): three plan columns beside a 42% label column
+     left 58px for a plan name, and «المجانية» was cut. The label column
+     narrows and the names drop to the UI size, so every name fits whole. */
+  { "@media (width < 40rem)": {
+    ".mk-p52-compare-head th:first-child": {
+      "inline-size": "32%",
+    },
+    ".mk-p52-compare-head th": {
+      "padding-inline": "0.25rem",
+      "font-size": "var(--fs-ui)",
+    },
+    /* Doubled class: the row's own padding is declared further down. */
+    ".mk-p52-compare .mk-p52-compare-row td": {
+      "padding-inline": "0.25rem",
+    },
+  } },
+  { ".mk-p52-compare-head th[data-lit=\"true\"]": {
+    "box-shadow": "inset 0 -2px 0 var(--accent)",
+  } },
+  /* A block-level flex row, not inline-flex (10 Dec 2026): an atomic inline
+     box inside a plaintext <th> left the cell with no strong character, so
+     the Arabic headings laid out from the left. Full width also makes the
+     whole row the target. */
+  { ".mk-p52-group-btn": {
+    "display": "flex",
+    "inline-size": "100%",
+    "align-items": "center",
+    "gap": "0.5rem",
+    "padding-block": "0.375rem",
+    "padding-inline": "0",
+    "border": "0",
+    "background": "transparent",
+    "font-size": "var(--fs-ui)",
+    "font-weight": "500",
+    "color": "var(--text)",
+    "cursor": "pointer",
+    "transition": "color var(--mk-dur-fast) var(--mk-ease)",
+  } },
+  { ".mk-p52-group-btn:hover": {
+    "color": "var(--mk-blue-ink)",
+  } },
+  { ".mk-p52-compare-row th, .mk-p52-compare-row td": {
+    "padding-block": "0.75rem",
+    "padding-inline": "0.5rem",
+    "border-block-end": "1px solid var(--hairline)",
+    "font-size": "var(--fs-ui)",
+    "overflow-wrap": "anywhere",
+  } },
+  { ".mk-p52-compare-row th": {
+    "color": "var(--text-muted)",
+  } },
+  { ".mk-p52-table th, .mk-p52-table td": {
+    "padding-block": "0.85rem",
+    "padding-inline": "0.875rem",
+    "border-block-end": "1px solid var(--hairline)",
+    "font-size": "var(--fs-ui)",
+    "text-align": "start",
+    "vertical-align": "top",
+  } },
+  { ".mk-p52-table thead th": {
+    "font-size": "var(--fs-eyebrow)",
+    "font-weight": "500",
+    "color": "var(--text-muted)",
+    "text-align": "start",
+  } },
+  { ".mk-p52-table tbody tr:last-child > *": {
+    "border-block-end": "0",
+  } },
+  { ".mk-p52-ruled-list": {
+    "display": "grid",
+    "margin": "0",
+    "padding": "0",
+    "list-style": "none",
+    "border-block-start": "1px solid var(--hairline-strong)",
+  } },
+  { ".mk-p52-ruled-list > li": {
+    "padding-block": "0.95rem",
+    "border-block-end": "1px solid var(--hairline)",
+    "font-size": "var(--fs-ui)",
+    "line-height": "1.65",
+  } },
+  { ".mk-p52-index": {
+    "font-size": "var(--fs-eyebrow)",
+    "font-weight": "500",
+    "font-variant-numeric": "tabular-nums",
+    "color": "var(--mk-blue-ink)",
+  } },
+  /* One shape for every add-on (10 Dec 2026): a wrapping row put the price
+     beside the name on short cards and under it on long ones, so four cards
+     side by side had three layouts. Now the words are on top and the price
+     or the pack's terms sit at the foot of each card, on the start edge. */
+  { ".mk-p52-addon": {
+    "display": "flex",
+    "flex-direction": "column",
+    "align-items": "stretch",
+    "gap": "1rem",
+    "block-size": "100%",
+    "padding": "1.375rem 1.5rem",
+    "border-radius": "18px",
+    "background": "var(--surface-1)",
+    "box-shadow": "inset 0 0 0 1px var(--hairline-strong)",
+    "transition":
+      "box-shadow var(--mk-dur-base) var(--mk-ease), translate var(--mk-dur-base) var(--mk-ease), filter var(--mk-dur-base) var(--mk-ease)",
+  } },
+  { "@media (hover: hover) and (pointer: fine)": {
+    ".mk-p52-addon:hover": {
+      "box-shadow": "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 32%, var(--hairline-strong))",
+    },
+  } },
+  { ".mk-p52-addon-price": {
+    "margin-block-start": "auto",
+    "text-align": "start",
+  } },
+  { ".mk-p52-billing-grid": {
+    "display": "grid",
+    "gap": "1.5rem 2.25rem",
+    "margin": "0",
+    "padding-block-start": "1.5rem",
+    "border-block-start": "1px solid var(--hairline-strong)",
+  } },
+  { "@media (width >= 768px)": {
+    ".mk-p52-billing-grid": {
+      "grid-template-columns": "repeat(3, minmax(0, 1fr))",
+    },
+  } },
+  { ".mk-p52-billing-item dd": {
+    "margin-inline": "0",
+    "line-height": "1.65",
+  } },
+  { ".mk-p52-deep-btn": {
+    "background": "var(--text)",
+    "color": "var(--canvas)",
+  } },
+  { ".mk-p52-deep-btn:hover": {
+    "filter": "brightness(0.94)",
+  } },
+  { ".mk-target": {
+    "scroll-margin-block-start": "calc(var(--mk-header-h) + 1.5rem)",
+  } },
+
+  /* ── Nabeeh interactive dialogue card & ledger (Site Copy v5.1 §2.5) ─ */
+  { ".mk-nabeeh-card": {
+    "position": "relative",
+    "overflow": "hidden",
+    "display": "grid",
+    "gap": "1rem",
+    "margin": "0",
+    "padding-block": "1.375rem 0",
+    "padding-inline": "1.5rem",
+    "border-radius": "24px",
+    "background":
+      "linear-gradient(to bottom," +
+      " color-mix(in oklab, var(--accent-edge) 9%, transparent)," +
+      " transparent 52%), var(--surface-1)",
+    "box-shadow":
+      "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 28%, var(--hairline-strong))," +
+      "0 28px 64px -26px oklch(0.485 0.291 264.1 / 0.28)",
+  } },
+  { ".mk-nabeeh-card-head": {
+    "display": "flex",
+    "flex-wrap": "wrap",
+    "align-items": "center",
+    "justify-content": "space-between",
+    "gap": "0.5rem 1rem",
+    "padding-block-end": "0.875rem",
+    "border-block-end": "1px solid var(--hairline)",
+  } },
+  { ".mk-nabeeh-pill": {
+    "display": "inline-flex",
+    "align-items": "center",
+    "padding-block": "0.2rem",
+    "padding-inline": "0.625rem",
+    "border-radius": "var(--radius-pill)",
+    "background": "var(--surface-2)",
+    "box-shadow": "inset 0 0 0 1px var(--hairline)",
+    "font-size": "var(--fs-eyebrow)",
+    "color": "var(--text-muted)",
+  } },
+  { ".mk-nabeeh-tab": {
+    "display": "inline-flex",
+    "align-items": "center",
+    "gap": "0.45rem",
+    "min-block-size": "2.375rem",
+    "padding-inline": "0.875rem",
+    "border": "0",
+    "border-radius": "var(--radius-pill)",
+    "background": "var(--surface-2)",
+    "box-shadow": "inset 0 0 0 1px var(--hairline-strong)",
+    "font-size": "var(--fs-ui)",
+    "font-weight": "500",
+    "color": "var(--text-muted)",
+    "cursor": "pointer",
+    "transition": "color var(--mk-dur-fast) var(--mk-ease), background-color var(--mk-dur-fast) var(--mk-ease), box-shadow var(--mk-dur-fast) var(--mk-ease)",
+  } },
+  { ".mk-nabeeh-tab:hover": {
+    "color": "var(--text)",
+    "background": "color-mix(in oklab, var(--accent-soft) 40%, var(--surface-2))",
+    "box-shadow": "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 34%, var(--hairline-strong))",
+  } },
+  { ".mk-nabeeh-tab[aria-selected=\"true\"]": {
+    "background": "var(--accent-soft)",
+    "color": "var(--text)",
+    "box-shadow": "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 50%, transparent)",
+  } },
+  { ".mk-nabeeh-tab-num": {
+    "font-size": "var(--fs-eyebrow)",
+    "font-variant-numeric": "tabular-nums",
+    "color": "var(--mk-blue-ink)",
+  } },
+  { ".mk-nabeeh-quote": {
+    "margin": "0",
+    "font-size": "clamp(1.0625rem, 1.4vw, 1.2rem)",
+    "line-height": "1.75",
+    "color": "var(--text)",
+  } },
+  { ".mk-nabeeh-dome-stage": {
+    "display": "flex",
+    "justify-content": "center",
+    "align-items": "flex-end",
+    "block-size": "3.75rem",
+    "overflow": "hidden",
+    "margin-block-start": "0.25rem",
+  } },
+  { ".mk-nabeeh-dome-rise": {
+    "display": "inline-flex",
+    "transform": "translateY(0.5rem)",
+  } },
+  { ".mk-nabeeh-ledger": {
+    "display": "grid",
+    "gap": "1.5rem 2.25rem",
+    "padding-block-start": "1.5rem",
+    "border-block-start": "1px solid var(--hairline-strong)",
+  } },
+  { "@media (width >= 768px)": {
+    ".mk-nabeeh-ledger": {
+      "grid-template-columns": "repeat(3, minmax(0, 1fr))",
+    },
+  } },
+
+  /* ── Animated Nabeeh Character & Interactive Hub Stage ──────────────── */
+  { "@keyframes mk-nabeeh-blink": {
+    "0%, 92%, 100%": { "transform": "scaleY(1)" },
+    "95%, 97%": { "transform": "scaleY(0.08)" },
+  } },
+  { "@keyframes mk-nabeeh-float": {
+    "0%, 100%": { "transform": "translate3d(0, 0, 0)" },
+    "50%": { "transform": "translate3d(0, -5px, 0)" },
+  } },
+  { "@keyframes mk-nabeeh-orbit": {
+    "0%": { "transform": "rotate(0deg)" },
+    "100%": { "transform": "rotate(360deg)" },
+  } },
+  { "@keyframes mk-nabeeh-pulse": {
+    "0%, 100%": { "opacity": "0.55", "transform": "scale(0.98)" },
+    "50%": { "opacity": "1", "transform": "scale(1.04)" },
+  } },
+  { "@keyframes mk-nabeeh-dot": {
+    "0%, 80%, 100%": { "opacity": "0.3", "transform": "translateY(0)" },
+    "40%": { "opacity": "1", "transform": "translateY(-3px)" },
+  } },
+  { ".mk-nabeeh-tile": {
+    "position": "relative",
+    "display": "inline-flex",
+    "align-items": "flex-end",
+    "justify-content": "center",
+    "overflow": "hidden",
+    "flex-shrink": "0",
+    "background": "linear-gradient(180deg, var(--accent-edge) 0%, var(--accent) 100%)",
+    "box-shadow":
+      "inset 0 1px 0 oklch(1 0 0 / 0.28)," +
+      "0 18px 48px -14px oklch(0.485 0.291 264.1 / 0.65)",
+  } },
+  { ".mk-nabeeh-eyes": {
+    "animation": "mk-nabeeh-blink 4.4s ease-in-out infinite",
+  } },
+  { ".mk-nabeeh-float": {
+    "animation": "mk-nabeeh-float 5.2s ease-in-out infinite",
+  } },
+  { ".mk-nabeeh-halo-arc": {
+    "animation": "mk-nabeeh-pulse 2.6s ease-in-out infinite",
+    "transform-origin": "60px 52px",
+  } },
+  { ".mk-nabeeh-dot-1": { "animation": "mk-nabeeh-dot 1.4s ease-in-out infinite" } },
+  { ".mk-nabeeh-dot-2": { "animation": "mk-nabeeh-dot 1.4s ease-in-out 0.2s infinite" } },
+  { ".mk-nabeeh-dot-3": { "animation": "mk-nabeeh-dot 1.4s ease-in-out 0.4s infinite" } },
+  { ".mk-nabeeh-stage": {
+    "position": "relative",
+    "overflow": "hidden",
+    "display": "grid",
+    "gap": "1.25rem",
+    "padding": "1.375rem 1.5rem 1.5rem",
+    "border-radius": "var(--radius-frame)",
+    "background":
+      "linear-gradient(to bottom," +
+      " color-mix(in oklab, var(--accent-edge) 10%, transparent)," +
+      " transparent 58%), var(--surface-1)",
+    "box-shadow":
+      "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 30%, var(--hairline-strong))," +
+      "0 32px 72px -28px oklch(0.485 0.291 264.1 / 0.35)",
+  } },
+  { ".mk-nabeeh-arena": {
+    "position": "relative",
+    "display": "grid",
+    "place-items": "center",
+    "min-block-size": "15.5rem",
+    "padding-block": "1.25rem",
+  } },
+  { ".mk-nabeeh-arena-glow": {
+    "position": "absolute",
+    "inline-size": "15rem",
+    "block-size": "15rem",
+    "border-radius": "50%",
+    "background": "radial-gradient(50% 50% at 50% 50%, oklch(0.485 0.291 264.1 / 0.32), transparent 72%)",
+    "pointer-events": "none",
+    "animation": "mk-nabeeh-pulse 4.8s ease-in-out infinite",
+  } },
+  { ".mk-nabeeh-orbit-ring": {
+    "position": "absolute",
+    "border-radius": "50%",
+    "border": "1px dashed color-mix(in oklab, var(--accent-edge) 24%, var(--hairline-strong))",
+    "pointer-events": "none",
+  } },
+  { ".mk-nabeeh-orbit-outer": {
+    "inline-size": "15rem",
+    "block-size": "15rem",
+    "animation": "mk-nabeeh-orbit 42s linear infinite",
+  } },
+  { ".mk-nabeeh-orbit-inner": {
+    "inline-size": "11.5rem",
+    "block-size": "11.5rem",
+    "border-style": "solid",
+    "border-color": "color-mix(in oklab, var(--accent-edge) 18%, transparent)",
+  } },
+  { ".mk-nabeeh-stage-foot": {
+    "padding-block-start": "1rem",
+    "border-block-start": "1px solid var(--hairline)",
+  } },
+  { ".mk-nabeeh-hub": {
+    "display": "grid",
+    "gap": "1.25rem",
+    "padding": "clamp(1.25rem, 3vw, 2rem)",
+    "border-radius": "var(--radius-frame)",
+    "background": "var(--surface-1)",
+    "box-shadow": "inset 0 0 0 1px var(--hairline-strong)",
+  } },
+  { "@media (width >= 900px)": {
+    ".mk-nabeeh-hub": {
+      "grid-template-columns": "minmax(0, 1fr) minmax(11rem, 0.72fr) minmax(0, 1fr)",
+      "align-items": "center",
+      "gap": "1.5rem",
+    },
+  } },
+  { ".mk-nabeeh-hub-col": {
+    "display": "grid",
+    "gap": "0.5rem",
+    "margin": "0",
+    "padding": "0",
+    "list-style": "none",
+  } },
+  { ".mk-nabeeh-hub-core": {
+    "position": "relative",
+    "display": "flex",
+    "flex-direction": "column",
+    "align-items": "center",
+    "justify-content": "center",
+    "padding-block": "1rem",
+  } },
+  { ".mk-nabeeh-hub-halo": {
+    "position": "absolute",
+    "inline-size": "11rem",
+    "block-size": "11rem",
+    "border-radius": "50%",
+    "background": "radial-gradient(50% 50% at 50% 50%, oklch(0.485 0.291 264.1 / 0.28), transparent 72%)",
+    "pointer-events": "none",
+  } },
+  { ".mk-nabeeh-node": {
+    "display": "flex",
+    "align-items": "center",
+    "gap": "0.625rem",
+    "inline-size": "100%",
+    "min-block-size": "2.75rem",
+    "padding-block": "0.55rem",
+    "padding-inline": "0.875rem",
+    "border": "0",
+    "border-radius": "var(--radius-widget)",
+    "background": "var(--surface-2)",
+    "box-shadow": "inset 0 0 0 1px var(--hairline)",
+    "font-size": "var(--fs-ui)",
+    "font-weight": "500",
+    "color": "var(--text-muted)",
+    "text-align": "start",
+    "cursor": "pointer",
+    "transition":
+      "color var(--mk-dur-fast) var(--mk-ease), background-color var(--mk-dur-fast) var(--mk-ease), box-shadow var(--mk-dur-fast) var(--mk-ease)",
+  } },
+  { ".mk-nabeeh-node:hover, .mk-nabeeh-node[aria-pressed=\"true\"]": {
+    "background": "color-mix(in oklab, var(--accent-soft) 72%, var(--surface-2))",
+    "color": "var(--text)",
+    "box-shadow":
+      "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 52%, transparent)," +
+      "0 8px 24px -12px oklch(0.485 0.291 264.1 / 0.45)",
+  } },
+  { ".mk-nabeeh-node-dot": {
+    "inline-size": "0.45rem",
+    "block-size": "0.45rem",
+    "flex-shrink": "0",
+    "border-radius": "var(--radius-pill)",
+    "background": "var(--hairline-strong)",
+    "transition": "background-color var(--mk-dur-fast) var(--mk-ease), box-shadow var(--mk-dur-fast) var(--mk-ease)",
+  } },
+  { ".mk-nabeeh-node[aria-pressed=\"true\"] .mk-nabeeh-node-dot": {
+    "background": "var(--accent-edge)",
+    "box-shadow": "0 0 10px var(--accent-edge)",
+  } },
+  { ".mk-nabeeh-hub-detail": {
+    "margin-block-start": "1rem",
+    "padding": "1.25rem 1.5rem",
+    "border-radius": "var(--radius-card)",
+    "background": "var(--surface-1)",
+    "box-shadow": "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 28%, var(--hairline-strong))",
+  } },
+  /* ── Nabeeh hero: centred intro + a chat that keeps turning over ─────── */
+  { ".mk-nabeeh-chat-wrap": {
+    "position": "relative",
+    "max-inline-size": "40rem",
+    "margin-inline": "auto",
+    "margin-block-start": "clamp(2.25rem, 5vw, 3.5rem)",
+  } },
+  { ".mk-nabeeh-chat-wrap::before": {
+    "content": "\"\"",
+    "position": "absolute",
+    "inset-block": "-18% -30%",
+    "inset-inline": "-45%",
+    "background": "radial-gradient(closest-side, oklch(0.485 0.291 264.1 / 0.42), transparent 78%)",
+    "pointer-events": "none",
+  } },
+  { ".mk-nabeeh-chat": {
+    "position": "relative",
+    "z-index": "1",
+    "display": "grid",
+    "margin": "0",
+    "overflow": "hidden",
+    "border-radius": "20px",
+    "background": "var(--surface-1)",
+    "box-shadow":
+      "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 24%, var(--hairline-strong))," +
+      "0 40px 90px -30px oklch(0.485 0.291 264.1 / 0.45)",
+  } },
+  { ".mk-nabeeh-chat-head": {
+    "display": "flex",
+    "align-items": "center",
+    "justify-content": "space-between",
+    "gap": "0.5rem 1rem",
+    "padding-block": "0.875rem",
+    "padding-inline": "1.25rem",
+    "border-block-end": "1px solid var(--hairline)",
+    "font-size": "var(--fs-ui)",
+  } },
+  { ".mk-nabeeh-chat-project, .mk-nabeeh-chat-badge": {
+    "font-size": "var(--fs-eyebrow)",
+    "color": "var(--text-muted)",
+  } },
+  { ".mk-nabeeh-chat-project": {
+    "flex": "1 1 auto",
+    "text-align": "center",
+  } },
+  { ".mk-nabeeh-thread": {
+    "display": "grid",
+    "padding": "1.25rem",
+  } },
+  { ".mk-nabeeh-turn": {
+    "grid-area": "1 / 1",
+    "display": "grid",
+    "align-content": "start",
+    "gap": "0.75rem",
+    "visibility": "hidden",
+  } },
+  { ".mk-nabeeh-turn[data-active=\"true\"]": {
+    "visibility": "visible",
+  } },
+  { ".mk-nabeeh-bubble": {
+    "margin": "0",
+    "padding-block": "0.75rem",
+    "padding-inline": "1rem",
+    "border-radius": "14px",
+    "font-size": "var(--fs-body)",
+    "line-height": "1.7",
+    "color": "var(--text)",
+  } },
+  { ".mk-nabeeh-bubble-q": {
+    "justify-self": "start",
+    "max-inline-size": "88%",
+    "background": "var(--surface-2)",
+    "box-shadow": "inset 0 0 0 1px var(--hairline-strong)",
+  } },
+  { ".mk-nabeeh-turn[data-active=\"true\"] .mk-nabeeh-bubble-q": {
+    "animation": "mk-nabeeh-rise 420ms var(--mk-ease) both",
+  } },
+  { ".mk-nabeeh-answer": {
+    "position": "relative",
+    "display": "grid",
+    "gap": "0.5rem",
+    "justify-self": "end",
+    "justify-items": "end",
+    "max-inline-size": "88%",
+  } },
+  { ".mk-nabeeh-bubble-a": {
+    "background": "var(--accent)",
+    "box-shadow": "0 10px 30px -14px oklch(0.485 0.291 264.1 / 0.7)",
+    "transition": "opacity 220ms var(--mk-ease)",
+  } },
+  { ".mk-nabeeh-unshown": {
+    "visibility": "hidden",
+  } },
+  { ".mk-nabeeh-typing": {
+    "position": "absolute",
+    "inset-block-start": "0",
+    "inset-inline-end": "0",
+    "display": "inline-flex",
+    "align-items": "center",
+    "gap": "5px",
+    "padding-block": "1.05rem",
+    "padding-inline": "1.1rem",
+    "border-radius": "14px",
+    "background": "var(--accent)",
+    "opacity": "0",
+    "pointer-events": "none",
+    "transition": "opacity 160ms var(--mk-ease)",
+  } },
+  { ".mk-nabeeh-typing > span": {
+    "inline-size": "6px",
+    "block-size": "6px",
+    "border-radius": "999px",
+    "background": "var(--text)",
+  } },
+  { ".mk-nabeeh-turn[data-phase=\"question\"] .mk-nabeeh-bubble-a, .mk-nabeeh-turn[data-phase=\"thinking\"] .mk-nabeeh-bubble-a": {
+    "opacity": "0",
+  } },
+  { ".mk-nabeeh-turn[data-phase=\"thinking\"] .mk-nabeeh-typing": {
+    "opacity": "1",
+  } },
+  { ".mk-nabeeh-source": {
+    "display": "inline-flex",
+    "align-items": "center",
+    "gap": "0.5rem",
+    "margin": "0",
+    "padding-block": "0.25rem",
+    "padding-inline": "0.625rem",
+    "border-radius": "var(--radius-pill)",
+    "background": "var(--surface-2)",
+    "box-shadow": "inset 0 0 0 1px var(--hairline)",
+    "font-size": "var(--fs-eyebrow)",
+    "color": "var(--text-secondary)",
+    "transition": "opacity 320ms var(--mk-ease)",
+  } },
+  { ".mk-nabeeh-turn[data-phase=\"question\"] .mk-nabeeh-source, .mk-nabeeh-turn[data-phase=\"thinking\"] .mk-nabeeh-source, .mk-nabeeh-turn[data-phase=\"answer\"] .mk-nabeeh-source": {
+    "opacity": "0",
+  } },
+  { ".mk-nabeeh-picks": {
+    "display": "flex",
+    "flex-wrap": "wrap",
+    "gap": "0.5rem",
+    "padding-block": "0 1rem",
+    "padding-inline": "1.25rem",
+  } },
+  { ".mk-nabeeh-pick": {
+    "min-block-size": "2rem",
+    "padding-inline": "0.75rem",
+    "border": "0",
+    "border-radius": "var(--radius-pill)",
+    "background": "var(--surface-2)",
+    "box-shadow": "inset 0 0 0 1px var(--hairline-strong)",
+    "font-size": "var(--fs-eyebrow)",
+    "font-weight": "500",
+    "color": "var(--text-muted)",
+    "cursor": "pointer",
+    "transition": "color var(--mk-dur-fast) var(--mk-ease), background-color var(--mk-dur-fast) var(--mk-ease), box-shadow var(--mk-dur-fast) var(--mk-ease)",
+  } },
+  { ".mk-nabeeh-pick:hover": {
+    "color": "var(--text)",
+    "background": "color-mix(in oklab, var(--accent-soft) 40%, var(--surface-2))",
+  } },
+  { ".mk-nabeeh-pick[aria-pressed=\"true\"]": {
+    "background": "var(--accent-soft)",
+    "color": "var(--text)",
+    "box-shadow": "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 50%, transparent)",
+  } },
+  { "@media (pointer: coarse)": {
+    ".mk-nabeeh-pick": { "min-block-size": "2.5rem" },
+  } },
+  { ".mk-nabeeh-chat .mk-nabeeh-dome-stage": {
+    "block-size": "4.5rem",
+    "margin-block-start": "0",
+  } },
+  { ".mk-nabeeh-chat .mk-nabeeh-dome-rise": {
+    "transform": "translateY(1.5rem)",
+  } },
+  { "@keyframes mk-nabeeh-rise": {
+    "0%": { "opacity": "0", "transform": "translateY(8px)" },
+    "100%": { "opacity": "1", "transform": "translateY(0)" },
+  } },
+  { "@media (prefers-reduced-motion: reduce)": {
+    ".mk-nabeeh-eyes, .mk-nabeeh-float, .mk-nabeeh-orbit-outer, .mk-nabeeh-arena-glow, .mk-nabeeh-halo-arc, .mk-nabeeh-dot-1, .mk-nabeeh-dot-2, .mk-nabeeh-dot-3, .mk-nabeeh-turn[data-active=\"true\"] .mk-nabeeh-bubble-q": {
+      "animation": "none",
+    },
   } },
 ];

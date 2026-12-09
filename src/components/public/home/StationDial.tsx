@@ -182,7 +182,7 @@ export function StationDial({
             <span className="mk-dial-label mk-bidi" style={{ marginBlockStart: 14 }}>
               {labels.what}
             </span>
-            <span className="mk-bidi" style={{ color: INK_64, lineHeight: 1.75 }}>
+            <span className="mk-page-dir" style={{ color: INK_64, lineHeight: 1.75 }}>
               {stop.what}
             </span>
           </dd>

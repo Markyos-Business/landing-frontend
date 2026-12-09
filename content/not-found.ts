@@ -12,9 +12,9 @@ export const NOT_FOUND_COPY: Record<
   { title: string; body: string; home: string; links: { label: string; href: string }[] }
 > = {
   ar: {
-    title: "هذه الصفحة غير موجودة.",
-    body: "ربما تغيّر الرابط، أو لم تُنشر الصفحة بعد. لكن العلامة كلها هنا.",
-    home: "العودة إلى الرئيسية",
+    title: "هذه الصفحة غير موجودة. لكن علامتك هنا.",
+    body: "",
+    home: "إلى الرئيسية",
     links: [
       { label: "الحلول", href: "/solutions" },
       { label: "الأسعار", href: "/pricing" },
@@ -22,9 +22,9 @@ export const NOT_FOUND_COPY: Record<
     ],
   },
   en: {
-    title: "That page is not here.",
-    body: "The link may be old, or the page may not be written yet.",
-    home: "Back to the homepage",
+    title: "This page isn't here. Your brand is.",
+    body: "",
+    home: "Go home",
     links: [
       { label: "Solutions", href: "/solutions" },
       { label: "Pricing", href: "/pricing" },

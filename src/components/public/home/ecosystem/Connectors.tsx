@@ -6,7 +6,7 @@
 /* Into the mark. */
 export function IntoMark() {
   return (
-    <div aria-hidden="true" style={{ position: "relative", blockSize: 130, marginBlockStart: 8 }}>
+    <div aria-hidden="true" style={{ position: "relative", blockSize: 130, marginBlockStart: 40 }}>
       <svg
         viewBox="0 0 1000 130"
         preserveAspectRatio="none"

@@ -62,8 +62,10 @@ export function Toggle({
          * values, which is the trade documented in docs/DESIGN.md.
          */
         minBlockSize: 44,
-        paddingInline: "clamp(0.5rem, 2.4vw, 1.25rem)",
+        paddingInline: "clamp(0.75rem, 2.2vw, 1.5rem)",
+        paddingBlock: "0.375rem",
         whiteSpace: "normal",
+        textWrap: "balance",
         /*
          * A `1fr` column will not shrink below its item's min-content width,
          * and «الاستوديوهات» is one unbreakable word — so at 320px the three
