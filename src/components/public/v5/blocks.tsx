@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import type { SiteCopy } from "@/content/types";
 import { localeHref } from "@/lib/i18n/href";
 import type { Locale } from "@/lib/i18n/locales";
-import { Chip, Icon, Mark } from "@/components/ui";
+import { Chip, Icon, NabeehFace } from "@/components/ui";
 
 /*
  * The v5 page vocabulary, shared by the audience pages (Part B), the
@@ -21,8 +21,11 @@ export function PageHero({
   locale,
   eyebrow,
   chip,
+  figure,
   children,
 }: {
+  /** Shown above the eyebrow: Nabeeh's face on the page that sells Nabeeh. */
+  figure?: ReactNode;
   headline: string;
   sub?: string;
   button?: L;
@@ -34,6 +37,7 @@ export function PageHero({
   return (
     <section className="mk-section pb-8 text-center" aria-labelledby="page-h1">
       <div className="mk-container flex flex-col items-center">
+        {figure ? <div className="mb-6">{figure}</div> : null}
         {eyebrow ? <p className="mk-v5-eyebrow mk-bidi mb-3">{eyebrow}</p> : null}
         {chip ? <div className="mb-4">{chip}</div> : null}
         <h1 id="page-h1" className="mk-display mk-bidi max-w-4xl">
@@ -130,7 +134,8 @@ export function BrainBlock({ title, body, link, locale, chip }: { title: string;
     <section className="mk-section pt-0" aria-label={title}>
       <div className="mk-container">
         <div className="mk-v5-brainblock">
-          <Mark size={32} className="flex-none" />
+          {/* The title says "Nabeeh", so the face stays out of the accessibility tree. */}
+          <NabeehFace size={48} locale={locale} label="" appear={false} />
           <div>
             <p className="mk-h3 mk-bidi">{title}</p>
             <p className="mk-bidi mt-2 text-[var(--text-muted)]">
