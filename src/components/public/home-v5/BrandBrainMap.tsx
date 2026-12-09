@@ -1,7 +1,7 @@
 "use client";
 
 import { LazyMotion, m, useReducedMotion } from "framer-motion";
-import { Mark } from "@/components/ui";
+import { NabeehFace } from "@/components/ui";
 
 /*
  * 2.5 "One brain, every part": the mirror of the problem section. There,
@@ -19,7 +19,7 @@ export function BrandBrainMap({ label, columns, rows }: { label: string; columns
     <LazyMotion features={loadFeatures} strict>
       <div className="mk-v5-brain">
         <div className="mk-v5-brain-core" aria-hidden="true">
-          <Mark size={40} className="mk-v5-brain-mark" />
+          <NabeehFace size={64} label="" appear={false} className="mk-v5-brain-mark" />
           <span className="mk-bidi">{label}</span>
         </div>
         <table className="mk-v5-brain-rows">

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getCopyFor } from "@/lib/i18n/dictionary";
 import { localeHref } from "@/lib/i18n/href";
-import { Chip } from "@/components/ui";
+import { Chip, NabeehFace } from "@/components/ui";
 import { Faq, PageHero, SectionHead } from "@/components/public/v5/blocks";
 import { BrainMap } from "@/components/public/v5/BrainMap";
 import { platformCopy, UI } from "@/components/public/v5/copy";
@@ -30,7 +30,9 @@ export default async function Page({ params }: LangProps) {
 
   return (
     <>
-      <PageHero eyebrow={c.hero.eyebrow} headline={c.hero.headline} sub={c.hero.sub} button={c.hero.button} locale={locale}>
+      <PageHero
+        figure={<NabeehFace size={128} locale={locale} />}
+        eyebrow={c.hero.eyebrow} headline={c.hero.headline} sub={c.hero.sub} button={c.hero.button} locale={locale}>
         <a href={c.hero.link.href} className="mk-v5-link mk-tap-block mt-4">
           {c.hero.link.label}
         </a>
