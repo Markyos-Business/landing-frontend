@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { APP_URL } from "./src/lib/appUrls";
+import { mediaPatterns } from "./src/lib/content/media-hosts";
 
 /*
  * Every Vercel deploy that is not production — staging and each preview —
@@ -36,17 +37,8 @@ const nextConfig: NextConfig = {
    * (localhost:8010) is a private address Next refuses to fetch anyway.
    */
   images: {
-    remotePatterns: [
-      { protocol: "https", hostname: "api.markyos.com", pathname: "/media/**", search: "" },
-      { protocol: "https", hostname: "api-staging.markyos.com", pathname: "/media/**", search: "" },
-      // Where the platform serves media when cloud storage is on (a Spaces or
-      // CDN host): CONTENT_MEDIA_HOSTS=cdn.example.com,other.example.com
-      ...(process.env.CONTENT_MEDIA_HOSTS ?? "")
-        .split(",")
-        .map((host) => host.trim())
-        .filter(Boolean)
-        .map((hostname) => ({ protocol: "https" as const, hostname, pathname: "/**", search: "" })),
-    ],
+    // The hosts live in one list the article body transform also reads.
+    remotePatterns: mediaPatterns(),
   },
   experimental: {
     agentUpgrade: "security",
@@ -62,6 +54,15 @@ const nextConfig: NextConfig = {
           ? [...securityHeaders, { key: "X-Robots-Tag", value: "noindex, nofollow" }]
           : securityHeaders,
       },
+      // Email assets (logo, icons, Thmanyah): loaded from inside mail clients,
+      // so the font may be fetched cross-origin, and none of it changes.
+      {
+        source: "/email/:path*",
+        headers: [
+          { key: "Access-Control-Allow-Origin", value: "*" },
+          { key: "Cache-Control", value: "public, max-age=604800" },
+        ],
+      },
       // CMS draft previews: a signed link, never indexed even on production.
       ...["/preview/:token", "/en/preview/:token"].map((source) => ({
         source,
@@ -75,6 +76,9 @@ const nextConfig: NextConfig = {
   // The marketing site is almost entirely static. Keeping `trailingSlash` off
   // and the default output means one canonical URL per page, which is the
   // thing SEO cares about most here.
+  // src/proxy.ts drops trailing slashes itself, in the same hop as the
+  // redirect from /ar to / (review UI-10).
+  skipTrailingSlashRedirect: true,
   async redirects() {
     return [
       { source: "/admin/:path*", destination: `${APP_URL}/admin/cms`, permanent: false },
@@ -167,10 +171,13 @@ const nextConfig: NextConfig = {
         ["/platform/bilingual", "/platform/arabic"],
       ].flatMap(([from, to]) => [
         { source: from, destination: to, statusCode: 301 as const },
+        // /ar/... in one hop rather than two (proxy 301 to /..., then this).
+        { source: `/ar${from}`, destination: to, statusCode: 301 as const },
         { source: `/en${from}`, destination: `/en${to}`, statusCode: 301 as const },
       ]),
       // Brand Brain became Nabeeh (Site Copy v5.1 Part C Page 2).
       { source: "/platform/brand-brain", destination: "/platform/nabeeh", statusCode: 301 },
+      { source: "/ar/platform/brand-brain", destination: "/platform/nabeeh", statusCode: 301 },
       { source: "/en/platform/brand-brain", destination: "/en/platform/nabeeh", statusCode: 301 },
     ];
   },

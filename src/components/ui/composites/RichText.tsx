@@ -1,3 +1,5 @@
+import { bodyHtml, type TableLocale } from "./body-html";
+
 /*
  * Renders an article body.
  *
@@ -17,18 +19,20 @@
  */
 export function RichText({
   data,
+  locale = "ar",
   className = "",
 }: {
   data: unknown;
+  locale?: TableLocale;
   className?: string;
 }) {
   // An unpublished or empty body is a normal state, not an error — a draft
   // with only a title is a thing people make.
   if (typeof data !== "string" || !data) return null;
-  const html = data
-    .replace(/<table\b[\s\S]*?<\/table>/g, labelCells)
-    .replace(/<table\b/g, '<div class="mk-prose-table"><table')
-    .replace(/<\/table>/g, "</table></div>");
+  // Cells get their column names first (phones stack the table), then
+  // bodyHtml wraps each table in its focusable scroll region and sends body
+  // images through the image optimiser (body-html.ts, PERF-2).
+  const html = bodyHtml(data.replace(/<table\b[\s\S]*?<\/table>/g, labelCells), locale);
   return <div className={`mk-prose ${className}`} dangerouslySetInnerHTML={{ __html: html }} />;
 }
 

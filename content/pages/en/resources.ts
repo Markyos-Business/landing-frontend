@@ -69,7 +69,7 @@ const about: PageDoc = {
   path: "/about",
   shortTitle: "About",
   title: "About · Markyos",
-  description: "Markyos was built from inside the problem: brands that go out as a file, then drift within a year.",
+  description: "A brand designer since 2019 built Markyos because brands left as files and drifted, and Arabic was always the weakest part. The story, and who's behind it.",
   breadcrumbs: [HOME],
   priority: 0.7,
   blocks: [

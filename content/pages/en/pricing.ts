@@ -12,7 +12,7 @@ const roadmap: PageDoc = {
   path: "/roadmap",
   shortTitle: "Roadmap",
   title: "Roadmap · Markyos",
-  description: "What we've built in Markyos, and what we're building, with no dates.",
+  description: "What we're building has no dates here, because we'd rather be honest than promise.",
   breadcrumbs: [HOME],
   priority: 0.7,
   blocks: [

@@ -110,9 +110,22 @@ type PageMetaInput = {
   paths?: Partial<Record<Locale, string>>;
   /** Open Graph type: "article" for articles. */
   ogType?: "website" | "article";
+  /** An article's first publication (ISO), for `article:published_time`. */
+  publishedTime?: string;
   /** Keep the page out of the index — placeholders and legal frames. */
   noindex?: boolean;
 };
+
+/*
+ * One title shape for every page (SEO-3, 5 Dec review): the page's own name,
+ * then the brand, joined by a middle dot, the brand in the page's script.
+ * Arabic pages ended "— Markyos" in Latin on the blog, guides, compare and
+ * What's new, and help used dashes; `check:meta` now reads every built page.
+ */
+export const BRAND_NAME = { ar: "ماركيوس", en: "Markyos" } as const;
+export function brandTitle(locale: Locale, ...parts: string[]): string {
+  return [...parts.map((p) => p.trim()).filter(Boolean), BRAND_NAME[locale]].join(" · ");
+}
 
 /**
  * One metadata builder for every page, so no page can quietly ship without a
@@ -129,6 +142,7 @@ export function pageMetadata({
   available,
   paths,
   ogType = "website",
+  publishedTime,
   noindex,
 }: PageMetaInput): Metadata {
   const url = pageUrl(locale, paths?.[locale] ?? path);
@@ -145,6 +159,7 @@ export function pageMetadata({
     ...(noindex ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       type: ogType,
+      ...(ogType === "article" && publishedTime ? { publishedTime } : {}),
       url,
       siteName: "Markyos",
       title: ogTitle ?? title,

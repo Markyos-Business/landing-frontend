@@ -90,11 +90,6 @@ const EXEMPTIONS = [
     why: "This is where the fallback chain is declared — `--font-arabic: var(--font-thmanya), var(--font-plex-arabic), …` — so the fallback's name has to appear once. §2.1 keeps Plex loaded because `tailwind/base-tokens.js` still references it. Everywhere else, naming it skips the brand face.",
   },
   {
-    rule: "arabic-face",
-    path: "cms/views/AdminFonts.tsx",
-    why: "The admin is a separate root layout, so `src/app/fonts.ts` never reaches it and the font variables have to be declared for it somewhere — this is that somewhere, and it declares all three by name the way `tailwind/tokens.js` declares the stack for the site. It does not *set* type in Plex: the panel's stack in `tailwind/admin.js` names Thmanya and stops, and `:lang(ar)` there reaches Plex only through `--font-arabic`.",
-  },
-  {
     rule: "raw-hex",
     path: "src/components/ui/primitives/CobaltLouvre.tsx",
     why: "A WebGL fragment shader. Its two colours are numeric uniforms handed to the GPU (`gl.uniform3f`), not CSS a token could carry: `parseColor` turns a hex string into three floats, and there is no form of `var(--accent)` a shader can read. The values are the accent and the canvas, kept in step with tailwind/tokens.js by hand, and the GLSL constants beside them are geometry rather than palette.",

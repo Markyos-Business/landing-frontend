@@ -12,7 +12,7 @@ const roadmap: PageDoc = {
   path: "/roadmap",
   shortTitle: "خريطة الطريق",
   title: "خريطة الطريق · ماركيوس",
-  description: "ما بنيناه، وما نبنيه في ماركيوس، دون مواعيد.",
+  description: "ما نبنيه في ماركيوس الآن وما يأتي بعده. نكتبه دون مواعيد، لأننا نفضّل أن نَصدقك على أن نَعِدك.",
   breadcrumbs: [HOME],
   priority: 0.7,
   blocks: [

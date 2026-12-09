@@ -17,7 +17,7 @@ import { FooterLogo } from "./FooterLogo";
  * navigable as a list rather than as a run of loose links.
  */
 
-export function Footer({ copy, locale }: { copy: FooterCopy; locale: Locale }) {
+export function Footer({ copy, locale, hidden }: { copy: FooterCopy; locale: Locale; hidden?: Set<string> }) {
   const columns = copy.legalHeading ? [...copy.columns, { heading: copy.legalHeading, links: copy.legal }] : copy.columns;
   return (
     <footer>
@@ -37,7 +37,8 @@ export function Footer({ copy, locale }: { copy: FooterCopy; locale: Locale }) {
                 {column.heading}
               </h2>
               <ul className="space-y-0">
-                {column.links.map((link) => (
+                {/* Pages with nothing published yet are left out (emptySections). */}
+                {column.links.filter((link) => !hidden?.has(link.href)).map((link) => (
                   <li key={`${column.heading}-${link.label}`}>
                     <Link
                       href={localeHref(locale, link.href)}

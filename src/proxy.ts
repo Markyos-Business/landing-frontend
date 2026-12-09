@@ -40,7 +40,18 @@ const AR = "/ar";
 const EN = "/en";
 
 export async function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+  /*
+   * Trailing slashes are dropped here rather than by Next
+   * (`skipTrailingSlashRedirect` in next.config.ts), so that `/ar/` makes one
+   * hop to `/` instead of two (`/ar/` → `/ar` → `/`, review UI-10). Every
+   * branch below works on the clean path and redirects when it differs.
+   */
+  const raw = request.nextUrl.pathname;
+  const pathname = raw.length > 1 ? raw.replace(/\/+$/, "") || "/" : raw;
+  const slash = pathname !== raw;
+  // A plain URL: NextURL remembers the request's trailing slash and would put
+  // it back, redirecting to itself.
+  const toClean = () => NextResponse.redirect(new URL(pathname + request.nextUrl.search, request.url), 308);
 
   // Redirects an editor added in the CMS come first: a moved page should
   // move whether or not something still renders at its old address. They
@@ -49,27 +60,26 @@ export async function proxy(request: NextRequest) {
     const english = pathname === EN || pathname.startsWith(`${EN}/`);
     const rule = await redirectFor(english ? pathname.slice(EN.length) || "/" : pathname);
     if (rule) {
-      const url = request.nextUrl.clone();
-      url.pathname = english ? `${EN}${rule.to === "/" ? "" : rule.to}` : rule.to;
-      return NextResponse.redirect(url, rule.status);
+      const to = english ? `${EN}${rule.to === "/" ? "" : rule.to}` : rule.to;
+      return NextResponse.redirect(new URL(to + request.nextUrl.search, request.url), rule.status);
     }
   }
 
   // English keeps its segment and matches a route as written.
   if (pathname === EN || pathname.startsWith(`${EN}/`)) {
-    return NextResponse.next();
+    return slash ? toClean() : NextResponse.next();
   }
 
   // The internal Arabic path, made canonical. 301 and not 307: the mapping is
   // a property of the site, not of who is asking, so it is safe to cache for
   // ever and cheap for everyone after the first visitor.
   if (pathname === AR || pathname.startsWith(`${AR}/`)) {
-    const url = request.nextUrl.clone();
-    url.pathname = pathname.slice(AR.length) || "/";
-    return NextResponse.redirect(url, 301);
+    const to = new URL((pathname.slice(AR.length) || "/") + request.nextUrl.search, request.url);
+    return NextResponse.redirect(to, 301);
   }
 
   // Everything else is Arabic.
+  if (slash) return toClean();
   const url = request.nextUrl.clone();
   url.pathname = `${AR}${pathname === "/" ? "" : pathname}`;
   return NextResponse.rewrite(url);
@@ -95,6 +105,6 @@ export const config = {
      * them through the locale rewrite turns every tab icon and every social
      * card into a 404. Found by running the page and reading the network log.
      */
-    "/((?!_next|api|admin|start|login|signup|register|favicon|icon|apple-icon|opengraph-image|robots\.txt|sitemap\.xml|fonts/|brand/).*)",
+    "/((?!_next|api|admin|start|login|signup|register|favicon|icon|apple-icon|opengraph-image|robots\.txt|sitemap\.xml|fonts/|brand/|email/).*)",
   ],
 };

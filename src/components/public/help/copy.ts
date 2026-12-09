@@ -41,7 +41,7 @@ const ARTICLE_TYPES: Record<Locale, Record<ArticleType, string>> = {
 
 const en = {
   meta: {
-    title: "Help Center — Markyos",
+    title: "Help Center · Markyos",
     description: "Answers and step-by-step guides for everything in Markyos, in Arabic and English.",
   },
   home: {
@@ -90,7 +90,7 @@ const en = {
     },
   },
   search: {
-    meta: { title: "Search — Help Center — Markyos", description: "Search the Markyos Help Center." },
+    meta: { title: "Search · Help Center · Markyos", description: "Search the Markyos Help Center for any question: discovery forms, plans, handoff and your account." },
     title: "Search the Help Center",
     label: "Search the Help Center",
     placeholder: "Search for an answer…",
@@ -138,7 +138,7 @@ type HelpCopy = typeof en;
 
 const ar: HelpCopy = {
   meta: {
-    title: "مركز المساعدة — ماركيوس",
+    title: "مركز المساعدة · ماركيوس",
     description: "إجابات وشروحات خطوة بخطوة لكل ما في ماركيوس، بالعربية والإنجليزية.",
   },
   home: {
@@ -187,7 +187,7 @@ const ar: HelpCopy = {
     },
   },
   search: {
-    meta: { title: "البحث — مركز المساعدة — ماركيوس", description: "ابحث في مركز مساعدة ماركيوس." },
+    meta: { title: "البحث · مركز المساعدة · ماركيوس", description: "ابحث في مركز مساعدة ماركيوس عن أي سؤال: الاستبيانات، والخطط، والتسليم، وحسابك." },
     title: "ابحث في مركز المساعدة",
     label: "ابحث في مركز المساعدة",
     placeholder: "ابحث عن إجابة…",

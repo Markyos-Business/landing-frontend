@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getPage, ALL_PATHS, localesFor } from "@/lib/pages/registry";
 import { getCopyFor } from "@/lib/i18n/dictionary";
 import { isLocale, LOCALES } from "@/lib/i18n/locales";
-import { pageMetadata } from "@/lib/seo";
+import { brandTitle, pageMetadata } from "@/lib/seo";
 import { PageView } from "@/components/public/pages/PageView";
 import { NotTranslated } from "@/components/public/pages/NotTranslated";
 
@@ -69,7 +69,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({
     locale,
     path: doc.path,
-    title: translated ? doc.title : `${doc.shortTitle ?? doc.title} — Markyos`,
+    title: translated ? doc.title : brandTitle(locale, doc.shortTitle ?? doc.title),
     description: doc.description,
     ogTitle: doc.shortTitle ?? doc.title,
     available,

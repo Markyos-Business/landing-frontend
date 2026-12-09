@@ -18,11 +18,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     locale: lang,
     path: "/platform/nabeeh",
     title: ar
-      ? "نبيه · الذكاء الاصطناعي الذي يعرف علامتك"
-      : "Nabeeh · The AI That Knows Your Brand",
+      ? "نبيه · الذكاء الاصطناعي الذي يعرف علامتك · ماركيوس"
+      : "Nabeeh · The AI that knows your brand · Markyos",
     description: ar
       ? "نبيه هو الذكاء الاصطناعي داخل ماركيوس: مرشد صبور يحلّل الاستبيان، ويكتب الاستراتيجية ونصوص الدليل، ويراجع كل نص بصوت علامتك، باللغتين."
-      : "Nabeeh is the AI inside Markyos: a patient mentor that analyses the brief, drafts the strategy and the guideline copy, and checks every text in your brand's voice, in both languages.",
+      : "An AI connected to every part of Markyos: it analyses the brief, drafts the strategy and guideline copy, and checks every text in your brand's voice.",
     ogTitle: ar ? "نبيه يلاحظ ما يفوتك." : "Nabeeh notices what you'd miss.",
   });
 }

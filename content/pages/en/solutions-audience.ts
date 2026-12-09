@@ -15,7 +15,7 @@ const hub = solutionsHub(
     title: "Choose your way in.",
     lead: "One Markyos, three ways in.",
     seo: "Solutions · Markyos",
-    description: "One Markyos, three ways in: for studios, freelancers and companies.",
+    description: "For everyone who makes or runs a brand: studios, freelancers and companies. Pick how you work, and see what Markyos does for you.",
     cards: [
       {
         title: "Studios",

@@ -69,6 +69,32 @@ export type CollectionCopy = {
   provisional: string;
 };
 
+/*
+ * The four hubs' search titles and descriptions (SEO-3/4, 5 Dec review).
+ * Not the headline: a headline is 25 to 50 characters and a results page
+ * shows about 155, so each hub had a description that said almost nothing.
+ * Text from release/staging-v1 (content/<lang>/company.json); `check:meta`
+ * holds descriptions to 70 to 160 characters.
+ */
+export const HUB_META: Record<"blog" | "guides" | "compare" | "whatsNew", Record<Locale, { title: string; description: string }>> = {
+  blog: {
+    ar: { title: "المدونة · ماركيوس", description: "ما تعلّمناه من بناء العلامات التجارية وتسليمها: مقالات عن الهوية، والاستراتيجية، والكتابة بالعربية والإنجليزية." },
+    en: { title: "Blog · Markyos", description: "What building brands taught us: articles on identity, strategy, handoff and writing a brand in Arabic and English." },
+  },
+  guides: {
+    ar: { title: "أدلة وقوالب مجانية للعلامات · ماركيوس", description: "أدلة وقوالب مجانية لمن يبني العلامات التجارية، بالعربية والإنجليزية. خذها مجاناً، واستخدمها في مشروعك غداً." },
+    en: { title: "Free brand guides and templates · Markyos", description: "Free guides and templates for people who build brands, in Arabic and English. Take them free, and use them on your next project tomorrow." },
+  },
+  compare: {
+    ar: { title: "مقارنات صريحة · ماركيوس", description: "مقارنات صريحة بين ماركيوس والأدوات التي تستخدمها: ما نفعله أفضل، وما تفعله أدواتك أفضل، ومتى لا تحتاجنا أصلاً." },
+    en: { title: "Honest comparisons · Markyos", description: "What we do better, what your tools do better, and when you don't need us at all." },
+  },
+  whatsNew: {
+    ar: { title: "الجديد · ماركيوس", description: "كل تحديث في ماركيوس بسطر واحد: ما تغيّر، ولماذا يهمّك. سجلّ لما نُطلقه، بالعربية والإنجليزية." },
+    en: { title: "What's new · Markyos", description: "Every Markyos update in a line: what changed, and why it matters to you. A record of what we ship, in Arabic and English." },
+  },
+};
+
 export const COLLECTIONS: Record<Collection, Record<Locale, CollectionCopy>> = {
   blog: {
     ar: {

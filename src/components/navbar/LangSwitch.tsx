@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { swapLocaleInPath } from "@/lib/i18n/href";
 import { LOCALES, LOCALE_LABEL, type Locale } from "@/lib/i18n/locales";
 
@@ -37,13 +37,38 @@ export function LangSwitch({
   label: string;
 }) {
   const pathname = usePathname() ?? `/${locale}`;
+  const router = useRouter();
   const other = LOCALES.find((l) => l !== locale);
   if (!other) return null;
+  const href = swapLocaleInPath(pathname, other);
 
   return (
     <Link
-      href={swapLocaleInPath(pathname, other)}
+      href={href}
       hrefLang={other}
+      /*
+       * The same page keeps its query and section (RTL-3, 5 Dec review):
+       * a help search or a contact topic used to be dropped on the switch.
+       * Read at click time rather than with useSearchParams, which would put
+       * every static page that renders the header behind a Suspense
+       * boundary; the href above stays the plain path a crawler should see.
+       */
+      onClick={(event) => {
+        const rest = window.location.search + window.location.hash;
+        if (!rest || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        router.push(href + rest);
+      }}
+      /*
+       * No prefetch. From an English page this link is the one unprefixed
+       * Arabic path (`/about`), which the proxy rewrites onto `/ar/about`.
+       * Once the router has learned `/en` as the `[lang]` segment it can
+       * predict `/about` as `[lang]=about` without asking for its tree; the
+       * server disagrees, answers 307 to the same URL, and the prefetch
+       * loops (5,099 requests in one measured page load). Switching
+       * language is a deliberate click, so it can wait for it.
+       */
+      prefetch={false}
       // The visible text is the language's endonym, which is the clearest
       // label there is — but it does not say what the control *does*, so the
       // accessible name adds that. Both are read; the title serves a mouse.

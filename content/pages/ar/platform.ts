@@ -79,7 +79,7 @@ const security: PageDoc = {
   path: "/security",
   shortTitle: "الأمان",
   title: "الأمان · ماركيوس",
-  description: "كيف نحمي ملفاتك ونصوصك، وما لا نفعله بهما.",
+  description: "كيف نحمي ملفاتك ونصوصك في ماركيوس، ومن يستطيع الوصول إليها، وما لا نفعله بها أبداً.",
   breadcrumbs: [HOME],
   priority: 0.7,
   blocks: [
