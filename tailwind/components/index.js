@@ -25,7 +25,6 @@ import { pricingStyles } from "./pricing.js";
 import { formStyles } from "./forms.js";
 import { homeV5Styles } from "./home-v5.js";
 import { nabeehStyles } from "./nabeeh.js";
-import { notFoundStyles } from "./not-found.js";
 
 export const componentStyles = [
   foundationStyles,
@@ -48,7 +47,6 @@ export const componentStyles = [
   formStyles,
   homeV5Styles,
   nabeehStyles,
-  notFoundStyles,
   motionStyles,
   transitionStyles,
 ];

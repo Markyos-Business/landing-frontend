@@ -1,24 +1,18 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Card, Glow, Icon, NabeehFace } from "@/components/ui";
 import type { NotFoundCopy } from "@/content/not-found";
 import { localeHref } from "@/lib/i18n/href";
 import type { Locale } from "@/lib/i18n/locales";
 
 /*
- * The 404 (redesigned 10 Dec 2026), shared by the localized page
+ * The 404, one design for both 404 pages: the localized one
  * (src/app/[lang]/not-found.tsx, inside the header and footer) and the global
- * one (src/app/global-not-found.tsx, for a path outside both editions).
+ * one (src/app/global-not-found.tsx, for a path outside both editions, which
+ * shows only the visitor's edition).
  *
- * One job: get the visitor somewhere useful in one click. So it says plainly
- * what happened, offers home and a person to ask, and lays out the four pages
- * people most often wanted, as cards rather than a row of small links. No
- * arrows on the cards: the site dropped them on 6 Nov 2026 (see Icon.tsx).
- *
- * Nabeeh sits over an outlined "404" in his asking look: the brand's own
- * character admitting the page isn't there, which is warmer than an icon and
- * truer than a joke. The numerals are drawn as an outline in the hairline
- * colour so they read as a shape behind him, not as a second headline.
+ * A big "404", the line, a way home and two links. Nothing else: its one job
+ * is to get the visitor somewhere useful in one click (10 Dec 2026, the
+ * owner's call over a busier version with cards).
  *
  * `plain` renders <a> instead of <Link>: the global 404 runs outside the
  * locale layout, where a full navigation into the edition is what we want.
@@ -28,64 +22,44 @@ export function NotFoundView({
   copy,
   headingId,
   plain = false,
-  headingLevel = "h1",
 }: {
   locale: Locale;
   copy: NotFoundCopy;
   headingId: string;
   plain?: boolean;
-  headingLevel?: "h1" | "h2";
 }) {
-  const Heading = headingLevel;
-
   return (
-    <section aria-labelledby={headingId} className="relative isolate overflow-clip">
-      <div className="mk-aurora" aria-hidden="true" />
-      <Glow className="mk-hero-wash mk-center-x -top-40 w-[min(62rem,110%)]" />
-
-      <div className="mk-container relative flex flex-col items-center pb-20 pt-16 text-center sm:pb-28 sm:pt-24">
-        <div className="mk-seq-load flex flex-col items-center">
-          {/* The mark: outlined numerals with Nabeeh in front of them. */}
-          <div className="relative grid place-items-center" aria-hidden="true">
-            <span className="mk-nf-numerals select-none">404</span>
-            <span className="absolute inset-0 grid place-items-center">
-              <NabeehFace state="asking" size={112} locale={locale} label="" />
-            </span>
+    <section aria-labelledby={headingId} className="relative overflow-clip">
+      <div className="mk-container">
+        <div className="mk-seq-load mk-measure py-16 sm:py-24">
+          {/* A div, not a <p>: paragraphs take their direction from their
+              text (bidi.js, plaintext), and digits alone would read as
+              left-to-right and sit on the left of the Arabic page. As a div
+              it follows the page; the digits stay isolated left to right. */}
+          <div className="mk-display text-[clamp(6rem,18vw,11rem)] leading-none tabular-nums">
+            <bdi dir="ltr">404</bdi>
           </div>
-
-          <p className="mk-eyebrow mk-bidi mt-8">{copy.eyebrow}</p>
-          <Heading id={headingId} className="mk-load-move mk-h2 mk-bidi mt-4 max-w-[40rem]">
+          <h1 id={headingId} className="mk-h2 mk-bidi mt-6">
             {copy.title}
-          </Heading>
-          <p className="mk-load-move mk-lead mk-bidi mt-5 max-w-[36rem]">{copy.body}</p>
+          </h1>
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
             <To locale={locale} plain={plain} href="/" className="mk-btn mk-solid">
               <span className="mk-bidi">{copy.home}</span>
             </To>
-            <To locale={locale} plain={plain} href={copy.secondary.href} className="mk-btn mk-outline">
-              <span className="mk-bidi">{copy.secondary.label}</span>
-            </To>
+            {copy.links.map((link) => (
+              <To
+                key={link.href}
+                locale={locale}
+                plain={plain}
+                href={link.href}
+                className="mk-bidi text-sm font-medium text-[var(--accent-text)] mk-underline-reveal underline-offset-4"
+              >
+                {link.label}
+              </To>
+            ))}
           </div>
         </div>
-
-        <nav aria-label={copy.cardsLabel} className="mt-16 w-full max-w-[64rem] sm:mt-20">
-          {/* On load, not on scroll: this page is often too short to scroll,
-              and a scroll-driven reveal would leave the cards half-faded. */}
-          <ul className="mk-seq-load grid gap-4 text-start sm:grid-cols-2 lg:grid-cols-4">
-            {copy.cards.map((card) => (
-              <Card key={card.href} as="li" className="mk-reach relative flex flex-col">
-                <span className="mk-card-icon" aria-hidden="true">
-                  <Icon name={card.icon} size={19} />
-                </span>
-                <To locale={locale} plain={plain} href={card.href} className="mk-nf-card-link mk-h3 mk-bidi">
-                  {card.title}
-                </To>
-                <p className="mk-card-sub mk-bidi mt-2">{card.line}</p>
-              </Card>
-            ))}
-          </ul>
-        </nav>
       </div>
     </section>
   );
