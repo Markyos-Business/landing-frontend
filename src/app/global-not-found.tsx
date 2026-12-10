@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { NOT_FOUND_COPY } from "@/content/not-found";
-import { localeHref } from "@/lib/i18n/href";
+import { NotFoundView } from "@/components/public/NotFoundView";
 import { LOCALE_DIR } from "@/lib/i18n/locales";
 import { fontVariables } from "./fonts";
 import "./tailwind.css";
+// The icon font, as the edition layout loads it: this page runs outside that layout.
+import "line-awesome/dist/line-awesome/css/line-awesome.min.css";
 
 /*
  * The 404 for a URL that matches no route at all (25 Nov 2026).
@@ -42,42 +44,17 @@ export default function GlobalNotFound() {
         <script dangerouslySetInnerHTML={{ __html: PICK_EDITION }} />
       </head>
       <body>
-        <main className="mk-container relative overflow-clip py-24">
-          {(["ar", "en"] as const).map((locale) => {
-            const copy = NOT_FOUND_COPY[locale];
-            return (
-              <section
-                key={locale}
-                lang={locale}
-                dir={LOCALE_DIR[locale]}
-                aria-labelledby={`not-found-${locale}`}
-                className={
-                  "mk-measure relative py-10 " +
-                  (locale === "ar" ? "[html[data-nf=en]_&]:hidden" : "[html[data-nf=ar]_&]:hidden")
-                }
-              >
-                <p className="mk-eyebrow">404</p>
-                <h1 id={`not-found-${locale}`} className="mk-h2 mk-bidi mt-4">
-                  {copy.title}
-                </h1>
-                {copy.body ? <p className="mk-lead mk-bidi mt-5">{copy.body}</p> : null}
-                <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
-                  <a href={localeHref(locale, "/")} className="mk-btn mk-solid">
-                    <span className="mk-bidi">{copy.home}</span>
-                  </a>
-                  {copy.links.map((link) => (
-                    <a
-                      key={link.href}
-                      href={localeHref(locale, link.href)}
-                      className="mk-bidi text-sm font-medium text-[var(--accent-text)] mk-underline-reveal underline-offset-4"
-                    >
-                      {link.label}
-                    </a>
-                  ))}
-                </div>
-              </section>
-            );
-          })}
+        <main>
+          {(["ar", "en"] as const).map((locale) => (
+            <div
+              key={locale}
+              lang={locale}
+              dir={LOCALE_DIR[locale]}
+              className={locale === "ar" ? "[html[data-nf=en]_&]:hidden" : "[html[data-nf=ar]_&]:hidden"}
+            >
+              <NotFoundView locale={locale} copy={NOT_FOUND_COPY[locale]} headingId={`not-found-${locale}`} plain />
+            </div>
+          ))}
         </main>
       </body>
     </html>

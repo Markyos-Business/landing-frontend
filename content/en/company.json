@@ -398,7 +398,40 @@
         "href": "/help"
       }
     ],
-    "hubUnavailable": "This hub isn't available. It may have been unpublished, or the link expired. Ask whoever sent it to you."
+    "hubUnavailable": "This hub isn't available. It may have been unpublished, or the link expired. Ask whoever sent it to you.",
+    "eyebrow": "404 · Page not found",
+    "body": "The link may be old, or the page has moved. Here's where people usually go next.",
+    "secondary": {
+      "label": "Contact us",
+      "href": "/contact"
+    },
+    "cardsLabel": "Popular pages",
+    "cards": [
+      {
+        "title": "Pricing",
+        "line": "Plans, limits and the free tier.",
+        "href": "/pricing",
+        "icon": "creditCard"
+      },
+      {
+        "title": "Platform",
+        "line": "Everything Markyos does, part by part.",
+        "href": "/platform",
+        "icon": "grid"
+      },
+      {
+        "title": "Nabeeh",
+        "line": "The AI behind every feature.",
+        "href": "/platform/nabeeh",
+        "icon": "magic"
+      },
+      {
+        "title": "Help centre",
+        "line": "Answers, guides and how-tos.",
+        "href": "/help",
+        "icon": "help"
+      }
+    ]
   },
   "legal": {
     "privacy": [
