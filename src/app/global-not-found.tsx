@@ -4,8 +4,6 @@ import { NotFoundView } from "@/components/public/NotFoundView";
 import { LOCALE_DIR } from "@/lib/i18n/locales";
 import { fontVariables } from "./fonts";
 import "./tailwind.css";
-// The icon font, as the edition layout loads it: this page runs outside that layout.
-import "line-awesome/dist/line-awesome/css/line-awesome.min.css";
 
 /*
  * The 404 for a URL that matches no route at all (25 Nov 2026).
