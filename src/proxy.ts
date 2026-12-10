@@ -104,7 +104,10 @@ export const config = {
      * routes. They are referenced from the <head> at the site root, so sending
      * them through the locale rewrite turns every tab icon and every social
      * card into a 404. Found by running the page and reading the network log.
+     *
+     * `google<hex>.html` is Google Search Console's ownership file in public/;
+     * Google fetches it at the site root, so a locale rewrite fails verification.
      */
-    "/((?!_next|api|admin|login|signup|register|favicon|icon|apple-icon|opengraph-image|robots\.txt|sitemap\.xml|fonts/|brand/|email/).*)",
+    "/((?!_next|api|admin|login|signup|register|favicon|icon|apple-icon|opengraph-image|robots\.txt|sitemap\.xml|google[0-9a-f]+\.html|fonts/|brand/|email/).*)",
   ],
 };
