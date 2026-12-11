@@ -28,7 +28,7 @@ export function FaqBlock({
           the marker rule in tailwind/ remove the browser's triangle, which
           cannot be positioned sensibly in a mirrored layout.
         */}
-        <div className="mk-seq divide-y divide-[var(--hairline)] border-y border-[var(--hairline)]">
+        <div className="mk-wipe-seq divide-y divide-[var(--hairline)] border-y border-[var(--hairline)]">
           {block.items.map((item) => (
             <details key={item.q} className="group">
               {/* The row answers the pointer before it is pressed: a question

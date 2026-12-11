@@ -45,14 +45,8 @@ export const webExplorerStyles = [
   } },
   { ".mk-web-stub": {
     "inline-size": "1px",
-    "block-size": "20px",
+    "block-size": "24px",
     "background": "var(--hairline-strong)",
-  } },
-  /* A wrapped row of chips would leave the second line's stubs pointing at
-   nothing, so they come off below the first line only. */
-  { ".mk-web-chips .mk-web-node:nth-child(n + 6) .mk-web-stub": {
-    "block-size": "10px",
-    "opacity": "0.5",
   } },
   { ".mk-web-tile": {
     "display": "inline-flex",
@@ -81,6 +75,7 @@ export const webExplorerStyles = [
     "display": "flex",
     "align-items": "center",
     "inline-size": "min(100%, 46rem)",
+    "margin-block": "8px",
   } },
   /*
    * Each run fades out as it leaves the mark.

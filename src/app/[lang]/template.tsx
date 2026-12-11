@@ -76,7 +76,10 @@ export default function Template({ children }: { children: React.ReactNode }) {
 
   return (
     <ViewTransition key={pathname} enter="mk-page-in" exit="mk-page-out" default="none">
-      {children}
+      <div key={pathname} className="mk-page-stage">
+        <span aria-hidden="true" className="mk-route-beam" />
+        {children}
+      </div>
     </ViewTransition>
   );
 }

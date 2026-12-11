@@ -132,7 +132,7 @@ export function OfferBlock({
         ) : null}
 
         {block.cta ? (
-          <div className="mt-7">
+          <div className="mk-cta-row mk-cta-row-sm">
             <Button cta={block.cta} locale={ctx.locale} variant="solid" size="sm" />
           </div>
         ) : null}

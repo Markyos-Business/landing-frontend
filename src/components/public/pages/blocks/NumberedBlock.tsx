@@ -43,7 +43,7 @@ export function NumberedBlock({
         scannable column. Hairlines between items rather than cards, because
         eight cards in a column is a list wearing a costume.
       */}
-      <ol className={`${block.title ? "mt-11" : ""} mk-seq divide-y divide-[var(--hairline)]`}>
+      <ol className={`${block.title ? "mt-11" : ""} mk-wipe-seq divide-y divide-[var(--hairline)]`}>
         {block.items.map((item, i) => (
           <li
             key={item.title}

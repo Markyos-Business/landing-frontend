@@ -1,14 +1,8 @@
+import { currentPricingTeaser } from "../current-pricing.ts";
 import type { DeepPartial, SiteCopy } from "../types";
 
 /*
- * The lowest paid price on the site, read from the plan catalogue rather than
- * typed out here.
- *
- * v4 §2.7 moves pricing off the homepage and into one line in the last call,
- * and copy deck v4.3 keeps that line at $12 — Solo and Starter, which are
- * the cheapest paid plan there is. Derived rather than typed, because a price
- * written into a sentence is a price nothing checks: `check:pricing` holds the
- * catalogue together, and this sentence now moves with it.
+ * Pricing copy is driven live by content/current-pricing.ts and /billing/plans/.
  */
 
 /*
@@ -38,7 +32,7 @@ import type { DeepPartial, SiteCopy } from "../types";
  *   - **Transcreate, do not translate.** §0.2 of the source sets the
  *     register: Modern Standard Arabic, contemporary and conversational, with
  *     short sentences and the same rhythm as the English. Western digits.
- *     «» for quotation marks. PDF, Figma, Stripe and file names stay in Latin
+ *     «» for quotation marks. PDF, Figma, PayPal and file names stay in Latin
  *     script, because that is how Arabic-speaking designers write them.
  *   - **Arabic is never an afterthought.** A line that reads as translated
  *     undermines the one claim the whole product rests on, on the page making
@@ -54,14 +48,12 @@ export const overrides: DeepPartial<SiteCopy> = {
   // from the English — the share title is the hero headline, not the page
   // title, because a link preview is read on its own.
   meta: {
-    // The layout default, seen only where a page sets none (the 404, a
-    // closed hub): the homepage's title, so the two never disagree (SEO-3).
     title: "ماركيوس · مركز علامتك التجارية، بالعربية والإنجليزية",
     description:
-      "استبيان الاكتشاف، والاستراتيجية، ولوحات الإلهام، والأصول، وموقع دليل الهوية، وذكاء يعرف علامتك، في منصة واحدة. ابدأ مجاناً.",
-    ogTitle: "علامتك كلها في مكان واحد. من أول سؤال، إلى آخر منشور.",
+      "من استبيان الاكتشاف إلى دليل الهوية وصوت العلامة، علامتك كلها في مكان واحد وباللغتين. للاستوديوهات والمستقلين والشركات. ابدأ مجاناً.",
+    ogTitle: "الاستوديو يبنيها، والشركة تُحْيِيها.",
     ogDescription:
-      "منظومة واحدة تغنيك عن سبع أدوات، لمن يصنع العلامات ولمن يديرها.",
+      "علامتك كلها في مكان واحد، ومعها نبيه: مرشد يعرفها ويعمل معك في كل خطوة. بالعربية والإنجليزية، على قدم المساواة.",
   },
 
   // §0.4. Resolved per locale from src/lib/status.ts, so a feature that ships
@@ -83,13 +75,12 @@ export const overrides: DeepPartial<SiteCopy> = {
    * The Resources labels come from the Arabic copy document's footer table,
    * which is where those four already had approved Arabic.
    */
+  /*
+   * The chrome, copy v6 (9 Dec 2026): the menus, and the footer in the
+   * reference's five columns. Platform lists the thirteen feature pages by
+   * stage, with Nabeeh as the side card; Solutions is the three audiences.
+   */
   nav: {
-    /*
-     * v5 §1.1 to §1.3. Solutions is one row per audience; Platform is three
-     * stage columns and Nabeeh card. Pages that don't exist yet
-     * (/platform/nabeeh and the per-module pages of Part B) point at
-     * their nearest live page until they ship.
-     */
     tagline: "علامتك في بيتها، بلغتيها.",
     items: [
       {
@@ -101,110 +92,265 @@ export const overrides: DeepPartial<SiteCopy> = {
             heading: "الحلول",
             line: "",
             items: [
-              { title: "الاستوديوهات والوكالات", line: "كل مشاريعك، وفريقك، في مكان واحد.", href: "/solutions/studios" },
-              { title: "المصممون المستقلون", line: "اعمل وحدك. واظهر بحجم فريق.", href: "/solutions/freelancers" },
-              { title: "الشركات", line: "على الهوية، في الوقت، وباللغتين.", href: "/solutions/companies" },
-            ],
-          },
-        ],
+              {
+                title: "الاستوديوهات",
+                line: "كل مشاريعك، وفريقك، في مكان واحد.",
+                href: "/solutions/studios"
+              },
+              {
+                title: "المستقلون",
+                line: "اعمل وحدك. واظهر بحجم فريق.",
+                href: "/solutions/freelancers"
+              },
+              {
+                title: "الشركات",
+                line: "على الهوية، في الوقت، وباللغتين.",
+                href: "/solutions/companies"
+              }
+            ]
+          }
+        ]
       },
       {
         label: "المنصة",
         href: "/platform",
-        featured: { title: "نبيه", line: "المحرك خلف كل ميزة.", href: "/platform/nabeeh" },
+        intro: {
+          title: "نبيه. يلاحظ ما يفوتك.",
+          more: {
+            label: "تعرّف على نبيه",
+            href: "/platform/nabeeh"
+          }
+        },
         groups: [
           {
             heading: "اكتشف وفكّر",
             line: "",
             items: [
-              { title: "استبيان الاكتشاف", href: "/platform/discovery-forms" },
-              { title: "التحليل الذكي", href: "/platform/brief-analysis" },
-              { title: "مركز الاستراتيجية", href: "/platform/strategy-hub" },
-              { title: "لوحات الإلهام", href: "/platform/moodboards", feature: "moodboard" },
-            ],
+              {
+                title: "استبيان الاكتشاف",
+                line: "",
+                href: "/platform/discovery-forms"
+              },
+              {
+                title: "التحليل الذكي",
+                line: "",
+                href: "/platform/ai-analysis"
+              },
+              {
+                title: "مركز الاستراتيجية",
+                line: "",
+                href: "/platform/strategy-hub"
+              },
+              {
+                title: "لوحات الإلهام",
+                line: "قريباً",
+                href: "/platform/moodboards"
+              }
+            ]
           },
           {
             heading: "ابنِ وسلّم",
             line: "",
             items: [
-              { title: "مركز الأصول", href: "/platform/asset-library" },
-              { title: "موقع الدليل", href: "/platform/guideline-sites" },
-              { title: "لوحة الاستوديو", href: "/platform/studio-board" },
-              { title: "التسليم", href: "/platform/handoff" },
-              { title: "صانع النماذج", href: "/platform/mockups" },
-            ],
+              {
+                title: "مركز الأصول",
+                line: "",
+                href: "/platform/asset-library"
+              },
+              {
+                title: "موقع الدليل",
+                line: "",
+                href: "/platform/guideline-site"
+              },
+              {
+                title: "صانع الموك اب",
+                line: "",
+                href: "/platform/mockup-builder"
+              },
+              {
+                title: "لوحة الاستوديو",
+                line: "",
+                href: "/platform/studio-board"
+              },
+              {
+                title: "التسليم",
+                line: "",
+                href: "/platform/handoff"
+              }
+            ]
           },
           {
             heading: "أدِر",
             line: "",
             items: [
-              { title: "صوت العلامة", href: "/platform/brand-voice" },
-              { title: "فحص النبرة", href: "/platform/tone-checker" },
-              { title: "استبيان القيادة", href: "/platform/leadership-alignment" },
-              { title: "المشاهدون والمشاركة", href: "/platform/team-and-sharing" },
-            ],
-          },
+              {
+                title: "صوت العلامة",
+                line: "",
+                href: "/platform/brand-voice"
+              },
+              {
+                title: "فحص النبرة",
+                line: "",
+                href: "/platform/tone-checker"
+              },
+              {
+                title: "استبيان القيادة",
+                line: "",
+                href: "/platform/leadership-alignment"
+              },
+              {
+                title: "المشاهدون والمشاركة",
+                line: "",
+                href: "/platform/viewers-sharing"
+              }
+            ]
+          }
         ],
+        strip: [
+          {
+            label: "كل المزايا",
+            href: "/platform"
+          },
+          {
+            label: "بُنيت بالعربية",
+            href: "/platform/arabic"
+          }
+        ]
       },
-      { label: "نبيه", href: "/platform/nabeeh" },
-      { label: "الأسعار", href: "/pricing" },
-      { label: "الموارد", href: "/resources" },
+      {
+        label: "نبيه",
+        href: "/platform/nabeeh"
+      },
+      {
+        label: "الأسعار",
+        href: "/pricing"
+      },
+      {
+        label: "الموارد",
+        href: "/resources",
+        links: [
+          {
+            label: "المدونة",
+            href: "/blog"
+          },
+          {
+            label: "الأدلة",
+            href: "/guides"
+          },
+          {
+            label: "مركز المساعدة",
+            href: "/help"
+          },
+          {
+            label: "المقارنات",
+            href: "/compare"
+          }
+        ]
+      }
     ],
     login: "تسجيل الدخول",
     startFree: "ابدأ مجاناً",
     languageLabel: "لغة الموقع",
     menuLabel: "القائمة",
-    skipToContent: "تخطّ إلى المحتوى",
+    skipToContent: "تخطّ إلى المحتوى"
   },
 
   footer: {
-    // v5 §1.4: five columns, Legal among them.
     columns: [
       {
         heading: "المنتج",
         links: [
-          { label: "كل المزايا", href: "/platform" },
-          { label: "نبيه", href: "/platform/nabeeh" },
-          { label: "الأسعار", href: "/pricing" },
-          { label: "خريطة الطريق", href: "/roadmap" },
-        ],
+          {
+            label: "كل المزايا",
+            href: "/platform"
+          },
+          {
+            label: "نبيه",
+            href: "/platform/nabeeh"
+          },
+          {
+            label: "الأسعار",
+            href: "/pricing"
+          },
+          {
+            label: "خريطة الطريق",
+            href: "/roadmap"
+          }
+        ]
       },
       {
         heading: "لمن",
         links: [
-          { label: "الاستوديوهات", href: "/solutions/studios" },
-          { label: "المستقلون", href: "/solutions/freelancers" },
-          { label: "الشركات", href: "/solutions/companies" },
-        ],
+          {
+            label: "الاستوديوهات",
+            href: "/solutions/studios"
+          },
+          {
+            label: "المستقلون",
+            href: "/solutions/freelancers"
+          },
+          {
+            label: "الشركات",
+            href: "/solutions/companies"
+          }
+        ]
       },
       {
         heading: "الموارد",
         links: [
-          { label: "المدونة", href: "/blog" },
-          { label: "الأدلة", href: "/guides" },
-          { label: "مركز المساعدة", href: "/help" },
-          { label: "المقارنات", href: "/compare" },
-        ],
+          {
+            label: "المدونة",
+            href: "/blog"
+          },
+          {
+            label: "الأدلة",
+            href: "/guides"
+          },
+          {
+            label: "مركز المساعدة",
+            href: "/help"
+          },
+          {
+            label: "المقارنات",
+            href: "/compare"
+          }
+        ]
       },
       {
         heading: "الشركة",
         links: [
-          { label: "من نحن", href: "/about" },
-          { label: "تواصل معنا", href: "/contact" },
-        ],
+          {
+            label: "من نحن",
+            href: "/about"
+          },
+          {
+            label: "تواصل معنا",
+            href: "/contact"
+          }
+        ]
+      }
+    ],
+    line: "علامتك في بيتها، بلغتيها.",
+    legalHeading: "قانوني",
+    legal: [
+      {
+        label: "الخصوصية",
+        href: "/privacy"
       },
       {
-        heading: "قانوني",
-        links: [
-          { label: "الخصوصية", href: "/privacy" },
-          { label: "الشروط", href: "/terms" },
-          { label: "الأمان", href: "/security" },
-          { label: "ملفات الارتباط", href: "/cookies" },
-        ],
+        label: "الشروط",
+        href: "/terms"
       },
+      {
+        label: "الأمان",
+        href: "/security"
+      },
+      {
+        label: "ملفات الارتباط",
+        href: "/cookies"
+      }
     ],
-    line: "ماركيوس. علامتك في بيتها، بلغتيها.",
-    legal: [],
+    copyright: "© 2026 ماركيوس"
   },
 
   announcement: {
@@ -220,22 +366,14 @@ export const overrides: DeepPartial<SiteCopy> = {
 
   home: {
     hero: {
-      eyebrow: "منصة العلامات التجارية، بالعربية والإنجليزية",
-      /* v3 §2.1. السطران هما الشعار نفسه (§0.2): الاستوديو يبني، والشركة
-         تحيي. السجع في «يبنيها / تُحْيِيها» هو السجعة الوحيدة في هذا القسم.
-         تُكتب «تُحْيِيها» بتشكيلها دائمًا: من دونه قد تُقرأ «تُحيّيها» (تسلّم عليها). */
+      eyebrow: "مركز العلامة التجارية، بالعربية والإنجليزية",
       headline: "الاستوديو يبنيها،",
       headlineAccent: "والشركة تُحْيِيها.",
       subheadline:
-        "مكانٌ واحد لعلامتك كلها، من أول سؤال إلى آخر منشور. بالعربية والإنجليزية، على قدم المساواة.",
+        "من أول سؤال للعميل إلى آخر منشور للشركة، علامتك في مكان واحد باللغتين، ومعها نبيه مرشداً في كل خطوة.",
       studioCta: { label: "أصمّم هويات لعملائي", href: "/start?type=studio" },
       companyCta: { label: "أدير علامة شركتي", href: "/start?type=company" },
-      microcopy: "ابدأ مجاناً، دون بطاقة.",
-      /*
-       * نصّا قصة التمرير. العناصر هي قائمة مركز العلامة نفسها وبترتيبها،
-       * حتى تكون الأسماء التي تتجمّع داخل النافذة هي الأسماء التي يجدها
-       * الزائر فيها.
-       */
+      microcopy: "جرّب 14 يوماً مجاناً، دون بطاقة دفع.",
       scene: {
         elements: ["الشعار", "الألوان", "الخطوط", "النبرة", "لوحة الإلهام", "الاستراتيجية", "الأيقونات"],
         templatesLabel: "ثلاثة قوالب جاهزة لموقع الإرشادات",
@@ -274,54 +412,42 @@ export const overrides: DeepPartial<SiteCopy> = {
     problem: {
       eyebrow: "كيف تُبنى العلامة اليوم",
       headline: "العلامات لا تموت، بل تتوه.",
-      lead: "كل مشروع علامة يمرّ بالرحلة نفسها، وفي كل محطة أداة مختلفة:",
+      lead: "خمس محطات، وخمس أدوات منفصلة، وملفات تضيع بينها.",
       stationColumns: { station: "المحطة", tool: "الأداة المعتادة", what: "ما يحدث فعلاً" },
       stations: [
         {
           station: "الاكتشاف",
-          tool: "Google Forms أو Typeform",
-          what: "تصلك الإجابات في جدول، فتنسخها بيدك إلى ملف آخر",
+          tool: "Google Forms · Typeform",
+          what: "تنسخ الإجابات يدوياً إلى ملف آخر.",
           icon: "form",
         },
         {
-          station: "الإلهام",
-          tool: "Milanote أو Pinterest",
-          what: "المراجع في مكان، والقرارات التي خرجت منها في مكان آخر",
-          icon: "grid",
-        },
-        {
           station: "الاستراتيجية",
-          tool: "Word أو Notion أو عرض تقديمي",
-          what: "تُعرض في اجتماع، ثم تُحفظ في مجلد",
+          tool: "Word · Notion · PowerPoint",
+          what: "تُعرض في اجتماع، ثم تنام في مجلد.",
           icon: "fileAlt",
         },
         {
           station: "الملفات",
-          tool: "Google Drive أو Dropbox",
-          what: "«logo_final_2_new.png»، وخمس نسخ من الشعار",
+          tool: "Google Drive · Dropbox",
+          what: "«logo_final_2_new.png» وخمس نسخ متشابهة.",
           icon: "folder",
         },
         {
-          station: "الدليل",
-          tool: "ملف PDF أو Guidelines.site",
-          what: "يُبنى من البداية، بعيداً عن الاستبيان والاستراتيجية",
-          icon: "filePdf",
-        },
-        {
           station: "التسليم",
-          tool: "ملف مضغوط عبر WeTransfer",
-          what: "ينتهي الرابط بعد أيام، وتنتهي العلاقة معه",
+          tool: "WeTransfer",
+          what: "ينتهي الرابط، وتنتهي العلاقة معه.",
           icon: "package",
         },
         {
           station: "الكتابة اليومية",
-          tool: "ChatGPT أو Grammarly",
-          what: "أدوات ذكية تكتب بثقة، بصوت لا يشبه علامتك",
+          tool: "ChatGPT · Grammarly",
+          what: "يكتب بثقة، لكن بغير صوت علامتك.",
           icon: "commentDots",
         },
       ],
       body: [
-        "كل أداة ممتازة وحدها. لكن العلامة تضيع في المسافات بينها. بعد ستة أشهر، فريق المبيعات يستخدم الشعار القديم، والنسخة العربية تقول ما لم تقله الإنجليزية، وكل سؤال عن العلامة ينتهي على مكتب شخص واحد.",
+        "العلامة تضيع في المسافات بين الأدوات: المبيعات تستخدم شعاراً قديماً، والعربية تبتعد عن الإنجليزية، وكل سؤال ينتهي على مكتب واحد.",
         "لم يخطئ أحد. كل ما في الأمر أن العلامة لم يكن لها بيت. وهذا ما نسمّيه تآكل العلامة.",
       ],
       cards: [
@@ -338,7 +464,7 @@ export const overrides: DeepPartial<SiteCopy> = {
           line: "أين آخر نسخة من الشعار؟",
         },
       ],
-      transition: "المشكلة ليست في الناس. المشكلة أن العلامة بلا بيت.",
+      transition: "لم يخطئ أحد. كل ما في الأمر أن العلامة لم يكن لها بيت.",
     },
 
     shift: {
@@ -354,28 +480,28 @@ export const overrides: DeepPartial<SiteCopy> = {
       headline: "ثلاثة طرق. وعلامة واحدة.",
       youGetLabel: "تبدأ بـ",
       studio: {
-        label: "للاستوديوهات",
-        who: "الاستراتيجيون والمصممون والوكالات الذين يصنعون علامات لعملائهم",
-        headline: "أدِر كل مشاريع عملائك وفريقك من مكان واحد.",
-        youGet: "الوحدات 1 إلى 7",
+        label: "للاستوديوهات والوكالات",
+        who: "كل عملائك في لوحة واحدة.",
+        headline: "أدِر مشاريع عملائك من الاستبيان حتى التسليم، واعرف مرحلة كل مشروع بنظرة.",
+        youGet: "الاستبيان، التحليل الذكي، ولوحة الاستوديو.",
         cta: { label: "أصمّم هويات لعملائي", href: "/start?type=studio" },
       },
       company: {
         label: "للشركات",
-        who: "مدراء التسويق ومسؤولو العلامة والمؤسسون الذين يديرون علامتهم بأنفسهم",
-        headline: "شركتك كلها على هوية واحدة، باللغتين.",
-        youGet: "المركز، وفحص النبرة، والمشاهدون",
+        who: "شركتك كلها بصوت واحد.",
+        headline: "يجد فريقك الشعار الصحيح وحده، ويسأل العلامة، ويكتب بصوتها في كل قناة.",
+        youGet: "مركز العلامة، فحص النبرة، و«اسأل علامتك».",
         cta: { label: "أدير علامة شركتي", href: "/start?type=company" },
       },
       freelancer: {
-        label: "المصممون المستقلون",
-        who: "مصممون واستراتيجيون يعملون وحدهم",
-        headline: "اظهر كفريق كامل، حتى لو كنت تعمل وحدك.",
-        youGet: "التحليل الذكي، والدليل، والتسليم",
-        cta: { label: "للمستقلين", href: "/solutions/freelancers" },
+        label: "للمستقلين",
+        who: "اعمل وحدك، واظهر كفريق.",
+        headline: "استبيان احترافي، وتحليل يلتقط ما فاتك، وموقع دليل يُبنى في دقائق.",
+        youGet: "التحليل الذكي، موقع الدليل، والتسليم.",
+        cta: { label: "ابدأ مستقلاً", href: "/start?type=freelancer" },
       },
       closing:
-        "يبنيها الاستوديو، وتديرها الشركة. وحين يسلّم الاستوديو العلامة، تنتقل بكل ما فيها، من الاستبيان إلى الصوت، إلى مساحة العميل.",
+        "يبنيها الاستوديو، وتديرها الشركة. وتنتقل العلامة كاملة إلى مساحة العميل بضغطة واحدة.",
     },
 
     studioPath: {
@@ -582,29 +708,24 @@ export const overrides: DeepPartial<SiteCopy> = {
     bilingual: {
       eyebrow: "العربية والإنجليزية",
       headline: "من اليمين، ومن اليسار، دائماً في المسار.",
-      body: "تعرف هذا الشعور: أداة رائعة بالإنجليزية، ثم تكتب أول سطر بالعربية، فتنقلب الأسهم، وتتكسّر الجمل، ويختفي خطّك العربي خلف خط بديل. معظم أدوات الهوية صُنعت بالإنجليزية، ثم تعلّمت شيئاً من العربية لاحقاً. في ماركيوس، العربية ليست ضيفة. بُنيت المنصة على اللغتين متساويتين من أول سطر برمجي.",
+      body: "العربية هنا ليست إضافة لاحقة. بُني ماركيوس على اللغتين من أول سطر برمجي: واجهة تنعكس بالكامل، وأسئلة وقوالب مكتوبة أصلاً باللغتين دون ترجمة آلية.",
       points: [
-        { term: "انعكاس حقيقي", line: "لا محاذاة النص فقط، بل كل تخطيط وقائمة وسهم" },
-        {
-          term: "كتابتان ونظام واحد",
-          line: "الشعارات والخطوط وأحجامها بالعربية واللاتينية جنباً إلى جنب",
-        },
-        {
-          term: "تفهم مستويات العربية",
-          line: "الفصحى والخليجية والمصرية والشامية، ولكل قناة إعدادها",
-        },
-        { term: "مصطلحات ثابتة", line: "ترجمة معتمدة لكل اسم منتج وكل كلمة مهمة" },
+        { term: "انعكاس كامل", line: "لكل تخطيط وقائمة وسهم" },
+        { term: "شعار عربي ولاتيني", line: "لكل منهما خانته" },
+        { term: "خطوط الكتابتين", line: "جنباً إلى جنب" },
+        { term: "مستوى العربية", line: "مضبوط لكل قناة" },
+        { term: "مصطلحات ثابتة", line: "في اللغتين" },
       ],
       lineEn: "Every asset. Every instruction. Both directions.",
       lineAr: "كل الأصول. كل الإرشادات. بالاتجاهين.",
       features: [
-        { term: "انعكاس حقيقي", line: "لكل تخطيط وقائمة وسهم", icon: "exchange" },
+        { term: "انعكاس كامل", line: "لكل تخطيط وقائمة وسهم", icon: "exchange" },
         { term: "شعار عربي ولاتيني", line: "لكل منهما خانته", icon: "copyright" },
-        { term: "خطوط بالكتابتين", line: "جنباً إلى جنب", icon: "font" },
-        { term: "مستويات العربية", line: "لكل قناة", icon: "comments" },
+        { term: "خطوط الكتابتين", line: "جنباً إلى جنب", icon: "font" },
+        { term: "مستوى العربية", line: "مضبوط لكل قناة", icon: "comments" },
         { term: "مصطلحات ثابتة", line: "في اللغتين", icon: "book" },
       ],
-      link: { label: "كيف بُني ماركيوس بالعربية", href: "/platform/arabic" },
+      link: { label: "بُنيت بالعربية", href: "/platform/arabic" },
     },
 
     aiRules: {
@@ -643,138 +764,117 @@ export const overrides: DeepPartial<SiteCopy> = {
       headline: "هنا مكانها،",
       headlineAccent: "وفي كل مكانٍ بيانها.",
       body:
-        "في ماركيوس، لا تنتقل العلامة من أداة إلى أخرى. تكبر في مكان واحد: إجابات الاستبيان تصبح تحليلاً. والتحليل يصبح مسودات للاستراتيجية. والاستراتيجية تصبح صوتاً تكتب به الشركة. والملفات النهائية تصبح موقع دليل. والموقع يصبح المركز الذي يعيش فيه فريق العميل كل يوم. وكل خطوة من هذه يتعلّمها نبيه، فيعرف علامتك أكثر كلما عملت.",
-      /* Five tools, not six. Deck v4.1 §2.2 drops the Moodboards card and
-         its Milanote caption until moodboards ship: the arc is the list of
-         things Markyos replaces today, and naming one it does not replace
-         yet is the one claim this section cannot afford. It comes back with
-         the feature. */
+        "تنمو العلامة في مكان واحد دون تنقّل بين أدوات. الإجابات تصبح استراتيجية، والملفات تصبح دليلاً حيّاً، واللون الذي تعدّله مرة يتغيّر في كل صفحة.",
       tools: [
         { label: "استبيان", tool: "Google Forms", icon: "form" },
-        { label: "مستند", tool: "Word", icon: "fileAlt" },
-        { label: "مجلد", tool: "Drive", icon: "folder" },
-        { label: "دليل", tool: "PDF", icon: "filePdf" },
-        { label: "محادثة", tool: "ChatGPT", icon: "commentDots" },
+        { label: "استراتيجية", tool: "Word · Notion", icon: "fileAlt" },
+        { label: "ملفات", tool: "Drive", icon: "folder" },
+        { label: "تسليم", tool: "WeTransfer", icon: "package" },
+        { label: "كتابة", tool: "ChatGPT", icon: "commentDots" },
       ],
       brainLabel: "نبيه",
       stages: [
         {
           name: "اصنع",
-          what: "الاكتشاف، والتحليل، والاستراتيجية، والإلهام، والملفات، والدليل",
-          who: "الاستوديوهات والمستقلون، أو فريق الشركة نفسه",
+          what: "اكتشف العلامة وابنِ دليلها.",
+          who: "الاستوديوهات والمستقلون",
           icon: "pencilRuler",
         },
         {
           name: "سلّم",
-          what: "تنتقل ملكية العلامة كاملة إلى صاحبها",
+          what: "تنتقل كاملة إلى صاحبها.",
           who: "الاستوديو والعميل",
           icon: "key",
         },
         {
           name: "أدِر",
-          what: "الصوت، ومراجعة المحتوى، والموظفون، والشركاء",
+          what: "تعيش في كل ما تكتبه الشركة.",
           who: "الشركات",
           icon: "sync",
         },
       ],
-      closing:
-        "وفي المنتصف شيئان لا يتغيّران: مصدر واحد للحقيقة، فلكل شعار ولون وقاعدة نسخة واحدة تظهر حيث تلزم، ونبيه الذي يقرأ منها.",
+      closing: "مصدر واحد للحقيقة: لكل شعار ولون وقاعدة نسخة واحدة. ونبيه يقرأ منها.",
       link: { label: "كل المزايا", href: "/platform" },
     },
 
-    /*
-     * §1.7, as rewritten at v2.1 of the Arabic copy deck.
-     *
-     * The old section led with «ChatGPT يعرف كل شيء عن العالم» and listed the
-     * sources the brain reads. That line survives — it is the third paragraph
-     * of the body now — but it is no longer the headline, because the deck's
-     * stated reason for the rewrite is that buyers ask whether the AI makes
-     * the brand better, not what it can generate. The capabilities and the
-     * costs moved to /platform/nabeeh.
-     */
     aiAlongside: {
-      eyebrow: "نبيه",
-      headline: "يقرأ",
-      headlineAccent: "قبل أن يكتب.",
+      eyebrow: "الذكاء خلف كل ميزة",
+      headline: "نبيه يلاحظ",
+      headlineAccent: "ما يفوتك.",
       body: [
-        "كل علامة تتكوّن من أجزاء: ما قاله العميل، والاستراتيجية، والصوت، والاتجاه البصري، والمحتوى الذي يُكتب كل يوم، باللغتين. وفي معظم المشاريع، لا يرى هذه الأجزاء معاً أحد. كل جزء في أداة، وكل أداة عند شخص.",
-        "نبيه هو الذكاء الاصطناعي داخل ماركيوس، والمكان الذي تلتقي فيه هذه الأجزاء. يقرأ علامتك أنت، لا معلومات عامة، فيلاحظ ما يفوت الجميع: عميلاً يناقض نفسه، وقيادة لا تتفق، ونصاً يبتعد عن الصوت، ونسخة عربية تقول غير ما تقوله الإنجليزية.",
-        "ChatGPT يعرف كل شيء عن العالم. نبيه يعرف علامتك.",
+        "مرشد ذكي يقرأ علامتك أنت، لا الإنترنت.",
+        "يسأل قبل أن يقول، ويُريك قبل أن يحكم. والقرار لك.",
       ],
-      effect: {
-        headline: "أثره على النتيجة",
-        newBrand: "حين تبني علامة جديدة",
-        existingBrand: "حين تحسّن علامة قائمة",
-        rows: [
+      dialogue: {
+        speaker: "نبيه",
+        badge: "مثال توضيحي",
+        steps: [
           {
-            label: "يبدأ من",
-            newBrand: "إجابات الاستبيان وملاحظات المكالمة",
-            existingBrand:
-              "إجابات قياداتك، ومحتواك الحالي، وملفات علامتك",
+            label: "يسأل",
+            text: "سارة، قبل ما نكمّل عندي سؤال واحد. كتبتِ إن علامتك فاخرة، وإن جمهورك طلاب الجامعة. الطالب اللي في بالك، كم يصرف على كوب القهوة؟",
           },
           {
-            label: "يكشف لك",
-            newBrand: "التناقضات والأسئلة الناقصة، قبل أن تبدأ التصميم",
-            existingBrand:
-              "أين تختلف القيادة، وأين ابتعد المحتوى عن الصوت، وفي أي قسم",
+            label: "يُريك",
+            text: "مقاهي كثيرة وقفت عند نفس النقطة. بعضها اختار فخامة قريبة: تجربة راقية بسعر يقدر عليه الطالب. تبين أوريك كيف تنكتب جملة التموضع بهالطريقة؟",
           },
           {
-            label: "يقترح",
-            newBrand:
-              "اتجاهات استراتيجية، ومسودات للجمهور والصوت، مبنية على كلام العميل نفسه",
-            existingBrand:
-              "صياغات تعيد النص إلى صوته، وترجمات تلتزم بالمصطلحات المعتمدة",
-          },
-          {
-            label: "فتخرج بـ",
-            newBrand:
-              "علامة متسقة من يومها الأول، وكل قرار فيها يعود إلى سبب",
-            existingBrand:
-              "قائمة واضحة بما يتآكل في علامتك، بدل الشعور بأن «شيئاً ما ليس على ما يرام»",
+            label: "يحترم قرارك",
+            text: "تمام، القرار قرارك يا سارة. سجّلته كسؤال مفتوح في الاستراتيجية، ونرجع له متى ما حبيتي.",
           },
         ],
       },
-      seamsHeadline:
-        "يحرس الاتساق في المواضع التي تتباعد فيها العلامات",
-      seams: [
-        {
-          title: "بين ما يقوله العميل وما يقصده",
-          line: "التحليل الذكي للاستبيان، والأول مجاني في كل مشروع.",
-        },
-        {
-          title: "بين قياداتك",
-          line: "تقرير التوافق، والأول مجاني لكل علامة.",
-        },
-        {
-          title: "بين صوتك وكل نص يُكتب",
-          line: "فحص النبرة، ومعه إعادة الصياغة بصوت العلامة.",
-        },
-        {
-          title: "بين العربية والإنجليزية",
-          line: "قاموس المصطلحات، والترجمة بصوت العلامة.",
-        },
-        {
-          title: "بين الاستراتيجية والاتجاه البصري",
-          line: "التوجيه الفني الذكي من لوحات الإلهام.",
-          chip: "art-direction",
-        },
-        {
-          title: "بين دليلك وما يسأل عنه الناس",
-          line: "«اسأل علامتك»، وقائمة بما ينقص الدليل.",
-          chip: "ask-the-brand",
-        },
-      ],
+      places: {
+        headline: "نبيه واحد، في كل خطوة",
+        rows: [
+          { where: "استبيان الاكتشاف", what: "يكشف التناقضات والأسئلة الناقصة قبل التصميم." },
+          { where: "استبيان القيادة", what: "يُظهر أين تتفق القيادة وأين تختلف." },
+          { where: "مركز الاستراتيجية", what: "يحوّل التحليل لمسودات ويفكّر معك." },
+          { where: "موقع الدليل", what: "يكتب نصوص الأقسام باللغتين من استراتيجيتك." },
+          { where: "صانع الموك اب", what: "يصنع المشهد بهويتك المعتمدة." },
+          { where: "فحص النبرة", what: "يفحص النصوص ويعيد صياغتها أو يترجمها بصوتك." },
+          { where: "«اسأل علامتك»", what: "يجيب فريقك من المركز مع ذكر المصدر." },
+        ],
+        closing: "ما يكتشفه في خطوة يقرؤه في التي تليها، ويبقى محدّثاً مع كل تعديل.",
+      },
+      threePeople: {
+        headline: "ثلاثة أشخاص، ونبيه واحد",
+        cards: [
+          {
+            who: "للمستقل",
+            lead: "مدرّبك الخاص.",
+            text: "يقرأ إجابات العميل معك، ويبقى مخفياً تماماً خلف اسمك.",
+          },
+          {
+            who: "لمن يبني علامته",
+            lead: "مرشد من الصفر.",
+            text: "يسألك عن الناقص فقط حتى تكتمل استراتيجيتك.",
+          },
+          {
+            who: "لفريق الشركة",
+            lead: "زميل يعرف العلامة.",
+            text: "يجيب عن السؤال السريع فوراً، ويشرح عند الحاجة.",
+          },
+        ],
+      },
+      whyNot: {
+        headline: "لماذا لا يكفي ChatGPT؟",
+        points: [
+          "تشرح علامتك في كل محادثة. نبيه قرأها مسبقاً.",
+          "يكتب بصوت عام. نبيه يكتب بصوتك وباللغتين.",
+          "يرى نصاً واحداً. نبيه يرى العلامة كلها.",
+        ],
+        closing: "ChatGPT يعرف العالم. نبيه يعرف علامتك.",
+      },
       limitsHeadline: "حدود واضحة",
       limits: [
-        "يقترح، ولا يقرر. كل ما يكتبه يصلك مسودةً تُظهر مصدرها، ولا يتغيّر شيء في علامتك حتى تقبله. ولا يرسم شعاراً أبداً.",
+        "نبيه يقترح مسودات بمصادرها، لا يغيّر شيئاً دون موافقتك، ولا يرسم شعاراً أبداً.",
       ],
       connector: {
-        line: "وإن كان فريقك يكتب في ChatGPT أو Claude، فاربطهما بماركيوس عبر موصّل الذكاء الاصطناعي، ليقرآ علامتك الحقيقية قبل أن يكتبا. يقرآن فقط، ولا يغيّران شيئاً.",
-        chip: "ai-connector",
+        line: "وفي الخطط المدفوعة، يقرأ ChatGPT وClaude علامتك عبر موصّل الذكاء الاصطناعي (قراءة فقط).",
       },
       cta: {
-        label: "كيف يعمل نبيه",
-        href: "/platform",
+        label: "تعرّف على نبيه",
+        href: "/platform/nabeeh",
       },
     },
 
@@ -946,7 +1046,7 @@ export const overrides: DeepPartial<SiteCopy> = {
             },
             { name: "نشر آمن", line: "رابط ماركيوس، أو حماية بكلمة مرور. ونطاقك الخاص قريباً." },
           ],
-          link: { label: "موقع دليل الهوية", href: "/platform/guideline-sites" },
+          link: { label: "موقع دليل الهوية", href: "/platform/guideline-site" },
         },
         {
           n: 6,
@@ -1066,7 +1166,7 @@ export const overrides: DeepPartial<SiteCopy> = {
               chip: "brand-health",
             },
           ],
-          link: { label: "المشاهدون والمشاركة", href: "/platform/team-and-sharing" },
+          link: { label: "المشاهدون والمشاركة", href: "/platform/viewers-sharing" },
         },
       ],
       cells: [
@@ -1112,103 +1212,75 @@ export const overrides: DeepPartial<SiteCopy> = {
 
     replaceStack: {
       headline: "ملفاتٌ أقل، وعلامةٌ أوضح.",
-      subheadline:
-        "مقارنة صريحة، محطة بمحطة. والأهم ليس عدد الأدوات التي تستغني عنها، بل أن كل ما تبقّى أصبح متصلاً.",
+      subheadline: "الأهم ليس عدد الأدوات التي تختصرها. الأهم أن كل ما يخص علامتك أصبح متصلاً.",
       columns: {
         job: "المهمة",
-        usually: "تستخدم اليوم",
+        usually: "اليوم",
         markyos: "في ماركيوس",
-        change: "ما يتغيّر فعلاً",
+        change: "الفرق الفعلي",
       },
       rows: [
         {
-          job: "استبيان الاكتشاف",
-          usually: "Google Forms · Typeform · Tally",
-          markyos: "استبيانات علامة باللغتين، بأسئلة كتبها استراتيجي",
-          change: "الإجابات تصبح تحليلاً ومسودات استراتيجية، دون نسخ ولصق",
-        },
-        {
-          job: "قراءة الإجابات",
-          usually: "ساعتان من وقتك، أو ChatGPT دون سياق",
-          markyos: "التحليل الذكي: التناقضات، والأسئلة الناقصة، والاتجاهات",
-          change: "الأول مجاني في كل مشروع",
+          job: "الاكتشاف والتحليل",
+          usually: "Google Forms · ChatGPT",
+          markyos: "استبيان باللغتين وتحليل ذكي",
+          change: "يكشف التناقضات والأسئلة الناقصة. الأول مجاني",
         },
         {
           job: "الاستراتيجية",
-          usually: "Word · Google Docs · Notion · عرض تقديمي",
-          markyos: "مركز استراتيجية مبني للعلامات، باللغتين",
-          change: "تنتقل إلى الدليل والصوت، ولا تبقى في مجلد",
+          usually: "Word · Notion · عروض",
+          markyos: "مركز استراتيجية باللغتين",
+          change: "تنتقل تلقائياً إلى الدليل والصوت",
         },
         {
-          job: "لوحات الإلهام",
-          usually: "Milanote · Pinterest · Miro",
-          markyos: "لوحة إلهام تستخرج الألوان من صورك الحقيقية",
-          change: "اللوحة تتحول إلى قرارات: ألوان ومسودات",
-        },
-        {
-          job: "الملفات",
+          job: "الأصول والملفات",
           usually: "Google Drive · Dropbox",
-          markyos: "مكتبة أصول تصنّف ملفاتك وحدها",
-          change: "نسخة واحدة صحيحة من كل شعار وخط ولون",
+          markyos: "مكتبة تصنّف ملفاتك وحدها",
+          change: "نسخة واحدة صحيحة لكل شعار وخط ولون",
         },
         {
           job: "دليل الهوية",
-          usually: "PDF من InDesign · Guidelines.site",
-          markyos: "موقع دليل يُبنى من ملفات المشروع، باللغتين",
-          change: "دقائق بدل أيام، ومتصل بكل ما سبقه",
+          usually: "PDF · Guidelines.site",
+          markyos: "موقع دليل يُبنى من ملفاتك",
+          change: "دقائق بدل أيام، وباللغتين معاً",
         },
         {
           job: "التسليم",
-          usually: "ملف مضغوط عبر WeTransfer ورسالة بريد",
-          markyos: "نقل ملكية مركز علامة حيّ",
-          change: "العميل يملك علامته واشتراكها، وأنت تبقى في فريقها",
+          usually: "WeTransfer · بريد",
+          markyos: "نقل ملكية مركز حيّ للعميل",
+          change: "يملكه العميل، باسمه",
         },
         {
           job: "صوت العلامة",
-          usually: "Grammarly · Writer · ChatGPT",
-          markyos: "مدقّق نبرة يعرف صوتك ومصطلحاتك",
-          change: "يفهم العربية ومستوياتها، وسعره للشركة لا للفرد",
+          usually: "Grammarly · ChatGPT",
+          markyos: "مدقّق نبرة يفهم العربية",
+          change: "يفحص بصوتك ومصطلحاتك، بسعر العلامة",
         },
         {
-          job: "متابعة المشاريع",
-          usually: "جدول بيانات · Trello",
-          markyos: "لوحة الاستوديو حسب مرحلة كل مشروع",
-          change: "تعرف أين يقف كل عميل بنظرة واحدة",
-        },
-        {
-          job: "أسئلة الموظفين",
-          usually: "رسائل لا تنتهي إلى مدير التسويق",
-          markyos: "«اسأل علامتك»",
-          chip: "ask-the-brand",
-          change: "يجيب الموظف نفسه من المركز",
-        },
-        {
-          job: "أدواتك الذكية",
-          usually: "ChatGPT وClaude، دون أن يعرفا علامتك",
-          markyos: "موصّل الذكاء الاصطناعي",
-          chip: "ai-connector",
-          change: "يقرآن علامتك الحقيقية قبل أن يكتبا",
+          job: "أسئلة الفريق والذكاء الاصطناعي",
+          usually: "رسائل متكررة · ChatGPT",
+          markyos: "«اسأل علامتك» وموصّل الذكاء الاصطناعي",
+          change: "فريقك وأدواتك يقرؤون علامتك الحقيقية",
         },
       ],
       line: "أدوات أقل. علامة واحدة. ولغتان.",
-      trademarkNote:
-        "الأسماء المذكورة علامات تجارية لأصحابها، وتُذكر فقط لوصف الأدوات الشائعة.",
+      trademarkNote: "الأسماء المذكورة علامات تجارية لأصحابها، وتُذكر للوصف فقط.",
       link: { label: "كل المقارنات", href: "/compare" },
       notReplacedHeadline: "ما لا يحلّ ماركيوس محله",
       notReplaced: [
         {
           title: "أداة التصميم",
-          line: "صمّم في Figma أو Illustrator كما تفعل اليوم. ماركيوس يستلم الملفات النهائية، ويحيط التصميم بكل ما يحتاجه.",
+          line: "صمّم في Figma أو Illustrator. ماركيوس يستلم الملفات النهائية.",
           icon: "bezier",
         },
         {
-          title: "نظام المبيعات والفواتير",
-          line: "العروض والفواتير تبقى في أدواتك.",
+          title: "المبيعات والفواتير",
+          line: "العروض والفواتير تبقى في أدواتك الحالية.",
           icon: "invoice",
         },
         {
-          title: "اللوح العام لكل شيء",
-          line: "إن كنت تستخدم Miro لاجتماعات لا علاقة لها بالعلامة، فسيبقى مكانه. لوحاتنا مبنية للعلامات.",
+          title: "اللوح العام",
+          line: "اجتماعاتك العامة في Miro تبقى كما هي.",
           icon: "chalkboard",
         },
       ],
@@ -1249,6 +1321,8 @@ export const overrides: DeepPartial<SiteCopy> = {
       link: { label: "اطّلع على خريطة الطريق كاملة", href: "/roadmap" },
     },
 
+    pricingTeaser: currentPricingTeaser("ar"),
+
     founderNote: {
       headline: "لماذا بنيت ماركيوس",
       body: [
@@ -1259,85 +1333,45 @@ export const overrides: DeepPartial<SiteCopy> = {
     },
 
     faq: {
-      headline: "الأسئلة الشائعة",
+      headline: "أسئلة، وأجوبة قصيرة.",
       items: [
         {
-          question: "هل يغنيني ماركيوس فعلاً عن Google Forms وMilanote وDrive؟",
-          answer:
-            "لكل ما يخص العلامة، نعم: الاستبيان، والإلهام، والملفات، والدليل، والتسليم في مكان واحد ومتصلة ببعضها. وإن كنت تستخدم أداة منها لأمور أخرى لا علاقة لها بالعلامة، فقد تبقى لها.",
+          question: "هل ماركيوس أداة تصميم؟",
+          answer: "لا. صمّم في Figma أو Illustrator، وماركيوس يجمع كل ما حول الهوية.",
         },
         {
-          question: "ما «نبيه»؟ وهل هو ChatGPT؟",
+          question: "من نبيه؟ وهل يراه عميلي؟",
           answer:
-            "نبيه هو الذكاء الاصطناعي داخل ماركيوس، ويجيب من علامتك أنت: استبياناتك، واستراتيجيتك، وصوتك، ومصطلحاتك. يحلّل، ويقارن، ويراجع، ويكتب مسودات تنتظر موافقتك. لا يرسم شعارات، ولا يغيّر شيئاً وحده.",
+            "نبيه هو الذكاء الاصطناعي داخل ماركيوس. يقرأ علامتك ويكتب مسودات بمصادرها، ولا يظهر أبداً في أي شيء يراه عميلك.",
+        },
+        {
+          question: "هل يصمّم نبيه الشعارات؟",
+          answer: "أبداً. يقرأ ويكتب نصوصاً فقط؛ وفي الموك اب يضع ماركيوس هويتك أنت.",
+        },
+        {
+          question: "هل أحتاج إلى استوديو لأستخدم ماركيوس؟",
+          answer: "لا. تبدأ الشركة وحدها، ويمكنها دعوة الاستوديو لاحقاً مجاناً.",
+        },
+        {
+          question: "ماذا يحدث لمركز عميلي بعد التسليم إن لم يدفع؟",
+          answer:
+            "يبقى حيّاً ومجانياً بشارة «صُنع بماركيوس». وحين يشترك، تختفي الشارة.",
         },
         {
           question: "هل أستطيع ربط ChatGPT أو Claude بعلامتي؟",
-          answer:
-            "نعم، في كل الخطط المدفوعة. تقرأ أداتك استراتيجيتك وصوتك ومصطلحاتك وملفاتك المعتمدة ولوحاتك واستبياناتك قبل أن تكتب. تقرأ فقط، ولا تغيّر شيئاً، ولا تمسّ حدودك. ومالك المساحة يحدد من يستطيع الربط.",
-          coming: "ai-connector",
-        },
-        {
-          question: "لديّ دليل على Guidelines.site أو بصيغة PDF. هل أبدأ من الصفر؟",
-          answer:
-            "لا. أفلِت ملفات علامتك، ويبني ماركيوس المركز والدليل منها. وقريباً سيقرأ ملف PDF القديم نفسه، ويكتب منه المسودات.",
-          coming: "pdf-import",
-        },
-        {
-          question: "هل ماركيوس أداة تصميم؟",
-          answer:
-            "لا. صمّم في Figma أو Illustrator. ماركيوس هو المكان الذي يعيش فيه كل ما حول التصميم.",
-        },
-        {
-          question: "لمن صُمّم ماركيوس؟",
-          answer:
-            "للاستوديوهات والمصممين المستقلين الذين يصنعون علامات لعملائهم، وللشركات التي تدير علامتها بنفسها. وحساب واحد يمكن أن يجمع الاثنين.",
-        },
-        {
-          question: "ماذا يحدث لمركز عميلي إن لم يدفع؟",
-          answer:
-            "يبقى المركز ملكه وقابلاً للتعديل. ويستطيع نشر موقع دليله الأول مجاناً مع الشارة، أو الاشتراك لعلامته ليزيلها.",
-        },
-        {
-          question: "ما مستوى العربية فعلاً؟",
-          answer:
-            "العربية ليست طبقة ترجمة. الواجهة تنعكس بالكامل، ولكل كتابة خانتها للشعار والخط، وفحص النبرة يميّز مستويات العربية. والأسئلة مكتوبة باللغتين بيد استراتيجي.",
-        },
-        {
-          question: "هل محتواي آمن؟",
-          answer:
-            "لا شيء في مساحتك يصبح عاماً حتى تنشره. والنصوص التي تراجعها لا تُحفظ إلا إن اخترت ذلك.",
-        },
-        {
-          question: "كيف أدفع؟",
-          answer:
-            "عبر PayPal، أو ببطاقتك من خلال PayPal، وبالدولار الأمريكي.",
+          answer: "نعم، في كل الخطط المدفوعة. قراءة فقط، وبإذن مالك الحساب.",
         },
       ],
       link: { label: "كل الأسئلة", href: "/pricing#faq" },
     },
 
-    /*
-     * الختام.
-     *
-     * كان العنوان «تُبنى. تُشارك. تحيا.»: ثلاثة أفعال مبنية للمجهول،
-     * بلا فاعل ولا مخاطَب. وموضعه هذا هو آخر ما يقرأه الزائر قبل أن يقرر،
-     * فحلّ محلّه السطر المعتمد من §11 حرفياً. هو سطر العلامة نفسه، وهو أمرٌ
-     * موجّه لا وصف، وهو نفس السطر الذي تفتح به قائمة «الحلول» في الرأس،
-     * فتُقفل الصفحة على ما فُتحت به.
-     *
-     * والسطر تحته لم يعد يكرر «ابدأ مجاناً» — وهي مكتوبة أسفله في
-     * الميكروكوبي وفي الزرّين — بل يسمّي العدوّ الذي تقوم عليه الصفحة كلها:
-     * التآكل. وهو محايد بين البابين، لأنّ القرار الذي يليه هو اختيار باب.
-     */
     finalCta: {
       eyebrow: "ابدأ اليوم",
       headline: "ابنِ الهوية. سلّمها. وأبقِها حيّة.",
-      subheadline:
-        "علامتك كلها في مكان واحد، بالعربية والإنجليزية. من يفتحها بعد سنة يجدها كما تركتها، لا نُسخاً منها.",
+      subheadline: "علامتك كلها في مكان واحد باللغتين. تفتحها بعد سنة فتجدها كما تركتها.",
       studioCta: { label: "أصمّم هويات لعملائي", href: "/start?type=studio" },
       companyCta: { label: "أدير علامة شركتي", href: "/start?type=company" },
-      microcopy: "ابدأ مجاناً، وادفع لكل علامة عند مشاركتها.",
+      microcopy: "جرّب 14 يوماً مجاناً، دون بطاقة دفع.",
       beta: {
         studioCta: { label: "احجز مكان استوديوك", href: "/start?type=studio" },
         companyCta: { label: "احجز مكان شركتك", href: "/start?type=company" },

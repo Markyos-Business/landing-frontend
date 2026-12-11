@@ -4,9 +4,13 @@ import { fontVariables } from "../fonts";
 import { Header } from "@/components/navbar";
 import { emptySections } from "@/lib/content/empty-sections";
 import { Footer } from "@/components/public/Footer";
+import { AnnouncementBar } from "@/components/public/AnnouncementBar";
+import { currentLaunchOffer } from "@/content/current-pricing";
+import { getPlans } from "@/lib/billing/plans";
 import { Analytics } from "@/components/public/Analytics";
 import { CookieBanner } from "@/components/public/CookieBanner";
 import { companyText } from "@/components/public/v5/copy";
+import { MotionStage } from "@/components/public/MotionStage";
 import { getCopyFor } from "@/lib/i18n/dictionary";
 import { isLocale, LOCALES, LOCALE_DIR } from "@/lib/i18n/locales";
 import { pageMetadata } from "@/lib/seo";
@@ -71,6 +75,8 @@ export default async function RootLayout({
   // call `generateMetadata` above already makes, so the chrome and the
   // metadata can no longer disagree about what the nav says.
   const copy = await getCopyFor(lang);
+  const offer = currentLaunchOffer(lang, await getPlans().catch(() => null));
+
   return (
     <html lang={lang} dir={LOCALE_DIR[lang]} className={fontVariables}>
       <body>
@@ -81,6 +87,16 @@ export default async function RootLayout({
           {copy.nav.skipToContent}
         </a>
 
+        {/*
+         * The announcement bar, above the nav, on every page (deck v4.1
+         * §1.1). Before the header in flow, so the header's `position:
+         * sticky` pins it to the viewport once the bar has scrolled past
+         * and the bar needs no offset of its own.
+         *
+         * `offer` is null whenever no offer is running, and then there is
+         * no bar and no gap where one was.
+         */}
+        {offer ? <AnnouncementBar copy={offer} locale={lang} /> : null}
         <Header copy={copy.nav} chips={copy.chips} locale={lang} />
 
         <main id="main">{children}</main>
@@ -91,6 +107,7 @@ export default async function RootLayout({
             See src/app/api/track/route.ts. */}
         <CookieBanner copy={companyText(lang).cookies} />
         <Analytics />
+        <MotionStage />
       </body>
     </html>
   );

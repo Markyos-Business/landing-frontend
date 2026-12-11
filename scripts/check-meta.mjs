@@ -34,7 +34,8 @@ let checked = 0;
 
 for (const file of html(ROOT)) {
   const page = readFileSync(file, "utf8");
-  const route = "/" + relative(ROOT, file).replace(/\.html$/, "").replace(/^ar(\/|$)/, "").replace(/(^|\/)index$/, "");
+  // Forward slashes on Windows too, or the article pattern below never matches.
+  const route = "/" + relative(ROOT, file).replaceAll("\\", "/").replace(/\.html$/, "").replace(/^ar(\/|$)/, "").replace(/(^|\/)index$/, "");
   if (/_not-found|_global-error|global-not-found|hub-unavailable|preview/.test(file)) continue;
   if (/<meta name="robots" content="noindex/.test(page) && !/<meta name="description"/.test(page)) continue;
   const lang = /<html[^>]*\blang="(ar|en)"/.exec(page)?.[1];

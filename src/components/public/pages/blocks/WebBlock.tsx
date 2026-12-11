@@ -41,7 +41,7 @@ export function WebBlock({ block }: { block: Extract<PageBlock, { kind: "web" }>
             <span className="mk-web-line mk-draw" />
           </div>
 
-          <ul className="mk-web-row mk-web-chips mk-seq">
+          <ul className="mk-web-row mk-web-chips">
             {block.to.map((label) => (
               <li key={label} className="mk-web-node">
                 <span className="mk-web-stub" />

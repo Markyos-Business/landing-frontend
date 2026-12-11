@@ -37,7 +37,7 @@ import type { Locale } from "@/lib/i18n/locales";
  * ── What does NOT belong here ─────────────────────────────────────────────
  *
  * Content being *shown* inside the product stays as it is. The dialect slip
- * in the tone checker's sample reply is Egyptian on purpose — it is the
+ * in the tone check's sample reply is Egyptian on purpose — it is the
  * mistake the product is catching — and `voice.termAr` is the approved
  * Arabic for a term whose English is `voice.termEn`. Both are the example,
  * not the interface.
@@ -680,7 +680,7 @@ const EN: MockCopy = {
  *
  * Content being *shown* inside the product, rather than the interface around
  * it. `voice.termEn` is the English term being standardised and has to stay
- * English or the row stops meaning anything. The tone checker's sample reply
+ * English or the row stops meaning anything. The tone check's sample reply
  * keeps its Egyptian slip, because that slip is the mistake being caught.
  * Locale codes (`ar-SA`, `en-US`), the client's web address, and the brand
  * word "Nakhla" in the exploration cards are not interface strings either.

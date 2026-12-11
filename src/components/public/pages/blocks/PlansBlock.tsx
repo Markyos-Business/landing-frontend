@@ -50,7 +50,7 @@ export function PlansBlock({
 
   const grid = (
     <ul
-      className={`${billing ? "mt-10" : block.title ? "mt-11" : ""} mk-seq-pop mk-pop-soft grid gap-5 ${cols}`}
+      className={`${billing ? "mt-10" : block.title ? "mt-11" : ""} mk-wipe-seq grid gap-5 ${cols}`}
     >
         {block.plans.map((plan) => (
           <Card

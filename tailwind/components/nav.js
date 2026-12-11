@@ -708,6 +708,8 @@ export const navStyles = [
     "align-items": "center",
     "justify-content": "center",
     "gap": "0.375rem 0.75rem",
+    /* 24px at least (WCAG 2.5.8): the line box alone was 20px. */
+    "min-block-size": "1.5rem",
     "color": "inherit",
     "text-decoration": "none",
     "font-weight": "500",

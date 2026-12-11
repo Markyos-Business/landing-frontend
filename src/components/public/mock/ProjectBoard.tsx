@@ -82,11 +82,11 @@ export function ProjectBoard({ locale }: { locale: Locale }) {
               <th
                 scope="row"
                 lang={row.clientAr ? "ar" : "en"}
-                className="px-5 py-3 text-start text-[0.875rem] font-medium text-[var(--text)]"
+                className="mk-page-dir px-5 py-3 text-start text-[0.875rem] font-medium text-[var(--text)]"
               >
                 {row.client}
               </th>
-              <td className="px-5 py-3 text-[0.875rem] text-[var(--text-muted)]">
+              <td className="mk-page-dir px-5 py-3 text-start text-[0.875rem] text-[var(--text-muted)]">
                 <span className="flex items-center gap-2">
                   <span
                     aria-hidden="true"
@@ -96,10 +96,10 @@ export function ProjectBoard({ locale }: { locale: Locale }) {
                   {row.stage}
                 </span>
               </td>
-              <td className="hidden px-5 py-3 text-[0.875rem] text-[var(--text-muted)] sm:table-cell">
+              <td className="mk-page-dir hidden px-5 py-3 text-start text-[0.875rem] text-[var(--text-muted)] sm:table-cell">
                 {row.waiting}
               </td>
-              <td className="hidden px-5 py-3 text-[length:var(--fs-eyebrow)] text-[var(--text-faint)] sm:table-cell">
+              <td className="mk-page-dir hidden px-5 py-3 text-start text-[length:var(--fs-eyebrow)] text-[var(--text-faint)] sm:table-cell">
                 {row.moved}
               </td>
             </tr>

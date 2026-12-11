@@ -23,7 +23,8 @@ import { transitionStyles } from "./transition.js";
 import { bentoStyles } from "./bento.js";
 import { pricingStyles } from "./pricing.js";
 import { formStyles } from "./forms.js";
-import { homeV5Styles } from "./home-v5.js";
+import { homeStoryStyles } from "./home-story.js";
+import { nabeehStyles } from "./nabeeh.js";
 
 export const componentStyles = [
   foundationStyles,
@@ -44,7 +45,8 @@ export const componentStyles = [
   bentoStyles,
   pricingStyles,
   formStyles,
-  homeV5Styles,
+  homeStoryStyles,
+  nabeehStyles,
   motionStyles,
   transitionStyles,
 ];

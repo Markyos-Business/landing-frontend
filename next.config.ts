@@ -90,15 +90,16 @@ const nextConfig: NextConfig = {
       })),
       // Keep bookmarked website auth paths working. New CTAs link directly
       // to the platform; incoming query strings (lang/type/plan) pass through.
-      // `/start` is the site's own first sign-up screen since v5.3.
-      ...["/signup", "/register", "/login"].map(source => ({
+      // `/start` hands off to the platform's sign-up since copy v6 (the
+      // site's own chooser screen was retired with the v5 pages).
+      ...["/start", "/signup", "/register", "/login"].map(source => ({
         source,
         destination: `${APP_URL}/${source === "/login" ? "login" : "signup"}`,
         permanent: false,
       })),
       // The English edition's old auth paths (/en/start was a live CTA before
       // the CTAs linked straight to the platform): same targets, in English.
-      ...["/signup", "/register", "/login"].map(source => ({
+      ...["/start", "/signup", "/register", "/login"].map(source => ({
         source: `/en${source}`,
         destination: `${APP_URL}/${source === "/login" ? "login" : "signup"}?lang=en`,
         permanent: false,
@@ -159,29 +160,35 @@ const nextConfig: NextConfig = {
       { source: "/en/resources/changelog", destination: "/en/whats-new", statusCode: 301 },
 
       /*
-       * The feature pages landed (site copy v5.3 Part C), so the old
-       * placeholders that pointed /platform/* back at /solutions/* are gone
-       * and the move runs the other way: each old /solutions/ detail page
-       * 301s to the feature page that replaced it, in both editions.
-       * `/platform/bilingual` was a wrong link in old copy; the page has
-       * always been /platform/arabic.
+       * The feature pages exist now (copy v6, 9 Dec 2026), under
+       * /platform/<feature>. The nine /solutions/<feature> pages they replace
+       * move there for good, and three older aliases follow them.
        */
       ...[
-        ["/solutions/discovery", "/platform/discovery-forms"],
-        ["/solutions/client-handoff", "/platform/handoff"],
         ["/solutions/client-projects", "/platform/studio-board"],
-        ["/solutions/guideline-sites", "/platform/guideline-sites"],
+        ["/solutions/discovery", "/platform/discovery-forms"],
+        ["/solutions/guideline-sites", "/platform/guideline-site"],
+        ["/solutions/client-handoff", "/platform/handoff"],
         ["/solutions/brand-hub", "/platform/asset-library"],
-        ["/solutions/brand-voice", "/platform/brand-voice"],
         ["/solutions/tone-checker", "/platform/tone-checker"],
+        ["/solutions/company-rollout", "/platform/viewers-sharing"],
         ["/solutions/leadership-alignment", "/platform/leadership-alignment"],
-        ["/solutions/company-rollout", "/platform/team-and-sharing"],
+        ["/solutions/brand-voice", "/platform/brand-voice"],
+        ["/platform/guideline-sites", "/platform/guideline-site"],
+        ["/platform/team-and-sharing", "/platform/viewers-sharing"],
         ["/platform/bilingual", "/platform/arabic"],
+        // Staging's v5 feature address for the analysis (before copy v6).
+        ["/platform/brief-analysis", "/platform/ai-analysis"],
       ].flatMap(([from, to]) => [
-        { source: from, destination: to, statusCode: 301 },
-        { source: `/ar${from}`, destination: to, statusCode: 301 },
-        { source: `/en${from}`, destination: `/en${to}`, statusCode: 301 },
+        { source: from, destination: to, statusCode: 301 as const },
+        // /ar/... in one hop rather than two (proxy 301 to /..., then this).
+        { source: `/ar${from}`, destination: to, statusCode: 301 as const },
+        { source: `/en${from}`, destination: `/en${to}`, statusCode: 301 as const },
       ]),
+      // Brand Brain became Nabeeh (Site Copy v5.1 Part C Page 2).
+      { source: "/platform/brand-brain", destination: "/platform/nabeeh", statusCode: 301 },
+      { source: "/ar/platform/brand-brain", destination: "/platform/nabeeh", statusCode: 301 },
+      { source: "/en/platform/brand-brain", destination: "/en/platform/nabeeh", statusCode: 301 },
     ];
   },
 };

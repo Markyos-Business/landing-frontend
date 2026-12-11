@@ -2,11 +2,11 @@ import arCompany from "./ar/company.json";
 import enCompany from "./en/company.json";
 
 /*
- * The 404's words, for the global 404 (a path outside both editions).
- * Site copy v5.3 Part E Page 7, read from content/{ar,en}/company.json, the
- * same strings src/app/[lang]/not-found.tsx renders.
+ * The 404's words, for both 404 pages (src/app/[lang]/not-found.tsx inside an
+ * edition, src/app/global-not-found.tsx outside both). Site copy v5.3 Part E
+ * Page 7, read from content/{ar,en}/company.json.
  */
-type NotFoundCopy = { title: string; body?: string; home: string; links: { label: string; href: string }[] };
+export type NotFoundCopy = { title: string; home: string; links: { label: string; href: string }[] };
 
 const from = (c: typeof enCompany.notFound): NotFoundCopy => ({ title: c.headline, home: c.home.label, links: c.links });
 

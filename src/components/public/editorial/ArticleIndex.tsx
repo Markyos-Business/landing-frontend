@@ -63,7 +63,8 @@ function BlogBody({
 
   return (
     <>
-      <div className="mk-seq grid gap-6 lg:grid-cols-[1.75fr_1fr]">
+      <div data-reveal>
+      <div className="mk-wipe-seq grid gap-6 lg:grid-cols-[1.75fr_1fr]">
         <FeaturePost post={lead} locale={locale} copy={copy} />
 
         <aside aria-labelledby="latest-heading">
@@ -85,7 +86,7 @@ function BlogBody({
                     <Cover post={post} size="thumb" word={copy.back} />
                   </span>
                   <span className="min-w-0">
-                    <span className="mk-bidi block text-[length:var(--fs-ui)] leading-[1.5] font-medium text-[var(--text)] mk-underline-reveal">
+                    <span className="mk-bidi block text-[length:var(--fs-ui)] leading-[1.5] font-medium mk-res-title">
                       {post.title}
                     </span>
                     <span className="mk-bidi mt-1.5 block text-[length:var(--fs-eyebrow)] text-[var(--text-muted)]">
@@ -97,6 +98,7 @@ function BlogBody({
             ))}
           </ul>
         </aside>
+      </div>
       </div>
 
       {rest.length ? (
@@ -166,7 +168,7 @@ function FeaturePost({
   return (
     <Link
       href={localeHref(locale, `/blog/${post.slug}`)}
-      className="mk-feature-post mk-pop mk-reach group"
+      className="mk-feature-post mk-reach group"
     >
       <span className="mk-feature-post-art">
         <Cover post={post} size="feature" word={copy.back} />
@@ -174,7 +176,7 @@ function FeaturePost({
 
       <span className="mk-feature-post-body">
         {post.category ? <CategoryPill name={post.category} /> : null}
-        <span className="mk-bidi mt-3.5 block text-[length:var(--fs-d3)] leading-[1.25] font-medium text-[var(--text)] mk-underline-reveal">
+        <span className="mk-bidi mt-3.5 block text-[length:var(--fs-d3)] leading-[1.25] font-medium mk-res-title">
           {post.title}
         </span>
         <span className="mk-bidi mt-2.5 block text-[length:var(--fs-eyebrow)] text-[var(--text-muted)]">
@@ -211,7 +213,8 @@ function PostGrid({
   const columns = cols === 3 ? "sm:grid-cols-2 lg:grid-cols-3" : "md:grid-cols-2";
 
   return (
-    <ul className={`mk-seq grid gap-5 ${columns} ${className}`}>
+    <div data-reveal className={className}>
+    <ul className={`mk-wipe-seq grid gap-5 ${columns}`}>
       {posts.map((post) => (
         <li key={post.slug} className="flex">
           <Link
@@ -225,7 +228,7 @@ function PostGrid({
             <span className="flex flex-1 flex-col p-5">
               {post.category ? <CategoryPill name={post.category} /> : null}
 
-              <span className="mk-bidi mt-3 block text-[length:var(--fs-h3)] leading-[1.35] font-medium text-[var(--text)] mk-underline-reveal">
+              <span className="mk-bidi mt-3 block text-[length:var(--fs-h3)] leading-[1.35] font-medium mk-res-title">
                 {post.title}
               </span>
 
@@ -241,5 +244,6 @@ function PostGrid({
         </li>
       ))}
     </ul>
+    </div>
   );
 }

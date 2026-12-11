@@ -5,6 +5,8 @@ import { getCopyFor } from "@/lib/i18n/dictionary";
 import { isLocale, LOCALES } from "@/lib/i18n/locales";
 import { brandTitle, pageMetadata } from "@/lib/seo";
 import { PageView } from "@/components/public/pages/PageView";
+import { getPlans } from "@/lib/billing/plans";
+import { fillPrices, hasPriceTokens } from "@/lib/pages/live-prices";
 import { NotTranslated } from "@/components/public/pages/NotTranslated";
 
 /*
@@ -87,5 +89,7 @@ export default async function RegistryPage({ params }: Props) {
   }
 
   const copy = await getCopyFor(locale);
-  return <PageView doc={doc} locale={locale} chips={copy.chips} />;
+  // Prices in the copy are tokens, filled from /billing/plans/ (live-prices.ts).
+  const page = hasPriceTokens(doc) ? fillPrices(doc, await getPlans(), locale) : doc;
+  return <PageView doc={page} locale={locale} chips={copy.chips} />;
 }
