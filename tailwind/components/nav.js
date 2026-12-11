@@ -32,9 +32,8 @@ export const navStyles = [
     "position": "sticky",
     "inset-block-start": "0",
     "z-index": "50",
-    /* v5: the floating pill carries the surface and the blur; the band
-       behind it is clear so the page shows on either side of the pill. */
-    "background": "transparent",
+    "background":
+      "linear-gradient(to bottom,\n    color-mix(in oklab, var(--canvas) 82%, transparent) 0%,\n    color-mix(in oklab, var(--canvas) 58%, transparent) 58%,\n    transparent 100%)",
   } },
   /*
    * The blurred backdrop, behind the tint and behind the bar's own content.
@@ -54,7 +53,7 @@ export const navStyles = [
    * whatever passes under it, and the one thing passing under this header is
    * a page whose only colour is the accent.
    */
-  { ".mk-site-header[data-band=\"true\"]::before": {
+  { ".mk-site-header::before": {
     "content": "\"\"",
     "position": "absolute",
     "inset": "0",
@@ -454,91 +453,6 @@ export const navStyles = [
    * clamps the panel on a narrower window the tracks have somewhere to go, and
    * the columns tighten instead of the panel overflowing the gutter.
    */
-  /*
-   * v5 §1.3: the featured card (Nabeeh) at the end edge of the Platform
-   * panel, full height. It is the one place in the menu the accent shows: a
-   * soft blue ground, so it reads as the engine under the columns rather
-   * than as a fourth column.
-   */
-  { ".mk-nav-feature": {
-    "display": "flex",
-    "flex": "none",
-    "flex-direction": "column",
-    "justify-content": "flex-end",
-    "gap": "0.375rem",
-    "inline-size": "14rem",
-    "margin": "0.75rem",
-    "padding": "1.25rem",
-    "border-radius": "calc(var(--radius-card) - 0.25rem)",
-    "background": "var(--accent-soft)",
-    "box-shadow": "inset 0 0 0 1px var(--hairline-strong)",
-    "transition": "background-color var(--mk-dur-fast) var(--mk-ease)",
-  } },
-  { ".mk-nav-feature:hover": {
-    "background": "color-mix(in oklab, var(--accent-soft) 70%, var(--accent) 30%)",
-  } },
-  { ".mk-nav-feature-title": {
-    "font-family": "var(--font-display)",
-    "font-size": "var(--fs-h3)",
-    "font-weight": "600",
-    "color": "var(--text)",
-  } },
-  { "[dir=\"rtl\"] .mk-nav-feature-title": {
-    "font-family": "var(--font-arabic)",
-  } },
-  { ".mk-nav-feature-line": {
-    "font-size": "var(--fs-ui)",
-    "color": "var(--text-muted)",
-  } },
-  { ".mk-nav-feature-sm": {
-    "padding": "0.75rem",
-    "border-radius": "var(--radius-widget)",
-    "background": "var(--accent-soft)",
-  } },
-  /* One column (Solutions in v5): rows carry a line, so give them room. */
-  { ".mk-nav-panel[style*=\"--mk-nav-cols: 1\"] .mk-nav-cols": {
-    "grid-template-columns": "minmax(0, 20rem)",
-  } },
-  /*
-   * The pill: v5 §1.1 draws the nav as a floating, content-width pill. The
-   * sticky band stays transparent (its gradient and blur are above); the
-   * pill gets the surface, a hairline and its own blur, so the page reads
-   * through it as it scrolls underneath.
-   */
-  { ".mk-nav-pill": {
-    "margin-block-start": "0.5rem",
-    "padding-inline": "0.75rem 0.5rem",
-    "border-radius": "var(--radius-pill)",
-    "background": "color-mix(in oklab, var(--canvas) 72%, transparent)",
-    "box-shadow": "inset 0 0 0 1px var(--hairline-strong)",
-    "position": "relative",
-    "isolation": "isolate",
-  } },
-  /* The blur on a pseudo-element, never on the pill: a filtered ancestor
-     becomes the containing block for the phone sheet (a fixed descendant)
-     and collapses it. Same mechanism as the band's note above. */
-  { ".mk-nav-pill::before": {
-    "content": "\"\"",
-    "position": "absolute",
-    "inset": "0",
-    "z-index": "-1",
-    "border-radius": "inherit",
-    "pointer-events": "none",
-    "-webkit-backdrop-filter": "blur(16px) saturate(140%)",
-    "backdrop-filter": "blur(16px) saturate(140%)",
-  } },
-  /* The tagline beside the logo: hidden below 810px (v5 §1.1), and between
-     1024 and 1280, where the five desktop items need the width. */
-  { ".mk-nav-tagline": {
-    "font-size": "var(--fs-eyebrow)",
-    "color": "var(--text-muted)",
-    "white-space": "nowrap",
-    "padding-inline-start": "0.75rem",
-    "border-inline-start": "1px solid var(--hairline-strong)",
-  } },
-  { "@media (width < 810px), (1024px <= width < 1280px)": {
-    ".mk-nav-tagline": { "display": "none" },
-  } },
   { ".mk-nav-cols": {
     "display": "grid",
     "flex": "1 1 auto",
@@ -591,9 +505,7 @@ export const navStyles = [
     "background": "var(--surface-2)",
   } },
   { ".mk-nav-row-title": {
-    "display": "flex",
-    "align-items": "center",
-    "gap": "0.5rem",
+    "display": "block",
     "font-size": "var(--fs-ui)",
     "font-weight": "500",
     "color": "var(--text)",
