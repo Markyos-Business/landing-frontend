@@ -1,7 +1,7 @@
 import type { Locale } from "@/lib/i18n/locales";
 import { mockCopy } from "@/content/mocks";
 /*
- * The tone checker, mid-check.
+ * The tone check, mid-check.
  *
  * A real customer-service reply in Egyptian Arabic, sent on a channel the
  * company set to Gulf — which is the single hardest thing about this product

@@ -150,7 +150,7 @@ function PagerLink({ locale, card, label, rel }: { locale: Locale; card: HelpCar
     <Link href={localeHref(locale, helpPath(card.categorySlug, card.slug))} rel={rel} className={`mk-help-row group mk-help-pager-${rel}`}>
       <span className="min-w-0">
         <span className="mk-bidi block text-[length:var(--fs-eyebrow)] text-[var(--text-muted)]">{label}</span>
-        <span className="mk-bidi mt-1 block text-[length:var(--fs-ui)] font-medium text-[var(--text)] mk-underline-reveal">
+        <span className="mk-bidi mt-1 block text-[length:var(--fs-ui)] font-medium mk-res-title">
           {card.title}
         </span>
       </span>

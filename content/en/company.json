@@ -19,7 +19,7 @@
           "Mockup builder",
           "Handoff",
           "Studio board",
-          "Voice and tone checker",
+          "Voice and tone check",
           "Leadership alignment",
           "Ask the Brand",
           "AI Connector",
@@ -88,7 +88,7 @@
       },
       {
         "lead": "Your words aren't kept.",
-        "text": "The tone checker keeps no text unless you choose; the AI runs only when you ask, and never publishes or deletes."
+        "text": "The tone check keeps no text unless you choose; the AI runs only when you ask, and never publishes or deletes."
       }
     ],
     "details": [
@@ -404,7 +404,7 @@
     "privacy": [
       "We collect only what we need to run your account and your brand.",
       "Your files and brand content are yours. We don't sell them or use them for ads.",
-      "Text you check in the tone checker isn't kept, unless you save it for 30 days.",
+      "Text you check in the tone check isn't kept, unless you save it for 30 days.",
       "Nothing goes to our AI provider unless you ask for it.",
       "You can export your data or delete your account at any time.",
       "When you connect an AI tool to your hub, what it reads goes to that tool's provider, under your own account and terms with them."

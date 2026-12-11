@@ -28,7 +28,7 @@ let cases = 0;
 for (const [configured, origin] of [[undefined, "https://app.markyos.com"], [" https://staging.markyos.test/ ", "https://staging.markyos.test"]]) {
   const load = modules(configured);
   const { localeHref, isAppHandoff } = load(path.join(root, "src/lib/i18n/href.ts"));
-  for (const lang of ["en", "ar"]) for (const route of ["/signup", "/register", "/login"]) {
+  for (const lang of ["en", "ar"]) for (const route of ["/start", "/signup", "/register", "/login"]) {
     const target = new URL(localeHref(lang, `${route}?type=company&campaign=launch#form`));
     assert.equal(target.origin, origin);
     assert.equal(target.pathname, route === "/login" ? "/login" : "/signup");
@@ -39,19 +39,14 @@ for (const [configured, origin] of [[undefined, "https://app.markyos.com"], [" h
     assert(isAppHandoff(route));
     cases++;
   }
-  assert.equal(new URL(localeHref("en", "/signup?lang=ar")).searchParams.get("lang"), "ar");
-  // /start is the site's own first screen (v5.3), in each edition, with its query.
-  assert.equal(localeHref("en", "/start?type=company"), "/en/start?type=company");
-  assert.equal(localeHref("ar", "/start?type=studio"), "/start?type=studio");
-  assert(!isAppHandoff("/start"));
+  assert.equal(new URL(localeHref("en", "/start?lang=ar")).searchParams.get("lang"), "ar");
   assert.equal(localeHref("en", "/pricing"), "/en/pricing");
   assert.equal(localeHref("ar", "/pricing"), "/pricing");
   assert.equal(localeHref("en", "mailto:hello@markyos.com"), "mailto:hello@markyos.com");
   assert(!isAppHandoff("/starter"));
   const config = load(path.join(root, "next.config.ts")).default;
   const redirects = await config.redirects();
-  assert(!redirects.some((entry) => entry.source === "/start" || entry.source === "/en/start"), "/start must render, not redirect");
-  for (const source of ["/signup", "/register", "/login"]) {
+  for (const source of ["/start", "/signup", "/register", "/login"]) {
     const redirect = redirects.find(entry => entry.source === source);
     assert.equal(redirect?.destination, `${origin}/${source === "/login" ? "login" : "signup"}`);
     assert.equal(redirect.permanent, false);

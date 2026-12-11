@@ -20,7 +20,7 @@ import { VoiceMock } from "./VoiceMock";
  * not show the product at all. Each of them argues for one feature for two
  * thousand words and never showed it once, while the homepage, which argues
  * for all nine in a paragraph each, showed six of them. The page that has
- * already convinced somebody to click "how does the tone checker work" is
+ * already convinced somebody to click "how does the tone check work" is
  * the page that most needs to answer it with a picture.
  *
  * A content file cannot import a component, so it names one. This is the

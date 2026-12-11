@@ -3,7 +3,6 @@ import type { MetadataRoute } from "next";
 import { LOCALES, LOCALE_HREFLANG, DEFAULT_LOCALE, type Locale } from "@/lib/i18n/locales";
 import { pageUrl } from "@/lib/seo";
 import { PUBLISHED_PATHS, localesFor } from "@/lib/pages/registry";
-import { V5_ROUTES } from "@/lib/pages/v5-routes";
 import { getHelpSitemap } from "@/lib/content/help";
 
 /*
@@ -38,8 +37,7 @@ export const revalidate = 3600;
 
 const ROUTES: Entry[] = [
   { path: "", priority: 1, locales: LOCALES },
-  // Routes with their own folders (site copy v5.3), not in the registry.
-  ...V5_ROUTES.map(({ path, priority }) => ({ path, priority, locales: LOCALES })),
+  { path: "/platform/nabeeh", priority: 0.85, locales: LOCALES },
   ...PUBLISHED_PATHS.map(({ path, priority }) => ({
     path,
     priority,

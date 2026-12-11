@@ -101,7 +101,7 @@ export function TableBlock({
         // The homepage's table shell: a white card lifted off the ground with
         // 10px of its own padding, rather than a bordered box. The rules
         // between rows go with it — the alternating tint separates them.
-        className={`${block.title ? "mt-10" : ""} mk-pop mk-pop-soft mk-table-shell overflow-x-auto overscroll-x-contain focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]`}
+        className={`${block.title ? "mt-10" : ""} mk-still mk-table-shell max-md:overflow-x-auto overscroll-x-contain focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]`}
       >
         <table className="w-full min-w-[40rem] border-collapse text-start">
           {block.head?.length ? (
@@ -111,9 +111,9 @@ export function TableBlock({
                   <th
                     key={i}
                     scope="col"
-                    className={`px-5 py-3 align-bottom text-[length:var(--fs-eyebrow)] font-normal leading-[1.45] text-[var(--text-muted)] ${
+                    className={`mk-page-dir px-5 py-3.5 align-bottom text-[length:var(--fs-eyebrow)] font-normal leading-[1.45] text-[var(--text-muted)] ${
                       i === 0 || !block.numeric ? "text-start" : "text-center"
-                    }${neutral(cell) ? " mk-page-dir" : ""}`}
+                    }`}
                   >
                     <CellView cell={cell} ctx={ctx} />
                   </th>
@@ -122,31 +122,26 @@ export function TableBlock({
             </thead>
           ) : null}
 
-          {/* The rows fill in one at a time as the table crosses — see
-              `.mk-seq-rows`, and `.mk-table-shell` for the overflow that had
-              to change before their timeline could resolve. */}
-          <tbody className="mk-seq-rows">
+          <tbody>
             {block.rows.map((row, r) => (
               <tr
                 key={r}
-                className="odd:bg-[var(--canvas)]"
+                className="border-t border-[var(--hairline)]"
               >
                 {row.map((cell, c) =>
                   c === 0 && rowHeaders ? (
                     <th
                       key={c}
                       scope="row"
-                      className={`px-5 py-3 text-start align-top text-[0.9375rem] font-medium leading-[1.55] text-[var(--text)]${
-                        neutral(cell) ? " mk-page-dir" : ""
-                      }`}
+                      className="mk-page-dir px-5 py-3.5 text-start align-middle text-[0.9375rem] font-medium leading-[1.55] text-[var(--text)]"
                     >
                       <CellView cell={cell} ctx={ctx} />
                     </th>
                   ) : (
                     <td
                       key={c}
-                      className={`px-5 py-3 align-top text-[0.875rem] leading-[1.6] text-[var(--text-muted)] ${bodyAlign}${
-                        neutral(cell) ? " mk-page-dir" : ""
+                      className={`mk-page-dir px-5 py-3.5 align-middle text-[0.875rem] leading-[1.6] text-[var(--text-muted)] ${bodyAlign}${
+                        neutral(cell) ? " tabular-nums" : ""
                       }`}
                     >
                       <CellView cell={cell} ctx={ctx} />

@@ -172,9 +172,15 @@ export function PageView({
 
       <Breadcrumbs doc={doc} locale={locale} />
 
-      {doc.blocks.map((block, i) => (
-        <Block key={i} block={block} ctx={ctx} index={i} white={bands[i]} />
-      ))}
+      {doc.blocks.map((block, i) =>
+        i === 0 ? (
+          <Block key={i} block={block} ctx={ctx} index={i} white={bands[i]} />
+        ) : (
+          <div key={i} data-reveal>
+            <Block block={block} ctx={ctx} index={i} white={bands[i]} />
+          </div>
+        ),
+      )}
     </>
   );
 }

@@ -11,7 +11,7 @@
     },
     "brain": {
       "title": "The engine behind every feature.",
-      "body": "Nabeeh is the AI inside Markyos. It reads your whole brand, and works inside seven features on this list: the analysis, the strategy, the guideline copy, mockups, leadership alignment, the tone checker and Ask the Brand.",
+      "body": "Nabeeh is the AI inside Markyos. It reads your whole brand, and works inside seven features on this list: the analysis, the strategy, the guideline copy, mockups, leadership alignment, the tone check and Ask the Brand.",
       "link": {
         "label": "How Nabeeh works",
         "href": "/platform/nabeeh"
@@ -760,7 +760,7 @@
           "soon": true
         }
       ],
-      "plans": "Powers the tone checker. On the company plans, free and paid.",
+      "plans": "Powers the tone check. On the company plans, free and paid.",
       "brain": {
         "title": "Nabeeh here",
         "body": "This voice is what Nabeeh writes in, in every feature, and what it measures every text against.",

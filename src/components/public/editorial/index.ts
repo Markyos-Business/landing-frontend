@@ -33,6 +33,6 @@
  */
 
 export type { Collection } from "@/lib/content";
-export { COLLECTIONS } from "./copy";
+export { COLLECTIONS, HUB_META } from "./copy";
 export { ArticleIndex } from "./ArticleIndex";
 export { ArticleView } from "./ArticleView";

@@ -30,18 +30,27 @@ const limits = z.object({
   brands: z.number().int().nonnegative().nullable(),
   editors: z.number().int().nonnegative().nullable(),
 });
-const addon = z.object({ monthly: z.number().int().positive(), adds: z.number().int().positive(), onSale: z.boolean() });
-const plan = z.object({
+
+const addonSchema = z.object({
   monthly: z.number().int().positive(),
-  limits,
-  // Read by the pricing pages (src/lib/pricing/live.ts); optional so an
-  // older backend still parses for the launch-offer check.
+  limit: z.string(),
+  adds: z.number().int().positive(),
+  maxUnits: z.number().int().positive().optional(),
+  onSale: z.boolean().optional(),
+});
+
+// An AI allowance per tool: a count, or null for no limit.
+const cap = z.number().int().nonnegative().nullable();
+
+const plan = z.object({
   scope: z.enum(["account", "brand"]).optional(),
+  monthly: z.number().int().positive(),
   yearly: z.number().int().positive().optional(),
   yearlyOnSale: z.boolean().optional(),
-  addons: z.record(z.string(), addon).optional(),
+  limits,
+  addons: z.record(z.string(), addonSchema).optional(),
 });
-const cap = z.number().int().nonnegative().nullable();
+
 
 const schema = z.object({
   currency: z.string().length(3),

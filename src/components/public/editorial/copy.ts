@@ -58,8 +58,6 @@ export const PATH: Record<Collection, string> = {
   whatsNew: "whats-new",
 };
 
-import arCompany from "@/content/ar/company.json";
-import enCompany from "@/content/en/company.json";
 
 export type CollectionCopy = {
   eyebrow: string;
@@ -73,21 +71,37 @@ export type CollectionCopy = {
 };
 
 /*
- * Headlines and leads follow site copy v5.3 Part E (content/{ar,en}/company.json).
- * The deck gives Blog and Guides a headline only, so their lead is empty and
- * not rendered.
+ * The four hubs' search titles and descriptions (SEO-3/4, 5 Dec review).
+ * Not the headline: a headline is 25 to 50 characters and a results page
+ * shows about 155, so each hub had a description that said almost nothing.
+ * Text from release/staging-v1 (content/<lang>/company.json); `check:meta`
+ * holds descriptions to 70 to 160 characters.
  */
-const V5 = { ar: arCompany, en: enCompany };
-const v5 = (locale: Locale, page: "blog" | "guides" | "compare" | "whatsNew" | "help") => {
-  const hero = V5[locale][page].hero as { headline: string; sub?: string; search?: string };
-  return { title: hero.headline, lead: hero.sub ?? "" };
+export const HUB_META: Record<"blog" | "guides" | "compare" | "whatsNew", Record<Locale, { title: string; description: string }>> = {
+  blog: {
+    ar: { title: "المدونة · ماركيوس", description: "ما تعلّمناه من بناء العلامات التجارية وتسليمها: مقالات عن الهوية، والاستراتيجية، والكتابة بالعربية والإنجليزية." },
+    en: { title: "Blog · Markyos", description: "What building brands taught us: articles on identity, strategy, handoff and writing a brand in Arabic and English." },
+  },
+  guides: {
+    ar: { title: "أدلة وقوالب مجانية للعلامات · ماركيوس", description: "أدلة وقوالب مجانية لمن يبني العلامات التجارية، بالعربية والإنجليزية. خذها مجاناً، واستخدمها في مشروعك غداً." },
+    en: { title: "Free brand guides and templates · Markyos", description: "Free guides and templates for people who build brands, in Arabic and English. Take them free, and use them on your next project tomorrow." },
+  },
+  compare: {
+    ar: { title: "مقارنات صريحة · ماركيوس", description: "مقارنات صريحة بين ماركيوس والأدوات التي تستخدمها: ما نفعله أفضل، وما تفعله أدواتك أفضل، ومتى لا تحتاجنا أصلاً." },
+    en: { title: "Honest comparisons · Markyos", description: "What we do better, what your tools do better, and when you don't need us at all." },
+  },
+  whatsNew: {
+    ar: { title: "الجديد · ماركيوس", description: "كل تحديث في ماركيوس بسطر واحد: ما تغيّر، ولماذا يهمّك. سجلّ لما نُطلقه، بالعربية والإنجليزية." },
+    en: { title: "What's new · Markyos", description: "Every Markyos update in a line: what changed, and why it matters to you. A record of what we ship, in Arabic and English." },
+  },
 };
 
 export const COLLECTIONS: Record<Collection, Record<Locale, CollectionCopy>> = {
   blog: {
     ar: {
       eyebrow: "الموارد",
-      ...v5("ar", "blog"),
+      title: "ما تعلّمناه من بناء العلامات.",
+      lead: "عن العلامات التي تُصنع بعناية، وتعيش بالعربية والإنجليزية.",
       empty: "لا توجد مقالات بعد. الأولى قيد الكتابة.",
       back: "المدونة",
       readingTime: arabicMinutes,
@@ -96,7 +110,8 @@ export const COLLECTIONS: Record<Collection, Record<Locale, CollectionCopy>> = {
     },
     en: {
       eyebrow: "Resources",
-      ...v5("en", "blog"),
+      title: "What building brands taught us.",
+      lead: "On brands made carefully, and kept alive in Arabic and English.",
       empty: "No posts yet. The first one is being written.",
       back: "Blog",
       readingTime: (m) => `${m} min read`,
@@ -107,7 +122,8 @@ export const COLLECTIONS: Record<Collection, Record<Locale, CollectionCopy>> = {
   guides: {
     ar: {
       eyebrow: "الموارد",
-      ...v5("ar", "guides"),
+      title: "خذها مجاناً. واستخدمها غداً.",
+      lead: "مجانية، وعملية، وبالعربية والإنجليزية. خذها إلى مشروعك القادم، سواء استخدمت ماركيوس أم لا.",
       empty: "الأدلة قيد الكتابة.",
       back: "الأدلة",
       readingTime: arabicMinutes,
@@ -116,7 +132,8 @@ export const COLLECTIONS: Record<Collection, Record<Locale, CollectionCopy>> = {
     },
     en: {
       eyebrow: "Resources",
-      ...v5("en", "guides"),
+      title: "Take it free. Use it tomorrow.",
+      lead: "Free, practical, and in both languages.",
       empty: "The guides are being written.",
       back: "Guides",
       readingTime: (m) => `${m} min read`,
@@ -127,7 +144,8 @@ export const COLLECTIONS: Record<Collection, Record<Locale, CollectionCopy>> = {
   compare: {
     ar: {
       eyebrow: "الموارد",
-      ...v5("ar", "compare"),
+      title: "مقارنات صريحة.",
+      lead: "ما نفعله أفضل، وما تفعله أدواتك أفضل.",
       empty: "المقارنات قيد الكتابة.",
       back: "المقارنات",
       readingTime: arabicMinutes,
@@ -136,7 +154,8 @@ export const COLLECTIONS: Record<Collection, Record<Locale, CollectionCopy>> = {
     },
     en: {
       eyebrow: "Resources",
-      ...v5("en", "compare"),
+      title: "Honest comparisons.",
+      lead: "What we do better, and what your tools do better.",
       empty: "The comparisons are being written.",
       back: "Comparisons",
       readingTime: (m) => `${m} min read`,
@@ -147,7 +166,8 @@ export const COLLECTIONS: Record<Collection, Record<Locale, CollectionCopy>> = {
   whatsNew: {
     ar: {
       eyebrow: "الموارد",
-      ...v5("ar", "whatsNew"),
+      title: "كل تحديث بسطر.",
+      lead: "ما تغيّر، ولماذا يهمّك.",
       empty: "لا توجد تحديثات بعد.",
       back: "الجديد",
       readingTime: arabicMinutes,
@@ -156,7 +176,8 @@ export const COLLECTIONS: Record<Collection, Record<Locale, CollectionCopy>> = {
     },
     en: {
       eyebrow: "Resources",
-      ...v5("en", "whatsNew"),
+      title: "Every update in a line.",
+      lead: "What changed, and why it matters.",
       empty: "No updates yet.",
       back: "What's new",
       readingTime: (m) => `${m} min read`,
@@ -167,7 +188,8 @@ export const COLLECTIONS: Record<Collection, Record<Locale, CollectionCopy>> = {
   help: {
     ar: {
       eyebrow: "مركز المساعدة",
-      ...v5("ar", "help"),
+      title: "كيف نساعدك؟",
+      lead: "شروحات خطوة بخطوة لكل ما في ماركيوس: البدء، والمشاريع، والدليل، والتسليم، والنبرة، والحساب والفوترة.",
       empty: "مقالات المساعدة قيد الكتابة.",
       back: "مركز المساعدة",
       readingTime: arabicMinutes,
@@ -176,7 +198,8 @@ export const COLLECTIONS: Record<Collection, Record<Locale, CollectionCopy>> = {
     },
     en: {
       eyebrow: "Help Center",
-      ...v5("en", "help"),
+      title: "How can we help?",
+      lead: "Step-by-step guidance for everything in Markyos.",
       empty: "The help articles are being written.",
       back: "Help Center",
       readingTime: (m) => `${m} min read`,

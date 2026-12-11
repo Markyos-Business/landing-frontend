@@ -108,6 +108,6 @@ export const config = {
      * `google<hex>.html` is Google Search Console's ownership file in public/;
      * Google fetches it at the site root, so a locale rewrite fails verification.
      */
-    "/((?!_next|api|admin|login|signup|register|favicon|icon|apple-icon|opengraph-image|robots\.txt|sitemap\.xml|google[0-9a-f]+\.html|fonts/|brand/|email/).*)",
+    "/((?!_next|api|admin|start|login|signup|register|favicon|icon|apple-icon|opengraph-image|robots\.txt|sitemap\.xml|google[0-9a-f]+\.html|fonts/|brand/|email/).*)",
   ],
 };

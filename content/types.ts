@@ -186,8 +186,11 @@ export type FooterCopy = {
   columns: { heading: string; links: { label: string; href: string }[] }[];
   /** The closing line: the tagline beside the name, "Markyos. At home in both languages." */
   line: string;
-  /** A row of links beside the closing line. Empty since v5, where Legal is a column. */
-  legal?: { label: string; href: string }[];
+  legal: { label: string; href: string }[];
+  /** The heading over the legal links, which are the fifth column since v6. */
+  legalHeading?: string;
+  /** "© 2026 Markyos", at the foot beside the language switch. */
+  copyright?: string;
 };
 
 export type AnnouncementCopy = {
@@ -431,7 +434,7 @@ export type CompanyCopy = {
 // ── §4.10 Tone check spotlight ────────────────────────────────────────────
 
 export type ToneCheckerCopy = {
-  /** The tone checker ships in v2.0, so it is chipped before launch. */
+  /** The tone check ships in v2.0, so it is chipped before launch. */
   feature: FeatureId;
   eyebrow: string;
   headline: string;
@@ -515,28 +518,51 @@ export type AiRulesCopy = {
  * and the three articles are the feature pages the modules link to.
  */
 export type AiAlongsideCopy = {
-  /** "Nabeeh" — the overline, since the headline no longer names it. */
+  /** "The AI behind every feature" — overline for Nabeeh. */
   eyebrow?: string;
   headline: string;
   /** The headline's second clause, set in the blue gradient. */
   headlineAccent?: string;
-  /** Three paragraphs: the parts a brand is made of, what this is, the ChatGPT line. */
+  /** Core intro copy + closing line. */
   body: string[];
-  /** Its effect on the result, for a new brand and for an existing one. */
+  /** Interactive 3-step teaching moment in Nabeeh's own voice (Sara's café). */
+  dialogue?: {
+    speaker: string;
+    badge: string;
+    steps: { label: string; text: string }[];
+  };
+  /** One Nabeeh across the 7 live parts of the platform. */
+  places?: {
+    headline: string;
+    rows: { where: string; what: string }[];
+    closing: string;
+  };
+  /** Three people, one Nabeeh (Freelancer · Founder · Company team). */
+  threePeople?: {
+    headline: string;
+    cards: { who: string; lead: string; text: string }[];
+  };
+  /** Why not just ChatGPT? */
+  whyNot?: {
+    headline: string;
+    points: string[];
+    closing: string;
+  };
+  /** Legacy effect table (optional). */
   effect?: {
     headline: string;
     newBrand: string;
     existingBrand: string;
     rows: { label: string; newBrand: string; existingBrand: string }[];
   };
-  /** The seams — the places brands come apart, and what watches each one. */
+  /** Legacy seams (optional). */
   seamsHeadline?: string;
   seams?: { title: string; line: string; chip?: FeatureId }[];
-  /** "Clear limits": it suggests, it does not decide, and it never draws a logo. */
+  /** "Clear limits": suggests, never decides, never draws a logo. */
   limitsHeadline?: string;
   limits?: string[];
-  /** The AI connector, which is a different thing and has to stay one. */
-  connector?: { line: string; chip: FeatureId };
+  /** The AI connector (live on paid plans). */
+  connector?: { line: string; chip?: FeatureId };
   cta: Cta;
 };
 
@@ -618,7 +644,7 @@ export type ModuleCopy = {
    *
    * v2.2 of the copy deck: these pointed at solution pages and at anchors on
    * /platform, and now there is one page per feature. Module 8 is the one
-   * that has two of them — brand voice and the tone checker are a module
+   * that has two of them — brand voice and the tone check are a module
    * here and two pages there — which is what `link2` is for, and the only
    * reason it exists.
    */
@@ -671,6 +697,108 @@ export type ComingNextCopy = {
   subheadline: string;
   phases: { season: string; theme: string; items: string[] }[];
   link: Cta;
+};
+
+// ── §4.16 Pricing teaser ────────────────────────────────────────────────────
+
+export type PlanCopy = {
+  name: string;
+  /** Absent when the backend's plans could not be read; see current-pricing.ts. */
+  price?: string;
+  /**
+   * The unit, kept out of the amount.
+   *
+   * It used to be glued onto the end of `price` by the teaser's own mapper,
+   * and the card sets `price` at 44px with `white-space: nowrap` so that an
+   * amount never breaks from its currency. That made the whole phrase
+   * unbreakable too: once v5.2 priced Company per brand, "$19 a month per
+   * brand" was one 44px line in a 280px card, and it hung out of the card
+   * and over the card beside it.
+   *
+   * Two fields, because the number and its unit are not the same size, the
+   * same weight or the same ink -- which is what the design system asks for
+   * in SS11, and what /pricing has always done with these same cards.
+   */
+  period?: string;
+  /** Live annual price from /billing/plans/, matching /pricing. */
+  yearlyPrice?: string;
+  yearlyPeriod?: string;
+  launchNote?: string;
+  /** Plan-shape rows: "Active projects: 3" / "Editors: 5". */
+  rows: { label: string; value: string }[];
+  line: string;
+  recommended?: boolean;
+  /**
+   * The button on the plan's own card.
+   *
+   * Per plan rather than one shared "Start free" under the grid, because the
+   * label is the plan — "Start with Pro" tells somebody what they are about
+   * to choose, where three identical buttons make them scroll back up to
+   * check which column they were in.
+   */
+  cta: Cta;
+};
+
+/**
+ * The launch offer, as the announcement bar above the nav.
+ *
+ * Copy deck v4.1 §1.1 moved this. In 4.0 the offer was an announcement pill
+ * above the hero headline, on the homepage only, and that pill had already
+ * been removed from this site by the owner on 19 Nov 2026. 4.1 puts it on
+ * every page instead, as a full-width bar above the floating nav, which is
+ * both a better place for it and the one surface that does not re-open a
+ * decision that was already made.
+ *
+ * `short` is the deck's own below-810px wording, not a truncation.
+ *
+ * Optional, so there is simply no bar when no offer is running -- which is
+ * the state this site is in for most of its life.
+ */
+export type OfferBarCopy = {
+  label: string;
+  /** The deck's short form, for narrow screens. */
+  short: string;
+  /*
+   * The dated window and its clock. Optional since copy v6: the launch offer
+   * runs until checkout says otherwise, so the bar can carry the offer with
+   * no countdown at all.
+   */
+  opens?: string;
+  closes?: string;
+  window?: string;
+  countdown?: {
+    before: string;
+    during: string;
+    after: string;
+    units: { days: string; hours: string; minutes: string; seconds: string };
+  };
+  link: Cta;
+  /** Accessible name for the dismiss control. */
+  close: string;
+};
+
+export type PricingTeaserCopy = {
+  headline: string;
+  /** v3 §2.9: what is free, in one line, above the toggle and the cards. */
+  body?: string;
+  studioToggle: string;
+  companyToggle: string;
+  billingLabel: string;
+  monthlyLabel: string;
+  yearlyLabel: string;
+  yearlyBadge: string;
+  /** The badge under the recommended plan's price. */
+  recommendedLabel: string;
+  studioNote: string;
+  companyNote: string;
+  underBoth: string;
+  link: Cta;
+};
+
+/** The teaser's cards, built from the backend's plans at render time. */
+export type PricingTeaserPlans = {
+  studioPlans: PlanCopy[];
+  companyPlans: PlanCopy[];
 };
 
 // ── §4.17 Founder note ──────────────────────────────────────────────────────
@@ -731,6 +859,7 @@ export type SiteCopy = {
     platformGrid: PlatformGridCopy;
     replaceStack: ReplaceStackCopy;
     comingNext: ComingNextCopy;
+    pricingTeaser: PricingTeaserCopy;
     founderNote: FounderNoteCopy;
     faq: FaqCopy;
     finalCta: HeroCopy;

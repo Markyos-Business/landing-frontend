@@ -3,8 +3,7 @@ import { notFound } from "next/navigation";
 import { content } from "@/lib/content";
 import { isLocale } from "@/lib/i18n/locales";
 import { pageMetadata } from "@/lib/seo";
-import { companyCopy } from "@/components/public/v5/copy";
-import { ArticleIndex } from "@/components/public/editorial";
+import { ArticleIndex, HUB_META } from "@/components/public/editorial";
 
 /*
  * What's new — the index.
@@ -30,13 +29,13 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
 
-  const meta = (await companyCopy(lang)).whatsNew.meta;
+  const meta = HUB_META[COLLECTION][lang];
   const posts = await content.listArticles({ locale: lang, collection: COLLECTION });
 
   return pageMetadata({
     locale: lang,
     path: PATH,
-    // The hub's own meta (content/<lang>/company.json), not its headline (SEO-3/4).
+    // The hub's own search title and description, not its headline (SEO-3/4).
     title: meta.title,
     description: meta.description,
     // Out of the index while every piece on it is placeholder content: the

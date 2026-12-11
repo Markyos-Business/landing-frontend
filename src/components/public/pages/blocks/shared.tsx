@@ -52,7 +52,7 @@ export function Buttons({
       className={
         doors
           ? "mk-doors"
-          : `flex flex-wrap items-center gap-x-5 gap-y-3 ${
+          : `flex flex-wrap items-center gap-3 ${
               align === "center" ? "justify-center" : ""
             }`
       }
@@ -65,10 +65,10 @@ export function Buttons({
           // The first button is the page's one job. A second button of equal
           // weight is the studio/company fork, which genuinely is two equal
           // jobs — anything after that is a signpost and is set as one.
-          // In a door pair both are solid: the homepage makes that choice for
-          // the same reason, that marking one primary tells half the audience
-          // they are the wrong half.
-          variant={doors ? "solid" : i === 0 ? "solid" : i === 1 ? "outline" : "link"}
+          // A door pair was both solid until 9 Dec 2026; the owner asked for
+          // the blue primary beside the ghost secondary everywhere, as the
+          // homepage hero now sets it.
+          variant={i === 0 ? "solid" : i === 1 ? "outline" : "link"}
           tone={tone}
         />
       ))}

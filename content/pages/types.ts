@@ -158,6 +158,11 @@ export type PageBlock =
       /** Microcopy under the buttons. */
       note?: string;
       feature?: FeatureId;
+      /**
+       * The product under the hero, lying at an angle the way the homepage
+       * shows it (copy v6). Names a view in the mock registry.
+       */
+      mock?: MockName;
     }
   /** A heading and prose. The workhorse. */
   | {
@@ -536,6 +541,23 @@ export type PageBlock =
       from: { label: string; icon: IconName }[];
       /** The nine solutions, short enough to be a chip. */
       to: string[];
+    }
+  /**
+   * A section whose figures are the backend's current plans.
+   *
+   * The copy is here; the prices and limits are not. The block renderer reads
+   * `/billing/plans/` and turns this into a `plans` or `table` block with
+   * `resolvePriced` (content/current-pricing.ts), so the site never keeps a
+   * second copy of what the app charges.
+   */
+  | {
+      kind: "priced";
+      id?: string;
+      /** `plans`: the three account cards. `compare`: free vs each type. `audience`: free vs one type. */
+      part: "plans" | "compare" | "audience";
+      /** Which account type an `audience` table is about. */
+      type?: "freelancer" | "studio" | "company";
+      title?: string;
     }
   /** The closing call to action. One per page, last. */
   | {

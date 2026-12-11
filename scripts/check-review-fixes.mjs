@@ -57,7 +57,7 @@ try {
     for (const link of await page.locator('footer nav a').all()) {
       assert((await link.boundingBox()).height >= 44, "Footer touch target below 44px");
     }
-    await page.goto(`${base}${prefix}/solutions/guideline-sites`);
+    await page.goto(`${base}${prefix}/platform/guideline-site`);
     assert((await page.locator('main').innerText()).includes(locale === "ar"
       ? "ربط النطاقات الخاصة غير متاح بعد" : "Custom domains are coming soon"));
     await page.goto(`${base}${prefix}/missing-review-page`);

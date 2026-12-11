@@ -215,7 +215,9 @@ export const themeTokens = [
     "--accent-text": "oklch(0.968 0.001 286.4)",
     "--accent-on-soft": "oklch(0.76 0.14 255)",
     "--mk-blue-ink": "oklch(0.76 0.14 255)",
-    /* primary CTA -- the blue fill, white label, with the brief's inset lip */
+    /* primary CTA -- the blue fill, white label, with the brief's inset lip.
+       A white primary was tried with the v6 copy (9 Dec 2026); the owner
+       asked for the blue back. */
     "--solid": "oklch(0.485 0.291 264.1)",
     "--solid-from": "oklch(0.485 0.291 264.1)",
     "--solid-to": "oklch(0.485 0.291 264.1)",

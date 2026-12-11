@@ -175,4 +175,53 @@ export const proseStyles = [
   { ".mk-prose :is(th, td) > p + p": {
     "margin-block-start": "0.4em",
   } },
+  /*
+   * On a phone the table stacks (10 Dec 2026).
+   *
+   * Sideways scrolling hid the second column off the screen with nothing to
+   * say it was there, and on a comparison page that was the column the
+   * reader came for. Each row becomes a block: its first cell is the row's
+   * title, and every value under it is introduced by its column's name,
+   * which RichText copies onto the cell as `data-label`. The head row is
+   * then redundant on screen and kept for screen readers only.
+   */
+  { "@media (width < 40rem)": {
+    ".mk-prose-table": {
+      "overflow-x": "visible",
+    },
+    ".mk-prose table, .mk-prose tbody, .mk-prose tr, .mk-prose :is(th, td)": {
+      "display": "block",
+      "min-inline-size": "0",
+    },
+    ".mk-prose tr[data-head]": {
+      "position": "absolute",
+      "inline-size": "1px",
+      "block-size": "1px",
+      "overflow": "hidden",
+      "clip-path": "inset(50%)",
+    },
+    ".mk-prose tr": {
+      "padding-block": "0.9em",
+      "border-block-end": "1px solid var(--hairline)",
+    },
+    ".mk-prose :is(th, td)": {
+      "border": "0",
+      "padding": "0",
+    },
+    ".mk-prose tr > :first-child": {
+      "margin-block-end": "0.5em",
+      "font-weight": "500",
+      "color": "var(--text)",
+    },
+    ".mk-prose td + td, .mk-prose th + td": {
+      "margin-block-start": "0.35em",
+    },
+    ".mk-prose tr > :not(:first-child)[data-label]::before": {
+      "content": "attr(data-label)",
+      "display": "block",
+      "font-size": "var(--fs-eyebrow)",
+      "font-weight": "500",
+      "color": "var(--text-muted)",
+    },
+  } },
 ];

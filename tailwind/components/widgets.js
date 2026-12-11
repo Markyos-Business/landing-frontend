@@ -529,8 +529,13 @@ export const widgetsStyles = [
     "white-space": "nowrap",
     "transition": "color var(--mk-dur-base) var(--mk-ease)",
   } },
-  { ".mk-switch-item[aria-checked=\"true\"]": {
+  { ".mk-switch-item[aria-checked=\"true\"], .mk-switch-item[aria-selected=\"true\"]": {
     "color": "var(--text)",
+  } },
+  { "@media (hover: hover)": {
+    ".mk-switch-item:hover": {
+      "color": "var(--text)",
+    },
   } },
   /*
    * Narrow: the labels are the constraint, not the track.

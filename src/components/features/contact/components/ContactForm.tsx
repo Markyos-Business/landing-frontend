@@ -128,8 +128,11 @@ export function ContactForm({
           <input
             type="text"
             name="name"
-            dir="auto"
-          {...invalid("name")}
+            /* The page's direction, not `auto`: an empty `auto` field
+               resolves left-to-right, which put Arabic placeholders on the
+               left edge (10 Dec 2026). */
+            dir={locale === "ar" ? "rtl" : "ltr"}
+            {...invalid("name")}
             required
             autoComplete="name"
             maxLength={80}
@@ -137,9 +140,6 @@ export function ContactForm({
             value={fields.name}
             onChange={(event) => set.name(event.target.value)}
             disabled={sending}
-            /* `mk-bidi`: a name may be written in either script, and each
-               should sit on its own reading edge inside the same field. */
-            className="mk-bidi"
           />
         </Field>
 
@@ -187,14 +187,13 @@ export function ContactForm({
           <input
             type="text"
             name="company"
-            dir="auto"
+            dir={locale === "ar" ? "rtl" : "ltr"}
             autoComplete="organization"
             maxLength={120}
             placeholder={copy.placeholders.company}
             value={fields.company}
             onChange={(event) => set.company(event.target.value)}
             disabled={sending}
-            className="mk-bidi"
           />
         </Field>
       </div>
@@ -224,14 +223,13 @@ export function ContactForm({
           <input
             type="text"
             name="country"
-            dir="auto"
+            dir={locale === "ar" ? "rtl" : "ltr"}
             autoComplete="country-name"
             maxLength={60}
             placeholder={copy.placeholders.country}
             value={fields.country}
             onChange={(event) => set.country(event.target.value)}
             disabled={sending}
-            className="mk-bidi"
           />
         </Field>
       </div>
@@ -274,7 +272,7 @@ export function ContactForm({
       <Field label={copy.fields.message} error={errors.message} errorId={`${errorId}-message`}>
         <textarea
           name="message"
-          dir="auto"
+          dir={locale === "ar" ? "rtl" : "ltr"}
           {...invalid("message")}
           required
           rows={6}
@@ -284,7 +282,6 @@ export function ContactForm({
           value={fields.message}
           onChange={(event) => set.message(event.target.value)}
           disabled={sending}
-          className="mk-bidi"
         />
       </Field>
 

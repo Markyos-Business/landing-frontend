@@ -1,14 +1,8 @@
+import { currentPricingTeaser } from "../current-pricing.ts";
 import type { SiteCopy } from "../types";
 
 /*
- * The lowest paid price on the site, read from the plan catalogue rather than
- * typed out here.
- *
- * v4 §2.7 moves pricing off the homepage and into one line in the last call,
- * and copy deck v4.3 keeps that line at $12 — Solo and Starter, which are
- * the cheapest paid plan there is. Derived rather than typed, because a price
- * written into a sentence is a price nothing checks: `check:pricing` holds the
- * catalogue together, and this sentence now moves with it.
+ * Pricing copy is driven live by content/current-pricing.ts and /billing/plans/.
  */
 
 /*
@@ -27,14 +21,12 @@ import type { SiteCopy } from "../types";
 
 export const copy: SiteCopy = {
   meta: {
-    // The layout default, seen only where a page sets none (the 404, a
-    // closed hub): the homepage's title, so the two never disagree (SEO-3).
     title: "Markyos · The bilingual brand hub for studios and companies",
     description:
-      "One platform for your brand in Arabic and English: discovery, strategy, a guideline site that builds itself, handoff, and an AI that knows your brand.",
+      "Discovery forms, strategy, files, guidelines and brand voice in one place, in Arabic and English. Built for studios, freelancers and companies. Start free.",
     ogTitle: "Studios build it. Companies live it.",
     ogDescription:
-      "One ecosystem that replaces seven tools, for the people who make brands and the people who run them.",
+      "One home for your whole brand, with Nabeeh, an AI mentor that knows it and works with you at every step. In Arabic and English, as equals.",
   },
 
   chips: {
@@ -42,13 +34,13 @@ export const copy: SiteCopy = {
     arrivingSoon: "Arriving soon",
   },
 
+  /*
+   * The chrome, copy v6 (9 Dec 2026): the menus, and the footer in the
+   * reference's five columns. Platform lists the thirteen feature pages by
+   * stage, with Nabeeh as the side card; Solutions is the three audiences.
+   */
   nav: {
-    /*
-     * v5 §1.1 to §1.3. Solutions is one row per audience; Platform is three
-     * stage columns and Nabeeh card. Pages that don't exist yet
-     * (/platform/nabeeh and the per-module pages of Part B) point at
-     * their nearest live page until they ship.
-     */
+    // Beside the logo in the header (the tagline).
     tagline: "At home in both languages.",
     items: [
       {
@@ -60,110 +52,265 @@ export const copy: SiteCopy = {
             heading: "Solutions",
             line: "",
             items: [
-              { title: "Studios and agencies", line: "Every project, and your team, in one place.", href: "/solutions/studios" },
-              { title: "Freelance designers", line: "Work alone. Show up as a team.", href: "/solutions/freelancers" },
-              { title: "Companies", line: "On brand. On time. In both languages.", href: "/solutions/companies" },
-            ],
-          },
-        ],
+              {
+                title: "Studios",
+                line: "Every project, and your team, in one place.",
+                href: "/solutions/studios"
+              },
+              {
+                title: "Freelancers",
+                line: "Work alone. Show up as a team.",
+                href: "/solutions/freelancers"
+              },
+              {
+                title: "Companies",
+                line: "On brand. On time. In both languages.",
+                href: "/solutions/companies"
+              }
+            ]
+          }
+        ]
       },
       {
         label: "Platform",
         href: "/platform",
-        featured: { title: "Nabeeh", line: "The engine behind every feature.", href: "/platform/nabeeh" },
+        intro: {
+          title: "Nabeeh. Notices what you'd miss.",
+          more: {
+            label: "Meet Nabeeh",
+            href: "/platform/nabeeh"
+          }
+        },
         groups: [
           {
             heading: "Discover and think",
             line: "",
             items: [
-              { title: "Discovery forms", href: "/platform/discovery-forms" },
-              { title: "AI brief analysis", href: "/platform/brief-analysis" },
-              { title: "Strategy hub", href: "/platform/strategy-hub" },
-              { title: "Moodboards", href: "/platform/moodboards", feature: "moodboard" },
-            ],
+              {
+                title: "Discovery forms",
+                line: "",
+                href: "/platform/discovery-forms"
+              },
+              {
+                title: "AI brief analysis",
+                line: "",
+                href: "/platform/ai-analysis"
+              },
+              {
+                title: "Strategy hub",
+                line: "",
+                href: "/platform/strategy-hub"
+              },
+              {
+                title: "Moodboards",
+                line: "Coming soon",
+                href: "/platform/moodboards"
+              }
+            ]
           },
           {
             heading: "Build and deliver",
             line: "",
             items: [
-              { title: "Asset library", href: "/platform/asset-library" },
-              { title: "Guideline site", href: "/platform/guideline-sites" },
-              { title: "Studio board", href: "/platform/studio-board" },
-              { title: "Handoff", href: "/platform/handoff" },
-              { title: "Mockup builder", href: "/platform/mockups" },
-            ],
+              {
+                title: "Asset library",
+                line: "",
+                href: "/platform/asset-library"
+              },
+              {
+                title: "Guideline site",
+                line: "",
+                href: "/platform/guideline-site"
+              },
+              {
+                title: "Mockup builder",
+                line: "",
+                href: "/platform/mockup-builder"
+              },
+              {
+                title: "Studio board",
+                line: "",
+                href: "/platform/studio-board"
+              },
+              {
+                title: "Handoff",
+                line: "",
+                href: "/platform/handoff"
+              }
+            ]
           },
           {
             heading: "Run",
             line: "",
             items: [
-              { title: "Brand voice", href: "/platform/brand-voice" },
-              { title: "Tone check", href: "/platform/tone-checker" },
-              { title: "Leadership alignment", href: "/platform/leadership-alignment" },
-              { title: "Viewers and sharing", href: "/platform/team-and-sharing" },
-            ],
-          },
+              {
+                title: "Brand voice",
+                line: "",
+                href: "/platform/brand-voice"
+              },
+              {
+                title: "Tone check",
+                line: "",
+                href: "/platform/tone-checker"
+              },
+              {
+                title: "Leadership alignment",
+                line: "",
+                href: "/platform/leadership-alignment"
+              },
+              {
+                title: "Viewers and sharing",
+                line: "",
+                href: "/platform/viewers-sharing"
+              }
+            ]
+          }
         ],
+        strip: [
+          {
+            label: "All features",
+            href: "/platform"
+          },
+          {
+            label: "Built in Arabic",
+            href: "/platform/arabic"
+          }
+        ]
       },
-      { label: "Nabeeh", href: "/platform/nabeeh" },
-      { label: "Pricing", href: "/pricing" },
-      { label: "Resources", href: "/resources" },
+      {
+        label: "Nabeeh",
+        href: "/platform/nabeeh"
+      },
+      {
+        label: "Pricing",
+        href: "/pricing"
+      },
+      {
+        label: "Resources",
+        href: "/resources",
+        links: [
+          {
+            label: "Blog",
+            href: "/blog"
+          },
+          {
+            label: "Guides",
+            href: "/guides"
+          },
+          {
+            label: "Help centre",
+            href: "/help"
+          },
+          {
+            label: "Compare",
+            href: "/compare"
+          }
+        ]
+      }
     ],
     login: "Log in",
     startFree: "Start free",
     languageLabel: "Site language",
     menuLabel: "Menu",
-    skipToContent: "Skip to content",
+    skipToContent: "Skip to content"
   },
 
   footer: {
-    // v5 §1.4: five columns, Legal among them.
     columns: [
       {
         heading: "Product",
         links: [
-          { label: "All features", href: "/platform" },
-          { label: "Nabeeh", href: "/platform/nabeeh" },
-          { label: "Pricing", href: "/pricing" },
-          { label: "Roadmap", href: "/roadmap" },
-        ],
+          {
+            label: "All features",
+            href: "/platform"
+          },
+          {
+            label: "Nabeeh",
+            href: "/platform/nabeeh"
+          },
+          {
+            label: "Pricing",
+            href: "/pricing"
+          },
+          {
+            label: "Roadmap",
+            href: "/roadmap"
+          }
+        ]
       },
       {
         heading: "For",
         links: [
-          { label: "Studios", href: "/solutions/studios" },
-          { label: "Freelancers", href: "/solutions/freelancers" },
-          { label: "Companies", href: "/solutions/companies" },
-        ],
+          {
+            label: "Studios",
+            href: "/solutions/studios"
+          },
+          {
+            label: "Freelancers",
+            href: "/solutions/freelancers"
+          },
+          {
+            label: "Companies",
+            href: "/solutions/companies"
+          }
+        ]
       },
       {
         heading: "Resources",
         links: [
-          { label: "Blog", href: "/blog" },
-          { label: "Guides", href: "/guides" },
-          { label: "Help centre", href: "/help" },
-          { label: "Compare", href: "/compare" },
-        ],
+          {
+            label: "Blog",
+            href: "/blog"
+          },
+          {
+            label: "Guides",
+            href: "/guides"
+          },
+          {
+            label: "Help centre",
+            href: "/help"
+          },
+          {
+            label: "Compare",
+            href: "/compare"
+          }
+        ]
       },
       {
         heading: "Company",
         links: [
-          { label: "About", href: "/about" },
-          { label: "Contact", href: "/contact" },
-        ],
+          {
+            label: "About",
+            href: "/about"
+          },
+          {
+            label: "Contact",
+            href: "/contact"
+          }
+        ]
+      }
+    ],
+    line: "At home in both languages.",
+    legalHeading: "Legal",
+    legal: [
+      {
+        label: "Privacy",
+        href: "/privacy"
       },
       {
-        heading: "Legal",
-        links: [
-          { label: "Privacy", href: "/privacy" },
-          { label: "Terms", href: "/terms" },
-          { label: "Security", href: "/security" },
-          { label: "Cookies", href: "/cookies" },
-        ],
+        label: "Terms",
+        href: "/terms"
       },
+      {
+        label: "Security",
+        href: "/security"
+      },
+      {
+        label: "Cookies",
+        href: "/cookies"
+      }
     ],
-    line: "Markyos. At home in both languages.",
-    legal: [],
+    copyright: "© 2026 Markyos"
   },
 
   announcement: {
@@ -187,16 +334,14 @@ export const copy: SiteCopy = {
        * line this one replaced, "Build the brand. Hand it over. Keep it
        * alive.", which the deck keeps for the studios page.
        */
-      eyebrow: "The brand platform, in Arabic and English",
+      eyebrow: "The brand hub, in Arabic and English",
       headline: "Studios build it.",
       headlineAccent: "Companies live it.",
       subheadline:
-        "One home for your whole brand, from the first question to the last post. In Arabic and English, as equals.",
-      studioCta: { label: "I make brands for clients", href: "/start?type=studio" },
+        "From the first client brief to the daily post, your whole brand lives in one bilingual hub, with Nabeeh beside you.",
+      studioCta: { label: "I design brands for clients", href: "/start?type=studio" },
       companyCta: { label: "I run my company's brand", href: "/start?type=company" },
-      // CONFIRM in the deck: if a card is required on the free plan, this
-      // becomes "Free plan. Cancel anytime."
-      microcopy: "Start free. No card needed.",
+      microcopy: "Try it free for 14 days. No card needed.",
       /*
        * The scroll story's two strings.
        *
@@ -229,15 +374,16 @@ export const copy: SiteCopy = {
     productGlimpse: {
       headline: "One brand. Every place it needs to live.",
       body: [
-        "Discovery answers turn into strategy. Strategy and the final files turn into a guideline site. The site turns into the hub your client's team opens every day. Nothing gets copied and pasted along the way, so nothing goes out of date.",
+        "Discovery answers turn into strategy. Strategy and the final files turn into a guideline site. The site turns into the hub your client's team opens every day.",
+        "No copying and pasting at any step, so nothing goes out of date.",
       ],
       // The same four stages the paragraph above describes, as a list you can
       // scan. Order is the product's order and is not a layout choice.
       flow: [
-        { name: "Discovery form", line: "Your client answers, in either language" },
-        { name: "Draft accepted", line: "Findings land as drafts you approve" },
-        { name: "Guideline page", line: "Sections assemble from what exists" },
-        { name: "The hub, in Arabic", line: "Open on any device, mirrored" },
+        { name: "Questionnaire", line: "Questions in both languages, answered by your client with no account" },
+        { name: "Strategy", line: "Drafts from the analysis, and you accept what helps" },
+        { name: "Guide", line: "A site that builds itself from the project's files" },
+        { name: "The hub", line: "Opened by your client's team every day" },
       ],
     },
 
@@ -245,81 +391,49 @@ export const copy: SiteCopy = {
       eyebrow: "How a brand gets built today",
       headline: "Brands don't die. They drift.",
       body: [
-        "Every part of the brand sits in a different tool, with a different person. The logo drifts in the sales deck, the Arabic says something the English never meant, and every question lands on one desk.",
+        "Brands get lost in the gaps between tools: sales uses the old logo, Arabic drifts from English, and every question lands on one desk.",
+        "Nobody did anything wrong. The brand just never had a home. We call this brand decay.",
       ],
-      /*
-       * ── `line` is what the picture says, not what the card says ───────
-       *
-       * Each of these three cards is a headline over a drawing of the
-       * problem, and `line` is the one string inside that drawing: the
-       * title on the sales slide, the marketing line in the locale row,
-       * the first question in the queue. The Arabic has always read that
-       * way — «عرض المبيعات · الشريحة 4» is a slide title, not a sentence.
-       *
-       * Copy v3 §2.3 writes the English three as prose, because a copy
-       * deck describes a card rather than filling in a mock. Rendered,
-       * that put a sentence where a slide title goes, prose in a row
-       * labelled `en-GB` beside an Arabic marketing line it did not
-       * disagree with, and a three-line paragraph in a chat bubble that
-       * pushed the third message out of the frame.
-       *
-       * So these match the Arabic: the same three slots, filled the same
-       * way. The deck's three sentences are not lost — each one says what
-       * its headline already says, which is why the headline is the part
-       * the reader sees.
-       */
       cards: [
-        { headline: "A file nobody opens.", line: "Sales deck · slide 4" },
-        { headline: "Two languages, drifting apart.", line: "Summer Sale, up to 40%" },
+        { headline: "Sales is still using the old logo.", line: "Sales deck · slide 4" },
+        { headline: "The Arabic says what the English never did.", line: "Summer Sale, up to 30%" },
         {
-          headline: "One person, every question.",
+          headline: "Every brand question lands on one desk.",
           line: "Where's the latest version of the logo?",
         },
       ],
-      transition: "It's not a people problem. It's a home problem.",
-      lead: "Every brand project takes the same route, and every stop on it is a different tool:",
-      stationColumns: { station: "The stop", tool: "The usual tool", what: "What actually happens" },
+      transition: "Nobody did anything wrong. The brand just never had a home.",
+      lead: "Five stops, five disconnected tools, and files lost in between.",
+      stationColumns: { station: "Stop", tool: "Usual tool", what: "What happens" },
       stations: [
         {
           station: "Discovery",
-          tool: "Google Forms or Typeform",
-          what: "Answers arrive in a spreadsheet, and you retype them into something else",
+          tool: "Google Forms · Typeform",
+          what: "Retyped manually into another file.",
           icon: "form",
         },
         {
-          station: "Inspiration",
-          tool: "Milanote or Pinterest",
-          what: "The references live in one place and the decisions they led to live in another",
-          icon: "grid",
-        },
-        {
           station: "Strategy",
-          tool: "Word, Notion or a deck",
-          what: "Presented in a meeting, then saved to a folder",
+          tool: "Word · Notion · PowerPoint",
+          what: "Presented once, then filed away.",
           icon: "fileAlt",
         },
         {
           station: "Files",
-          tool: "Google Drive or Dropbox",
-          what: "“logo_final_2_new.png”, and five versions of the logo",
+          tool: "Google Drive · Dropbox",
+          what: "“logo_final_2_new.png” and five versions.",
           icon: "folder",
         },
         {
-          station: "Guidelines",
-          tool: "A PDF or Guidelines.site",
-          what: "Built from scratch, away from the discovery and the strategy",
-          icon: "filePdf",
-        },
-        {
           station: "Handoff",
-          tool: "A zip over WeTransfer",
-          what: "The link expires in days, and so does the relationship",
+          tool: "WeTransfer",
+          what: "The link expires. So does the relationship.",
           icon: "package",
         },
         {
           station: "Everyday writing",
-          tool: "ChatGPT or Grammarly",
-          what: "Clever tools writing confidently, in a voice that isn't your brand's",
+          tool: "ChatGPT · Grammarly",
+          what: "Confident copy, wrong brand voice.",
           icon: "commentDots",
         },
       ],
@@ -338,28 +452,28 @@ export const copy: SiteCopy = {
       headline: "Three ways in. One brand.",
       youGetLabel: "You start with",
       studio: {
-        label: "Studios",
-        who: "Brand strategists, designers and agencies who make brands for clients",
-        headline: "From the first question to the final handoff.",
-        youGet: "Modules 1 to 7",
-        cta: { label: "I make brands for clients", href: "/start?type=studio" },
+        label: "Studios and agencies",
+        who: "Every client on one board.",
+        headline: "Run every client project from brief to handoff and see each stage at a glance.",
+        youGet: "Discovery forms, AI brief analysis and the studio board.",
+        cta: { label: "I design brands for clients", href: "/start?type=studio" },
       },
       company: {
         label: "Companies",
-        who: "Marketing managers, brand leads and founders who run their own brand",
-        headline: "On brand. On time. In both languages.",
-        youGet: "The hub, the tone checker and the viewers",
+        who: "One company, one voice.",
+        headline: "Your team finds the right logo, asks the hub, and writes on brand everywhere.",
+        youGet: "Brand hub, tone check and Ask the Brand.",
         cta: { label: "I run my company's brand", href: "/start?type=company" },
       },
       freelancer: {
         label: "Freelancers",
-        who: "Independent designers and strategists working on their own",
-        headline: "Work alone. Show up as a team.",
-        youGet: "The AI analysis, the guideline site and the handoff",
-        cta: { label: "For freelancers", href: "/solutions/freelancers" },
+        who: "Work alone. Show up as a team.",
+        headline: "A strategist's brief, sharp AI analysis, and a living guide built in minutes.",
+        youGet: "AI brief analysis, guideline site and handoff.",
+        cta: { label: "Start as a freelancer", href: "/start?type=freelancer" },
       },
       closing:
-        "The studio builds it, the company runs it. When a studio hands a brand over, it moves across whole, from the discovery answers to the voice, into the client's own space.",
+        "The studio builds it, and the company runs it. The whole brand moves into the client's space in one click.",
     },
 
     studioPath: {
@@ -407,7 +521,7 @@ export const copy: SiteCopy = {
           name: "Deliver",
           feature: "brand-kit-intake",
           headline: "Drop the zip. We'll sort it.",
-          body: "Drag in the final folder. Markyos opens it in your browser, finds the logos (and guesses which is primary, icon, mono or reversed), groups the fonts into families and checks which ones cover Arabic, pulls the colours, and files the rest. Then it shows you one screen that says “We found 6 logo files, 2 font families and 9 colours”, so you can confirm and move on.",
+          body: "Drag in the final folder. Markyos opens it in your browser, finds the logos (and guesses which is primary, icon, mono or reversed), groups the fonts into families and checks which ones cover Arabic, pulls the colours, and files the rest. Then it shows you one screen that says “We found 6 logo files, two font families and 9 colours”, so you can confirm and move on.",
         },
         {
           name: "Build",
@@ -492,7 +606,7 @@ export const copy: SiteCopy = {
         },
         {
           name: "Check before it goes out",
-          headline: "The tone checker gets its own section below.",
+          headline: "The tone check gets its own section below.",
         },
         {
           name: "Bring everyone in",
@@ -513,7 +627,7 @@ export const copy: SiteCopy = {
 
     toneChecker: {
       feature: "tone-checker",
-      eyebrow: "The tone checker",
+      eyebrow: "The tone check",
       headline: "Is this on brand? Know in seconds. In Arabic and English.",
       body: "Paste any piece of content, pick the channel, and Markyos checks it against your voice, your department rules and your term base. Not a generic “friendly” or “formal” setting. Yours.",
       outputHeading: "What you get back",
@@ -569,40 +683,22 @@ export const copy: SiteCopy = {
     bilingual: {
       eyebrow: "Arabic and English",
       headline: "Right to left. Left to right. Always right.",
-      /*
-       * §2.8, and deliberately not the Arabic sentence translated. The
-       * deck's own review note: the Arabic says your words never go through
-       * a machine translator, which the tone checker's AI translation makes
-       * untrue — so the English claims what is actually true, that nothing
-       * in the platform was machine-translated.
-       */
-      body: "Markyos was built on Arabic and English together. The whole interface mirrors, each script gets its own logo and type, and nothing in the platform was machine-translated: the questions, templates and guideline copy were written in both languages.",
+      body: "Arabic isn't an afterthought here. Markyos was built on both languages from line one: full interface mirroring, with briefs and templates written natively in both languages.",
       points: [
-        {
-          term: "Mirrors properly",
-          line: "not just text alignment; every layout, menu and arrow flips",
-        },
-        {
-          term: "Two scripts, one system",
-          line: "Arabic and Latin logos, fonts and type scales side by side",
-        },
-        {
-          term: "Register-aware",
-          line: "Modern Standard, Gulf, Egyptian and Levantine Arabic, set per channel",
-        },
-        {
-          term: "Terms that stay put",
-          line: "approved translations for every product name and key word",
-        },
+        { term: "Full mirroring", line: "every layout, menu and arrow" },
+        { term: "Arabic and Latin logos", line: "each in its own slot" },
+        { term: "Both scripts' typefaces", line: "side by side" },
+        { term: "Arabic register", line: "set per channel" },
+        { term: "Fixed terms", line: "across both languages" },
       ],
       lineEn: "Every asset. Every instruction. Both directions.",
-      lineAr: "كل الأصول. كل الإرشادات. في الاتجاهين.",
+      lineAr: "كل الأصول. كل الإرشادات. بالاتجاهين.",
       features: [
-        { term: "Real mirroring", line: "of every layout, menu and arrow", icon: "exchange" },
-        { term: "Arabic and Latin logos", line: "each with its own slot", icon: "copyright" },
-        { term: "Type in both scripts", line: "side by side", icon: "font" },
-        { term: "Arabic registers", line: "set per channel", icon: "comments" },
-        { term: "Terms that stay put", line: "in both languages", icon: "book" },
+        { term: "Full mirroring", line: "every layout, menu and arrow", icon: "exchange" },
+        { term: "Arabic and Latin logos", line: "each in its own slot", icon: "copyright" },
+        { term: "Both scripts' typefaces", line: "side by side", icon: "font" },
+        { term: "Arabic register", line: "set per channel", icon: "comments" },
+        { term: "Fixed terms", line: "across both languages", icon: "book" },
       ],
       link: { label: "Built in Arabic", href: "/platform/arabic" },
     },
@@ -638,139 +734,117 @@ export const copy: SiteCopy = {
      * of the page is still `aiRules`, now at /platform.
      */
     ecosystem: {
-      headline: "Right here.",
-      headlineAccent: "Right everywhere.",
-      body: "Forms, strategy, files, guidelines and voice, in one place. Change a colour once, and it's right on every page that uses it.",
-      /* Five tools, not six. Deck v4.1 §2.2 drops the Moodboards card and
-         its Milanote caption until moodboards ship: the arc is the list of
-         things Markyos replaces today, and naming one it does not replace
-         yet is the one claim this section cannot afford. It comes back with
-         the feature. */
+      headline: "One home.",
+      headlineAccent: "Every piece connected.",
+      body: "Your brand grows in one place. Answers become strategy, files become a living guide, and one colour change updates every page.",
       tools: [
-        { label: "Form", tool: "Google Forms", icon: "form" },
-        { label: "Document", tool: "Word", icon: "fileAlt" },
-        { label: "Folder", tool: "Drive", icon: "folder" },
-        { label: "Guideline", tool: "PDF", icon: "filePdf" },
-        { label: "Chat", tool: "ChatGPT", icon: "commentDots" },
+        { label: "Discovery", tool: "Google Forms", icon: "form" },
+        { label: "Strategy", tool: "Word · Notion", icon: "fileAlt" },
+        { label: "Files", tool: "Drive", icon: "folder" },
+        { label: "Handoff", tool: "WeTransfer", icon: "package" },
+        { label: "Writing", tool: "ChatGPT", icon: "commentDots" },
       ],
       brainLabel: "Nabeeh",
       stages: [
         {
           name: "Create",
-          what: "Discover the brand. Build its guide.",
-          who: "Studios and freelancers, or the company's own team",
+          what: "Discover the brand and build its guide.",
+          who: "Studios and freelancers",
           icon: "pencilRuler",
         },
         {
           name: "Deliver",
-          what: "It moves, whole, to its owner.",
-          who: "The studio and the client",
+          what: "Hand it over whole to its owner.",
+          who: "Studio and client",
           icon: "key",
         },
         {
           name: "Run",
-          what: "It lives in everything the company writes.",
+          what: "Live in everything the company writes.",
           who: "Companies",
           icon: "sync",
         },
       ],
-      closing:
-        "And two things in the middle never change: one source of truth, so every logo, colour and rule has a single version that shows up wherever it's needed, and Nabeeh reading from it.",
+      closing: "One source of truth: a single version of every logo, colour and rule. Nabeeh reads from it.",
       link: { label: "All features", href: "/platform" },
     },
 
-    /*
-     * §1.7, rewritten at copy v2.1.
-     *
-     * The capabilities, the costs and the full explanation moved to
-     * /platform/nabeeh. What is left here answers the question a buyer
-     * actually has — "will my brand come out better?" — once for a new brand
-     * and once for one that already exists.
-     */
     aiAlongside: {
-      eyebrow: "Nabeeh",
-      headline: "It reads",
-      headlineAccent: "before it writes.",
-      /*
-       * §2.7. Four sentences where there were three paragraphs, and the
-       * three examples the old middle paragraph buried in a list are now a
-       * line of their own — they are the section's evidence, and a reader
-       * skimming should hit them, not wade to them.
-       */
+      eyebrow: "The AI behind every feature",
+      headline: "Nabeeh notices",
+      headlineAccent: "what you'd miss.",
       body: [
-        "Nabeeh is the AI inside Markyos. It reads your brand, not the internet, so it sees what everyone else misses. It suggests. You decide.",
-        "A client who contradicts themselves. Leaders who don't agree. A post that drifted from your voice.",
-        "ChatGPT knows everything about the world. Nabeeh knows your brand.",
+        "An AI mentor that reads your brand, not the internet.",
+        "It asks before it tells, and shows before it judges. You decide.",
       ],
-      effect: {
-        headline: "What it does to the result",
-        newBrand: "Building a new brand",
-        existingBrand: "Improving a brand you already have",
-        rows: [
+      dialogue: {
+        speaker: "Nabeeh",
+        badge: "Illustrative example",
+        steps: [
           {
-            label: "Starts from",
-            newBrand: "Discovery answers and call notes",
-            existingBrand: "Your leaders' answers, your current content, and your brand files",
+            label: "Asks",
+            text: "Sara, one question before we go on. You wrote that the brand is premium, and that your audience is university students. The student you have in mind, how much do they spend on a coffee?",
           },
           {
-            label: "Shows you",
-            newBrand: "The contradictions and the missing questions, before you start designing",
-            existingBrand:
-              "Where leadership disagrees, and where the content has drifted from the voice, department by department",
+            label: "Shows",
+            text: "Many cafés hit the same tension. Some pick approachable luxury: an elevated feel at a price a student can still reach. Want to see how a positioning line reads that way?",
           },
           {
-            label: "Suggests",
-            newBrand:
-              "Strategic directions, and drafts for audience and voice, built on the client's own words",
-            existingBrand:
-              "Rewrites that put a text back in its voice, and translations that hold to the approved terms",
-          },
-          {
-            label: "So you end up with",
-            newBrand: "A brand that is consistent from its first day, every decision traceable to a reason",
-            existingBrand:
-              "A clear list of what is decaying in your brand, instead of a feeling that something isn't right",
+            label: "Respects your call",
+            text: "Understood, your call Sara. I logged it as an open question in the strategy so we can revisit it whenever you like.",
           },
         ],
       },
-      seamsHeadline: "It guards consistency at the seams where brands come apart",
-      seams: [
-        {
-          title: "Between what the client says and what they mean",
-          line: "The AI brief analysis, and the first one in every project is free.",
-        },
-        {
-          title: "Between your leaders",
-          line: "The alignment report, and the first one for every brand is free.",
-        },
-        {
-          title: "Between your voice and everything written in it",
-          line: "The tone checker, with rewriting in your brand voice beside it.",
-        },
-        {
-          title: "Between the Arabic and the English",
-          line: "The term base, and translation in your brand voice.",
-        },
-        {
-          title: "Between the strategy and the visual direction",
-          line: "AI art direction, from your moodboards.",
-          chip: "art-direction",
-        },
-        {
-          title: "Between your guideline and what people ask",
-          line: "“Ask the brand”, and a list of what the guideline is missing.",
-          chip: "ask-the-brand",
-        },
-      ],
+      places: {
+        headline: "One Nabeeh, at every step",
+        rows: [
+          { where: "Discovery forms", what: "Finds contradictions and missing questions before design." },
+          { where: "Leadership alignment", what: "Shows where leaders agree and where they don't." },
+          { where: "Strategy hub", what: "Turns findings into drafts and thinks with you." },
+          { where: "Guideline site", what: "Drafts bilingual section copy from your strategy." },
+          { where: "Mockup builder", what: "Stages scenes with your approved identity." },
+          { where: "Tone check", what: "Scores, rewrites and translates in your brand voice." },
+          { where: "Ask the Brand", what: "Answers your team from the hub, citing the source." },
+        ],
+        closing: "What it learns at one step carries to the next, always reading the latest version.",
+      },
+      threePeople: {
+        headline: "Three people, one Nabeeh",
+        cards: [
+          {
+            who: "For freelancers",
+            lead: "Your private coach.",
+            text: "Reads client briefs with you and stays completely invisible to your client.",
+          },
+          {
+            who: "For founders",
+            lead: "A mentor from the ground up.",
+            text: "Asks only about the gaps until your strategy is whole.",
+          },
+          {
+            who: "For company teams",
+            lead: "A colleague who knows the brand.",
+            text: "Answers quick questions instantly and explains judgment calls.",
+          },
+        ],
+      },
+      whyNot: {
+        headline: "Why not just ChatGPT?",
+        points: [
+          "You explain your brand in every chat. Nabeeh already read it.",
+          "It writes in a generic voice. Nabeeh writes in yours, in both languages.",
+          "It sees one prompt. Nabeeh sees the whole brand.",
+        ],
+        closing: "ChatGPT knows the world. Nabeeh knows your brand.",
+      },
       limitsHeadline: "Clear limits",
       limits: [
-        "It suggests, it does not decide. Everything it writes reaches you as a draft that shows where it came from, and nothing in your brand changes until you accept it. And it never draws a logo.",
+        "Nabeeh suggests sourced drafts, changes nothing without approval, and never draws a logo.",
       ],
       connector: {
-        line: "And your own AI tools, like ChatGPT and Claude, can read your brand before they write, through the AI Connector. They read only, and change nothing.",
-        chip: "ai-connector",
+        line: "On paid plans, ChatGPT and Claude can read your brand via the AI Connector (read only).",
       },
-      cta: { label: "How Nabeeh works", href: "/platform" },
+      cta: { label: "Meet Nabeeh", href: "/platform/nabeeh" },
     },
 
     /*
@@ -850,7 +924,7 @@ export const copy: SiteCopy = {
             },
             {
               name: "Voice traits",
-              line: "“We are this, not that”. The basis for the tone checker later.",
+              line: "“We are this, not that”. The basis for the tone check later.",
             },
             {
               name: "Both languages",
@@ -922,7 +996,7 @@ export const copy: SiteCopy = {
             },
             {
               name: "One confirmation",
-              line: "“We found 6 logo files, 2 font families and 9 colours.” You confirm and move on.",
+              line: "“We found 6 logo files, two font families and 9 colours.” You confirm and move on.",
             },
             {
               name: "One correct version",
@@ -969,7 +1043,7 @@ export const copy: SiteCopy = {
               line: "A Markyos link or password protection. Your own domain is coming soon.",
             },
           ],
-          link: { label: "The guideline site", href: "/platform/guideline-sites" },
+          link: { label: "The guideline site", href: "/platform/guideline-site" },
         },
         {
           n: 6,
@@ -1027,7 +1101,7 @@ export const copy: SiteCopy = {
         {
           n: 8,
           stage: "manage",
-          name: "Brand voice and the tone checker",
+          name: "Brand voice and the tone check",
           replaces: "Grammarly and Writer, for everything to do with your brand's voice",
           promise: "Does this text speak in your brand's voice? Know in seconds.",
           icon: "penSquare",
@@ -1059,7 +1133,7 @@ export const copy: SiteCopy = {
             { name: "Your text isn't stored", line: "We keep the score, not the words." },
           ],
           link: { label: "Brand voice", href: "/platform/brand-voice" },
-          link2: { label: "The tone checker", href: "/platform/tone-checker" },
+          link2: { label: "The tone check", href: "/platform/tone-checker" },
         },
         {
           n: 9,
@@ -1096,7 +1170,7 @@ export const copy: SiteCopy = {
               chip: "brand-health",
             },
           ],
-          link: { label: "Viewers and sharing", href: "/platform/team-and-sharing" },
+          link: { label: "Viewers and sharing", href: "/platform/viewers-sharing" },
         },
       ],
       cells: [
@@ -1136,102 +1210,74 @@ export const copy: SiteCopy = {
     replaceStack: {
       headline: "Fewer files. A clearer brand.",
       columns: {
-        job: "The job",
-        usually: "You use today",
+        job: "Task",
+        usually: "Today",
         markyos: "In Markyos",
-        change: "What actually changes",
+        change: "What changes",
       },
       rows: [
         {
-          job: "The discovery form",
-          usually: "Google Forms · Typeform · Tally",
-          markyos: "Bilingual brand forms, with questions a strategist wrote",
-          change: "Answers become an analysis and strategy drafts, with no copy-paste",
-        },
-        {
-          job: "Reading the answers",
-          usually: "Two hours of your time, or ChatGPT with no context",
-          markyos: "AI brief analysis: contradictions, missing questions, directions",
-          change: "The first one is free on every project",
+          job: "Discovery and analysis",
+          usually: "Google Forms · ChatGPT",
+          markyos: "Bilingual brief and AI analysis",
+          change: "Catches contradictions and gaps. First one free",
         },
         {
           job: "Strategy",
-          usually: "Word · Google Docs · Notion · a deck",
-          markyos: "A strategy hub built for brands, in both languages",
-          change: "It carries through to the guideline and the voice, instead of sitting in a folder",
+          usually: "Word · Notion · decks",
+          markyos: "Bilingual strategy hub",
+          change: "Flows straight into the guide and voice",
         },
         {
-          job: "Moodboards",
-          usually: "Milanote · Pinterest · Miro",
-          markyos: "A moodboard that pulls the palette out of your real images",
-          change: "The board turns into decisions: colours and drafts",
-        },
-        {
-          job: "Files",
+          job: "Brand assets",
           usually: "Google Drive · Dropbox",
-          markyos: "An asset library that sorts your files for you",
-          change: "One correct version of every logo, font and colour",
+          markyos: "Auto-sorted asset library",
+          change: "One approved version of every logo, font and colour",
         },
         {
-          job: "The guideline",
-          usually: "A PDF out of InDesign · Guidelines.site",
-          markyos: "A guideline site built from the project's own files, in both languages",
-          change: "Minutes instead of days, and connected to everything before it",
+          job: "Guideline site",
+          usually: "PDF · Guidelines.site",
+          markyos: "Auto-built guideline site",
+          change: "Minutes instead of days, in both languages",
         },
         {
-          job: "Handoff",
-          usually: "A zip over WeTransfer and an email",
-          markyos: "Ownership of a live brand hub, transferred",
-          change: "Your client owns their brand, and you earn when they upgrade",
+          job: "Client handoff",
+          usually: "WeTransfer · email",
+          markyos: "Live brand hub transfer",
+          change: "Client owns it, with their name on it",
         },
         {
           job: "Brand voice",
-          usually: "Grammarly · Writer · ChatGPT",
-          markyos: "A tone checker that knows your voice and your terms",
-          change: "It understands Arabic and its registers, and it's priced per company, not per person",
+          usually: "Grammarly · ChatGPT",
+          markyos: "Arabic-aware tone check",
+          change: "Checks against your voice and terms, per brand",
         },
         {
-          job: "Tracking projects",
-          usually: "A spreadsheet · Trello",
-          markyos: "A studio board by the stage each project is in",
-          change: "You know where every client stands at a glance",
-        },
-        {
-          job: "Employee questions",
-          usually: "An endless thread to the marketing manager",
-          markyos: "“Ask the brand”",
-          chip: "ask-the-brand",
-          change: "The employee answers it themselves, from the hub",
-        },
-        {
-          job: "Your AI tools",
-          usually: "ChatGPT and Claude, with no idea what your brand is",
-          markyos: "The AI connector",
-          chip: "ai-connector",
-          change: "They read your actual brand before they write",
+          job: "Team and AI tools",
+          usually: "Repeated messages · ChatGPT",
+          markyos: "Ask the Brand and AI Connector",
+          change: "Your team and AI tools read your real brand",
         },
       ],
       line: "Fewer tabs. One brand. Both languages.",
-      subheadline:
-        "An honest comparison, stop by stop. What matters isn't how many tools you drop. It's that everything left is connected.",
-      trademarkNote:
-        "The names above are trademarks of their owners, and are mentioned only to describe the tools people commonly use.",
+      subheadline: "What matters isn't how many tools you drop. It's that everything left is connected.",
+      trademarkNote: "Names above are trademarks of their owners, used for description only.",
       link: { label: "All comparisons", href: "/compare" },
-      notReplacedHeadline: "What Markyos does not replace",
+      notReplacedHeadline: "What Markyos doesn't replace.",
       notReplaced: [
         {
           title: "Your design tool",
-          line: "Design in Figma or Illustrator exactly as you do today. Markyos takes the final files and surrounds them with everything they need.",
+          line: "Design in Figma or Illustrator. Markyos takes the final files.",
           icon: "bezier",
         },
         {
           title: "Sales and invoicing",
-          line: "Proposals and invoices stay in your own tools.",
+          line: "Proposals and invoices stay in your tools.",
           icon: "invoice",
         },
         {
-          title: "The whiteboard for everything",
-          line: "If you use Miro for meetings that have nothing to do with the brand, it keeps its place. Our boards are built for brands.",
+          title: "General whiteboards",
+          line: "Keep Miro for general team meetings.",
           icon: "chalkboard",
         },
       ],
@@ -1274,6 +1320,9 @@ export const copy: SiteCopy = {
       link: { label: "See the full roadmap", href: "/roadmap" },
     },
 
+    // Keep the homepage offer aligned with the pricing page and current checkout.
+    pricingTeaser: currentPricingTeaser("en"),
+
     // CONFIRM: Abdullah to rewrite in his own words, and correct the regions
     // to match his real client history. Do not publish as drafted.
     founderNote: {
@@ -1286,63 +1335,49 @@ export const copy: SiteCopy = {
     },
 
     faq: {
-      /*
-       * Three questions, not twelve. v3 folds the FAQ into the pricing
-       * section (§2.9) and sends the rest to /pricing#faq, where the deck
-       * gives all fourteen a home. The nine that left are not lost: every
-       * one of them is in Part D, Page 1 of the English deck.
-       *
-       * These three are the three the deck chose, in its order: what
-       * Markyos is not, who can start, and what the AI will never do.
-       */
-      headline: "Questions, answered",
+      headline: "Questions. Short answers.",
       items: [
         {
           question: "Is Markyos a design tool?",
+          answer: "No. Design in Figma or Illustrator; Markyos holds everything around the brand.",
+        },
+        {
+          question: "Who is Nabeeh? Will my client see it?",
           answer:
-            "No. Design in Figma or Illustrator. Markyos holds everything around the design.",
+            "Nabeeh is Markyos's built-in AI mentor. It reads your brand, writes sourced drafts, and stays invisible to your client.",
         },
         {
-          question: "Do I need a studio to use it?",
-          answer: "No. A company can start on its own, and so can a studio.",
+          question: "Does Nabeeh design logos?",
+          answer: "Never. It reads and drafts words only; mockups use your own approved assets.",
         },
         {
-          question: "Does the AI design logos?",
-          answer: "Never. It reads and drafts words. The design is yours.",
+          question: "Do I need a studio to use Markyos?",
+          answer: "No. A company can start on its own and invite a studio later for free.",
+        },
+        {
+          question: "What happens after handoff if my client doesn't pay?",
+          answer:
+            "Their hub stays live on Free with the “Made with Markyos” badge. When they subscribe, the badge goes.",
+        },
+        {
+          question: "Can I connect ChatGPT or Claude to my brand?",
+          answer: "Yes, on every paid plan. Read only, controlled by the account owner.",
         },
       ],
       link: { label: "All questions", href: "/pricing#faq" },
     },
 
-    /*
-     * The close.
-     *
-     * "Built. Shared. Alive." is the English deck's §2.10, and it is back
-     * after being replaced here once before. The argument against it was
-     * that three passive verbs address nobody in the last place a visitor
-     * reads; the argument for it is that it is the three stages of the page
-     * said in three words, and it is the line the Arabic closes on too
-     * («تُبنى. تُشارك. تحيا.»), which is what keeps the two editions ending
-     * on the same beat.
-     *
-     * It disagrees with MARKYOS-DESIGN-SYSTEM.md §11, which lists "Build the
-     * brand. Hand it over. Keep it alive." among the approved verbatim
-     * lines. The copy deck is dated 8 Nov 2026 and the design system 20 Oct;
-     * the deck wins, and §11 is the thing that is now out of date. The
-     * older line is not retired — the deck keeps it for the studios page.
-     */
     finalCta: {
       eyebrow: "Start today",
-      headline: "Built. Shared. Alive.",
-      subheadline: "Start free, studio or company.",
-      studioCta: { label: "I make brands for clients", href: "/start?type=studio" },
+      headline: "Build it. Hand it over. Keep it alive.",
+      subheadline: "Your whole brand in one bilingual place. Open it a year from now, and find it as you left it.",
+      studioCta: { label: "I design brands for clients", href: "/start?type=studio" },
       companyCta: { label: "I run my company's brand", href: "/start?type=company" },
-      // CONFIRM: same free-plan line as the hero. Keep the two in step.
-      microcopy: "Start free. Pay per brand when you share it.",
+      microcopy: "Try it free for 14 days. No card needed.",
       beta: {
         studioCta: { label: "Save my studio spot", href: "/start?type=studio" },
         companyCta: { label: "Save my company spot", href: "/start?type=company" },
-        microcopy: "Free during the beta. Your beta price is locked for 12 months.",
+        microcopy: "25 spots for studios and 15 for companies in the beta.",
       },
     },
   },

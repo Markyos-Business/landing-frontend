@@ -175,7 +175,7 @@ export const pageBlocksStyles = [
    * little air past it.
    */
   { ".mk-callout": {
-    "max-inline-size": "48rem",
+    "max-inline-size": "100%",
   } },
   { ".mk-callout::after": {
     "content": "\"\"",
