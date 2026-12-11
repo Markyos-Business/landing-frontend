@@ -81,7 +81,6 @@ export const overrides: DeepPartial<SiteCopy> = {
    * stage, with Nabeeh as the side card; Solutions is the three audiences.
    */
   nav: {
-    tagline: "علامتك في بيتها، بلغتيها.",
     items: [
       {
         label: "الحلول",

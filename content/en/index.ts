@@ -40,8 +40,6 @@ export const copy: SiteCopy = {
    * stage, with Nabeeh as the side card; Solutions is the three audiences.
    */
   nav: {
-    // Beside the logo in the header (the tagline).
-    tagline: "At home in both languages.",
     items: [
       {
         label: "Solutions",

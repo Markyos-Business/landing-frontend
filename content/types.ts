@@ -162,8 +162,6 @@ export type NavItemCopy = {
 
 export type NavCopy = {
   items: NavItemCopy[];
-  /** The line beside the logo (v5 §1.1). Hidden below 810px. */
-  tagline: string;
   login: string;
   startFree: string;
   /** Accessible name for the language switcher. */
