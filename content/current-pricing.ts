@@ -922,7 +922,9 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
           { label: ar ? "استبيان القيادة" : "Leadership questionnaire", cells: [chk, chk] },
           { label: ar ? "تصاميم موقع الدليل" : "Guideline site looks", cells: [txt("2"), txt("8")] },
           { label: ar ? "لوحات الإلهام والتوجيه الفني" : "Moodboards and art direction", soon: true, cells: [blk, { kind: "soon" }] },
-          { label: ar ? "أدلّة الأقسام" : "Department playbooks", soon: true, cells: [blk, { kind: "soon" }] },
+          // Department pages are on every plan (Notion plan limits); the playbook
+          // extras (voice dial, key messages) are still coming, on the roadmap.
+          { label: ar ? "صفحات الأقسام" : "Department pages", cells: [chk, chk] },
         ],
       },
       {
