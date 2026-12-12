@@ -860,6 +860,8 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
           { label: ar ? "مركز الأصول واستلام الملفات" : "Asset library and file intake", cells: [chk, chk, chk] },
           { label: ar ? "تصاميم موقع الدليل" : "Guideline site looks", cells: [txt("2"), txt("8"), txt("8")] },
           { label: ar ? "لوحة الاستوديو ومسار المشروع" : "Studio board and project path", cells: [chk, chk, chk] },
+          // Department pages are on every plan (Notion plan limits, 12 Dec 2026).
+          { label: ar ? "صفحات الأقسام" : "Department pages", cells: [chk, chk, chk] },
           { label: ar ? "لوحات الإلهام" : "Moodboards", soon: true, cells: [{ kind: "soon" }, { kind: "soon" }, { kind: "soon" }] },
         ],
       },
