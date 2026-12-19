@@ -10,7 +10,7 @@ const roadmap: PageDoc = {
   path: "/roadmap",
   shortTitle: "Roadmap",
   title: "Roadmap · Markyos",
-  description: "What is available during private beta and what is planned next.",
+  description: "What is available in Markyos during private beta, and what is planned next.",
   breadcrumbs: [HOME],
   priority: 0.7,
   blocks: [

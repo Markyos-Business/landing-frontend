@@ -10,7 +10,7 @@ const roadmap: PageDoc = {
   path: "/roadmap",
   shortTitle: "خطط التطوير",
   title: "خطط التطوير · ماركيوس",
-  description: "ما المتاح اليوم في ماركيوس وما الذي نعمل عليه قريباً.",
+  description: "ما المتاح اليوم في ماركيوس خلال النسخة التجريبية الخاصة، وما الذي نعمل عليه قريباً.",
   breadcrumbs: [HOME],
   priority: 0.7,
   blocks: [

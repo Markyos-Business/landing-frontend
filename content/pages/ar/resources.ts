@@ -9,7 +9,7 @@ const resources: PageDoc = {
   path: "/resources",
   shortTitle: "الموارد",
   title: "الموارد · ماركيوس",
-  description: "وش تحتاج تنجز اليوم؟ أدلة عملية، مقالات، مقارنات، ومركز مساعدة.",
+  description: "وش تحتاج تنجز اليوم؟ أدلة عملية، مقالات، مقارنات، ومركز مساعدة لمقابلة العميل القادمة أو مراجعة النصوص.",
   breadcrumbs: [HOME],
   priority: 0.7,
   blocks: [
