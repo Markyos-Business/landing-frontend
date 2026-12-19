@@ -243,6 +243,25 @@ export const themeTokens = [
      * 9.6:1 and oklch(0.42 0.26 264) about 6.4:1, so the display line and the
      * lead under it both clear AA.
      */
+    /*
+     * The homepage's two demos (19 Dec 2026): the AI Connector diagram
+     * (BrandScenes) and the Nabeeh chat (NabeehPreview). Blues lighter and
+     * deeper than the accent, for a picture of light running down a wire and
+     * a chat window. Transparent forms are mixed from these in the component.
+     */
+    "--mk-demo-ink": "#e2e7ff",        /* icon ink on a connector tile */
+    "--mk-demo-pale": "#98baff",       /* labels, edges and focus on the demos */
+    "--mk-demo-dot": "#779aff",        /* the chat's status dot */
+    "--mk-demo-line": "#527aff",       /* the selected wire, option edges */
+    "--mk-demo-pulse": "#376aff",      /* the head of the light on a wire */
+    "--mk-demo-spark": "#b7efff",      /* the bright tip of the light */
+    "--mk-demo-core": "#1545ff",       /* the Markyos tile, its glow */
+    "--mk-demo-bubble": "#1946df",     /* the person's chat bubble, send */
+    "--mk-demo-wire": "#344264",       /* an idle wire */
+    "--mk-demo-tile": "#17181d",       /* a connector tile; the chat's top */
+    "--mk-demo-tile-on": "#182854",    /* a chosen connector tile */
+    "--mk-demo-well": "#101013",       /* the chat's foot */
+    "--mk-demo-field": "#111522",      /* the chat's prompt */
     "--mk-deep-near": "oklch(0.32 0.2 264)",
     "--mk-deep-far": "oklch(0.42 0.26 264)",
     "--mk-on-deep": "oklch(1 0 0)",
