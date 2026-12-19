@@ -63,6 +63,7 @@ export type IconName =
   | "plus"
   | "minus"
   | "arrowUp"
+  | "arrowDown"
   /*
    * Added for the landing design. Every one is a glyph Line Awesome 1.3.0
    * already ships, named in this site's language — the same indirection as
@@ -121,6 +122,7 @@ export type IconName =
   | "link"
   | "twitter"
   | "linkedin"
+  | "instagram"
   | "whatsapp";
 
 /*
@@ -156,6 +158,7 @@ const LA: Record<IconName, string> = {
   plus: "plus",
   minus: "minus",
   arrowUp: "arrow-up",
+  arrowDown: "arrow-down",
   magic: "magic",
   gift: "gift",
   pencilRuler: "pencil-ruler",
@@ -196,6 +199,7 @@ const LA: Record<IconName, string> = {
   link: "link",
   twitter: "twitter",
   linkedin: "linkedin-in",
+  instagram: "instagram",
   whatsapp: "whatsapp",
 };
 
@@ -209,7 +213,7 @@ const LA: Record<IconName, string> = {
  * it. Listed by name rather than inferred, so adding a solid glyph can never
  * silently pick the wrong family.
  */
-const BRAND = new Set<IconName>(["twitter", "linkedin", "whatsapp"]);
+const BRAND = new Set<IconName>(["twitter", "linkedin", "instagram", "whatsapp"]);
 
 /*
  * The two glyphs Line Awesome 1.3.0 ships lying on their side.

@@ -1,192 +1,124 @@
 import type { PageDoc } from "../types";
-import { audiencePage, solutionsHub } from "../v6";
-import { COMMON, CTA } from "./_shared";
+import { v7CapturePage } from "../v7";
+import { HOME, SOLUTIONS } from "./_shared";
 
 /*
- * The solutions hub and the three audience pages, copy v6 (9 Dec 2026).
- *
- * Same builders as the Arabic file, so the two editions share one shape.
- * Prices are tokens ({price:studio}), filled from /billing/plans/ at render
- * (src/lib/pages/live-prices.ts); check:pricing refuses a typed figure.
+ * Solutions & audience pages (Sections 05–08) — English v7.
  */
 
-const hub = solutionsHub(
-  {
-    title: "Choose your way in.",
-    lead: "One Markyos, three ways in.",
-    seo: "Solutions · Markyos",
-    description: "For everyone who makes or runs a brand: studios, freelancers and companies. Pick how you work, and see what Markyos does for you.",
-    cards: [
-      {
-        title: "Studios",
-        body: "From the first question to the final handoff.",
-        icon: "users",
-        cta: { label: "For studios", href: "/solutions/studios" },
-      },
-      {
-        title: "Freelancers",
-        body: "Work alone. Show up as a team.",
-        icon: "user",
-        cta: { label: "For freelancers", href: "/solutions/freelancers" },
-      },
-      {
-        title: "Companies",
-        body: "On brand. On time. In both languages.",
-        icon: "building",
-        cta: { label: "For companies", href: "/solutions/companies" },
-      },
-    ],
-    under:
-      "Your brand, or your client's? Your client's: you're a studio. Your company's: you're a company. One account holds both.",
-  },
-  COMMON,
-);
+const hub = v7CapturePage({
+  path: "/solutions",
+  shortTitle: "Solutions",
+  title: "Solutions · Markyos",
+  description:
+    "Find your starting point for freelance projects, studio workflows, and company brand hubs.",
+  breadcrumbs: [HOME],
+  priority: 0.9,
+  sections: [
+    {
+      title: "Find your starting point",
+      body: "Preparing for a client call? Start with discovery. Managing a studio? Open the project board to see which conversations need a follow up.",
+      captureId: "S04",
+      cta: { label: "For freelancers", href: "/solutions/freelancers" },
+      secondaryCta: { label: "For studios", href: "/solutions/studios" },
+    },
+    {
+      title: "Putting a brand to work?",
+      body: "Bring the team together around approved files and a shared voice. Test your guidelines on a message you need to send today.",
+      captureId: "S05",
+      cta: { label: "For companies", href: "/solutions/companies" },
+    },
+  ],
+});
 
-const studios = audiencePage(
-  {
-    path: "/solutions/studios",
-    short: "Studios and agencies",
-    seo: "Markyos for studios · From the first question to the final handoff",
-    description: "Every client project on one board, from the form to a live hub the client owns.",
-    title: "From the first question to the final handoff.",
-    lead: "Every client project on one board, from the form to a live hub the client owns.",
-    button: CTA.firstProject,
-    mock: "projects",
-    features: [
-      {
-        title: "Studio board",
-        body: "Every project, every stage, at a glance.",
-        icon: "grid",
-        href: "/platform/studio-board",
-      },
-      {
-        title: "Form and analysis",
-        body: "Find the contradictions before you design.",
-        icon: "form",
-        href: "/platform/discovery-forms",
-      },
-      {
-        title: "Guideline site",
-        body: "Days of layout, in a few clicks.",
-        icon: "book",
-        href: "/platform/guideline-site",
-      },
-      {
-        title: "Handoff",
-        body: "Your client owns the brand. You keep your role.",
-        icon: "key",
-        href: "/platform/handoff",
-      },
-    ],
-    nabeeh: "It reads every form before you do, and writes the first drafts. Your clients never see it.",
-    price: "Studio is {price:studio} a month for ten brands and five members. Handed off brands don't count.",
-    faq: [
-      { q: "Does it replace our CRM?", a: "No. Proposals and invoices stay in your tools." },
-      { q: "What if the identity is already done?", a: "Start at file intake." },
-      { q: "Does my client see the references?", a: "Only what you share." },
-    ],
+const freelancers = v7CapturePage({
+  path: "/solutions/freelancers",
+  shortTitle: "Freelancers",
+  title: "For freelancers · Markyos",
+  description:
+    "Make the most of your next client call and give the work a polished home.",
+  breadcrumbs: [HOME, SOLUTIONS],
+  priority: 0.9,
+  sections: [
+    {
+      title: "Make the most of your next client call",
+      body: "A premium product for students could mean several things. Let Nabeeh flag the open question so you can ask what a student would actually pay.",
+      captureId: "S10",
+      cta: { label: "Start a client project", href: "/start?type=freelancer" },
+    },
+    {
+      title: "Give the work a polished home",
+      body: "Choose how to present the palette and type system. Preview the guide through your client's eyes before you share it.",
+      captureId: "S11",
+      cta: { label: "Build a brand guide", href: "/solutions/guideline-sites" },
+    },
+  ],
+  closing: {
+    title: "Taking on another client?",
+    body: "Free covers one active brand. Freelancer gives you room for three active brands.",
+    cta: { label: "Try Freelancer free for 14 days", href: "/start?type=freelancer" },
+    secondaryCta: { label: "Compare plans", href: "/pricing" },
   },
-  COMMON,
-);
+});
 
-const freelancers = audiencePage(
-  {
-    path: "/solutions/freelancers",
-    short: "Freelancers",
-    seo: "Markyos for freelancers · Work alone. Show up as a team.",
-    description:
-      "A strategist's read on every client, a guide without the layout hours, and a handoff your client talks about.",
-    title: "Work alone. Show up as a team.",
-    lead: "A strategist's read on every client, a guide without the layout hours, and a handoff your client talks about.",
-    button: CTA.firstProject,
-    mock: "drafts",
-    features: [
-      {
-        title: "AI brief analysis",
-        body: "A strategist beside you on every project.",
-        icon: "magic",
-        href: "/platform/ai-analysis",
-      },
-      {
-        title: "Guideline site",
-        body: "The unpaid hours, gone.",
-        icon: "book",
-        href: "/platform/guideline-site",
-      },
-      {
-        title: "Handoff",
-        body: "The moment your client remembers, and refers you from.",
-        icon: "key",
-        href: "/platform/handoff",
-      },
-      {
-        title: "Mockup builder",
-        body: "Your client sees the identity before approving it.",
-        icon: "image",
-        href: "/platform/mockup-builder",
-      },
-    ],
-    nabeeh:
-      "Your private coach. It catches what you missed, and tells you what to ask on the next call. Your client never sees it.",
-    price: "Your first brand is free. Freelancer is {price:freelancer} a month for three active brands.",
-    faq: [
-      { q: "A full project free, really?", a: "Yes, form to handoff, with a small badge." },
-      { q: "Does my client need an account?", a: "Only when they take over the hub." },
-      { q: "And if I grow into a team?", a: "Move to Studio. Your projects come with you." },
-    ],
-  },
-  COMMON,
-);
+const studios = v7CapturePage({
+  path: "/solutions/studios",
+  shortTitle: "Studios and agencies",
+  title: "For studios and agencies · Markyos",
+  description:
+    "Know which projects need a nudge, keep the reasoning with the work, and give clients a guide they can run with.",
+  breadcrumbs: [HOME, SOLUTIONS],
+  priority: 0.9,
+  sections: [
+    {
+      title: "Know which projects need a nudge",
+      body: "Spot a discovery form that's still outstanding and a guide that's ready for review. Start the day with a clear next step for each client.",
+      captureId: "S04",
+      cta: { label: "Set up your studio", href: "/start?type=studio" },
+    },
+    {
+      title: "Keep the reasoning with the work",
+      body: "Compare a proposed position with the client's own words. A designer joining midway can see how the team reached its decision.",
+      captureId: "S09",
+      cta: { label: "Explore brief analysis", href: "/solutions/discovery" },
+    },
+    {
+      title: "Give clients a guide they can run with",
+      body: "Walk through the files together. Our team helps transfer ownership during private beta. Studio includes five seats and ten active brands.",
+      captureId: "S12",
+      cta: { label: "See how handoff works", href: "/solutions/client-handoff" },
+    },
+  ],
+});
 
-const companies = audiencePage(
-  {
-    path: "/solutions/companies",
-    short: "Companies",
-    seo: "Markyos for companies · On brand. On time. In both languages.",
-    description:
-      "One hub for your brand's files, guidelines and voice, used by everyone. So you stop being the person who gets asked everything.",
-    title: "On brand. On time. In both languages.",
-    lead: "One hub for your brand's files, guidelines and voice, used by everyone. So you stop being the person who gets asked everything.",
-    button: CTA.setupBrand,
-    mock: "tone",
-    features: [
-      {
-        title: "Asset library",
-        body: "One right version of every file.",
-        icon: "folderOpen",
-        href: "/platform/asset-library",
-      },
-      {
-        title: "Tone check",
-        body: "Know in seconds if it sounds like you.",
-        icon: "check",
-        href: "/platform/tone-checker",
-      },
-      {
-        title: "The whole team",
-        body: "Five people edit it. Everyone uses it.",
-        icon: "users",
-        href: "/platform/viewers-sharing",
-      },
-      {
-        title: "Brand voice",
-        body: "Arabic and English say the same thing.",
-        icon: "comments",
-        href: "/platform/brand-voice",
-      },
-    ],
-    nabeeh: "It checks every text before it goes out, and answers your team instead of you.",
-    price: "Pay for the brand, not the people. {price:company} a month per brand, 5 editors, unlimited viewers.",
-    faq: [
-      {
-        q: "Do we pay for every employee?",
-        a: "No. 5 editors per brand, {price:company-editor} for each extra editor, unlimited viewers.",
-      },
-      { q: "What happens to the text we check?", a: "It isn't kept, unless you choose." },
-      { q: "Do we need a studio?", a: "No. Start on your own, and invite a studio if you want." },
-    ],
-  },
-  COMMON,
-);
+const companies = v7CapturePage({
+  path: "/solutions/companies",
+  shortTitle: "Companies",
+  title: "For companies · Markyos",
+  description:
+    "Give your team somewhere to check first, align leadership, and test your voice on real messages.",
+  breadcrumbs: [HOME, SOLUTIONS],
+  priority: 0.9,
+  sections: [
+    {
+      title: "Give your team somewhere to check first",
+      body: "The printer needs a logo. Sales needs the English product name. Give everyone one place to find the approved answer without waiting for the brand lead.",
+      captureId: "S05",
+      cta: { label: "Set up your brand free", href: "/start?type=company" },
+    },
+    {
+      title: "Start with the decisions you've already made",
+      body: "Bring in your current strategy. If the leadership team still sees the audience differently, compare their answers before you settle on the wording.",
+      captureId: "S13",
+      cta: { label: "Explore leadership alignment", href: "/solutions/leadership-alignment" },
+    },
+    {
+      title: "Try a message from today's queue",
+      body: "Remove the customer's details, paste the reply and review Nabeeh's feedback before sending it. Free includes 25 quick checks a month.",
+      captureId: "S06",
+      cta: { label: "Check your first draft", href: "/solutions/tone-checker" },
+    },
+  ],
+});
 
 export const audiencePages: PageDoc[] = [hub, studios, freelancers, companies];

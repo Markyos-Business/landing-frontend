@@ -21,6 +21,7 @@ import { PlansBlock } from "./PlansBlock";
 import { PricedBlock } from "./PricedBlock";
 import { CtaBlock } from "./CtaBlock";
 import { OfferBlock } from "./OfferBlock";
+import { CaptureBlock } from "./CaptureBlock";
 
 /*
  * The block renderers — one file per `PageBlock` kind, dispatched here.
@@ -95,6 +96,16 @@ export function Block({
       return <CtaBlock block={block} ctx={ctx} headingId={headingId} />;
     case "offer":
       return <OfferBlock block={block} ctx={ctx} headingId={headingId} white={white} />;
+    case "capture":
+      return (
+        <CaptureBlock
+          block={block}
+          ctx={ctx}
+          headingId={headingId}
+          white={white}
+          first={index === 0}
+        />
+      );
     /*
      * The chooser sits between the switch and the cards, so it is tight at
      * both ends for the same reason the switch is: it belongs to the grid

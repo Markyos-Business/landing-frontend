@@ -2,23 +2,19 @@ import { Button } from "@/components/ui";
 import type { HomeCopy } from "@/content/home";
 import type { PlanCopy, PricingTeaserPlans } from "@/content/types";
 import type { Locale } from "@/lib/i18n/locales";
-import { StoryEyebrow, TextLink } from "./parts";
+import { StoryEyebrow } from "./parts";
 
-/*
- * 6. Pricing: three plans as one panel, the studio plan lit in the middle.
- *
- * The figures are the backend's, from `teaserPlans`; this file only knows the
- * words. When /billing/plans/ cannot be reached the card shows its name and
- * line without a price, rather than a number somebody typed.
- */
 
 export function StoryPricing({
   copy,
   cards,
+  offerLine,
   locale,
 }: {
   copy: HomeCopy["pricing"];
   cards: PricingTeaserPlans;
+  /** The launch offer in the site-wide wording, only while checkout sells it. */
+  offerLine?: string;
   locale: Locale;
 }) {
   const figures: Record<string, PlanCopy | undefined> = {
@@ -27,10 +23,8 @@ export function StoryPricing({
     company: cards.companyPlans[0],
   };
 
-  const offerOn = [...cards.studioPlans, ...cards.companyPlans].some((plan) => Boolean(plan.launchNote));
-
   return (
-    <section id="pricing" className="mk-hs-section" data-reveal>
+    <section id="pricing" className="mk-hs-section">
       <div className="mk-container">
         <div className="mk-hs-split mk-hs-split-low">
           <div>
@@ -39,8 +33,8 @@ export function StoryPricing({
           </div>
           <p className="mk-hs-aside-line mk-page-dir">
             {copy.line}
-            {/* The launch offer line only while checkout sells it (a card's launchNote comes from /billing/plans/). */}
-            {offerOn ? <> <strong>{copy.lineStrong}</strong></> : null}
+            {/* The launch offer line only while checkout sells it (/billing/plans/ launchOffer). */}
+            {offerLine ? <> <strong>{offerLine}</strong></> : null}
           </p>
         </div>
 
@@ -57,7 +51,7 @@ export function StoryPricing({
                 {price ? (
                   <p className="mk-hs-plan-price">
                     <b dir="ltr">{price}</b>
-                    <span className="mk-bidi">{plan.unit}</span>
+                    <span className="mk-bidi">{plan.type === "company" ? (locale === "ar" ? "شهرياً لكل علامة" : "per brand per month") : plan.unit}</span>
                   </p>
                 ) : null}
                 <p className="mk-hs-plan-line mk-page-dir">{plan.line}</p>
@@ -68,7 +62,7 @@ export function StoryPricing({
         </div>
 
         <p className="mk-hs-free mk-page-dir">
-          {copy.free} <TextLink cta={copy.compare} locale={locale} />
+          {copy.free} <Button cta={copy.compare} locale={locale} variant="outline" size="sm" />
         </p>
       </div>
     </section>

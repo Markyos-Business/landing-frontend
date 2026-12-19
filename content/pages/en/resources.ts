@@ -1,98 +1,82 @@
 import type { PageDoc } from "../types";
-import { COMMON, CTA, HOME, LINK } from "./_shared";
+import { HOME } from "./_shared";
 
 /*
- * Resources · About · Contact, copy v6 (9 Dec 2026). Same blocks as the
- * Arabic file.
+ * Resources · About Markyos · Contact (Sections 28, 34, 35) — English v7.
  */
 
 const resources: PageDoc = {
   path: "/resources",
   shortTitle: "Resources",
   title: "Resources · Markyos",
-  description: "Articles, guides and free templates on building brands. In Arabic and English.",
+  description:
+    "Practical advice for the next client interview, the first version of a guide or a final copy review.",
   breadcrumbs: [HOME],
   priority: 0.7,
   blocks: [
     {
       kind: "hero",
-      title: "How brands are built. And how they last.",
-      lead: "Articles, guides and free templates. In Arabic and English.",
-    },
-    {
-      kind: "cards",
-      cols: 3,
-      items: [
-        {
-          title: "Blog",
-          icon: "book",
-          body: "What building brands taught us.",
-          cta: { label: "Read the blog", href: "/blog" },
-        },
-        {
-          title: "Guides and templates",
-          icon: "fileAlt",
-          body: "Take it free. Use it tomorrow.",
-          cta: { label: "Browse the guides", href: "/guides" },
-        },
-        {
-          title: "Help centre",
-          icon: "help",
-          body: "How can we help?",
-          cta: { label: "Open the help centre", href: "/help" },
-        },
-        {
-          title: "Compare",
-          icon: "exchange",
-          body: "Honest comparisons. What we do better, and what your tools do better.",
-          cta: { label: "Read the comparisons", href: "/compare" },
-        },
-        {
-          title: "What's new",
-          icon: "history",
-          body: "Every update in a line: what changed, and why it matters.",
-          cta: LINK.whatsNew,
-        },
+      title: "What are you working on?",
+      lead: "Find practical advice for the next client interview, the first version of a guide or a final copy review.",
+      buttons: [
+        { label: "Browse guides", href: "/guides" },
+        { label: "Get help", href: "/help" },
       ],
     },
     {
-      kind: "signup",
-      title: "One email a month. One idea worth it.",
-      placeholder: "Your email",
-      submit: "Subscribe",
-      topic: "newsletter",
+      kind: "cards",
+      cols: 2,
+      items: [
+        {
+          title: "Blog",
+          body: "Brand decisions in practice: the choices behind a design brief and the work that follows handoff.",
+          cta: { label: "Latest articles", href: "/blog" },
+        },
+        {
+          title: "Guides",
+          body: "Work through your next brand task, from client discovery to reviewing the guide.",
+          cta: { label: "Browse guides", href: "/guides" },
+        },
+        {
+          title: "Comparisons",
+          body: "What happens after you find the file? See how Markyos connects files, guides and strategy.",
+          cta: { label: "Explore comparisons", href: "/compare" },
+        },
+        {
+          title: "Help center",
+          body: "Search by feature or describe what you're trying to do.",
+          cta: { label: "Search help", href: "/help" },
+        },
+      ],
     },
   ],
 };
 
 const about: PageDoc = {
   path: "/about",
-  shortTitle: "About",
-  title: "About · Markyos",
-  description: "A brand designer since 2019 built Markyos because brands left as files and drifted, and Arabic was always the weakest part. The story, and who's behind it.",
+  shortTitle: "About Markyos",
+  title: "About Markyos · Markyos",
+  description:
+    "A brand guide is only the beginning. Why we built Markyos for teams working in Arabic and English.",
   breadcrumbs: [HOME],
   priority: 0.7,
   blocks: [
     {
       kind: "hero",
-      title: "Built from inside the problem.",
-      lead: "I've designed brands since 2019. Every time, the brand went out as a file, then drifted within a year. So I built the place I'd wanted on every project.",
+      title: "A brand guide is only the beginning",
+      lead: "After handoff, a writer has an ad to finish, a designer needs a file and someone has a customer waiting. We built Markyos to put the decisions behind the brand within reach of all three.",
     },
     {
-      kind: "cards",
-      cols: 4,
-      items: [
-        { title: "A brand is a place, not a file", icon: "folderOpen" },
-        { title: "Arabic is a first language, not a translation", icon: "languages" },
-        { title: "The AI suggests. People decide.", icon: "magic" },
-        { title: "When the client wins, the studio wins", icon: "users" },
+      kind: "prose",
+      title: "Why build for two languages?",
+      body: [
+        "A team can discuss an idea in Arabic and pitch it in English that afternoon. Markyos gives both languages space to sound natural while keeping the underlying decisions together.",
       ],
     },
     {
       kind: "cta",
-      title: "Leave your mark. Make it last.",
-      buttons: [CTA.startFree],
-      links: [COMMON.contact],
+      title: "See how Markyos works",
+      buttons: [{ label: "See how Markyos works", href: "/platform" }],
     },
   ],
 };
@@ -101,18 +85,21 @@ const contact: PageDoc = {
   path: "/contact",
   shortTitle: "Contact",
   title: "Contact · Markyos",
-  description: "Talk to the Markyos team: sales and Enterprise, support, studio partnerships and press.",
+  description:
+    "Tell us what you need. Choose a topic and include enough detail for us to understand the request.",
   breadcrumbs: [HOME],
   priority: 0.6,
   blocks: [
     {
       kind: "hero",
-      title: "Talk to us.",
-      lead: "A small team that reads every message.",
+      title: "Tell us what you need",
+      lead: "Choose a topic and include enough detail for us to understand the request. Leave out passwords and private client information.",
     },
     {
       kind: "contact",
-      submit: "Send",
+      title: "Send message",
+      submit: "Send message",
+      note: "We'll reply to the address you provided.",
     },
   ],
 };

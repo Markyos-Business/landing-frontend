@@ -1,0 +1,48 @@
+diff --git a/src/features/auth/components/signup/signup-form.tsx b/src/features/auth/components/signup/signup-form.tsx
+index e15f631..fd3b4f9 100644
+--- a/src/features/auth/components/signup/signup-form.tsx
++++ b/src/features/auth/components/signup/signup-form.tsx
+@@ -29,7 +29,9 @@ export function SignupForm({ form }: { form: SignupFormState }) {
+           ? API_ENABLED
+             ? c.signup.detailsSubtitleServer
+             : c.signup.detailsSubtitleLocal
+-          : c.signup.createSubtitle
++          : form.accountType
++            ? c.signup.createSubtitleFor[form.accountType]
++            : c.signup.createSubtitle
+       }
+       footer={
+         <>
+diff --git a/src/features/auth/copy.ts b/src/features/auth/copy.ts
+index 810bd93..33c55ae 100644
+--- a/src/features/auth/copy.ts
++++ b/src/features/auth/copy.ts
+@@ -92,7 +92,13 @@ const en = {
+   },
+   signup: {
+     createTitle: "Create an account",
+-    createSubtitle: "Create and share bilingual brand guidelines with the people you work with.",
++    createSubtitle: "Set up your brand and let Nabeeh help you apply its identity and voice across your everyday work.",
++    // When the website already said who the account is for (?type=).
++    createSubtitleFor: {
++      freelancer: "Set up your first client brand and let Nabeeh help you turn the brief into a clear direction.",
++      studio: "Set up your client brands and let Nabeeh help your team take each project from brief to handoff.",
++      company: "Set up your brand and let Nabeeh help your team apply its identity and voice in everyday work.",
++    } as Record<"freelancer" | "studio" | "company", string>,
+     detailsTitle: "Your details",
+     detailsSubtitleServer: "Your name and the email you'll sign in with. We'll email you a link to set your password.",
+     detailsSubtitleLocal: "Your name, the email you'll sign in with, and a password.",
+@@ -275,7 +281,12 @@ const ar: AuthCopy = {
+   },
+   signup: {
+     createTitle: "إنشاء حساب",
+-    createSubtitle: "أنشئ أدلة علامات ثنائية اللغة وشاركها مع من تعمل معهم.",
++    createSubtitle: "ابدأ بإعداد علامتك، واجعل نبيه يساعدك في تطبيق هويتها وصوتها في كل ما تكتبه وتصممه.",
++    createSubtitleFor: {
++      freelancer: "ابدأ بأول علامة لعميلك، ودع نبيه يساعدك في تحويل الموجز إلى توجّه واضح.",
++      studio: "جهّز علامات عملائك، ودع نبيه يساعد فريقك في إيصال كل مشروع من الموجز إلى التسليم.",
++      company: "ابدأ بإعداد علامة شركتك، واجعل نبيه يساعد فريقك في تطبيق هويتها وصوتها في العمل اليومي.",
++    },
+     detailsTitle: "بياناتك",
+     detailsSubtitleServer: "اسمك والبريد الذي ستسجّل الدخول به. سنرسل إليك رابطًا لتعيين كلمة المرور.",
+     detailsSubtitleLocal: "اسمك، والبريد الذي ستسجّل الدخول به، وكلمة مرور.",

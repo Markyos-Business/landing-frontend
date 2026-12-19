@@ -1,121 +1,90 @@
 import type { PageDoc } from "../types";
-import { platformHub } from "../v6";
-import { COMMON, CTA, HOME, LINK, PLATFORM } from "./_shared";
-import { FEATURES } from "./features";
+import { v7CapturePage } from "../v7";
+import { HOME, PLATFORM } from "./_shared";
 
 /*
- * Platform · Built in Arabic · Security, copy v6 (9 Dec 2026).
- *
- * v6's English-only line on /platform/arabic ("English today. Arabic when
- * you're ready.") is left out: the two editions are checked block for block
- * by check:parity, and the Arabic page has no counterpart for it.
+ * Product · Arabic and English · Security (Sections 18, 20, 40) — English v7.
  */
 
-const columns = [
-  { name: "Discover and think", slugs: ["discovery-forms", "ai-analysis", "strategy-hub", "moodboards"] },
-  {
-    name: "Build and deliver",
-    slugs: ["asset-library", "guideline-site", "mockup-builder", "studio-board", "handoff"],
-  },
-  { name: "Run", slugs: ["brand-voice", "tone-checker", "leadership-alignment", "viewers-sharing"] },
-];
-
-const platform = platformHub(
-  {
-    eyebrow: "Every asset. Every instruction. Both directions.",
-    title: "Create. Deliver. Run.",
-    lead: "Everything a brand needs, in one platform, and every part feeds the next. At its heart: Nabeeh.",
-    seo: "Platform · Markyos",
-    description:
-      "Everything a brand needs in one platform: discover and think, build and deliver, and run. At its heart: Nabeeh.",
-    columns: columns.map((col) => ({
-      name: col.name,
-      items: col.slugs.map((slug) => {
-        const f = FEATURES.find((x) => x.slug === slug)!;
-        return { name: f.short, line: f.title, slug, ...(f.feature ? { feature: f.feature } : {}) };
-      }),
-    })),
-    principles: ["Arabic isn't a translation", "The AI suggests. People decide.", "One version of everything"],
-    buttons: [CTA.studio, CTA.company],
-  },
-  COMMON,
-);
-
-const arabic: PageDoc = {
-  path: "/platform/arabic",
-  shortTitle: "Built in Arabic",
-  title: "Built in Arabic · Markyos",
-  description: "Markyos didn't learn Arabic later. It was built on it, alongside English, as equals.",
-  breadcrumbs: [HOME, PLATFORM],
-  priority: 0.8,
-  blocks: [
+const platform = v7CapturePage({
+  path: "/platform",
+  shortTitle: "Product",
+  title: "Product · Markyos",
+  description:
+    "One workspace for the life of a brand, with linked assets and Nabeeh to help apply your decisions.",
+  breadcrumbs: [HOME],
+  priority: 0.9,
+  sections: [
     {
-      kind: "hero",
-      title: "Both directions. One brand.",
-      lead: "Markyos didn't learn Arabic later. It was built on it, alongside English, as equals.",
-      buttons: [CTA.startFree],
-      mock: "guidelines",
+      title: "One workspace for the life of a brand",
+      body: "Use discovery answers to shape a strategy, connect the guide to approved assets and ask Nabeeh for help applying your decisions.",
+      captureId: "S02",
+      cta: { label: "I design for clients", href: "/start?type=studio" },
+      secondaryCta: { label: "I manage a company brand", href: "/start?type=company" },
     },
     {
-      kind: "cards",
-      cols: 4,
-      items: [
-        { title: "The whole interface mirrors.", icon: "exchange" },
-        { title: "An Arabic logo and a Latin one, each in its own slot.", icon: "shapes" },
-        { title: "Written in both languages, not translated.", icon: "languages" },
-        { title: "Terms that stay put across both languages.", icon: "book" },
-      ],
+      title: "Update the source once",
+      body: "Keep the approved file in the library. Use references in the guide and department pages so linked uses follow the source.",
+      captureId: "S07",
+      cta: { label: "Explore assets", href: "/platform/assets" },
     },
     {
-      kind: "cta",
-      title: "Finally, a platform that doesn't treat Arabic as a guest.",
-      buttons: [CTA.startFree],
-      links: [LINK.contact],
+      title: "See what your guidelines mean in practice",
+      body: "Ask Nabeeh to review a draft or explain how to introduce the brand to a new audience. Compare the suggestion with your strategy.",
+      captureId: "S03",
+      cta: { label: "Meet Nabeeh", href: "/platform/nabeeh" },
     },
   ],
-};
+});
+
+const arabic = v7CapturePage({
+  path: "/platform/arabic",
+  shortTitle: "Arabic and English",
+  title: "Arabic and English · Markyos",
+  description:
+    "Switch languages without losing the layout and keep your promise consistent across markets.",
+  breadcrumbs: [HOME, PLATFORM],
+  priority: 0.8,
+  sections: [
+    {
+      title: "Switch languages without losing the layout",
+      body: "Review Arabic in its natural reading direction and English in its own. Switch between them to check how headings, examples and assets fit together.",
+      captureId: "S08",
+      cta: { label: "Preview both languages", href: "/start" },
+    },
+    {
+      title: "Keep the promise consistent across markets",
+      body: "Document the terms that need to stay fixed. Give local writers room to choose a greeting or turn of phrase that feels right for the reader.",
+      captureId: "S22",
+      cta: { label: "Set voice guidelines", href: "/solutions/brand-voice" },
+    },
+  ],
+});
 
 const security: PageDoc = {
   path: "/security",
   shortTitle: "Security",
   title: "Security · Markyos",
-  description: "How we protect your files and your words, and what we never do with them.",
+  description:
+    "Review who can access your brand and check member roles before sharing files.",
   breadcrumbs: [HOME],
-  priority: 0.7,
+  priority: 0.6,
   blocks: [
     {
       kind: "hero",
-      title: "Your brand is yours. So are your words.",
-      lead: "How we protect your files and your words, and what we never do with them.",
+      title: "Review who can access your brand",
+      lead: "Check member roles before sharing files. If you notice unexpected access, contact us without including your sign in credentials.",
+      buttons: [{ label: "Report a security concern", href: "/contact?topic=security" }],
     },
     {
-      kind: "cards",
+      kind: "terms",
+      title: "Built-in safeguards",
       cols: 3,
       items: [
-        { title: "Nothing is public until you publish.", icon: "lock" },
-        {
-          title: "Permissions live on the server",
-          body: "Viewers can't edit, and a studio sees only what it was invited to.",
-          icon: "shieldAlt",
-        },
-        {
-          title: "Your words aren't kept",
-          body: "And the AI runs only when you ask.",
-          icon: "key",
-        },
+        { term: "Private until published", body: "Your workspace and guidelines stay private until you choose to publish." },
+        { term: "Role-based access", body: "Choose who edits and who views, and review members at any time." },
+        { term: "Read-only MCP access", body: "Connected AI tools read only what you permit, and never save edits on their own." },
       ],
-    },
-    {
-      kind: "callout",
-      title: "To report a vulnerability",
-      body: ["Write to us and pick the security topic. We read every report."],
-      cta: CTA.security,
-    },
-    {
-      kind: "cta",
-      title: COMMON.finalTitle,
-      buttons: [CTA.startFree],
-      links: [LINK.privacy],
     },
   ],
 };

@@ -72,7 +72,7 @@ export function FooterLogo({ locale }: { locale: Locale }) {
     <Link
       href={localeHref(locale, "/")}
       aria-label={locale === "ar" ? "ماركيوس" : "Markyos"}
-      className="col-span-2 flex items-start sm:col-span-3 lg:col-span-2"
+      className="col-span-2 flex max-w-full items-start sm:col-span-3 lg:col-span-2"
       onPointerDown={(e) => {
         down.current = { x: e.clientX, y: e.clientY };
       }}
@@ -90,10 +90,10 @@ export function FooterLogo({ locale }: { locale: Locale }) {
          * carries the accessible name, and a second one is a duplicate.
          */}
         <span
-          className="absolute inset-0 grid place-items-center"
+          className="absolute inset-0 grid grid-cols-1 place-items-center"
           style={{ opacity: traced ? 0 : 1 }}
         >
-          <Logo locale={locale} height={DRAWN} className="text-[var(--text)]" title="" />
+          <Logo locale={locale} height={DRAWN} className="max-w-full text-[var(--text)]" title="" />
         </span>
 
         {/* `aria-hidden`: the same mark again, as decoration. */}

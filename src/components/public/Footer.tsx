@@ -4,6 +4,12 @@ import { localeHref } from "@/lib/i18n/href";
 import type { Locale } from "@/lib/i18n/locales";
 import { LangSwitch } from "@/components/navbar/LangSwitch";
 import { FooterLogo } from "./FooterLogo";
+import { Icon } from "@/components/ui/primitives/Icon";
+
+const socialLinks = [
+  { icon: "instagram", label: "Instagram", ar: "إنستغرام", href: "https://www.instagram.com/markyoshub/" },
+  { icon: "linkedin", label: "LinkedIn", ar: "لينكدإن", href: "https://www.linkedin.com/company/markyoshub/" },
+] as const;
 
 /*
  * The footer, copy v6 (9 Dec 2026), laid out as the reference draws it.
@@ -26,6 +32,20 @@ export function Footer({ copy, locale, hidden }: { copy: FooterCopy; locale: Loc
           <div className="col-span-2 flex flex-col items-start gap-3">
             <FooterLogo locale={locale} />
             <p className="mk-bidi text-[length:var(--fs-ui)] text-[var(--text-muted)]">{copy.line}</p>
+            <div className="flex gap-2">
+              {socialLinks.map(({ icon, label, ar, href }) => (
+                <a
+                  key={icon}
+                  href={href}
+                  aria-label={locale === "ar" ? ar : label}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="grid size-11 place-items-center rounded-xl border border-[var(--hairline-strong)] text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)] focus-visible:outline-2 focus-visible:outline-offset-2"
+                >
+                  <Icon name={icon} size={22} />
+                </a>
+              ))}
+            </div>
           </div>
 
           {columns.map((column) => (

@@ -1,174 +1,397 @@
 import type { PageDoc } from "../types";
-import { featurePage, type FeatureText } from "../v6";
-import { COMMON, CTA } from "./_shared";
+import { v7CapturePage, withBlockAfter } from "../v7";
+import { HOME, PLATFORM, SOLUTION_TRAIL } from "./_shared";
 
 /*
- * The thirteen feature pages under /platform, copy v6 (9 Dec 2026).
- *
- * Same list, same order and same slugs as the Arabic file; the /platform hub
- * reads its three columns from it.
+ * Sections 09–17 (/solutions/*) and 21–26 (/platform/*), English v7 copy.
  */
 
-const studio = (label: string) => ({ label, href: "/start?type=studio" });
+const PLATFORM_TRAIL = [HOME, PLATFORM];
 
-export const FEATURES: FeatureText[] = [
-  {
-    slug: "discovery-forms",
-    short: "Discovery forms",
-    title: "Better questions. Clearer answers. A faster start.",
-    lead: "A bilingual brand form your client answers from a link, no account needed.",
-    description: "A bilingual brand form your client answers from a link, no account needed.",
-    button: studio("Send your first form free"),
-    steps: ["Pick a template, adjust it", "Send the link", "Request the analysis when it's done."],
-    nabeeh: "It reads every answer, and turns it into an analysis and drafts.",
-    plans: "Free and unlimited on every freelancer and studio plan.",
-  },
-  {
-    slug: "ai-analysis",
-    short: "AI brief analysis",
-    title: "What your client said. And what they didn't.",
-    lead: "A ten-part report that reads the answers like a senior strategist.",
-    description: "A ten-part report that reads the form's answers like a senior strategist.",
-    button: studio("Try your first analysis free"),
-    mock: "drafts",
-    steps: ["The form is answered", "You request the analysis", "You add what helps to the strategy."],
-    nabeeh: "Nabeeh writes the report, and the one you share carries your name.",
-    plans: "The first analysis on every new project is free. Re-runs: 5 on Freelancer, 15 on Studio.",
-  },
-  {
-    slug: "strategy-hub",
-    short: "Strategy hub",
-    title: "Strategy you use. Not strategy you file.",
-    lead: "The brand's foundations in both languages, flowing into the guide and the voice on their own.",
+export const featurePages: PageDoc[] = [
+  /* ── 09 · Client projects ─────────────────────────────────────────────── */
+  v7CapturePage({
+    path: "/solutions/client-projects",
+    shortTitle: "Client projects",
+    title: "Client projects · Markyos",
     description:
-      "The brand's foundations in both languages, flowing into the guide and the voice on their own.",
-    button: CTA.startFree,
-    steps: [
-      "Start from the analysis drafts, or a blank page",
-      "Write each part in both languages",
-      "It appears in the guide.",
+      "Scan projects across discovery, design and delivery, and open the client workspace to pick up where the team left off.",
+    breadcrumbs: SOLUTION_TRAIL,
+    sections: [
+      {
+        title: "See the whole studio at a glance",
+        body: "Scan projects across discovery, design and delivery. Open the client workspace to pick up where the team left off.",
+        captureId: "S04",
+        cta: { label: "Organize your projects", href: "/start?type=studio" },
+      },
+      {
+        title: "Get ready for a client review",
+        body: "Revisit the original brief, the decisions you agreed on and the guide taking shape. Keep call notes with the project for the next round.",
+        captureId: "S02",
+        cta: { label: "Create a project", href: "/start?type=studio" },
+      },
     ],
-    nabeeh: "It thinks it through with you in the strategy assistant.",
-    plans: "The assistant: 40 messages on Freelancer, 150 on Studio, 50 per brand on Company.",
-  },
-  {
-    slug: "moodboards",
-    short: "Moodboards",
-    title: "From reference to decision.",
-    lead: "Collect references inside the project, and pull the colours from your real images.",
-    description: "Collect references inside the project, and pull the colours from your real images.",
-    button: { label: "Tell me when it's ready", href: "/contact?topic=feature" },
-    feature: "moodboard",
-  },
-  {
-    slug: "asset-library",
-    short: "Asset library",
-    title: "Change it once. It's right every time.",
-    lead: "Drop in the identity folder, and Markyos sorts the logos, fonts and colours on its own.",
-    description: "Drop in the identity folder, and Markyos sorts the logos, fonts and colours on its own.",
-    button: CTA.startFree,
-    mock: "brandHub",
-    steps: ["Drop in the folder", "Check one screen", "Confirm."],
-    nabeeh: "It reads only the approved assets.",
-    plans: "Storage from 2 GB free.",
-  },
-  {
-    slug: "guideline-site",
-    short: "Guideline site",
-    title: "A guide people open. Not a file they forget.",
-    lead: "Pick one of 8 looks, and the guide builds from the project's files in minutes.",
-    description: "Pick one of 8 looks, and the guide builds from the project's files in minutes.",
-    button: CTA.firstGuide,
-    mock: "guidelines",
-    steps: ["Pick a look", "It builds from the project", "Check it and publish."],
-    nabeeh: "It writes the section copy in both languages.",
-    plans: "Two looks free, all eight on paid plans.",
-  },
-  {
-    slug: "mockup-builder",
-    short: "Mockup builder",
-    title: "See it before you print it.",
-    lead: "Pick a template, and Markyos puts your identity on it, in Arabic and English.",
-    description: "Pick a template, and Markyos puts your identity on it, in Arabic and English.",
-    button: studio("Try your first mockup free"),
-    steps: ["Pick a template", "It fills from the approved assets", "Download it or show it."],
-    nabeeh: "It makes the scene, and never draws a logo.",
-    plans: "3 free, 15 on Freelancer, 40 on Studio, 30 per brand on Company.",
-  },
-  {
-    slug: "studio-board",
-    short: "Studio board",
-    title: "Every project. Every stage. One view.",
-    lead: "All your projects on one board, by stage, from discovery to handoff.",
-    description: "Each project has a path from discovery to handoff, and every project sits on one board, by stage.",
-    button: CTA.firstProject,
-    mock: "projects",
-    steps: ["Create the project", "Invite your team and your client", "Follow the stages."],
-    nabeeh: "Its drafts for every project wait for you in one queue.",
-    plans: "One brand free · 3 on Freelancer · 10 on Studio.",
-  },
-  {
-    slug: "handoff",
-    short: "Handoff",
-    title: "Hand over a brand, not a folder.",
-    lead: "Your client gets a hub with their name on it. You keep your role.",
-    description: "Your client gets a hub with their name on it, opened by their team every day. You keep your role.",
-    button: CTA.firstProject,
-    mock: "handoff",
-    steps: ["Publish the hub", "Press “Hand off”", "Your client claims it."],
-    nabeeh: "Your client never sees it in anything you hand over.",
-  },
-  {
-    slug: "brand-voice",
-    short: "Brand voice",
-    title: "Two languages. One voice.",
-    lead: "Write down how your brand speaks once, and both languages say the same thing.",
-    description: "Write down how your brand speaks once, and Arabic and English say the same thing.",
-    button: CTA.setupVoice,
-    mock: "voice",
-    steps: ["Write the traits", "Set the register for each channel", "Build your term base."],
-    nabeeh: "This voice is what it writes in, and what it measures against.",
-    plans: "On the company plans.",
-  },
-  {
-    slug: "tone-checker",
-    short: "Tone check",
-    title: "Your brand, word for word.",
-    lead: "Paste any text, and know in seconds if it sounds like your brand, and why.",
-    description: "Paste any text, and know in seconds if it sounds like your brand, and why.",
-    button: CTA.firstCheck,
-    mock: "tone",
-    steps: ["Paste the text", "Get the score and the reason", "Rewrite or translate it."],
-    nabeeh: "Every score comes from your voice and your terms, not general rules.",
-    plans: "For companies. 25 checks free, 1,000 per brand on Company.",
-  },
-  {
-    slug: "leadership-alignment",
-    short: "Leadership alignment",
-    title: "Many views. One brand.",
-    lead: "The same questions for every leader, and a report that shows where they agree and where they don't.",
+  }),
+
+  /* ── 10 · Discovery and brief analysis ────────────────────────────────── */
+  v7CapturePage({
+    path: "/solutions/discovery",
+    shortTitle: "Discovery and brief analysis",
+    title: "Discovery and brief analysis · Markyos",
     description:
-      "The same questions for every leader, and a report that shows where they agree and where they don't.",
-    button: CTA.firstWorkshop,
-    mock: "leadership",
-    steps: ["Choose the questions", "Send each leader their link", "Request the report."],
-    plans: "The first report is free. Re-runs: 3 a month on Company.",
-  },
-  {
-    slug: "viewers-sharing",
-    short: "Viewers and sharing",
-    title: "A few change it. Everyone uses it.",
-    lead: "5 editors per brand, unlimited viewers. You pay for the brand, not the people.",
-    description: "5 editors per brand, unlimited viewers. You pay for the brand, not the people.",
-    button: CTA.setupBrand,
-    mock: "seats",
-    steps: [
-      "Viewers browse and download",
-      "Partner links that expire when you choose",
-      "Invite your studio without it counting.",
+      "Build discovery forms clients answer without an account, organize the brief into ten sections, and turn answers into strategy.",
+    breadcrumbs: SOLUTION_TRAIL,
+    sections: [
+      {
+        title: "Get past \"we want something modern\"",
+        body: "Pick questions that reveal when people choose the product and what else they consider. Your client can answer through a link without creating an account.",
+        captureId: "S14",
+        cta: { label: "Build a discovery form", href: "/start?type=studio" },
+      },
+      {
+        title: "Know what to ask next",
+        body: "Include your call notes. Nabeeh organizes the brief into ten sections and flags gaps worth checking. The first analysis is included for each project within your plan limits.",
+        captureId: "S10",
+        cta: { label: "Review the brief", href: "/start?type=studio" },
+      },
+      {
+        title: "Turn answers into a working strategy",
+        body: "Trace a suggestion back to the brief, refine the wording and approve the draft you want in your strategy.",
+        captureId: "S09",
+        cta: { label: "Explore the strategy hub", href: "/platform/strategy-hub" },
+      },
     ],
-    nabeeh: "In Ask the Brand, it answers your team from the hub, and names its source.",
-  },
+  }),
+
+  /* ── 11 · Guideline sites ─────────────────────────────────────────────── */
+  v7CapturePage({
+    path: "/solutions/guideline-sites",
+    shortTitle: "Guideline sites",
+    title: "Guideline sites · Markyos",
+    description:
+      "Start with one of eight looks, choose from 16 sections, and put every rule beside the example.",
+    breadcrumbs: SOLUTION_TRAIL,
+    sections: [
+      {
+        title: "Build a guide around the identity",
+        body: "Start with one of eight looks. Choose from 16 sections, arrange the examples and adjust spacing to suit the brand.",
+        captureId: "S11",
+        cta: { label: "Build your guide", href: "/start?type=studio" },
+      },
+      {
+        title: "Put the rule beside the example",
+        body: "Show which logo works on a dark background and which belongs on white. Check the mobile preview before sharing the guide.",
+        captureId: "S15",
+        cta: { label: "Preview the guide", href: "/start?type=studio" },
+      },
+    ],
+  }),
+
+  /* ── 12 · Client handoff ──────────────────────────────────────────────── */
+  v7CapturePage({
+    path: "/solutions/client-handoff",
+    shortTitle: "Client handoff",
+    title: "Client handoff · Markyos",
+    description:
+      "Review final assets and open the guide with your client so their team can find every file without your help.",
+    breadcrumbs: SOLUTION_TRAIL,
+    sections: [
+      {
+        title: "Make the last review count",
+        body: "Check the final assets, then open the guide with your client. Can their team find the right logo, typeface and color values without your help?",
+        captureId: "S12",
+        cta: { label: "Review the guide", href: "/solutions/guideline-sites" },
+      },
+    ],
+    closing: {
+      title: "Ready to transfer ownership?",
+      body: "During private beta, contact us with the project and intended owner. We'll help both sides complete the transfer and confirm access. Completed handoffs free up an active brand slot in Studio.",
+      cta: { label: "Get handoff support", href: "/contact?topic=support" },
+    },
+  }),
+
+  /* ── 13 · Brand hub ───────────────────────────────────────────────────── */
+  v7CapturePage({
+    path: "/solutions/brand-hub",
+    shortTitle: "Brand hub",
+    title: "Brand hub · Markyos",
+    description:
+      "Keep strategy, brand guidelines, approved assets, and Ask the Brand within reach of your whole team.",
+    breadcrumbs: SOLUTION_TRAIL,
+    sections: [
+      {
+        title: "From the reason to the right file",
+        body: "Check who the brand serves, see the rule in the guide and download the approved asset. Keep all three within reach of the team.",
+        captureId: "S05",
+        cta: { label: "Create a brand hub", href: "/start?type=company" },
+      },
+      {
+        title: "Need a line for a partner meeting?",
+        body: "Ask how your team describes the product to a new partner. Check the answer against the hub and fill in any missing guidance for next time.",
+        captureId: "S16",
+        cta: { label: "Ask your brand", href: "/start?type=company" },
+      },
+    ],
+  }),
+
+  /* ── 14 · Voice checker ───────────────────────────────────────────────── */
+  v7CapturePage({
+    path: "/solutions/tone-checker",
+    shortTitle: "Voice checker",
+    title: "Voice checker · Markyos",
+    description:
+      "Paste a draft, choose a channel, and see how it scores against your voice guidelines with clear reasons.",
+    breadcrumbs: SOLUTION_TRAIL,
+    sections: [
+      {
+        title: "Would your team say it that way?",
+        body: "Paste the draft and choose a channel. See how it scores against your voice guidelines and which phrases deserve a second look.",
+        captureId: "S06",
+        cta: { label: "Check a draft", href: "/start?type=company" },
+      },
+      {
+        title: "Keep the facts as you refine the voice",
+        body: "Compare the original and the proposed rewrite. Check names, timing and promises before using the version that fits your audience.",
+        captureId: "S17",
+        cta: { label: "See company plans", href: "/pricing" },
+      },
+    ],
+  }),
+
+  /* ── 15 · Team access ─────────────────────────────────────────────────── */
+  v7CapturePage({
+    path: "/solutions/company-rollout",
+    shortTitle: "Team access",
+    title: "Team access · Markyos",
+    description:
+      "Make the guide available across the company and give each department a useful starting page.",
+    breadcrumbs: SOLUTION_TRAIL,
+    sections: [
+      {
+        title: "Make the guide available across the company",
+        body: "Start free with one editor and up to 25 viewers. Give the people maintaining the brand editing access and everyone else a place to look things up.",
+        captureId: "S18",
+        cta: { label: "Invite your team", href: "/start?type=company" },
+      },
+      {
+        title: "Give each department a useful starting page",
+        body: "Put the pitch and presentation logo in front of sales. Give support reply examples and preferred terms. Both views draw on the same source material.",
+        captureId: "S19",
+        cta: { label: "Explore department pages", href: "/platform/viewers-sharing" },
+      },
+    ],
+  }),
+
+  /* ── 16 · Leadership alignment ────────────────────────────────────────── */
+  v7CapturePage({
+    path: "/solutions/leadership-alignment",
+    shortTitle: "Leadership alignment",
+    title: "Leadership alignment · Markyos",
+    description:
+      "Collect individual answers across leadership before the meeting so you spend meeting time on decisions.",
+    breadcrumbs: SOLUTION_TRAIL,
+    sections: [
+      {
+        title: "Ask the same question across leadership",
+        body: "Have each lead describe your most important customer and why they choose you. Collect individual answers before the meeting.",
+        captureId: "S20",
+        cta: { label: "Prepare the questionnaire", href: "/start?type=company" },
+      },
+      {
+        title: "Use meeting time for decisions",
+        body: "If one lead names price and another names service, decide what actually drives the purchase. Capture the conclusion in your strategy. Your first alignment report is free.",
+        captureId: "S13",
+        cta: { label: "Compare responses", href: "/start?type=company" },
+      },
+    ],
+  }),
+
+  /* ── 17 · Brand voice ─────────────────────────────────────────────────── */
+  v7CapturePage({
+    path: "/solutions/brand-voice",
+    shortTitle: "Brand voice",
+    title: "Brand voice · Markyos",
+    description:
+      "Show writers what your voice sounds like with real examples and keep product names consistent in both languages.",
+    breadcrumbs: SOLUTION_TRAIL,
+    sections: [
+      {
+        title: "Show writers what \"friendly\" means",
+        body: "Pair a welcome message with a complaint response. Document where a conversational tone fits and when the team should be more formal.",
+        captureId: "S21",
+        cta: { label: "Define your voice", href: "/start?type=company" },
+      },
+      {
+        title: "Keep product names consistent",
+        body: "Record the preferred term in each language and add an example sentence. Give every writer a reference before the campaign goes live.",
+        captureId: "S22",
+        cta: { label: "Add a term", href: "/start?type=company" },
+      },
+    ],
+  }),
+
+  /* ── 21 · Strategy hub ────────────────────────────────────────────────── */
+  v7CapturePage({
+    path: "/platform/strategy-hub",
+    shortTitle: "Strategy hub",
+    title: "Strategy hub · Markyos",
+    description:
+      "Make strategy useful in every campaign review and move from research to approved decisions.",
+    breadcrumbs: PLATFORM_TRAIL,
+    sections: [
+      {
+        title: "Make strategy useful in a campaign review",
+        body: "Record who you serve, what matters to them and why they choose you. Check the next campaign promise against that position.",
+        captureId: "S23",
+        cta: { label: "Define your positioning", href: "/start" },
+      },
+      {
+        title: "Move from research to a decision",
+        body: "Review a proposed strategy section beside the answer that inspired it. Edit the draft before adding it to your shared strategy.",
+        captureId: "S09",
+        cta: { label: "Review suggestions", href: "/start" },
+      },
+    ],
+  }),
+
+  /* ── 22 · Asset library ───────────────────────────────────────────────── */
+  v7CapturePage({
+    path: "/platform/assets",
+    shortTitle: "Asset library",
+    title: "Asset library · Markyos",
+    description:
+      "Keep primary, monochrome and reversed logos together and keep linked guide sections current.",
+    breadcrumbs: PLATFORM_TRAIL,
+    sections: [
+      {
+        title: "Help everyone pick the right logo",
+        body: "Keep primary, monochrome and reversed versions together. Name each file for its intended use so the next person knows what to download.",
+        captureId: "S24",
+        cta: { label: "Add brand assets", href: "/start" },
+      },
+      {
+        title: "Keep linked sections current",
+        body: "Update the library file and check it in the guide. Anyone working from an older download will still need the new file.",
+        captureId: "S07",
+        cta: { label: "Explore guidelines", href: "/solutions/guideline-sites" },
+      },
+    ],
+  }),
+
+  /* ── 23 · Visual identity ─────────────────────────────────────────────── */
+  v7CapturePage({
+    path: "/platform/visual-identity",
+    shortTitle: "Visual identity",
+    title: "Visual identity · Markyos",
+    description:
+      "Give every color a purpose and preview Arabic and Latin typography side by side.",
+    breadcrumbs: PLATFORM_TRAIL,
+    sections: [
+      {
+        title: "Give every color a purpose",
+        body: "Set the primary and supporting palette. Record the values designers and developers need and show where each color belongs.",
+        captureId: "S25",
+        cta: { label: "Build your palette", href: "/start" },
+      },
+      {
+        title: "Pair Arabic and Latin type",
+        body: "Preview a headline and a paragraph in both scripts. Compare weight, size and spacing before documenting your type choices.",
+        captureId: "S26",
+        cta: { label: "Open Type Lab", href: "/start" },
+      },
+    ],
+  }),
+
+  /* ── 24 · Mockup builder ──────────────────────────────────────────────── */
+  v7CapturePage({
+    path: "/platform/mockup-builder",
+    shortTitle: "Mockup builder",
+    title: "Mockup builder · Markyos",
+    description:
+      "Choose your approved logo and describe a scene so AI creates the setting and Markyos places your logo in it.",
+    breadcrumbs: PLATFORM_TRAIL,
+    sections: [
+      {
+        title: "Show the client how the identity could look in use",
+        body: "Choose the approved logo and describe a scene, such as a coffee cup on a wooden counter. AI creates the setting. Markyos places your logo in it.",
+        captureId: "S27",
+        cta: { label: "Create a mockup", href: "/start" },
+      },
+    ],
+  }),
+
+  /* ── 25 · AI connections ──────────────────────────────────────────────── */
+  /*
+   * Pre-launch pass, 19 Dec 2026. The first CTA said "open connection
+   * settings" and went to sign-up; the second went to /guides, which has no
+   * guides yet; the third to a Help Center with no article on this. The
+   * settings live at app.markyos.com/w/<brand>/settings, so there is no
+   * deep link that works without an account: the CTAs now say what they do.
+   * The steps are the product's own (markyos-frontend,
+   * src/features/settings/connect-steps-copy.ts, checked 14 Dec 2026), cut
+   * to the four every app shares. ChatGPT and Claude are the two apps it
+   * documents; the connection reads and cannot change the brand.
+   */
+  withBlockAfter(
+    v7CapturePage({
+      path: "/platform/mcp",
+      shortTitle: "AI connections",
+      title: "AI connections via MCP · Markyos",
+      description:
+        "Connect ChatGPT or Claude to Markyos over MCP so they can read your approved strategy, voice and terms. Read-only, on paid plans.",
+      breadcrumbs: PLATFORM_TRAIL,
+      sections: [
+        {
+          title: "Give your AI assistant brand context",
+          body: "Connect ChatGPT or Claude to your brand so it can read your approved strategy, voice, terms and identity while you work. The brand owner sets it up from the brand’s settings in Markyos. Available on paid plans.",
+          captureId: "S28",
+          cta: { label: "Create an account", href: "/start" },
+          secondaryCta: { label: "Log in to connect", href: "/login" },
+        },
+        {
+          title: "Check the connection with a familiar term",
+          body: "Ask for the approved English product name and compare the answer with your glossary. The connection reads your brand and can’t change it. You update approved content inside Markyos.",
+          captureId: "S29",
+          cta: { label: "Get help connecting", href: "/contact?topic=support" },
+        },
+      ],
+    }),
+    0,
+    {
+      kind: "steps",
+      id: "connect",
+      title: "Connect in four steps",
+      items: [
+        { title: "Copy the address", body: "In Markyos, open your brand’s Settings, go to AI Connector and copy the server address." },
+        { title: "Add it to your AI app", body: "In ChatGPT, add a custom MCP server. In Claude, add a custom connector. Paste the address." },
+        { title: "Choose the brand", body: "When the app asks you to sign in, Markyos opens. Sign in, choose the brand and select Allow." },
+        { title: "Check it works", body: "In a new chat, ask it to read the brand overview from Markyos." },
+      ],
+      note: "ChatGPT and Claude rename their menus often, so the setup panel in Markyos keeps the exact steps for each app. In a company workspace, an admin may need to allow custom connectors first.",
+    },
+  ),
+
+  /* ── 26 · Sharing and viewers ─────────────────────────────────────────── */
+  v7CapturePage({
+    path: "/platform/viewers-sharing",
+    shortTitle: "Sharing and viewers",
+    title: "Sharing and viewers · Markyos",
+    description:
+      "Share the right level of access and point teammates to Ask the Brand for everyday questions.",
+    breadcrumbs: PLATFORM_TRAIL,
+    sections: [
+      {
+        title: "Share the right level of access",
+        body: "Choose whether a teammate needs to edit the brand or simply use it. Review their role when responsibilities change.",
+        captureId: "S18",
+        cta: { label: "Review members", href: "/start?type=company" },
+      },
+      {
+        title: "Make common answers easy to find",
+        body: "Point teammates to Ask the Brand for questions about products and terminology. They can check the guidance before using the answer.",
+        captureId: "S16",
+        cta: { label: "Open the brand hub", href: "/solutions/brand-hub" },
+      },
+    ],
+  }),
 ];
-
-export const featurePages: PageDoc[] = FEATURES.map((t) => featurePage(t, COMMON));

@@ -100,8 +100,8 @@ export const COLLECTIONS: Record<Collection, Record<Locale, CollectionCopy>> = {
   blog: {
     ar: {
       eyebrow: "الموارد",
-      title: "ما تعلّمناه من بناء العلامات.",
-      lead: "عن العلامات التي تُصنع بعناية، وتعيش بالعربية والإنجليزية.",
+      title: "من كواليس إدارة العلامات",
+      lead: "كيف تتحول إجابة في اجتماع إلى قرار تصميمي؟ وكيف تحافظ الشركة على صوتها بعد التسليم؟ اقرأ عن الأسئلة التي تواجه المصممين والفرق أثناء العمل.",
       empty: "لا توجد مقالات بعد. الأولى قيد الكتابة.",
       back: "المدونة",
       readingTime: arabicMinutes,
@@ -110,8 +110,8 @@ export const COLLECTIONS: Record<Collection, Record<Locale, CollectionCopy>> = {
     },
     en: {
       eyebrow: "Resources",
-      title: "What building brands taught us.",
-      lead: "On brands made carefully, and kept alive in Arabic and English.",
+      title: "Brand decisions in practice",
+      lead: "Explore the choices behind a design brief, the work that follows handoff and the everyday details that keep a brand recognizable.",
       empty: "No posts yet. The first one is being written.",
       back: "Blog",
       readingTime: (m) => `${m} min read`,
@@ -122,8 +122,8 @@ export const COLLECTIONS: Record<Collection, Record<Locale, CollectionCopy>> = {
   guides: {
     ar: {
       eyebrow: "الموارد",
-      title: "خذها مجاناً. واستخدمها غداً.",
-      lead: "مجانية، وعملية، وبالعربية والإنجليزية. خذها إلى مشروعك القادم، سواء استخدمت ماركيوس أم لا.",
+      title: "خطوات تقدر تطبّقها على مشروعك",
+      lead: "اختر المرحلة التي تعمل عليها. ابدأ بأسئلة الاكتشاف، أو انتقل إلى تنظيم الملفات وكتابة قواعد الاستخدام ومراجعة الدليل.",
       empty: "الأدلة قيد الكتابة.",
       back: "الأدلة",
       readingTime: arabicMinutes,
@@ -132,8 +132,8 @@ export const COLLECTIONS: Record<Collection, Record<Locale, CollectionCopy>> = {
     },
     en: {
       eyebrow: "Resources",
-      title: "Take it free. Use it tomorrow.",
-      lead: "Free, practical, and in both languages.",
+      title: "Work through your next brand task",
+      lead: "Start with client discovery or jump straight to organizing files, documenting usage and reviewing the guide.",
       empty: "The guides are being written.",
       back: "Guides",
       readingTime: (m) => `${m} min read`,
@@ -144,8 +144,8 @@ export const COLLECTIONS: Record<Collection, Record<Locale, CollectionCopy>> = {
   compare: {
     ar: {
       eyebrow: "الموارد",
-      title: "مقارنات صريحة.",
-      lead: "ما نفعله أفضل، وما تفعله أدواتك أفضل.",
+      title: "ما الذي تحتاجه بعد حفظ الملفات؟",
+      lead: "المجلد المشترك يساعدك على الوصول إلى الشعار. الدليل يوضح طريقة استخدامه. في ماركيوس يرتبط الشعار بقاعدته وتبقى الاستراتيجية متاحة للفريق.",
       empty: "المقارنات قيد الكتابة.",
       back: "المقارنات",
       readingTime: arabicMinutes,
@@ -154,8 +154,8 @@ export const COLLECTIONS: Record<Collection, Record<Locale, CollectionCopy>> = {
     },
     en: {
       eyebrow: "Resources",
-      title: "Honest comparisons.",
-      lead: "What we do better, and what your tools do better.",
+      title: "What happens after you find the file?",
+      lead: "A shared folder gets you to the logo. A guide explains how to use it. Markyos connects the two and keeps the strategy available for the next decision.",
       empty: "The comparisons are being written.",
       back: "Comparisons",
       readingTime: (m) => `${m} min read`,
@@ -188,20 +188,20 @@ export const COLLECTIONS: Record<Collection, Record<Locale, CollectionCopy>> = {
   help: {
     ar: {
       eyebrow: "مركز المساعدة",
-      title: "كيف نساعدك؟",
-      lead: "شروحات خطوة بخطوة لكل ما في ماركيوس: البدء، والمشاريع، والدليل، والتسليم، والنبرة، والحساب والفوترة.",
-      empty: "مقالات المساعدة قيد الكتابة.",
+      title: "كيف نقدر نساعدك؟",
+      lead: "ابحث باسم الخاصية أو اكتب ما تحاول إنجازه.",
+      empty: "ما لقينا نتيجة مطابقة. جرّب كلمة أقصر، مثل «النبرة» أو «التسليم».",
       back: "مركز المساعدة",
       readingTime: arabicMinutes,
       provisional:
         "هذا المقال محتوى مبدئي، كُتب لتجربة تصميم الصفحة. قد تختلف الخطوات عن المنتج النهائي.",
     },
     en: {
-      eyebrow: "Help Center",
+      eyebrow: "Help center",
       title: "How can we help?",
-      lead: "Step-by-step guidance for everything in Markyos.",
-      empty: "The help articles are being written.",
-      back: "Help Center",
+      lead: "Search by feature or describe what you're trying to do.",
+      empty: "No matching articles. Try a shorter search, such as \"voice\" or \"handoff\".",
+      back: "Help center",
       readingTime: (m) => `${m} min read`,
       provisional:
         "This article is placeholder content, written to try the page design.",

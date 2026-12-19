@@ -44,173 +44,240 @@ export const copy: SiteCopy = {
       {
         label: "Solutions",
         href: "/solutions",
-        grouping: "stage",
+        grouping: "audience",
         groups: [
           {
-            heading: "Solutions",
+            heading: "Who it's for",
             line: "",
             items: [
               {
                 title: "Studios",
-                line: "Every project, and your team, in one place.",
-                href: "/solutions/studios"
+                line: "See where each project stands and what's ready to hand over.",
+                href: "/solutions/studios",
+                icon: "layers",
               },
               {
                 title: "Freelancers",
-                line: "Work alone. Show up as a team.",
-                href: "/solutions/freelancers"
+                line: "Find the questions worth asking before you design.",
+                href: "/solutions/freelancers",
+                icon: "user",
               },
               {
                 title: "Companies",
-                line: "On brand. On time. In both languages.",
-                href: "/solutions/companies"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        label: "Platform",
-        href: "/platform",
-        intro: {
-          title: "Nabeeh. Notices what you'd miss.",
-          more: {
-            label: "Meet Nabeeh",
-            href: "/platform/nabeeh"
-          }
-        },
-        groups: [
-          {
-            heading: "Discover and think",
-            line: "",
-            items: [
-              {
-                title: "Discovery forms",
-                line: "",
-                href: "/platform/discovery-forms"
+                line: "Give every team a reliable place to check brand decisions.",
+                href: "/solutions/companies",
+                icon: "building",
               },
-              {
-                title: "AI brief analysis",
-                line: "",
-                href: "/platform/ai-analysis"
-              },
-              {
-                title: "Strategy hub",
-                line: "",
-                href: "/platform/strategy-hub"
-              },
-              {
-                title: "Moodboards",
-                line: "Coming soon",
-                href: "/platform/moodboards"
-              }
-            ]
+            ],
           },
           {
-            heading: "Build and deliver",
+            heading: "Workflows",
             line: "",
             items: [
               {
-                title: "Asset library",
-                line: "",
-                href: "/platform/asset-library"
+                title: "Discovery and brief analysis",
+                line: "Sharper questions and AI analysis before you design.",
+                href: "/solutions/discovery",
+                icon: "form",
               },
               {
-                title: "Guideline site",
-                line: "",
-                href: "/platform/guideline-site"
-              },
-              {
-                title: "Mockup builder",
-                line: "",
-                href: "/platform/mockup-builder"
-              },
-              {
-                title: "Studio board",
-                line: "",
-                href: "/platform/studio-board"
-              },
-              {
-                title: "Handoff",
-                line: "",
-                href: "/platform/handoff"
-              }
-            ]
-          },
-          {
-            heading: "Run",
-            line: "",
-            items: [
-              {
-                title: "Brand voice",
-                line: "",
-                href: "/platform/brand-voice"
-              },
-              {
-                title: "Tone check",
-                line: "",
-                href: "/platform/tone-checker"
+                title: "Guideline sites",
+                line: "Interactive brand guides linked to approved files.",
+                href: "/solutions/guideline-sites",
+                icon: "book",
               },
               {
                 title: "Leadership alignment",
-                line: "",
-                href: "/platform/leadership-alignment"
+                line: "Compare leadership answers before settling on wording.",
+                href: "/solutions/leadership-alignment",
+                icon: "users",
               },
-              {
-                title: "Viewers and sharing",
-                line: "",
-                href: "/platform/viewers-sharing"
-              }
-            ]
-          }
+            ],
+          },
         ],
-        strip: [
+        footerBar: [
           {
-            label: "All features",
-            href: "/platform"
+            icon: "grid",
+            title: "All solutions",
+            line: "Find the starting point for your team",
+            href: "/solutions",
           },
           {
-            label: "Built in Arabic",
-            href: "/platform/arabic"
-          }
-        ]
+            icon: "exchange",
+            title: "Client handoff",
+            line: "Hand over the guide and files together",
+            href: "/solutions/client-handoff",
+          },
+          {
+            icon: "languages",
+            title: "Arabic and English",
+            line: "Give each language room to sound natural",
+            href: "/platform/arabic",
+          },
+        ],
       },
       {
-        label: "Nabeeh",
-        href: "/platform/nabeeh"
+        label: "Product",
+        href: "/platform",
+        grouping: "audience",
+        groups: [
+          {
+            heading: "Core workspace",
+            line: "",
+            items: [
+              {
+                title: "Overview",
+                line: "One workspace for the life of a brand.",
+                href: "/platform",
+                icon: "grid",
+              },
+              {
+                title: "Brand strategy",
+                line: "Keep positioning and audience close to every decision.",
+                href: "/platform/strategy-hub",
+                icon: "bullseye",
+              },
+              {
+                title: "Assets and guidelines",
+                line: "Approved files linked straight to guide sections.",
+                href: "/platform/assets",
+                icon: "folderOpen",
+              },
+              {
+                title: "Visual identity",
+                line: "Test palettes and pair Arabic and Latin typography.",
+                href: "/platform/visual-identity",
+                icon: "palette",
+              },
+            ],
+          },
+          {
+            heading: "AI & connections",
+            line: "",
+            items: [
+              {
+                title: "Meet Nabeeh",
+                line: "Your AI brand assistant that knows your brand.",
+                href: "/platform/nabeeh",
+                icon: "magic",
+                badge: "Brand AI",
+              },
+              {
+                title: "Voice checker",
+                line: "Score drafts against your voice with clear reasons.",
+                href: "/solutions/tone-checker",
+                icon: "check",
+              },
+              {
+                title: "Connect your AI tools",
+                line: "Give compatible MCP clients read-only brand context.",
+                href: "/platform/mcp",
+                icon: "sync",
+                badge: "MCP",
+              },
+              {
+                title: "Mockup builder",
+                line: "Place your approved logo into realistic scenes.",
+                href: "/platform/mockup-builder",
+                icon: "image",
+              },
+            ],
+          },
+        ],
+        footerBar: [
+          {
+            icon: "layers",
+            title: "All features",
+            line: "Explore everything in the platform",
+            href: "/platform",
+          },
+          {
+            icon: "languages",
+            title: "Arabic and English",
+            line: "Independent reading direction per language",
+            href: "/platform/arabic",
+          },
+          {
+            icon: "shieldAlt",
+            title: "Security & roles",
+            line: "Control who can edit or view your brand",
+            href: "/security",
+          },
+        ],
       },
       {
         label: "Pricing",
-        href: "/pricing"
+        href: "/pricing",
       },
       {
         label: "Resources",
         href: "/resources",
-        links: [
+        grouping: "audience",
+        groups: [
           {
-            label: "Blog",
-            href: "/blog"
+            heading: "Learn & apply",
+            line: "",
+            items: [
+              {
+                title: "Blog",
+                line: "Brand decisions in practice, from brief to launch.",
+                href: "/blog",
+                icon: "penSquare",
+              },
+              {
+                title: "Guides",
+                line: "Practical steps for your next brand project.",
+                href: "/guides",
+                icon: "book",
+              },
+            ],
           },
           {
-            label: "Guides",
-            href: "/guides"
+            heading: "Compare & support",
+            line: "",
+            items: [
+              {
+                title: "Comparisons",
+                line: "What happens after you find the file?",
+                href: "/compare",
+                icon: "sliders",
+              },
+              {
+                title: "Help center",
+                line: "Search by feature or the step you are working on.",
+                href: "/help",
+                icon: "help",
+              },
+            ],
+          },
+        ],
+        footerBar: [
+          {
+            icon: "info",
+            title: "About us",
+            line: "Why we built Markyos for two languages",
+            href: "/about",
           },
           {
-            label: "Help centre",
-            href: "/help"
+            icon: "chartLine",
+            title: "Roadmap",
+            line: "What is live today and what is planned",
+            href: "/roadmap",
           },
           {
-            label: "Compare",
-            href: "/compare"
-          }
-        ]
-      }
+            icon: "envelope",
+            title: "Contact",
+            line: "Ask a question or suggest an improvement",
+            href: "/contact",
+          },
+        ],
+      },
     ],
     login: "Log in",
     startFree: "Start free",
     languageLabel: "Site language",
     menuLabel: "Menu",
-    skipToContent: "Skip to content"
+    skipToContent: "Skip to content",
   },
 
   footer: {
@@ -218,97 +285,50 @@ export const copy: SiteCopy = {
       {
         heading: "Product",
         links: [
-          {
-            label: "All features",
-            href: "/platform"
-          },
-          {
-            label: "Nabeeh",
-            href: "/platform/nabeeh"
-          },
-          {
-            label: "Pricing",
-            href: "/pricing"
-          },
-          {
-            label: "Roadmap",
-            href: "/roadmap"
-          }
-        ]
+          { label: "Overview", href: "/platform" },
+          { label: "Meet Nabeeh", href: "/platform/nabeeh" },
+          { label: "Brand strategy", href: "/platform/strategy-hub" },
+          { label: "Assets and guidelines", href: "/platform/assets" },
+          { label: "Voice checker", href: "/platform/tone-checker" },
+          { label: "Connect your AI tools", href: "/platform/mcp" },
+        ],
       },
       {
-        heading: "For",
+        heading: "Solutions",
         links: [
-          {
-            label: "Studios",
-            href: "/solutions/studios"
-          },
-          {
-            label: "Freelancers",
-            href: "/solutions/freelancers"
-          },
-          {
-            label: "Companies",
-            href: "/solutions/companies"
-          }
-        ]
+          { label: "Studios", href: "/solutions/studios" },
+          { label: "Freelancers", href: "/solutions/freelancers" },
+          { label: "Companies", href: "/solutions/companies" },
+          { label: "Pricing", href: "/pricing" },
+        ],
       },
       {
         heading: "Resources",
         links: [
-          {
-            label: "Blog",
-            href: "/blog"
-          },
-          {
-            label: "Guides",
-            href: "/guides"
-          },
-          {
-            label: "Help centre",
-            href: "/help"
-          },
-          {
-            label: "Compare",
-            href: "/compare"
-          }
-        ]
+          { label: "Blog", href: "/blog" },
+          { label: "Guides", href: "/guides" },
+          { label: "Comparisons", href: "/compare" },
+          { label: "Help center", href: "/help" },
+        ],
       },
       {
         heading: "Company",
         links: [
-          {
-            label: "About",
-            href: "/about"
-          },
-          {
-            label: "Contact",
-            href: "/contact"
-          }
-        ]
-      }
+          { label: "About us", href: "/about" },
+          { label: "Contact", href: "/contact" },
+          { label: "Roadmap", href: "/roadmap" },
+        ],
+      },
     ],
     line: "At home in both languages.",
     legalHeading: "Legal",
     legal: [
-      {
-        label: "Privacy",
-        href: "/privacy"
-      },
-      {
-        label: "Terms",
-        href: "/terms"
-      },
-      {
-        label: "Security",
-        href: "/security"
-      },
-      {
-        label: "Cookies",
-        href: "/cookies"
-      }
+      { label: "Privacy", href: "/privacy" },
+      { label: "Terms", href: "/terms" },
+      { label: "Security", href: "/security" },
+      { label: "Cookie settings", href: "/cookies" },
     ],
-    copyright: "© 2026 Markyos"
+    copyright: "© 2026 Markyos",
   },
 
   announcement: {

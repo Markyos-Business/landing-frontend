@@ -1,65 +1,51 @@
 import { currentPricingPage } from "../../current-pricing.ts";
 import type { PageDoc } from "../types";
-import { CTA, HOME, LINK } from "./_shared";
-
-/** Pricing copy, shared with the homepage; the figures are the backend's /billing/plans/ at render. */
+import { HOME } from "./_shared";
 
 const pricing = currentPricingPage("en");
 
-/* ── Roadmap, copy v6 (9 Dec 2026). Same blocks as the Arabic file. ──── */
+/* ── Roadmap (Section 33) — English v7 ────────────────────────────────── */
 
 const roadmap: PageDoc = {
   path: "/roadmap",
   shortTitle: "Roadmap",
   title: "Roadmap · Markyos",
-  description: "What we're building has no dates here, because we'd rather be honest than promise.",
+  description: "What is available in Markyos during private beta, and what is planned next.",
   breadcrumbs: [HOME],
   priority: 0.7,
   blocks: [
     {
       kind: "hero",
-      title: "What's built. What's next.",
-      lead: "What we're building has no dates here, because we'd rather be honest than promise.",
+      title: "Roadmap",
+      lead: "What is available today, and what we are building next based on feedback from private beta teams.",
     },
     {
       kind: "terms",
-      title: "Live at launch",
-      cols: 3,
+      title: "Available during private beta",
+      cols: 1,
       items: [
-        { term: "Forms and analysis" },
-        { term: "Strategy and the assistant" },
-        { term: "Asset library" },
-        { term: "Guideline site" },
-        { term: "Mockup builder" },
-        { term: "Handoff" },
-        { term: "Studio board" },
-        { term: "Voice and tone check" },
-        { term: "Leadership alignment" },
-        { term: "Ask the Brand" },
-        { term: "AI Connector" },
+        {
+          term: "Client handoff and MCP read access",
+          body: "Our team assists with client handoff. Compatible AI tools can read approved brand information through MCP on paid plans.",
+        },
       ],
     },
     {
       kind: "terms",
-      title: "Coming soon",
-      cols: 3,
+      title: "What's planned?",
+      cols: 1,
       items: [
-        { term: "Moodboards", feature: "moodboard" },
-        { term: "Art direction", feature: "art-direction" },
-        { term: "Department playbooks", feature: "department-playbooks" },
-        { term: "Chrome extension", feature: "chrome-extension" },
-        { term: "Old PDF guide conversion", feature: "pdf-import" },
-        { term: "Brand health", feature: "brand-health" },
-        { term: "Enterprise plan", feature: "sso" },
+        {
+          term: "Self-service transfers and approved AI edits",
+          body: "We're planning self service transfers and edits through connected AI tools that require your approval. Priorities may change as we learn from beta teams.",
+        },
       ],
     },
     {
-      kind: "callout",
-      title: "What we won't build, on purpose",
-      body: ["A CRM, a design tool, AI-drawn logos."],
-      cta: CTA.suggestFeature,
+      kind: "cta",
+      title: "Have an idea that would help your team?",
+      buttons: [{ label: "Suggest an improvement", href: "/contact?topic=feature" }],
     },
-    { kind: "cta", title: "Build it. Hand it over. Keep it alive.", buttons: [CTA.startFree], links: [LINK.contact] },
   ],
 };
 

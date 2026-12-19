@@ -1,121 +1,87 @@
 import type { PageDoc } from "../types";
-import { platformHub } from "../v6";
-import { COMMON, CTA, HOME, LINK, PLATFORM } from "./_shared";
-import { FEATURES } from "./features";
+import { v7CapturePage } from "../v7";
+import { HOME, PLATFORM } from "./_shared";
 
 /*
- * المنصة · بُنيت بالعربية · الأمان, copy v6 (9 Dec 2026).
- *
- * The security page still claims only what the server enforces, which v6
- * cuts to three promises. The vulnerability address is "[البريد]" in v6, so
- * the page points at the contact form's security topic until one exists.
+ * المنصة · العربية والإنجليزية · الأمان (Sections 18, 20, 40) — Arabic v7.
  */
 
-const columns = [
-  { name: "اكتشف وفكّر", slugs: ["discovery-forms", "ai-analysis", "strategy-hub", "moodboards"] },
-  {
-    name: "ابنِ وسلّم",
-    slugs: ["asset-library", "guideline-site", "mockup-builder", "studio-board", "handoff"],
-  },
-  { name: "أدِر", slugs: ["brand-voice", "tone-checker", "leadership-alignment", "viewers-sharing"] },
-];
-
-const platform = platformHub(
-  {
-    eyebrow: "كل الأصول. كل الإرشادات. بالاتجاهين.",
-    title: "اصنع. سلّم. أدِر.",
-    lead: "كل ما تحتاجه العلامة في منصة واحدة، وكل جزء فيها يغذّي الذي بعده. وفي قلبها نبيه.",
-    seo: "المنصة · ماركيوس",
-    description:
-      "كل ما تحتاجه العلامة في منصة واحدة: اكتشف وفكّر، ابنِ وسلّم، وأدِر. وفي قلبها نبيه.",
-    columns: columns.map((col) => ({
-      name: col.name,
-      items: col.slugs.map((slug) => {
-        const f = FEATURES.find((x) => x.slug === slug)!;
-        return { name: f.short, line: f.title, slug, ...(f.feature ? { feature: f.feature } : {}) };
-      }),
-    })),
-    principles: ["العربية ليست ترجمة", "الذكاء يقترح، والإنسان يقرر", "نسخة واحدة من كل شيء"],
-    buttons: [CTA.studio, CTA.company],
-  },
-  COMMON,
-);
-
-const arabic: PageDoc = {
-  path: "/platform/arabic",
-  shortTitle: "بُنيت بالعربية",
-  title: "بُنيت بالعربية · ماركيوس",
-  description: "ماركيوس لم يتعلّم العربية لاحقاً. بُني عليها، ومعها الإنجليزية، على قدم المساواة.",
-  breadcrumbs: [HOME, PLATFORM],
-  priority: 0.8,
-  blocks: [
+const platform = v7CapturePage({
+  path: "/platform",
+  shortTitle: "المنصة",
+  title: "المنصة · ماركيوس",
+  description: "ابنِ العلامة وأدرها من مكان واحد، بأصل واحد لكل استخدام ومعك نبيه في كل مرحلة.",
+  breadcrumbs: [HOME],
+  priority: 0.9,
+  sections: [
     {
-      kind: "hero",
-      title: "في الاتجاهين، باتجاهٍ واحد.",
-      lead: "ماركيوس لم يتعلّم العربية لاحقاً. بُني عليها، ومعها الإنجليزية، على قدم المساواة.",
-      buttons: [CTA.startFree],
-      mock: "guidelines",
+      title: "ابنِ العلامة وأدرها من مكان واحد",
+      body: "اجمع إجابات العميل وحدّد الاستراتيجية، ثم اربط دليل الهوية بالملفات المعتمدة. يساعدك نبيه في كل مرحلة على مراجعة قراراتك.",
+      captureId: "S02",
+      cta: { label: "أصمّم لعملائي", href: "/start?type=studio" },
+      secondaryCta: { label: "أدير علامة شركتي", href: "/start?type=company" },
     },
     {
-      kind: "cards",
-      cols: 4,
-      items: [
-        { title: "الواجهة كلها تنعكس.", icon: "exchange" },
-        { title: "شعار عربي وشعار لاتيني، لكل منهما خانته.", icon: "shapes" },
-        { title: "نصوص مكتوبة باللغتين، لا مترجمة.", icon: "languages" },
-        { title: "مصطلحات لا تتغيّر بين اللغتين.", icon: "book" },
-      ],
+      title: "أصل واحد لكل استخدام",
+      body: "احتفظ بالملف في المكتبة واربطه بالدليل وصفحات الأقسام. عندما تتغيّر النسخة المعتمدة، حدّث الأصل في مكانه.",
+      captureId: "S07",
+      cta: { label: "استعرض مكتبة الأصول", href: "/platform/assets" },
     },
     {
-      kind: "cta",
-      title: "أخيراً، منصة لا تعامل العربية كضيفة.",
-      buttons: [CTA.startFree],
-      links: [LINK.contact],
+      title: "اعرف كيف تطبّق القاعدة",
+      body: "اطلب من نبيه مراجعة مسودة أو اسأله كيف تصف العلامة لجمهور جديد. راجع اقتراحه على ضوء الاستراتيجية.",
+      captureId: "S03",
+      cta: { label: "تعرّف على نبيه", href: "/platform/nabeeh" },
     },
   ],
-};
+});
+
+const arabic = v7CapturePage({
+  path: "/platform/arabic",
+  shortTitle: "العربية والإنجليزية",
+  title: "العربية والإنجليزية · ماركيوس",
+  description: "ابدأ باللغة التي يستخدمها فريقك، بنفس الوعد وبتعبير يناسب كل جمهور، دون أن يتغير التصميم.",
+  breadcrumbs: [HOME, PLATFORM],
+  priority: 0.8,
+  sections: [
+    {
+      title: "ابدأ باللغة التي يستخدمها فريقك",
+      body: "اكتب بالعربية من اليمين أو بالإنجليزية من اليسار. استعرض الدليل باللغتين لترى كيف تظهر العناوين والأمثلة عند تبديل اللغة.",
+      captureId: "S08",
+      cta: { label: "استعرض الدليل باللغتين", href: "/start" },
+    },
+    {
+      title: "نفس الوعد، بتعبير يناسب كل جمهور",
+      body: "تقدر تقول «طلبك في الطريق» وتكتب “Your order is on its way.” احفظوا المصطلحات المشتركة واتركوا للفريق مساحة لاختيار التعبير الأنسب.",
+      captureId: "S22",
+      cta: { label: "اضبط صوت العلامة", href: "/solutions/brand-voice" },
+    },
+  ],
+});
 
 const security: PageDoc = {
   path: "/security",
   shortTitle: "الأمان",
   title: "الأمان · ماركيوس",
-  description: "كيف نحمي ملفاتك ونصوصك في ماركيوس، ومن يستطيع الوصول إليها، وما لا نفعله بها أبداً.",
+  description: "راجع من يستطيع الوصول إلى علامتك وتحقق من الأعضاء وصلاحياتهم قبل مشاركة الملفات.",
   breadcrumbs: [HOME],
-  priority: 0.7,
+  priority: 0.6,
   blocks: [
     {
       kind: "hero",
-      title: "علامتك لك. وكلماتك كذلك.",
-      lead: "كيف نحمي ملفاتك ونصوصك، وما لا نفعله بهما.",
+      title: "راجع من يستطيع الوصول إلى علامتك",
+      lead: "تحقق من الأعضاء وصلاحياتهم قبل مشاركة الملفات. إذا لاحظت وصولاً غير متوقع، تواصل معنا دون إرفاق بيانات دخولك.",
+      buttons: [{ label: "أبلغ عن مشكلة أمنية", href: "/contact?topic=security" }],
     },
     {
-      kind: "cards",
+      kind: "terms",
+      title: "ما يضمنه النظام",
       cols: 3,
       items: [
-        { title: "لا شيء عام حتى تنشره.", icon: "lock" },
-        {
-          title: "الصلاحيات على الخادم",
-          body: "المشاهد لا يعدّل، والاستوديو يرى ما دُعي إليه فقط.",
-          icon: "shieldAlt",
-        },
-        {
-          title: "نصوصك لا تُحفظ",
-          body: "والذكاء لا يعمل إلا حين تطلبه.",
-          icon: "key",
-        },
+        { term: "لا شيء عاماً إلا بنشرِك", body: "المساحة خاصة، والدليل خاص حتى تنشره." },
+        { term: "التحكم في الصلاحيات", body: "حدّد من يعدّل ومن يطّلع فقط، وراجع الأعضاء متى شئت." },
+        { term: "ربط MCP للقراءة فقط", body: "الأدوات المتصلة تقرأ المسموح به فقط، وأي تعديل تحفظه بنفسك." },
       ],
-    },
-    {
-      kind: "callout",
-      title: "للإبلاغ عن ثغرة",
-      body: ["راسلنا واختر موضوع «الأمان». نقرأ كل بلاغ."],
-      cta: CTA.security,
-    },
-    {
-      kind: "cta",
-      title: COMMON.finalTitle,
-      buttons: [CTA.startFree],
-      links: [LINK.privacy],
     },
   ],
 };

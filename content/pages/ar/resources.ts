@@ -1,105 +1,80 @@
 import type { PageDoc } from "../types";
-import { COMMON, CTA, HOME, LINK } from "./_shared";
+import { HOME } from "./_shared";
 
 /*
- * الموارد · من نحن · تواصل معنا, copy v6 (9 Dec 2026).
- *
- * The blog, the guides, the Help Center and the comparisons are editorial
- * content with their own routes (src/lib/content/adapter.ts is the
- * boundary). /resources points at them, with each hub's v6 headline as its
- * line.
- *
- * The about story is v6's placeholder until Abdullah rewrites it in his own
- * voice, as the copy file asks.
+ * الموارد · عن ماركيوس · تواصل معنا (Sections 28, 34, 35) — Arabic v7.
  */
 
 const resources: PageDoc = {
   path: "/resources",
   shortTitle: "الموارد",
   title: "الموارد · ماركيوس",
-  description: "مقالات، وأدلة، وقوالب مجانية للعلامات التجارية، بالعربية والإنجليزية. ما تعلّمناه من بناء الهويات وتسليمها، لتستخدمه في مشروعك القادم.",
+  description: "وش تحتاج تنجز اليوم؟ أدلة عملية، مقالات، مقارنات، ومركز مساعدة لمقابلة العميل القادمة أو مراجعة النصوص.",
   breadcrumbs: [HOME],
   priority: 0.7,
   blocks: [
     {
       kind: "hero",
-      title: "تعلّم كيف تُبنى العلامات، وكيف تبقى.",
-      lead: "مقالات، وأدلة، وقوالب مجانية. بالعربية والإنجليزية.",
-    },
-    {
-      kind: "cards",
-      cols: 3,
-      items: [
-        {
-          title: "المدونة",
-          icon: "book",
-          body: "ما تعلّمناه من بناء العلامات.",
-          cta: { label: "اقرأ المدونة", href: "/blog" },
-        },
-        {
-          title: "الأدلة والقوالب",
-          icon: "fileAlt",
-          body: "خذها مجاناً. واستخدمها غداً.",
-          cta: { label: "تصفّح الأدلة", href: "/guides" },
-        },
-        {
-          title: "مركز المساعدة",
-          icon: "help",
-          body: "كيف نساعدك؟",
-          cta: { label: "افتح مركز المساعدة", href: "/help" },
-        },
-        {
-          title: "المقارنات",
-          icon: "exchange",
-          body: "مقارنات صريحة. ما نفعله أفضل، وما تفعله أدواتك أفضل.",
-          cta: { label: "اقرأ المقارنات", href: "/compare" },
-        },
-        {
-          title: "الجديد",
-          icon: "history",
-          body: "كل تحديث بسطر: ما تغيّر، ولماذا يهمّك.",
-          cta: LINK.whatsNew,
-        },
+      title: "وش تحتاج تنجز اليوم؟",
+      lead: "ابحث عن طريقة لتحسين موجز العميل، أو تجهيز دليل الهوية، أو مراجعة نص قبل نشره.",
+      buttons: [
+        { label: "تصفّح الأدلة", href: "/guides" },
+        { label: "افتح مركز المساعدة", href: "/help" },
       ],
     },
     {
-      kind: "signup",
-      title: "رسالة واحدة في الشهر. وفكرة واحدة تستحق.",
-      placeholder: "بريدك الإلكتروني",
-      submit: "اشترك",
-      topic: "newsletter",
+      kind: "cards",
+      cols: 2,
+      items: [
+        {
+          title: "المدونة",
+          body: "من كواليس إدارة العلامات: كيف تتحول إجابة في اجتماع إلى قرار تصميمي؟",
+          cta: { label: "أحدث المقالات", href: "/blog" },
+        },
+        {
+          title: "الأدلة",
+          body: "خطوات تقدر تطبّقها على مشروعك، من الاكتشاف إلى مراجعة الدليل.",
+          cta: { label: "عرض الأدلة", href: "/guides" },
+        },
+        {
+          title: "المقارنات",
+          body: "ما الذي تحتاجه بعد حفظ الملفات؟ وكيف يرتبط الشعار بقاعدته والاستراتيجية؟",
+          cta: { label: "استكشف المقارنات", href: "/compare" },
+        },
+        {
+          title: "مركز المساعدة",
+          body: "ابحث باسم الخاصية أو اكتب ما تحاول إنجازه.",
+          cta: { label: "ابحث في المساعدة", href: "/help" },
+        },
+      ],
     },
   ],
 };
 
 const about: PageDoc = {
   path: "/about",
-  shortTitle: "من نحن",
-  title: "من نحن · ماركيوس",
-  description: "مصمّم علامات منذ 2019 بنى ماركيوس لأن الهوية كانت تخرج في ملف ثم تتوه، وكانت العربية دائماً الجزء الأضعف. هذه قصة المنصة ومن يقف خلفها.",
+  shortTitle: "عن ماركيوس",
+  title: "عن ماركيوس · ماركيوس",
+  description: "ماذا يحدث للعلامة بعد التسليم؟ ولماذا بنينا ماركيوس بالعربية والإنجليزية؟",
   breadcrumbs: [HOME],
   priority: 0.7,
   blocks: [
     {
       kind: "hero",
-      title: "بُني من داخل المشكلة.",
-      lead: "منذ 2019 وأنا أصمّم العلامات. وفي كل مرة كانت العلامة تخرج في ملف، ثم تتوه خلال عام. فبنيت المكان الذي تمنّيته في كل مشروع.",
+      title: "ماذا يحدث للعلامة بعد التسليم؟",
+      lead: "يصل الدليل إلى العميل، وبعدها يبدأ العمل اليومي. كاتب يجهّز إعلاناً، ومصمّم يحتاج ملفاً، وموظف يرد على عميل. بنينا ماركيوس حتى يجد كل واحد منهم ما يحتاجه من القرارات التي اتُّخذت أثناء بناء العلامة.",
     },
     {
-      kind: "cards",
-      cols: 4,
-      items: [
-        { title: "العلامة مكان، لا ملف", icon: "folderOpen" },
-        { title: "العربية لغة أولى، لا ترجمة", icon: "languages" },
-        { title: "الذكاء يقترح، والإنسان يقرر", icon: "magic" },
-        { title: "حين ينجح العميل، يكسب الاستوديو", icon: "users" },
+      kind: "prose",
+      title: "لماذا العربية والإنجليزية؟",
+      body: [
+        "الفريق نفسه قد يناقش الفكرة بالعربية ويقدّمها بالإنجليزية. صمّمنا ماركيوس ليحفظ لكل لغة أسلوبها ويجمعهما حول نفس المعنى.",
       ],
     },
     {
       kind: "cta",
-      title: "اترك بصمتك، واجعلها تدوم.",
-      buttons: [CTA.startFree],
-      links: [COMMON.contact],
+      title: "شاهد كيف يعمل ماركيوس",
+      buttons: [{ label: "شاهد كيف يعمل ماركيوس", href: "/platform" }],
     },
   ],
 };
@@ -108,18 +83,20 @@ const contact: PageDoc = {
   path: "/contact",
   shortTitle: "تواصل معنا",
   title: "تواصل معنا · ماركيوس",
-  description: "تواصل مع فريق ماركيوس: المبيعات والمؤسسات، والدعم، وشراكات الاستوديوهات، والصحافة.",
+  description: "وش حاب تسألنا؟ اختر موضوع رسالتك واذكر التفاصيل التي تساعدنا نفهم طلبك.",
   breadcrumbs: [HOME],
   priority: 0.6,
   blocks: [
     {
       kind: "hero",
-      title: "تحدّث معنا.",
-      lead: "فريق صغير، يقرأ كل رسالة.",
+      title: "وش حاب تسألنا؟",
+      lead: "اختر موضوع رسالتك واذكر التفاصيل التي تساعدنا نفهم طلبك. تجنّب إرسال كلمات المرور وبيانات العملاء الخاصة.",
     },
     {
       kind: "contact",
-      submit: "أرسل",
+      title: "أرسل الرسالة",
+      submit: "أرسل الرسالة",
+      note: "بنرد عليك عبر البريد الذي أدخلته.",
     },
   ],
 };

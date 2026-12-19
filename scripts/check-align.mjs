@@ -221,12 +221,22 @@ for (const vp of VIEWPORTS) {
         if (flex && !st.flexDirection.startsWith("row")) continue;
         if (inTiltedPicture(el)) continue;
 
-        const kids = [...el.children].filter((k) => {
-          const ks = getComputedStyle(k);
-          if (ks.display === "none" || ks.position === "absolute" || ks.position === "fixed") return false;
-          const kb = k.getBoundingClientRect();
-          return kb.width > 1 && kb.height > 1;
-        });
+        /*
+         * In layout order: CSS `order` first, then the DOM. A split that
+         * puts its picture first with `order: -1` (mk-v7-split-flip,
+         * 19 Dec 2026) mirrors correctly; read in DOM order it looked like a
+         * row that kept its English order.
+         */
+        const kids = [...el.children]
+          .filter((k) => {
+            const ks = getComputedStyle(k);
+            if (ks.display === "none" || ks.position === "absolute" || ks.position === "fixed") return false;
+            const kb = k.getBoundingClientRect();
+            return kb.width > 1 && kb.height > 1;
+          })
+          .map((k, i) => ({ k, i, order: Number(getComputedStyle(k).order) || 0 }))
+          .sort((a, b) => a.order - b.order || a.i - b.i)
+          .map(({ k }) => k);
         if (kids.length < 2) continue;
 
         const rects = kids.map((k) => k.getBoundingClientRect());

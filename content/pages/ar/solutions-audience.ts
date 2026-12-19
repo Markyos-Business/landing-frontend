@@ -1,191 +1,121 @@
 import type { PageDoc } from "../types";
-import { audiencePage, solutionsHub } from "../v6";
-import { COMMON, CTA } from "./_shared";
+import { v7CapturePage } from "../v7";
+import { HOME, SOLUTIONS } from "./_shared";
 
 /*
- * The solutions hub and the three audience pages, copy v6 (9 Dec 2026).
- *
- * v6 gives each audience the same shape: a hero, four features, a Nabeeh
- * line, a price line and three questions. The shape is `audiencePage` in
- * ../v6.ts; this file is only the words, verbatim from the v6 Arabic file.
+ * الحلول وصفحات الجمهور (Sections 05–08) — Arabic v7.
  */
 
-const hub = solutionsHub(
-  {
-    title: "اختر طريقك.",
-    lead: "ماركيوس واحد، وثلاثة طرق للدخول.",
-    seo: "الحلول · ماركيوس",
-    description: "لكل من يصنع العلامات أو يديرها: الاستوديوهات، والمستقلون، والشركات. اختر طريقتك في العمل، وانظر ما يقدّمه لك ماركيوس.",
-    cards: [
-      {
-        title: "الاستوديوهات",
-        body: "من السؤال الأول، إلى التسليم الأخير.",
-        icon: "users",
-        cta: { label: "للاستوديوهات", href: "/solutions/studios" },
-      },
-      {
-        title: "المستقلون",
-        body: "اعمل وحدك. واظهر بحجم فريق.",
-        icon: "user",
-        cta: { label: "للمستقلين", href: "/solutions/freelancers" },
-      },
-      {
-        title: "الشركات",
-        body: "على الهوية، في الوقت، وباللغتين.",
-        icon: "building",
-        cta: { label: "للشركات", href: "/solutions/companies" },
-      },
-    ],
-    under:
-      "علامتك أم علامة عميلك؟ لعميلك فأنت استوديو، ولشركتك فأنت شركة. والحساب الواحد يجمع الاثنين.",
-  },
-  COMMON,
-);
+const hub = v7CapturePage({
+  path: "/solutions",
+  shortTitle: "الحلول",
+  title: "الحلول · ماركيوس",
+  description:
+    "ما الذي تعمل عليه اليوم؟ حلول للمستقلين والاستوديوهات والشركات لبناء العلامة وإدارتها في مكان واحد.",
+  breadcrumbs: [HOME],
+  priority: 0.9,
+  sections: [
+    {
+      title: "ما الذي تعمل عليه اليوم؟",
+      body: "إذا كنت تصمّم لعميل، ابدأ بأسئلة الاكتشاف. وإذا كنت تدير استوديو، تابع إجابات العملاء ومراحل المشاريع من لوحة واحدة.",
+      captureId: "S04",
+      cta: { label: "حلول المستقلين", href: "/solutions/freelancers" },
+      secondaryCta: { label: "حلول الاستوديوهات", href: "/solutions/studios" },
+    },
+    {
+      title: "عندك علامة وفريق؟",
+      body: "اجمع الملفات المعتمدة، واتفقوا على طريقة الحديث مع العملاء، ثم جرّبوا القواعد على رسالة حقيقية.",
+      captureId: "S05",
+      cta: { label: "حلول الشركات", href: "/solutions/companies" },
+    },
+  ],
+});
 
-const studios = audiencePage(
-  {
-    path: "/solutions/studios",
-    short: "الاستوديوهات والوكالات",
-    seo: "ماركيوس للاستوديوهات · من السؤال الأول إلى التسليم الأخير",
-    description: "كل مشاريع عملائك في لوحة واحدة، من الاستبيان إلى مركز حيّ يملكه العميل.",
-    title: "من السؤال الأول، إلى التسليم الأخير.",
-    lead: "كل مشاريع عملائك في لوحة واحدة، من الاستبيان إلى مركز حيّ يملكه العميل.",
-    button: CTA.firstProject,
-    mock: "projects",
-    features: [
-      {
-        title: "لوحة الاستوديو",
-        body: "كل مشروع، وكل مرحلة، بنظرة واحدة.",
-        icon: "grid",
-        href: "/platform/studio-board",
-      },
-      {
-        title: "الاستبيان والتحليل",
-        body: "تعرف التناقضات قبل أن تصمّم.",
-        icon: "form",
-        href: "/platform/discovery-forms",
-      },
-      {
-        title: "موقع الدليل",
-        body: "أيام من التنسيق، في بضع نقرات.",
-        icon: "book",
-        href: "/platform/guideline-site",
-      },
-      {
-        title: "التسليم",
-        body: "عميلك يملك علامته، وأنت تبقى بدورك.",
-        icon: "key",
-        href: "/platform/handoff",
-      },
-    ],
-    nabeeh: "يقرأ كل استبيان قبلك، ويكتب أول المسودات. وعملاؤك لا يرونه.",
-    price: "الاستوديو {price:studio} شهرياً لعشر علامات وخمسة أعضاء. والمسلّمة لا تُحتسب.",
-    faq: [
-      { q: "هل يحلّ محل نظام المبيعات؟", a: "لا. العروض والفواتير تبقى في أدواتك." },
-      { q: "والهوية جاهزة قبل أن نبدأ؟", a: "ابدأ من استلام الملفات مباشرة." },
-      { q: "هل يرى عميلي المراجع؟", a: "يرى ما تشاركه فقط." },
-    ],
+const freelancers = v7CapturePage({
+  path: "/solutions/freelancers",
+  shortTitle: "المستقلون",
+  title: "للمستقلين · ماركيوس",
+  description: "حوّل إجابات عميلك إلى اتجاه واضح للتصميم، ووفّر وقت تنسيق دليل الهوية.",
+  breadcrumbs: [HOME, SOLUTIONS],
+  priority: 0.9,
+  sections: [
+    {
+      title: "ادخل اجتماعك بأسئلة أدق",
+      body: "أرسل استبياناً قبل المكالمة. إذا وصف العميل منتجه بأنه فاخر وحدّد الطلاب جمهوراً له، اسأله عن السعر الذي يناسبهم قبل اختيار اتجاه التصميم.",
+      captureId: "S10",
+      cta: { label: "ابدأ مشروعك الأول", href: "/start?type=freelancer" },
+    },
+    {
+      title: "وفّر وقت تنسيق الدليل",
+      body: "اختر ترتيب الأقسام وشكل عرض الألوان والخطوط. استعرض الدليل كما سيراه عميلك قبل إرسال الرابط.",
+      captureId: "S11",
+      cta: { label: "صمّم دليل الهوية", href: "/solutions/guideline-sites" },
+    },
+  ],
+  closing: {
+    title: "متى تحتاج باقة المستقل؟",
+    body: "ابدأ بعلامة نشطة واحدة مجاناً. وإذا تزامنت مشاريعك، تتيح لك باقة المستقل العمل على ثلاث علامات نشطة.",
+    cta: { label: "جرّب 14 يوماً دون بطاقة", href: "/start?type=freelancer" },
+    secondaryCta: { label: "قارن الباقات", href: "/pricing" },
   },
-  COMMON,
-);
+});
 
-const freelancers = audiencePage(
-  {
-    path: "/solutions/freelancers",
-    short: "المستقلون",
-    seo: "ماركيوس للمستقلين · اعمل وحدك واظهر بحجم فريق",
-    description: "قراءة استراتيجية لكل عميل، ودليل دون ساعات تنسيق، وتسليم يتحدث عنه عميلك.",
-    title: "اعمل وحدك. واظهر بحجم فريق.",
-    lead: "قراءة استراتيجية لكل عميل، ودليل دون ساعات تنسيق، وتسليم يتحدث عنه عميلك.",
-    button: CTA.firstProject,
-    mock: "drafts",
-    features: [
-      {
-        title: "التحليل الذكي",
-        body: "استراتيجي بجانبك في كل مشروع.",
-        icon: "magic",
-        href: "/platform/ai-analysis",
-      },
-      {
-        title: "موقع الدليل",
-        body: "الساعات التي لا يدفع أحد ثمنها، اختفت.",
-        icon: "book",
-        href: "/platform/guideline-site",
-      },
-      {
-        title: "التسليم",
-        body: "اللحظة التي يتذكرها العميل، ومنها تأتي الإحالة.",
-        icon: "key",
-        href: "/platform/handoff",
-      },
-      {
-        title: "صانع الموك اب",
-        body: "يرى عميلك هويته قبل أن يوافق.",
-        icon: "image",
-        href: "/platform/mockup-builder",
-      },
-    ],
-    nabeeh:
-      "مدرّبك الخاص. يلتقط ما فاتك، ويقول لك ماذا تسأل في المكالمة القادمة. وعميلك لا يراه أبداً.",
-    price: "علامتك الأولى مجانية. وخطة المستقل {price:freelancer} شهرياً لثلاث علامات نشطة.",
-    faq: [
-      { q: "مشروع كامل مجاناً، فعلاً؟", a: "نعم، من الاستبيان حتى التسليم، مع شارة صغيرة." },
-      { q: "هل يحتاج عميلي حساباً؟", a: "فقط حين يتسلّم المركز." },
-      { q: "وإن صار لي فريق؟", a: "انتقل إلى الاستوديو، ومشاريعك معك." },
-    ],
-  },
-  COMMON,
-);
+const studios = v7CapturePage({
+  path: "/solutions/studios",
+  shortTitle: "الاستوديوهات والوكالات",
+  title: "للاستوديوهات والوكالات · ماركيوس",
+  description: "نظّم مشاريع الفريق واحتفظ بسبب كل قرار وسلّم عميلك مرجعاً يقدر يستخدمه.",
+  breadcrumbs: [HOME, SOLUTIONS],
+  priority: 0.9,
+  sections: [
+    {
+      title: "أي مشروع يحتاج متابعتك اليوم؟",
+      body: "شاهد مرحلة كل مشروع وآخر تحديث. تابع العميل الذي لم يكمل الاستبيان، واترك للمصمم رابط المشروع الجاهز للعمل.",
+      captureId: "S04",
+      cta: { label: "افتح مساحة الاستوديو", href: "/start?type=studio" },
+    },
+    {
+      title: "احتفظ بسبب كل قرار",
+      body: "راجعوا ما قاله العميل بجانب مسودة التموضع. عندما ينضم مصمّم جديد، يجد الاتجاه الذي اتفقتم عليه وأساسه.",
+      captureId: "S09",
+      cta: { label: "استكشف التحليل", href: "/solutions/discovery" },
+    },
+    {
+      title: "سلّم العميل مرجعاً يقدر يستخدمه",
+      body: "راجع الدليل والملفات مع عميلك. خلال التجربة الخاصة، يساعدكم فريق ماركيوس في نقل الملكية. باقة الاستوديو تشمل خمسة أعضاء وعشر علامات نشطة.",
+      captureId: "S12",
+      cta: { label: "كيف يتم التسليم؟", href: "/solutions/client-handoff" },
+    },
+  ],
+});
 
-const companies = audiencePage(
-  {
-    path: "/solutions/companies",
-    short: "الشركات",
-    seo: "ماركيوس للشركات · على الهوية، في الوقت، وباللغتين",
-    description:
-      "مركز واحد لملفات علامتك ودليلها وصوتها، يستخدمه كل موظف. فتتوقف عن أن تكون من يُسأل عن كل شيء.",
-    title: "على الهوية، في الوقت، وباللغتين.",
-    lead: "مركز واحد لملفات علامتك ودليلها وصوتها، يستخدمه كل موظف. فتتوقف عن أن تكون من يُسأل عن كل شيء.",
-    button: CTA.setupBrand,
-    mock: "tone",
-    features: [
-      {
-        title: "مركز الأصول",
-        body: "نسخة واحدة صحيحة من كل ملف.",
-        icon: "folderOpen",
-        href: "/platform/asset-library",
-      },
-      {
-        title: "فحص النبرة",
-        body: "اعرف خلال ثوانٍ إن كان النص يشبهك.",
-        icon: "check",
-        href: "/platform/tone-checker",
-      },
-      {
-        title: "الفريق كله",
-        body: "خمسة يعدّلونها، ويستخدمها الجميع.",
-        icon: "users",
-        href: "/platform/viewers-sharing",
-      },
-      {
-        title: "صوت العلامة",
-        body: "العربية والإنجليزية تقولان الشيء نفسه.",
-        icon: "comments",
-        href: "/platform/brand-voice",
-      },
-    ],
-    nabeeh: "يراجع كل نص قبل النشر، ويجيب فريقك بدلاً منك.",
-    price: "تدفع للعلامة، لا للأشخاص. {price:company} شهرياً لكل علامة، و5 محرّرين، ومشاهدون بلا حد.",
-    faq: [
-      {
-        q: "هل ندفع عن كل موظف؟",
-        a: "لا. 5 محرّرين لكل علامة، والمحرّر الإضافي {price:company-editor}، والمشاهدون بلا حد.",
-      },
-      { q: "ماذا يحدث لنصوصنا حين نراجعها؟", a: "لا تُحفظ، إلا إن اخترتم." },
-      { q: "هل نحتاج استوديو؟", a: "لا. تبدؤون وحدكم، وتدعون الاستوديو إن أردتم." },
-    ],
-  },
-  COMMON,
-);
+const companies = v7CapturePage({
+  path: "/solutions/companies",
+  shortTitle: "الشركات",
+  title: "للشركات · ماركيوس",
+  description: "ساعد فريقك على استخدام العلامة كل يوم، من الملفات المعتمدة إلى فحص النبرة.",
+  breadcrumbs: [HOME, SOLUTIONS],
+  priority: 0.9,
+  sections: [
+    {
+      title: "خلّ فريقك يلقى الإجابة حتى وأنت مشغول",
+      body: "أي شعار نرسل للمطبعة؟ كيف نكتب اسم المنتج بالإنجليزية؟ اجمع الملفات والمصطلحات المعتمدة في مرجع يفتحه الفريق وقت الحاجة.",
+      captureId: "S05",
+      cta: { label: "جهّز علامتك مجاناً", href: "/start?type=company" },
+    },
+    {
+      title: "ابدأ من حيث وصلت",
+      body: "عندك استراتيجية؟ أضف قراراتها الأساسية. ما زالت قيد النقاش؟ اجمع إجابات المسؤولين واعرف أين تختلف توقعاتهم قبل اعتماد الصياغة.",
+      captureId: "S13",
+      cta: { label: "راجع توافق الفريق", href: "/solutions/leadership-alignment" },
+    },
+    {
+      title: "جرّب النبرة على رسالة اليوم",
+      body: "الصق ردّاً حقيقياً بعد إزالة بيانات العميل. راجع ملاحظات نبيه وعدّل النص قبل إرساله. تشمل المجانية 25 فحصاً سريعاً في الشهر.",
+      captureId: "S06",
+      cta: { label: "افحص أول نص", href: "/solutions/tone-checker" },
+    },
+  ],
+});
 
 export const audiencePages: PageDoc[] = [hub, studios, freelancers, companies];
