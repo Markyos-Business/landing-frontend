@@ -25,7 +25,7 @@
   gap: .625rem;
 }
 .layout button { cursor: pointer; }
-.layout button:focus-visible { outline: 2px solid #89aeff; outline-offset: 2px; }
+.layout button:focus-visible { outline: 2px solid var(--mk-demo-pale); outline-offset: 2px; }
 .options button {
   text-align: start;
   min-height: 46px;
@@ -37,8 +37,8 @@
   font-weight: 500;
 }
 .options button[aria-pressed=true] {
-  background: #1645fb22;
-  border-color: #527aff66;
+  background: color-mix(in srgb, var(--mk-demo-core) 13%, transparent);
+  border-color: color-mix(in srgb, var(--mk-demo-line) 40%, transparent);
   color: var(--text);
 }
 .options button > :last-child {
@@ -47,17 +47,17 @@
   opacity: .45;
 }
 .options:dir(rtl) button > :last-child { rotate: 90deg; }
-.options button[aria-pressed=true] > :last-child { opacity: 1; color: #94baff; }
-.options small { color: var(--text-muted); font-size: .72rem; }
+.options button[aria-pressed=true] > :last-child { opacity: 1; color: var(--mk-demo-pale); }
+.options small { color: var(--text-muted); font-size: var(--fs-eyebrow); }
 .chat {
   min-width: 0;
   display: flex;
   flex-direction: column;
   padding: clamp(1rem, 2vw, 1.6rem);
-  background: linear-gradient(150deg, #161820, #101013 60%);
+  background: linear-gradient(150deg, var(--mk-demo-tile), var(--mk-demo-well) 60%);
   border: 1px solid var(--hairline-strong);
   border-radius: 22px;
-  box-shadow: 0 18px 70px -32px #173baf40;
+  box-shadow: 0 18px 70px -32px color-mix(in srgb, var(--mk-demo-core) 18%, transparent);
 }
 .header {
   padding-block-end: 1rem;
@@ -71,7 +71,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #779aff;
+  background: var(--mk-demo-dot);
   vertical-align: middle;
 }
 .header button {
@@ -83,7 +83,7 @@
   height: 36px;
   border-radius: 10px;
 }
-.header button:hover { background: #ffffff0e; }
+.header button:hover { background: color-mix(in srgb, var(--mk-text-1) 5.5%, transparent); }
 .messages {
   flex: 1;
   padding-block: 1.5rem;
@@ -100,13 +100,13 @@
 .question {
   margin-inline-start: auto;
   border-end-end-radius: 4px;
-  background: #1946df;
+  background: var(--mk-demo-bubble);
   color: white;
 }
 .response {
   margin-block-start: .875rem;
   border-end-start-radius: 4px;
-  background: #ffffff0c;
+  background: color-mix(in srgb, var(--mk-text-1) 4.7%, transparent);
   color: var(--text-secondary);
 }
 .response strong { color: var(--text); }
@@ -114,16 +114,16 @@
 .response small { margin-block-start: .8rem; color: var(--text-muted); font-size: .78rem; }
 .prompt {
   width: 100%;
-  border: 1px solid #577dff99;
-  background: #111522;
-  box-shadow: 0 0 0 4px #4873ff0e;
+  border: 1px solid color-mix(in srgb, var(--mk-demo-line) 60%, transparent);
+  background: var(--mk-demo-field);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--mk-demo-line) 5.5%, transparent);
   padding: .875rem;
   border-radius: 15px;
   font-size: .93rem;
   text-align: start;
   justify-content: space-between;
 }
-.prompt:hover { border-color: #8aa6ff; }
+.prompt:hover { border-color: var(--mk-demo-pale); }
 .prompt > :last-child {
   display: grid;
   place-items: center;
@@ -131,7 +131,7 @@
   width: 32px;
   height: 32px;
   color: white;
-  background: #1946df;
+  background: var(--mk-demo-bubble);
   border-radius: 9px;
 }
 .footer {
