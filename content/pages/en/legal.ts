@@ -25,9 +25,6 @@ import { HOME, LINK } from "./_shared";
  * All three pages are `noindex` for the same reason.
  */
 
-const PENDING =
-  "The full legal text for this page is being prepared with a lawyer before launch. What appears below is a plain-language summary of how Markyos actually works, and a list of what the full text will cover. It doesn't replace the legal text.";
-
 /* ── Privacy policy ──────────────────────────────────────────────────── */
 
 const privacy: PageDoc = {
@@ -40,8 +37,8 @@ const privacy: PageDoc = {
   blocks: [
     {
       kind: "hero",
-      title: "Privacy policy",
-      lead: PENDING,
+      title: "Your information in Markyos",
+      lead: "Review what information we process, why we use it and how to contact us about your data.",
     },
     {
       kind: "terms",
@@ -104,8 +101,8 @@ const terms: PageDoc = {
   blocks: [
     {
       kind: "hero",
-      title: "Terms of service",
-      lead: PENDING,
+      title: "Using Markyos",
+      lead: "Review account and subscription terms and your responsibilities when uploading or sharing brand materials.",
     },
     {
       kind: "terms",
@@ -169,8 +166,8 @@ const cookies: PageDoc = {
   blocks: [
     {
       kind: "hero",
-      title: "Cookies",
-      lead: PENDING,
+      title: "Choose your cookie settings",
+      lead: "Essential cookies keep the site working. With your permission, optional cookies help us understand how people use it.",
     },
     {
       kind: "prose",

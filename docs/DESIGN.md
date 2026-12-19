@@ -5394,3 +5394,35 @@ The prices were never only on /pricing. Changed in both editions:
 - **Stripe is gone from the two security pages and the homepage FAQ**, which
   were still telling a reader to expect a card form. The same check now fails
   on the word.
+
+## Pre-launch pass (19 Dec 2026)
+
+**Homepage order.** Hero, problem (two audience cards), Nabeeh demo, project
+workflow, assets, MCP, pricing, founder, FAQ, closing CTA. The demo moved up
+because it answers the problem section directly; the former third problem card
+("you decide") is now a one-line note under the Nabeeh lead (`.mk-hs-control`).
+MCP is its own section (`StoryMcp.tsx`), after the assets.
+
+**Hero.** A quiet line under the two CTAs: the trial terms and a text link to
+`#nabeeh` (`.mk-hs-hero-after`). The title breaks after its first comma so
+each clause stays whole.
+
+**Assets loop.** `StoryBuild` shows the logo being replaced in the asset
+library and the guide's logo following it, on one 9s CSS loop; under reduced
+motion it rests on the updated state. It shows the product's own "Replace"
+action, no version numbers, because the product shows none.
+
+**MCP diagram.** The light now travels brand item → Markyos → tool, because
+the connection reads and never writes. The tools are ChatGPT, Claude and
+"other MCP apps"; Antigravity was removed because neither the product nor the
+connector spec names it.
+
+**Launch offer wording.** One helper, `launchOfferLine` in
+`content/current-pricing.ts`, words the offer for the bar, the pricing hero,
+the launch table, the "under paid cards" list and the homepage. Cards keep
+their own figure ("Launch price: $8.40 a month for your first three months").
+Everything still appears only while `/billing/plans/` returns `launchOffer`.
+
+**Screenshots on phones.** Below 48rem `CaptureFrame` zooms 1.5x into the
+content area (sidebar and empty lower third fall outside), mirrored by locale,
+and the frame links to the full-size file. Nothing is stretched.

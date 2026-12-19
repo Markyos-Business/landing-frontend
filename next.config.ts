@@ -160,25 +160,24 @@ const nextConfig: NextConfig = {
       { source: "/en/resources/changelog", destination: "/en/whats-new", statusCode: 301 },
 
       /*
-       * The feature pages exist now (copy v6, 9 Dec 2026), under
-       * /platform/<feature>. The nine /solutions/<feature> pages they replace
-       * move there for good, and three older aliases follow them.
+       * Copy v7 restores the dedicated /solutions/<feature> routes and
+       * canonicalises /platform/assets. Old v6 aliases redirect cleanly here
+       * so no bookmarked URL breaks.
        */
       ...[
-        ["/solutions/client-projects", "/platform/studio-board"],
-        ["/solutions/discovery", "/platform/discovery-forms"],
-        ["/solutions/guideline-sites", "/platform/guideline-site"],
-        ["/solutions/client-handoff", "/platform/handoff"],
-        ["/solutions/brand-hub", "/platform/asset-library"],
-        ["/solutions/tone-checker", "/platform/tone-checker"],
-        ["/solutions/company-rollout", "/platform/viewers-sharing"],
-        ["/solutions/leadership-alignment", "/platform/leadership-alignment"],
-        ["/solutions/brand-voice", "/platform/brand-voice"],
-        ["/platform/guideline-sites", "/platform/guideline-site"],
+        ["/platform/studio-board", "/solutions/client-projects"],
+        ["/platform/discovery-forms", "/solutions/discovery"],
+        ["/platform/guideline-site", "/solutions/guideline-sites"],
+        ["/platform/guideline-sites", "/solutions/guideline-sites"],
+        ["/platform/handoff", "/solutions/client-handoff"],
+        ["/platform/asset-library", "/platform/assets"],
+        ["/platform/tone-checker", "/solutions/tone-checker"],
+        ["/platform/leadership-alignment", "/solutions/leadership-alignment"],
+        ["/platform/brand-voice", "/solutions/brand-voice"],
         ["/platform/team-and-sharing", "/platform/viewers-sharing"],
         ["/platform/bilingual", "/platform/arabic"],
-        // Staging's v5 feature address for the analysis (before copy v6).
-        ["/platform/brief-analysis", "/platform/ai-analysis"],
+        ["/platform/brief-analysis", "/solutions/discovery"],
+        ["/platform/ai-analysis", "/solutions/discovery"],
       ].flatMap(([from, to]) => [
         { source: from, destination: to, statusCode: 301 as const },
         // /ar/... in one hop rather than two (proxy 301 to /..., then this).

@@ -247,7 +247,6 @@ const yearlyOnSale = (plan: { yearly?: number; yearlyOnSale?: boolean } | undefi
 
 /** The homepage teaser's cards, read live from `/billing/plans/` with the exact same figures as `/pricing`. */
 export function teaserPlans(locale: Locale, plans: BillingPlans | null): PricingTeaserPlans {
-  const ar = locale === "ar";
   const pct = plans?.launchOffer?.percentOff ?? plans?.launchTerms?.percentOff ?? 30;
   const offerMonths = plans?.launchOffer?.months ?? plans?.launchTerms?.months ?? 3;
   const hasLaunchOffer = Boolean(plans?.launchOffer);
@@ -258,9 +257,7 @@ export function teaserPlans(locale: Locale, plans: BillingPlans | null): Pricing
     const yearlyPrice = yearly && plans ? formatMoney(yearly, plans.currency) : undefined;
     const launchNote =
       hasLaunchOffer && figures && plans
-        ? ar
-          ? `عرض الإطلاق: ${formatMoney(discountCents(figures.monthly, pct), plans.currency)} شهرياً لأول ${offerMonths} أشهر`
-          : `Launch offer: ${formatMoney(discountCents(figures.monthly, pct), plans.currency)}/mo for your first ${offerMonths} months`
+        ? launchPriceLine(locale, formatMoney(discountCents(figures.monthly, pct), plans.currency), offerMonths)
         : undefined;
     return {
       name: plan.name,
@@ -379,6 +376,40 @@ export function currentPricingPage(locale: Locale): PageDoc {
   };
 }
 
+/*
+ * The launch offer in words, one wording everywhere it appears (announcement
+ * bar, pricing hero, cards, launch table, FAQ, homepage). Pre-launch pass,
+ * 19 Dec 2026: the bar, the pricing strip and the homepage each phrased it
+ * differently, and only some of them said it is for monthly billing. The
+ * figures still come from /billing/plans/; this only words them.
+ */
+function offerMonthsWords(locale: Locale, months: number): string {
+  if (locale === "ar") {
+    if (months === 1) return "شهر";
+    if (months === 2) return "شهرين";
+    if (months === 3) return "ثلاثة أشهر";
+    return months <= 10 ? `${months} أشهر` : `${months} شهراً`;
+  }
+  const spelled: Record<number, string> = { 2: "two", 3: "three", 6: "six" };
+  return months === 1 ? "month" : `${spelled[months] ?? months} months`;
+}
+
+/** "Get 30% off your first three months on a monthly plan." */
+export function launchOfferLine(locale: Locale, pct: number, months: number): string {
+  const m = offerMonthsWords(locale, months);
+  return locale === "ar"
+    ? `خصم الإطلاق ${pct}% على اشتراكك الشهري لأول ${m}.`
+    : `Get ${pct}% off your first ${m} on a monthly plan.`;
+}
+
+/** A card's discounted figure: "Launch price: $8.40 a month for your first three months". */
+function launchPriceLine(locale: Locale, price: string, months: number): string {
+  const m = offerMonthsWords(locale, months);
+  return locale === "ar"
+    ? `سعر الإطلاق: ${price} شهرياً لأول ${m}`
+    : `Launch price: ${price} a month for your first ${m}`;
+}
+
 /**
  * The announcement bar stays hidden until checkout activates a live dated launch offer.
  */
@@ -393,11 +424,12 @@ export function currentLaunchOffer(locale: Locale, plans: BillingPlans | null): 
   if (!offer) return null;
   const ar = locale === "ar";
   const p = offer.percentOff;
-  const m = offer.months;
-  const months = ar ? (m === 3 ? "ثلاثة أشهر" : `${m} أشهر`) : m === 3 ? "three months" : `${m} months`;
+  const months = offerMonthsWords(locale, offer.months);
   return {
-    label: ar ? `عرض الإطلاق: خصم ${p}% على أول ${months}` : `Launch offer: ${p}% off your first ${months}`,
-    short: ar ? `خصم ${p}% لأول ${months}` : `${p}% off your first ${months}`,
+    // The full line, without its full stop: the bar is a link, not a sentence.
+    label: launchOfferLine(locale, p, offer.months).replace(/\.$/, ""),
+    // Below 810px: still says monthly, so the short line is not a different offer.
+    short: ar ? `خصم ${p}% على الشهري لأول ${months}` : `${p}% off ${months} on monthly plans`,
     link: { label: "", href: "/pricing" },
     close: ar ? "إغلاق" : "Close",
   };
@@ -587,10 +619,7 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
 
   const launchNoteFor = (cents: number | undefined) => {
     if (!hasLaunchOffer || cents === undefined) return null;
-    const discounted = formatMoney(discountCents(cents, pct), cur);
-    return ar
-      ? `عرض الإطلاق: ${discounted} شهرياً لأول ${offerMonths} أشهر`
-      : `Launch offer: ${discounted}/mo for your first ${offerMonths} months`;
+    return launchPriceLine(locale, formatMoney(discountCents(cents, pct), cur), offerMonths);
   };
 
   // Cards ─────────────────────────────────────────────────────────────────────
@@ -1023,9 +1052,7 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
   const launchTable =
     hasLaunchOffer && fl && st && co
       ? {
-          headline: ar
-            ? `عرض الإطلاق: خصم ${pct}% على أول ${offerMonths} أشهر.`
-            : `Launch offer: ${pct}% off your first ${offerMonths} months.`,
+          headline: launchOfferLine(locale, pct, offerMonths),
           columns: (ar
             ? ["الباقة", "السعر المعتاد", `سعر الإطلاق لأول ${offerMonths} أشهر`]
             : ["Plan", "Usual price", `Launch price, first ${offerMonths} months`]) as [string, string, string],
@@ -1047,13 +1074,11 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
     trialDays,
     hero: {
       eyebrow: ar ? "الأسعار والباقات" : "Pricing and plans",
-      headline: ar ? "ابدأ مجاناً. ادفع حين يبدأ العمل." : "Start free. Pay when it's working.",
+      headline: ar ? "اختر الباقة حسب طريقة عملك" : "Choose a plan for the way you work",
       sub: ar
-        ? "باقة واحدة لكل طريقة عمل، وكل حدودها أمامك."
-        : "One plan for each way of working, every limit in plain sight.",
-      launchStrip: ar
-        ? `عرض الإطلاق: خصم ${pct}% على أول ${offerMonths} أشهر.`
-        : `Launch offer: ${pct}% off your first ${offerMonths} months.`,
+        ? `جرّب أي باقة مدفوعة ${trialDays} يوماً دون بطاقة. إذا لم تشترك، تنتقل إلى المجانية مع الاحتفاظ بعملك.`
+        : `Try any paid plan for ${trialDays} days without a card. If you don't subscribe, you keep your work on Free.`,
+      launchStrip: launchOfferLine(locale, pct, offerMonths),
     },
     controls: {
       tabsLabel: ar ? "اختر طريقة عملك" : "Choose how you work",
@@ -1093,13 +1118,13 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
     underPaid: ar
       ? [
           `بدون بطاقة. بعد ${trialDays} يوماً تنتقل للمجانية، ولا يُحذف شيء.`,
-          ...(hasLaunchOffer ? [`عرض الإطلاق: خصم ${pct}% على أول ${offerMonths} أشهر.`] : []),
+          ...(hasLaunchOffer ? [launchOfferLine(locale, pct, offerMonths)] : []),
           ...(hasYearly ? ["السنوي: شهران مجاناً."] : []),
         ]
       : [
           `No card needed. After ${trialDays} days you move to Free. Nothing is deleted.`,
           // Only what checkout sells right now (/billing/plans/).
-          ...(hasLaunchOffer ? [`Launch offer: ${pct}% off your first ${offerMonths} months.`] : []),
+          ...(hasLaunchOffer ? [launchOfferLine(locale, pct, offerMonths)] : []),
           ...(hasYearly ? ["Yearly: two months free."] : []),
         ],
     launchTable,
@@ -1252,7 +1277,7 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
                 { q: "ماذا بعد الـ 14 يوماً؟", a: "تنتقل للمجانية دون حذف أي عمل، والزائد يصبح للقراءة فقط." },
                 { q: "كيف أدفع؟", a: "عبر PayPal أو البطاقة بالدولار قبل الضريبة، ومدى قريباً." },
                 ...(hasLaunchOffer && hasYearly
-                  ? [{ q: "هل يشمل عرض الإطلاق السنوي؟", a: `لا. خصم ${pct}% لأول ${offerMonths} أشهر للشهري، والسنوي فيه شهران مجاناً.` }]
+                  ? [{ q: "هل يشمل عرض الإطلاق السنوي؟", a: "لا. الخصم للاشتراك الشهري فقط، والسنوي فيه شهران مجاناً." }]
                   : []),
               ],
             },
@@ -1283,7 +1308,7 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
                 { q: "How do I pay?", a: "PayPal or card in US dollars, before VAT. Mada is coming soon." },
                 // About both the offer and yearly: asked only while checkout sells both.
                 ...(hasLaunchOffer && hasYearly
-                  ? [{ q: "Does the launch offer apply to yearly?", a: `No. ${pct}% off ${offerMonths} months is for monthly. Yearly already includes two months free.` }]
+                  ? [{ q: "Does the launch offer apply to yearly?", a: "No. The discount is for monthly plans only. Yearly already includes two months free." }]
                   : []),
               ],
             },

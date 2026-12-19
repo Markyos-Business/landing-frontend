@@ -85,271 +85,291 @@ export const overrides: DeepPartial<SiteCopy> = {
       {
         label: "الحلول",
         href: "/solutions",
-        grouping: "stage",
+        grouping: "audience",
         groups: [
           {
-            heading: "الحلول",
+            heading: "لمن تبني العلامة",
             line: "",
             items: [
               {
-                title: "الاستوديوهات",
-                line: "كل مشاريعك، وفريقك، في مكان واحد.",
-                href: "/solutions/studios"
+                title: "للاستوديوهات",
+                line: "نظّم مشاريع الفريق وسلّمها لعملائك.",
+                href: "/solutions/studios",
+                icon: "layers",
               },
               {
-                title: "المستقلون",
-                line: "اعمل وحدك. واظهر بحجم فريق.",
-                href: "/solutions/freelancers"
+                title: "للمستقلين",
+                line: "حوّل إجابات عميلك إلى اتجاه واضح للتصميم.",
+                href: "/solutions/freelancers",
+                icon: "user",
               },
               {
-                title: "الشركات",
-                line: "على الهوية، في الوقت، وباللغتين.",
-                href: "/solutions/companies"
-              }
-            ]
-          }
-        ]
+                title: "للشركات",
+                line: "ساعد فريقك على استخدام العلامة كل يوم.",
+                href: "/solutions/companies",
+                icon: "building",
+              },
+            ],
+          },
+          {
+            heading: "مسارات العمل",
+            line: "",
+            items: [
+              {
+                title: "الاكتشاف وتحليل الموجز",
+                line: "أسئلة أدق وتحليل ذكي قبل بدء التصميم.",
+                href: "/solutions/discovery",
+                icon: "form",
+              },
+              {
+                title: "مواقع أدلة الهوية",
+                line: "دليل تفاعلي يربط القواعد بالملفات المعتمدة.",
+                href: "/solutions/guideline-sites",
+                icon: "book",
+              },
+              {
+                title: "توافق القيادة",
+                line: "قارن إجابات المسؤولين قبل اعتماد الصياغة.",
+                href: "/solutions/leadership-alignment",
+                icon: "users",
+              },
+            ],
+          },
+        ],
+        footerBar: [
+          {
+            icon: "grid",
+            title: "كل الحلول",
+            line: "اختر المسار الذي يناسب فريقك",
+            href: "/solutions",
+          },
+          {
+            icon: "exchange",
+            title: "تسليم العلامة",
+            line: "سلّم الدليل والملفات لعميلك معاً",
+            href: "/solutions/client-handoff",
+          },
+          {
+            icon: "languages",
+            title: "العربية والإنجليزية",
+            line: "علامة واحدة بصوت طبيعي في كل لغة",
+            href: "/platform/arabic",
+          },
+        ],
       },
       {
         label: "المنصة",
         href: "/platform",
-        intro: {
-          title: "نبيه. يلاحظ ما يفوتك.",
-          more: {
-            label: "تعرّف على نبيه",
-            href: "/platform/nabeeh"
-          }
-        },
+        grouping: "audience",
         groups: [
           {
-            heading: "اكتشف وفكّر",
+            heading: "الأساسيات",
             line: "",
             items: [
               {
-                title: "استبيان الاكتشاف",
-                line: "",
-                href: "/platform/discovery-forms"
+                title: "نظرة عامة",
+                line: "ابنِ العلامة وأدرها من مكان واحد.",
+                href: "/platform",
+                icon: "grid",
               },
               {
-                title: "التحليل الذكي",
-                line: "",
-                href: "/platform/ai-analysis"
+                title: "استراتيجية العلامة",
+                line: "دوّن التموضع والجمهور كمرجع لكل قرار.",
+                href: "/platform/strategy-hub",
+                icon: "bullseye",
               },
               {
-                title: "مركز الاستراتيجية",
-                line: "",
-                href: "/platform/strategy-hub"
+                title: "الأصول ودليل الهوية",
+                line: "ملفات معتمدة ومرتبطة بأقسام الدليل.",
+                href: "/platform/assets",
+                icon: "folderOpen",
               },
               {
-                title: "لوحات الإلهام",
-                line: "قريباً",
-                href: "/platform/moodboards"
-              }
-            ]
+                title: "الهوية البصرية",
+                line: "اختبر الألوان وانسجام الخط العربي والإنجليزي.",
+                href: "/platform/visual-identity",
+                icon: "palette",
+              },
+            ],
           },
           {
-            heading: "ابنِ وسلّم",
+            heading: "الذكاء والربط",
             line: "",
             items: [
               {
-                title: "مركز الأصول",
-                line: "",
-                href: "/platform/asset-library"
-              },
-              {
-                title: "موقع الدليل",
-                line: "",
-                href: "/platform/guideline-site"
-              },
-              {
-                title: "صانع الموك اب",
-                line: "",
-                href: "/platform/mockup-builder"
-              },
-              {
-                title: "لوحة الاستوديو",
-                line: "",
-                href: "/platform/studio-board"
-              },
-              {
-                title: "التسليم",
-                line: "",
-                href: "/platform/handoff"
-              }
-            ]
-          },
-          {
-            heading: "أدِر",
-            line: "",
-            items: [
-              {
-                title: "صوت العلامة",
-                line: "",
-                href: "/platform/brand-voice"
+                title: "نبيه",
+                line: "مساعدك الذكي الذي يعرف تفاصيل علامتك.",
+                href: "/platform/nabeeh",
+                icon: "magic",
+                badge: "ذكاء العلامة",
               },
               {
                 title: "فحص النبرة",
-                line: "",
-                href: "/platform/tone-checker"
+                line: "راجع النصوص على صوت علامتك مع سبب كل ملاحظة.",
+                href: "/solutions/tone-checker",
+                icon: "check",
               },
               {
-                title: "استبيان القيادة",
-                line: "",
-                href: "/platform/leadership-alignment"
+                title: "ربط أدوات الذكاء الاصطناعي",
+                line: "اربط أدواتك المتوافقة عبر MCP للقراءة فقط.",
+                href: "/platform/mcp",
+                icon: "sync",
+                badge: "MCP",
               },
               {
-                title: "المشاهدون والمشاركة",
-                line: "",
-                href: "/platform/viewers-sharing"
-              }
-            ]
-          }
+                title: "نماذج التطبيق",
+                line: "شاهد شعارك المعتمد على مشاهد واقعية.",
+                href: "/platform/mockup-builder",
+                icon: "image",
+              },
+            ],
+          },
         ],
-        strip: [
+        footerBar: [
           {
-            label: "كل المزايا",
-            href: "/platform"
+            icon: "layers",
+            title: "كل المزايا",
+            line: "استكشف كل ما تقدمه المنصة",
+            href: "/platform",
           },
           {
-            label: "بُنيت بالعربية",
-            href: "/platform/arabic"
-          }
-        ]
-      },
-      {
-        label: "نبيه",
-        href: "/platform/nabeeh"
+            icon: "languages",
+            title: "العربية والإنجليزية",
+            line: "اتجاه كتابة مستقل لكل لغة",
+            href: "/platform/arabic",
+          },
+          {
+            icon: "shieldAlt",
+            title: "الأمان والصلاحيات",
+            line: "راجع من يستطيع الوصول لعلامتك",
+            href: "/security",
+          },
+        ],
       },
       {
         label: "الأسعار",
-        href: "/pricing"
+        href: "/pricing",
       },
       {
         label: "الموارد",
         href: "/resources",
-        links: [
+        grouping: "audience",
+        groups: [
           {
-            label: "المدونة",
-            href: "/blog"
+            heading: "تعلّم وطبّق",
+            line: "",
+            items: [
+              {
+                title: "المدونة",
+                line: "من كواليس إدارة العلامات والقرارات التصميمية.",
+                href: "/blog",
+                icon: "penSquare",
+              },
+              {
+                title: "الأدلة",
+                line: "خطوات عملية تقدر تطبّقها على مشروعك.",
+                href: "/guides",
+                icon: "book",
+              },
+            ],
           },
           {
-            label: "الأدلة",
-            href: "/guides"
+            heading: "قارن واسأل",
+            line: "",
+            items: [
+              {
+                title: "المقارنات",
+                line: "ما الذي تحتاجه بعد حفظ الملفات؟",
+                href: "/compare",
+                icon: "sliders",
+              },
+              {
+                title: "مركز المساعدة",
+                line: "ابحث باسم الخاصية أو الخطوة التي تعمل عليها.",
+                href: "/help",
+                icon: "help",
+              },
+            ],
+          },
+        ],
+        footerBar: [
+          {
+            icon: "info",
+            title: "عن ماركيوس",
+            line: "لماذا بنينا المنصة بالعربية والإنجليزية",
+            href: "/about",
           },
           {
-            label: "مركز المساعدة",
-            href: "/help"
+            icon: "chartLine",
+            title: "خطط التطوير",
+            line: "ما المتاح اليوم وما نعمل عليه",
+            href: "/roadmap",
           },
           {
-            label: "المقارنات",
-            href: "/compare"
-          }
-        ]
-      }
+            icon: "envelope",
+            title: "تواصل معنا",
+            line: "اسألنا أو اقترح تحسيناً",
+            href: "/contact",
+          },
+        ],
+      },
     ],
     login: "تسجيل الدخول",
     startFree: "ابدأ مجاناً",
     languageLabel: "لغة الموقع",
     menuLabel: "القائمة",
-    skipToContent: "تخطّ إلى المحتوى"
+    skipToContent: "تخطّ إلى المحتوى",
   },
 
   footer: {
     columns: [
       {
-        heading: "المنتج",
+        heading: "المنصة",
         links: [
-          {
-            label: "كل المزايا",
-            href: "/platform"
-          },
-          {
-            label: "نبيه",
-            href: "/platform/nabeeh"
-          },
-          {
-            label: "الأسعار",
-            href: "/pricing"
-          },
-          {
-            label: "خريطة الطريق",
-            href: "/roadmap"
-          }
-        ]
+          { label: "نظرة عامة", href: "/platform" },
+          { label: "نبيه", href: "/platform/nabeeh" },
+          { label: "استراتيجية العلامة", href: "/platform/strategy-hub" },
+          { label: "الأصول ودليل الهوية", href: "/platform/assets" },
+          { label: "فحص النبرة", href: "/platform/tone-checker" },
+          { label: "ربط أدوات الذكاء الاصطناعي", href: "/platform/mcp" },
+        ],
       },
       {
-        heading: "لمن",
+        heading: "الحلول",
         links: [
-          {
-            label: "الاستوديوهات",
-            href: "/solutions/studios"
-          },
-          {
-            label: "المستقلون",
-            href: "/solutions/freelancers"
-          },
-          {
-            label: "الشركات",
-            href: "/solutions/companies"
-          }
-        ]
+          { label: "للاستوديوهات", href: "/solutions/studios" },
+          { label: "للمستقلين", href: "/solutions/freelancers" },
+          { label: "للشركات", href: "/solutions/companies" },
+          { label: "الأسعار", href: "/pricing" },
+        ],
       },
       {
         heading: "الموارد",
         links: [
-          {
-            label: "المدونة",
-            href: "/blog"
-          },
-          {
-            label: "الأدلة",
-            href: "/guides"
-          },
-          {
-            label: "مركز المساعدة",
-            href: "/help"
-          },
-          {
-            label: "المقارنات",
-            href: "/compare"
-          }
-        ]
+          { label: "المدونة", href: "/blog" },
+          { label: "الأدلة", href: "/guides" },
+          { label: "المقارنات", href: "/compare" },
+          { label: "مركز المساعدة", href: "/help" },
+        ],
       },
       {
         heading: "الشركة",
         links: [
-          {
-            label: "من نحن",
-            href: "/about"
-          },
-          {
-            label: "تواصل معنا",
-            href: "/contact"
-          }
-        ]
-      }
+          { label: "عن ماركيوس", href: "/about" },
+          { label: "تواصل معنا", href: "/contact" },
+          { label: "خطط التطوير", href: "/roadmap" },
+        ],
+      },
     ],
     line: "علامتك في بيتها، بلغتيها.",
     legalHeading: "قانوني",
     legal: [
-      {
-        label: "الخصوصية",
-        href: "/privacy"
-      },
-      {
-        label: "الشروط",
-        href: "/terms"
-      },
-      {
-        label: "الأمان",
-        href: "/security"
-      },
-      {
-        label: "ملفات الارتباط",
-        href: "/cookies"
-      }
+      { label: "الخصوصية", href: "/privacy" },
+      { label: "الشروط", href: "/terms" },
+      { label: "الأمان", href: "/security" },
+      { label: "إعدادات ملفات الارتباط", href: "/cookies" },
     ],
-    copyright: "© 2026 ماركيوس"
+    copyright: "© 2026 ماركيوس",
   },
 
   announcement: {

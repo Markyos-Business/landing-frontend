@@ -1,6 +1,6 @@
 import { getLocale } from "@/lib/i18n/dictionary";
 import { HOME } from "@/content/home";
-import { teaserPlans } from "@/content/current-pricing";
+import { launchOfferLine, teaserPlans } from "@/content/current-pricing";
 import { getPlans } from "@/lib/billing/plans";
 import { JsonLd } from "@/components/public/seo/JsonLd";
 import { pageUrl } from "@/lib/seo";
@@ -9,28 +9,23 @@ import { StoryWho } from "@/components/public/home/story/StoryWho";
 import { StoryDiscover } from "@/components/public/home/story/StoryDiscover";
 import { StoryBuild } from "@/components/public/home/story/StoryBuild";
 import { StoryNabeeh } from "@/components/public/home/story/StoryNabeeh";
+import { StoryMcp } from "@/components/public/home/story/StoryMcp";
 import { StoryPricing } from "@/components/public/home/story/StoryPricing";
-import { StoryFaq, StoryFinal } from "@/components/public/home/story/StoryEnd";
+import { StoryFaq, StoryFinal, StoryFounder } from "@/components/public/home/story/StoryEnd";
 
-/*
- * The homepage: copy v6 (9 Dec 2026), in direction A of the design reference.
- *
- * Seven sections and the short questions, in the v6 order: the hero with the
- * platform tilted under it, who it is for, discover and think, build and
- * deliver, Nabeeh, pricing, then the questions and the last call. The words
- * live in content/home.ts, both editions in one typed object; the sections in
- * src/components/public/home/story/; the styles in
- * tailwind/components/home-story.js.
- *
- * The questions sit before the last call so the page still ends on its
- * sharpest line, «ابنِ الهوية. سلّمها. وأبقِها حيّة.».
- */
+export async function generateMetadata() {
+  const locale = await getLocale();
+  return { title: { absolute: locale === "ar" ? "ماركيوس · إدارة العلامات التجارية بالذكاء الاصطناعي" : "Markyos · AI Brand Management in Arabic and English" } };
+}
 
 export default async function HomePage() {
   const locale = await getLocale();
   const copy = HOME[locale];
   // The pricing cards' figures are the backend's; see src/lib/billing/plans.ts.
-  const cards = teaserPlans(locale, await getPlans());
+  const plans = await getPlans();
+  const cards = teaserPlans(locale, plans);
+  const offer = plans?.launchOffer;
+  const offerLine = offer ? launchOfferLine(locale, offer.percentOff, offer.months) : undefined;
 
   const homeUrl = pageUrl(locale, "");
   const graph = [
@@ -55,11 +50,16 @@ export default async function HomePage() {
     <>
       <JsonLd graph={graph} />
       <StoryHero copy={copy.hero} locale={locale} />
+      {/* Order, pre-launch pass (19 Dec 2026): problem, then Nabeeh answering
+          it, then the project workflow, the assets, and the same brand
+          reaching other AI tools over MCP. */}
       <StoryWho copy={copy.who} locale={locale} />
-      <StoryDiscover copy={copy.discover} />
-      <StoryBuild copy={copy.build} />
       <StoryNabeeh copy={copy.nabeeh} locale={locale} />
-      <StoryPricing copy={copy.pricing} cards={cards} locale={locale} />
+      <StoryDiscover copy={copy.discover} locale={locale} />
+      <StoryBuild copy={copy.build} locale={locale} />
+      <StoryMcp copy={copy.nabeeh.mcpCard} locale={locale} />
+      <StoryPricing copy={copy.pricing} cards={cards} offerLine={offerLine} locale={locale} />
+      <StoryFounder copy={copy.founder} />
       <StoryFaq copy={copy.faq} />
       <StoryFinal copy={copy.final} locale={locale} />
     </>

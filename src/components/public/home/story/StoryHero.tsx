@@ -1,4 +1,4 @@
-import { Button, Words } from "@/components/ui";
+import { Button, Icon, Words, wordCount } from "@/components/ui";
 import type { HomeCopy } from "@/content/home";
 import type { Locale } from "@/lib/i18n/locales";
 import { HeroShader } from "./HeroShader";
@@ -15,6 +15,12 @@ import { HeroShader } from "./HeroShader";
 
 export function StoryHero({ copy, locale }: { copy: HomeCopy["hero"]; locale: Locale }) {
   const m = copy.mock;
+  // Break after the first comma so each clause stays on its own line(s):
+  // "من أول فكرة إلى كل رسالة، / نبيه يعرف علامتك." rather than splitting
+  // the first clause across lines. A title with no comma is one run.
+  const cut = copy.title.search(/[،,]\s/);
+  const head = cut < 0 ? copy.title : copy.title.slice(0, cut + 1);
+  const tail = cut < 0 ? "" : copy.title.slice(cut + 2);
   return (
     <section className="mk-hs-hero" aria-labelledby="hero-heading">
       {/* The glow is what shows when WebGL does not: the shader covers it
@@ -24,17 +30,34 @@ export function StoryHero({ copy, locale }: { copy: HomeCopy["hero"]; locale: Lo
       <div className="mk-container relative z-[1]">
         <div className="mk-seq-load max-w-[54rem]">
           <h1 id="hero-heading" className="mk-display mk-hs-hero-title text-[var(--text)] mk-bidi">
-            <Words load>{copy.title}</Words>
+            <Words load>{head}</Words>
+            {tail ? (
+              <>
+                {" "}
+                <br />
+                <Words load offset={wordCount(head)}>{tail}</Words>
+              </>
+            ) : null}
           </h1>
           <p className="mk-hs-hero-line mk-page-dir">{copy.line}</p>
           <div className="mk-cta-row">
             <Button cta={copy.primary} locale={locale} variant="solid" />
             <Button cta={copy.secondary} locale={locale} variant="outline" />
           </div>
+          {/* Secondary to the buttons: the trial terms, then a plain link down
+              to the demo. A hash link, so it stays an <a>: the page's own
+              smooth scroll (and its reduced-motion opt-out) does the rest. */}
+          <div className="mk-hs-hero-after mk-page-dir">
+            <p className="mk-hs-hero-note">{copy.reassurance}</p>
+            <a className="mk-hs-hero-demo" href={copy.demoLink.href}>
+              <span>{copy.demoLink.label}</span>
+              <Icon name="arrowDown" size={14} />
+            </a>
+          </div>
         </div>
       </div>
 
-      <div className="mk-hs-hero-stage mk-load" aria-hidden="true">
+      <div className="mk-hs-hero-stage" aria-hidden="true">
         <div className="mk-hs-app" dir={locale === "ar" ? "rtl" : "ltr"}>
           <aside className="mk-hs-app-side">
             <p className="mk-hs-app-studio">

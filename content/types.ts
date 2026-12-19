@@ -75,6 +75,8 @@ export type NavGroup = {
     /** Optional since v5: the Platform menu names its modules without a line. */
     line?: string;
     href: string;
+    icon?: IconName;
+    badge?: string;
     /** A feature this row names; its status chip (Coming soon) renders beside it. */
     feature?: import("@/lib/status").FeatureId;
   }[];
@@ -150,6 +152,21 @@ export type NavItemCopy = {
    * the rail's place.
    */
   featured?: { title: string; line: string; href: string };
+  /** Circle-style side spotlight cards inside the mega menu. */
+  spotlights?: {
+    eyebrow: string;
+    title: string;
+    body: string;
+    href: string;
+    kind: "nabeeh" | "mcp" | "start";
+  }[];
+  /** Circle-style bottom quick-action strip inside the mega menu. */
+  footerBar?: {
+    icon: IconName;
+    title: string;
+    line: string;
+    href: string;
+  }[];
   /**
    * The strip of links along the bottom of a menu.
    *

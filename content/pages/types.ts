@@ -559,6 +559,17 @@ export type PageBlock =
       type?: "freelancer" | "studio" | "company";
       title?: string;
     }
+  | {
+      kind: "capture";
+      id?: string;
+      eyebrow?: string;
+      title: string;
+      body: string;
+      captureId: string;
+      cta?: Cta;
+      secondaryCta?: Cta;
+      flip?: boolean;
+    }
   /** The closing call to action. One per page, last. */
   | {
       kind: "cta";

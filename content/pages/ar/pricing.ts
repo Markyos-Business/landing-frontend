@@ -1,65 +1,51 @@
 import { currentPricingPage } from "../../current-pricing.ts";
 import type { PageDoc } from "../types";
-import { CTA, HOME, LINK } from "./_shared";
-
-/** Pricing copy, shared with the homepage; the figures are the backend's /billing/plans/ at render. */
+import { HOME } from "./_shared";
 
 const pricing = currentPricingPage("ar");
 
-/* ── خريطة الطريق, copy v6 (9 Dec 2026) ───────────────────────────────── */
+/* ── خطط التطوير (Section 33) — Arabic v7 ─────────────────────────────── */
 
 const roadmap: PageDoc = {
   path: "/roadmap",
-  shortTitle: "خريطة الطريق",
-  title: "خريطة الطريق · ماركيوس",
-  description: "ما نبنيه في ماركيوس الآن وما يأتي بعده. نكتبه دون مواعيد، لأننا نفضّل أن نَصدقك على أن نَعِدك.",
+  shortTitle: "خطط التطوير",
+  title: "خطط التطوير · ماركيوس",
+  description: "ما المتاح اليوم في ماركيوس وما الذي نعمل عليه قريباً.",
   breadcrumbs: [HOME],
   priority: 0.7,
   blocks: [
     {
       kind: "hero",
-      title: "ما بنيناه. وما نبنيه.",
-      lead: "ما نبنيه نكتبه دون مواعيد، لأننا نفضّل أن نَصدقك على أن نَعِدك.",
+      title: "خطط التطوير",
+      lead: "ما المتاح اليوم، وما نعمل عليه استناداً إلى ملاحظات الفرق في التجربة الخاصة.",
     },
     {
       kind: "terms",
-      title: "متاح عند الإطلاق",
-      cols: 3,
+      title: "ما المتاح اليوم؟",
+      cols: 1,
       items: [
-        { term: "الاستبيان والتحليل" },
-        { term: "الاستراتيجية والمساعد" },
-        { term: "مركز الأصول" },
-        { term: "موقع الدليل" },
-        { term: "صانع الموك اب" },
-        { term: "التسليم" },
-        { term: "لوحة الاستوديو" },
-        { term: "الصوت وفحص النبرة" },
-        { term: "استبيان القيادة" },
-        { term: "«اسأل علامتك»" },
-        { term: "موصّل الذكاء الاصطناعي" },
+        {
+          term: "التسليم والربط عبر MCP",
+          body: "خلال التجربة الخاصة نساعد في تسليم العلامة للعميل. تقدر الأدوات المتوافقة قراءة معلومات العلامة عبر MCP ضمن الباقات المدفوعة.",
+        },
       ],
     },
     {
       kind: "terms",
-      title: "قريباً",
-      cols: 3,
+      title: "ما الذي نعمل عليه؟",
+      cols: 1,
       items: [
-        { term: "لوحات الإلهام", feature: "moodboard" },
-        { term: "التوجيه الفني", feature: "art-direction" },
-        { term: "أدلّة الأقسام", feature: "department-playbooks" },
-        { term: "إضافة Chrome", feature: "chrome-extension" },
-        { term: "تحويل دليل PDF قديم", feature: "pdf-import" },
-        { term: "صحة العلامة", feature: "brand-health" },
-        { term: "خطة المؤسسات", feature: "sso" },
+        {
+          term: "نقل الملكية المباشر وتعديلات MCP بموافقتك",
+          body: "نخطط لإتاحة نقل الملكية مباشرة، والسماح لأدوات الذكاء الاصطناعي باقتراح تعديلات تحفظها بعد موافقتك. قد تتغيّر الأولويات مع ملاحظات المستخدمين.",
+        },
       ],
     },
     {
-      kind: "callout",
-      title: "ما لن نبنيه، عن قصد",
-      body: ["نظام مبيعات، وأداة تصميم، وشعارات بالذكاء الاصطناعي."],
-      cta: CTA.suggestFeature,
+      kind: "cta",
+      title: "عندك اقتراح يفيد فريقك؟",
+      buttons: [{ label: "اقترح تحسيناً", href: "/contact?topic=feature" }],
     },
-    { kind: "cta", title: "ابنِ الهوية. سلّمها. وأبقِها حيّة.", buttons: [CTA.startFree], links: [LINK.contact] },
   ],
 };
 
