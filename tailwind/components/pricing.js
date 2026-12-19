@@ -536,13 +536,21 @@ export const pricingStyles = [
     "padding-block": "clamp(3.25rem, 6vw, 4.75rem)",
     "border-block-start": "1px solid var(--hairline)",
   } },
+  /*
+   * The star stays beside its line: the strip wraps (it is a row of items),
+   * but here a long Arabic offer line wrapped below its star on a phone and
+   * left the star alone above it, on the wrong side (19 Dec 2026). The text
+   * wraps inside its own span instead.
+   */
   { ".mk-p52-offer-pill": {
+    "flex-wrap": "nowrap",
     "border-radius": "var(--radius-pill)",
     "padding-block": "0.5rem",
     "padding-inline": "1rem",
     "background": "color-mix(in oklab, var(--accent-soft) 72%, var(--surface-1))",
     "box-shadow": "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 38%, transparent)",
   } },
+  { ".mk-p52-offer-pill > span": { "min-inline-size": "0" } },
   { ".mk-p52-switch-3": {
     "min-inline-size": "min(100%, 22rem)",
   } },

@@ -40,7 +40,7 @@ const arabic = v7CapturePage({
   path: "/platform/arabic",
   shortTitle: "العربية والإنجليزية",
   title: "العربية والإنجليزية · ماركيوس",
-  description: "ابدأ باللغة التي يستخدمها فريقك، بنفس الوعد وبتعبير يناسب كل جمهور.",
+  description: "ابدأ باللغة التي يستخدمها فريقك، بنفس الوعد وبتعبير يناسب كل جمهور، دون أن يتغير التصميم.",
   breadcrumbs: [HOME, PLATFORM],
   priority: 0.8,
   sections: [
