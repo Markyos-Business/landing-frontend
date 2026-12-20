@@ -127,6 +127,9 @@ export function brandTitle(locale: Locale, ...parts: string[]): string {
   return [...parts.map((p) => p.trim()).filter(Boolean), BRAND_NAME[locale]].join(" · ");
 }
 
+/** The site-wide link-preview card: the same file the app serves. */
+const SHARE_IMAGE = "/brand/markyos-share.jpg";
+
 /**
  * One metadata builder for every page, so no page can quietly ship without a
  * canonical, an hreflang pair or an OG image.
@@ -169,9 +172,9 @@ export function pageMetadata({
        * The page's own card where it has one, and the site-wide card
        * otherwise.
        *
-       * The fallback was marked PLACEHOLDER and "do not ship the site
-       * without it", and it is still one file per language for every page
-       * that is not an article. The forty written resources each shipped
+       * The site-wide card is the app's own (markyos-share.jpg), so a link
+       * to either looks the same. It carries the tagline in both languages,
+       * so one file serves both editions. The forty written resources each shipped
        * their own at 1200x630, in both languages, so those now share a link
        * preview with the piece rather than with the whole site.
        */
@@ -181,7 +184,7 @@ export function pageMetadata({
             ? ogImage.startsWith("http")
               ? ogImage
               : `${SITE_URL}${ogImage}`
-            : `${SITE_URL}/brand/og-${locale}.png`,
+            : `${SITE_URL}${SHARE_IMAGE}`,
           width: 1200,
           height: 630,
         },
