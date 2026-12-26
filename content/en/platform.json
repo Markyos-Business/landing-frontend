@@ -506,7 +506,7 @@
           "text": "The strategy assistant and brainstorm."
         }
       ],
-      "plans": "The hub is on every plan. The strategy assistant is on paid plans: {plans.freelancer.limits.strategyMessages} messages a month on Freelancer, {plans.studio.limits.strategyMessages} on Studio, {plans.company.limits.strategyMessages} per brand on Company.",
+      "plans": "The hub is on every plan. Nabeeh messages are on paid plans: {plans.freelancer.limits.strategyMessages} messages a month on Freelancer, {plans.studio.limits.strategyMessages} on Studio, {plans.company.limits.strategyMessages} per brand on Company.",
       "brain": {
         "title": "Nabeeh here",
         "body": "It turns the analysis into section drafts, thinks it through with you in the strategy assistant, and reads your strategy whenever it writes anything after it.",

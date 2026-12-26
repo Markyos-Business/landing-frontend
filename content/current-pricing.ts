@@ -679,14 +679,14 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
     bullets: ar
       ? [
           `حتى ${flBrands} علامات نشطة`,
-          `${n(aiFl?.expert, 40)} رسالة للمساعد الاستراتيجي`,
+          `${n(aiFl?.expert, 40)} رسالة لنبيه`,
           `${n(aiFl?.section_copy, 30)} نصاً لأقسام الدليل`,
           `${n(aiFl?.mockup, 15)} موك اب بالذكاء الاصطناعي`,
           "بلا شارة «صُنع بماركيوس»",
         ]
       : [
           `Up to ${flBrands} active brands`,
-          `${n(aiFl?.expert, 40)} strategy assistant messages`,
+          `${n(aiFl?.expert, 40)} Nabeeh messages`,
           `${n(aiFl?.section_copy, 30)} guideline section drafts`,
           `${n(aiFl?.mockup, 15)} AI mockups`,
           "No \"Made with Markyos\" badge",
@@ -717,7 +717,7 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
       ? [
           `حتى ${stBrands} علامات نشطة، والمسلّمة لا تُحتسب`,
           `${stMembers} أعضاء`,
-          `${n(aiSt?.expert, 150)} رسالة للمساعد الاستراتيجي`,
+          `${n(aiSt?.expert, 150)} رسالة لنبيه`,
           `${n(aiSt?.section_copy, 100)} نص لأقسام الدليل`,
           `${n(aiSt?.mockup, 40)} موك اب بالذكاء الاصطناعي`,
           "نطاق خاص قبل التسليم، قريباً",
@@ -725,7 +725,7 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
       : [
           `Up to ${stBrands} active brands; handed off ones don't count`,
           `${stMembers} members`,
-          `${n(aiSt?.expert, 150)} strategy assistant messages`,
+          `${n(aiSt?.expert, 150)} Nabeeh messages`,
           `${n(aiSt?.section_copy, 100)} guideline section drafts`,
           `${n(aiSt?.mockup, 40)} AI mockups`,
           "Custom domain before handoff, coming soon",
@@ -752,7 +752,7 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
             ? `${extraBrandsCount} علامات نشطة و50 جيجابايت إضافية بـ ${extraBrandsProse} شهرياً`
             : `${extraBrandsCount} علامات نشطة و50 جيجابايت إضافية`,
           extraSeatProse ? `عضو إضافي بـ ${extraSeatProse} شهرياً` : "عضو إضافي شهرياً",
-          "حزمة نبيه الإضافية (100 مهمة كتابة و60 رسالة للمساعد)",
+          "حزمة نبيه الإضافية (100 مهمة كتابة و60 رسالة لنبيه)",
           "حزمة موك اب الإضافية (60 موك اب)",
         ]
       : [
@@ -760,7 +760,7 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
             ? `+${extraBrandsCount} active brands and 50 GB for ${extraBrandsPrice} a month`
             : `+${extraBrandsCount} active brands and 50 GB add-on`,
           extraSeatPrice ? `Extra member for ${extraSeatPrice} a month` : "Extra member monthly add-on",
-          "Nabeeh pack (100 writing tasks + 60 assistant messages)",
+          "Nabeeh pack (100 writing tasks + 60 Nabeeh messages)",
           "Mockup pack (60 AI mockups)",
         ],
     cta: { label: ar ? `جرّب الاستوديو ${trialDays} يوماً` : `Try Studio for ${trialDays} days`, href: signup("studio") },
@@ -909,7 +909,7 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
           { label: ar ? "التحليل الأول لكل مشروع جديد" : "First analysis on every new project", cells: [txt(n(aiFree?.analysis_first, 1)), txt(ar ? `حتى ${n(aiFl?.analysis_first, 3)}` : `Up to ${n(aiFl?.analysis_first, 3)}`), txt(ar ? `حتى ${n(aiSt?.analysis_first, 10)}` : `Up to ${n(aiSt?.analysis_first, 10)}`)] },
           { label: ar ? "إعادة التحليل" : "Analysis re-runs", cells: [blk, txt(n(aiFl?.analysis_rerun, 5)), txt(n(aiSt?.analysis_rerun, 15))] },
           { label: ar ? "نص أقسام الدليل" : "Guideline section drafts", cells: [txt(n(aiFree?.section_copy, 5)), txt(n(aiFl?.section_copy, 30)), txt(n(aiSt?.section_copy, 100))] },
-          { label: ar ? "رسائل المساعد الاستراتيجي" : "Strategy assistant messages", cells: [blk, txt(n(aiFl?.expert, 40)), txt(n(aiSt?.expert, 150))] },
+          { label: ar ? "رسائل نبيه" : "Nabeeh messages", cells: [blk, txt(n(aiFl?.expert, 40)), txt(n(aiSt?.expert, 150))] },
           { label: ar ? "موك اب بالذكاء الاصطناعي" : "AI mockups", cells: [txt(n(aiFree?.mockup, 3)), txt(n(aiFl?.mockup, 15)), txt(n(aiSt?.mockup, 40))] },
           { label: ar ? "موصّل الذكاء الاصطناعي" : "AI Connector", cells: [blk, chk, chk] },
         ],
@@ -976,7 +976,7 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
           { label: ar ? "مراجعات نبرة سريعة" : "Quick tone checks", cells: [txt(n(aiCoFree?.quick_check, 25)), txt(n(aiCo?.quick_check, 1000), true)] },
           { label: ar ? "«اسأل علامتك»" : "Ask the Brand", cells: [txt(n(aiCoFree?.ask, 20)), txt(n(aiCo?.ask, 500), true)] },
           { label: ar ? "مراجعة معمّقة، وإعادة صياغة، وترجمة بصوت العلامة" : "Deep check, rewrite, translate in your voice", cells: [txt(n(aiCoFree?.writing, 5)), txt(n(aiCo?.writing, 80))] },
-          { label: ar ? "رسائل المساعد الاستراتيجي" : "Strategy assistant messages", cells: [blk, txt(n(aiCo?.expert, 50))] },
+          { label: ar ? "رسائل نبيه" : "Nabeeh messages", cells: [blk, txt(n(aiCo?.expert, 50))] },
           { label: ar ? "موك اب بالذكاء الاصطناعي" : "AI mockups", cells: [txt(n(aiCoFree?.mockup, 3)), txt(n(aiCo?.mockup, 30))] },
           { label: ar ? "المشاهدون يراجعون كتاباتهم" : "Viewers check their own writing", cells: [blk, chk] },
           { label: ar ? "موصّل الذكاء الاصطناعي" : "AI Connector", cells: [blk, chk] },
@@ -1031,7 +1031,7 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
     {
       id: "nabeeh-pack",
       name: ar ? "حزمة نبيه" : "Nabeeh pack",
-      detail: ar ? "100 مهمة كتابة و60 رسالة استراتيجية بعد حدّك الشهري." : "100 writing tasks and 60 assistant messages after your monthly limit.",
+      detail: ar ? "100 مهمة كتابة و60 رسالة لنبيه بعد حدّك الشهري." : "100 writing tasks and 60 Nabeeh messages after your monthly limit.",
       price: null,
       cadence: ar ? "تُشترى مرة واحدة · صالحة 12 شهراً" : "One-time pack · valid 12 months",
       tabs: ["freelancers", "studios", "companies"],
@@ -1214,7 +1214,7 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
             ["التحليل الأول وإعادة التحليل", "3 و2", "5 و3", "·"],
             ["إعادة تقرير التوافق", "·", "·", "1"],
             ["نص الأقسام أو مهام الكتابة", "15", "25", "20"],
-            ["رسائل المساعد الاستراتيجي", "15", "40", "15"],
+            ["رسائل نبيه", "15", "40", "15"],
             ["موك اب بالذكاء الاصطناعي", "5", "10", "8"],
             ["مراجعات نبرة سريعة", "·", "·", "250"],
             ["«اسأل علامتك»", "·", "·", "125"],
@@ -1223,7 +1223,7 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
             ["First analyses and re-runs", "3 and 2", "5 and 3", "·"],
             ["Alignment report re-runs", "·", "·", "1"],
             ["Section drafts or writing tasks", "15", "25", "20"],
-            ["Strategy assistant messages", "15", "40", "15"],
+            ["Nabeeh messages", "15", "40", "15"],
             ["AI mockups", "5", "10", "8"],
             ["Quick tone checks", "·", "·", "250"],
             ["Ask the Brand", "·", "·", "125"],
