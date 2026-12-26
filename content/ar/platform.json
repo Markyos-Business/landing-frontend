@@ -505,7 +505,7 @@
           "text": "المساعد الاستراتيجي والعصف الذهني."
         }
       ],
-      "plans": "المركز في كل الخطط. والمساعد الاستراتيجي في الخطط المدفوعة: {plans.freelancer.limits.strategyMessages} رسالة شهرياً في المستقل، و{plans.studio.limits.strategyMessages} في الاستوديو، و{plans.company.limits.strategyMessages} لكل علامة في الشركة.",
+      "plans": "المركز في كل الخطط. ورسائل نبيه في الخطط المدفوعة: {plans.freelancer.limits.strategyMessages} رسالة شهرياً في المستقل، و{plans.studio.limits.strategyMessages} في الاستوديو، و{plans.company.limits.strategyMessages} لكل علامة في الشركة.",
       "brain": {
         "title": "نبيه هنا",
         "body": "يحوّل التحليل إلى مسودات للأقسام، ويفكّر معك في المساعد الاستراتيجي، ويقرأ استراتيجيتك كلما كتب شيئاً بعدها.",
