@@ -59,6 +59,9 @@ export type IconName =
   | "folderOpen"
   | "database"
   | "lock"
+  | "unlock"
+  | "copy"
+  | "undo"
   | "globe"
   | "plus"
   | "minus"
@@ -70,10 +73,13 @@ export type IconName =
    * the block above, not a drawn icon.
    */
   | "magic"
+  | "bolt"
+  | "wrench"
   | "gift"
   | "pencilRuler"
   | "key"
   | "sync"
+  | "grip"
   | "exchange"
   | "copyright"
   | "font"
@@ -107,6 +113,7 @@ export type IconName =
    * no name for. All Line Awesome 1.3.0 solid glyphs.
    */
   | "play"
+  | "pause"
   | "creditCard"
   | "cog"
   | "shapes"
@@ -154,16 +161,22 @@ const LA: Record<IconName, string> = {
   folderOpen: "folder-open",
   database: "database",
   lock: "lock",
+  unlock: "lock-open",
+  copy: "copy",
+  undo: "undo",
   globe: "globe",
   plus: "plus",
   minus: "minus",
   arrowUp: "arrow-up",
   arrowDown: "arrow-down",
   magic: "magic",
+  bolt: "bolt",
+  wrench: "wrench",
   gift: "gift",
   pencilRuler: "pencil-ruler",
   key: "key",
   sync: "sync",
+  grip: "grip-vertical",
   exchange: "exchange-alt",
   copyright: "copyright",
   font: "font",
@@ -185,6 +198,7 @@ const LA: Record<IconName, string> = {
   help: "question-circle",
   info: "info-circle",
   play: "play",
+  pause: "pause",
   creditCard: "credit-card",
   cog: "cog",
   shapes: "shapes",

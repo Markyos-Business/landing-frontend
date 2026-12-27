@@ -57,7 +57,6 @@ export const homeStoryStyles = [
   } },
   { ".mk-cta-row": { "margin-block-start": "2rem" } },
   { ".mk-cta-row.mk-cta-row-sm": { "margin-block-start": "1.5rem" } },
-  /* A link inside a sentence: underlined, no arrow (9 Dec 2026). */
   { ".mk-hs-split": {
     "display": "grid",
     "gap": "1.25rem 3rem",
@@ -114,11 +113,17 @@ export const homeStoryStyles = [
   { ".mk-hs-features": {
     "display": "grid",
     "container-type": "inline-size",
-    "grid-template-columns": "repeat(auto-fit, minmax(13rem, 1fr))",
+    "grid-template-columns": "repeat(4, minmax(0, 1fr))",
     "gap": "1.75rem 2rem",
     "margin-block-start": "clamp(2.5rem, 5vw, 3.75rem)",
     "padding": "0",
     "list-style": "none",
+  } },
+  { "@media (width < 64rem)": {
+    ".mk-hs-features": { "grid-template-columns": "repeat(2, minmax(0, 1fr))" },
+  } },
+  { "@media (width < 32rem)": {
+    ".mk-hs-features": { "grid-template-columns": "minmax(0, 1fr)" },
   } },
   { ".mk-hs-feature-title": {
     "margin": "0",
@@ -148,7 +153,7 @@ export const homeStoryStyles = [
   { ".mk-hs-hero": {
     "position": "relative",
     "overflow": "clip",
-    "padding-block": "clamp(4rem, 9vw, 7.5rem) 0",
+    "padding-block": "clamp(3rem, 6vw, 5rem) 0",
   } },
   /* The resources' hero (IndexHero): the homepage's ground on a shorter
      section, so the shader fades out under the lead or the search field. */
@@ -184,12 +189,14 @@ export const homeStoryStyles = [
   /* More air between the two lines than display type usually gets: at 1.1
      the Arabic ascenders and descenders touched (9 Dec 2026). */
   { ".mk-hs-hero-title": {
-    "font-size": "clamp(2.5rem, 6vw, 4.5rem)",
+    "text-wrap": "balance",
+    "font-size": "clamp(2rem, 5.3vw, 4.1rem)",
     "line-height": "1.22",
   } },
-  { "[dir=\"rtl\"] .mk-hs-hero-title": { "line-height": "1.45" } },
+  { "[dir=\"rtl\"] .mk-hs-hero-title": { "line-height": "1.3" } },
   { ".mk-hs-hero-line": {
-    "margin-block": "1.5rem 0",
+    "text-wrap": "balance",
+    "margin-block": "1rem 0",
     "max-inline-size": "58ch",
     "font-size": "var(--fs-lead)",
     "line-height": "1.8",
@@ -220,21 +227,14 @@ export const homeStoryStyles = [
     /* A 44px target on touch without making the line taller on desktop. */
     "min-block-size": "2rem",
     "color": "var(--text-secondary)",
-    "text-decoration": "underline",
-    "text-decoration-color": "var(--hairline-strong)",
-    "text-underline-offset": "0.3em",
-    "transition": "color var(--mk-dur-fast) var(--mk-ease), text-decoration-color var(--mk-dur-fast) var(--mk-ease)",
+    "transition": "color var(--mk-dur-fast) var(--mk-ease)",
   } },
-  { ".mk-hs-hero-demo:hover": { "color": "var(--text)", "text-decoration-color": "currentColor" } },
+  { ".mk-hs-hero-demo:hover": { "color": "var(--accent-on-soft)" } },
   { "@media (pointer: coarse)": { ".mk-hs-hero-demo": { "min-block-size": "2.75rem" } } },
-  { "@media screen and (prefers-reduced-motion: no-preference)": {
-    ".mk-hs-hero-demo:hover .la-arrow-down": { "translate": "0 2px" },
-    ".mk-hs-hero-demo .la-arrow-down": { "transition": "translate var(--mk-dur-base) var(--mk-ease)" },
-  } },
   { ".mk-hs-hero-stage": {
     "position": "relative",
     "margin-block-start": "clamp(3rem, 6vw, 4.5rem)",
-    "block-size": "clamp(22rem, 46vw, 36rem)",
+    "block-size": "clamp(22rem, 38vw, 30rem)",
     "perspective": "2200px",
     "mask-image": "linear-gradient(to bottom, #000 62%, transparent 100%)",
     "pointer-events": "none",
@@ -247,7 +247,7 @@ export const homeStoryStyles = [
     "inline-size": "min(1240px, 94vw)",
     "display": "grid",
     "grid-template-columns": "13rem 19rem minmax(0, 1fr)",
-    "min-block-size": "34rem",
+    "min-block-size": "29rem",
     "border-radius": "18px",
     "background": "oklch(0.17 0.004 286)",
     "box-shadow": "inset 0 0 0 1px var(--hairline-strong), 0 60px 120px -40px oklch(0 0 0 / 0.9)",
@@ -302,6 +302,9 @@ export const homeStoryStyles = [
     "list-style": "none",
   } },
   { ".mk-hs-app-nav li": {
+    "display": "flex",
+    "align-items": "center",
+    "gap": "0.6rem",
     "padding": "0.5rem 0.75rem",
     "border-radius": "8px",
   } },
@@ -371,9 +374,13 @@ export const homeStoryStyles = [
     "line-height": "1.7",
   } },
   { ".mk-hs-app-nabeeh": {
-    "padding": "0.875rem 1rem",
+    "display": "grid",
+    "grid-template-columns": "auto minmax(0, 1fr)",
+    "gap": "0.875rem",
+    "align-items": "center",
+    "padding": "1.125rem",
     "border-radius": "12px",
-    "background": `color-mix(in oklab, ${COBALT} 20%, transparent)`,
+    "background": "linear-gradient(120deg, var(--surface-1), color-mix(in srgb, var(--mk-blue-deep) 12%, var(--surface-1)))",
     "box-shadow": `inset 0 0 0 1px color-mix(in oklab, ${COBALT} 55%, transparent)`,
     "line-height": "1.7",
     "color": "var(--text)",
@@ -654,7 +661,7 @@ export const homeStoryStyles = [
       },
       /* Grid auto-placement follows the document direction. Delay by column,
        * resetting at each new row so stacked cards follow their own position. */
-      ":is(.mk-hs-who-grid, .mk-hs-pair, .mk-hs-features, .mk-hs-plans, .mk-hs-split) > *": {
+      ":is(.mk-hs-resources, .mk-hs-who-grid, .mk-hs-pair, .mk-hs-features, .mk-hs-plans, .mk-hs-split) > *": {
         "--mk-rise-y": "1.75rem",
         "--mk-rise-blur": "7px",
         "animation": "mk-rise cubic-bezier(.25,.35,.25,1) backwards",
@@ -662,10 +669,10 @@ export const homeStoryStyles = [
         "animation-range": "entry calc(30% + var(--story-delay, 0vh)) entry calc(30% + var(--story-delay, 0vh) + 26vh)",
       },
       "@media (width >= 48rem)": {
-        ":is(.mk-hs-who-grid, .mk-hs-pair, .mk-hs-plans) > :nth-child(2)": {
+        ":is(.mk-hs-resources, .mk-hs-who-grid, .mk-hs-pair, .mk-hs-plans) > :nth-child(2)": {
           "--story-delay": "8vh",
         },
-        ":is(.mk-hs-who-grid, .mk-hs-plans) > :nth-child(3)": {
+        ":is(.mk-hs-resources, .mk-hs-who-grid, .mk-hs-plans) > :nth-child(3)": {
           "--story-delay": "16vh",
         },
       },
@@ -1116,27 +1123,28 @@ export const homeStoryStyles = [
   { ".mk-hs-final": {
     "position": "relative",
     "overflow": "clip",
-    "padding-block": "clamp(4rem, 8vw, 6rem) clamp(7rem, 12vw, 10rem)",
+    "padding-block": "clamp(4rem, 9vw, 8rem)",
     "border-block-start": "1px solid var(--hairline)",
   } },
   { ".mk-hs-final-glow": {
     "position": "absolute",
-    "inset-block-end": "-55%",
-    "inset-inline": "10%",
-    "block-size": "100%",
-    "background": `radial-gradient(closest-side, color-mix(in oklab, ${COBALT} 60%, transparent), transparent 80%)`,
+    "inset": "0",
+    "background": "linear-gradient(90deg,rgb(9 10 17 / .95) 5%,rgb(9 10 17 / .6) 58%,rgb(9 10 17 / .18)), url(/brand/mk-cobalt.webp) 50% 48% / cover",
     "pointer-events": "none",
   } },
+  { "[dir=\"rtl\"] .mk-hs-final-glow": { "transform": "scaleX(-1)" } },
+  { ".mk-hs-final .mk-solid": { "background": "white", "color":"var(--surface-0)", "box-shadow":"none" } },
+  { ".mk-hs-final .mk-solid:hover": { "background": "rgb(224 232 255)" } },
   { ".mk-hs-final-title": {
     "margin": "0",
-    "font-size": "clamp(2rem, 4.4vw, 3.5rem)",
+    "font-size": "var(--fs-h2)",
   } },
 
 
   /* ── Page heroes (content/pages): start-aligned, with the product tilted
      under them as on the homepage ────────────────────────────────────── */
   { ".mk-page-hero-title": {
-    "font-size": "clamp(2.25rem, 5vw, 3.75rem)",
+    "font-size": "var(--fs-display)",
     "line-height": "1.22",
     "text-wrap": "balance",
   } },
@@ -1219,12 +1227,9 @@ export const homeStoryStyles = [
     "font-size": "var(--fs-ui)",
     "font-weight": "500",
     "color": "var(--text-muted)",
-    "text-decoration-line": "underline",
-    "text-decoration-color": "oklch(1 0 0 / 0.2)",
-    "text-underline-offset": "0.3em",
     "transition": "color var(--mk-dur-fast) var(--mk-ease)",
   } },
-  { ".mk-page-card-link:hover .mk-page-card-more": { "color": "var(--text)" } },
+  { ".mk-page-card-link:hover .mk-page-card-more": { "color": "var(--accent-on-soft)" } },
   { ".mk-page-steps": {
     "display": "grid",
     "grid-template-columns": "repeat(auto-fit, minmax(14rem, 1fr))",
@@ -1304,10 +1309,15 @@ export const homeStoryStyles = [
   } },
   { ".mk-capture-frame": {
     "position": "relative",
+    "inline-size": "100%",
     "overflow": "hidden",
-    "border-radius": "20px",
-    "background": "linear-gradient(180deg, color-mix(in oklab, var(--accent-edge) 11%, var(--surface-1)) 0%, var(--surface-1) 52%)",
-    "box-shadow": "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 30%, var(--hairline-strong)), 0 30px 70px -34px oklch(0.485 0.291 264.1 / 0.36)",
+    "border-radius": "18px",
+    "background": "radial-gradient(ellipse at 40% 20%, var(--surface-1), var(--canvas) 80%)",
+    "border": "1px solid var(--hairline)",
+  } },
+  { ".mk-capture-frame[data-localized=en] .mk-capture-open": {
+    "container-type":"inline-size",
+    "block-size":"clamp(20rem, 27vw, 26rem)",
   } },
   { ".mk-capture-bar": {
     "display": "flex",
@@ -1398,35 +1408,13 @@ export const homeStoryStyles = [
   { "figure.mk-capture-frame": {
     "margin": "0",
   } },
-  /* Phone focus and tap-to-enlarge: see CaptureFrame.tsx. */
   { ".mk-capture-open": {
     "position": "relative",
     "display": "block",
     "overflow": "clip",
     "border-radius": "inherit",
-    "cursor": "zoom-in",
+    "user-select": "none",
   } },
-  { ".mk-capture-zoom": { "display": "none" } },
-  { "@media (width < 48rem)": {
-    ".mk-capture-frame:not([data-focus=\"none\"]) .mk-capture-img": {
-      "scale": "1.5",
-      "transform-origin": "var(--cap-x, 50%) var(--cap-y, 30%)",
-    },
-    ".mk-capture-zoom": {
-      "position": "absolute",
-      "inset-block-end": "0.625rem",
-      "inset-inline-end": "0.625rem",
-      "display": "inline-flex",
-      "padding": "0.25rem 0.625rem",
-      "border-radius": "6px",
-      "background": "oklch(0.18 0.004 286 / 0.85)",
-      "box-shadow": "inset 0 0 0 1px var(--hairline-strong)",
-      "color": "var(--text)",
-      "font-size": "0.75rem",
-      "line-height": "1.6",
-    },
-  } },
-
   /* ── Redesigned Home v7: centered hero, interactive stage, paths & bento ── */
   { ".mk-v7-hero-center": {
     "display": "flex",

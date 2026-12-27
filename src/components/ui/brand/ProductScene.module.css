@@ -1,0 +1,898 @@
+.scene {
+  --edge: 1px solid color-mix(in srgb, var(--text) 11%, transparent);
+  --ink: color-mix(in srgb, var(--text) 92%, transparent);
+  --low: color-mix(in srgb, var(--text) 62%, transparent);
+  --hint: color-mix(in srgb, var(--mk-blue-deep) 43%, white);
+  --sheet: color-mix(in srgb, var(--surface-1) 65%, var(--canvas));
+  --lift: color-mix(in srgb, var(--text) 5%, var(--sheet));
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-items: center;
+  text-align: center;
+  color: var(--ink);
+  font-size: clamp(0.8rem, 2.65cqw, 1rem);
+  font-weight: 400;
+  line-height: 1.55;
+  user-select: none;
+  pointer-events: none;
+}
+.checkColor {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+}
+.checkColor > span {
+  width: 1.85em;
+  aspect-ratio: 1;
+  border-radius: 0.38em;
+  border: var(--edge);
+}
+.samples {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7em;
+}
+.samples > span {
+  display: grid;
+  justify-items: center;
+  gap: 0.4em;
+  font-size: 0.8em;
+}
+.samples strong {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 3.8em;
+  background: var(--surface-2);
+  border: var(--edge);
+  border-radius: 0.5em;
+}
+.samples > span:nth-child(2n) strong {
+  width: 3.3em;
+  background: var(--canvas);
+}
+.samples > span:nth-child(3) strong {
+  border-radius: 50% 50% 40% 40%;
+  width: 4em;
+}
+.cup {
+  width: 8em;
+  height: 10em;
+  position: relative;
+  justify-self: center;
+  text-align: center;
+  padding-top: 2.5em;
+  color: rgb(239 230 204);
+  background: linear-gradient(
+    90deg,
+    rgb(23 46 38),
+    rgb(57 93 77),
+    rgb(24 52 43)
+  );
+  border-radius: 0.75em 0.75em 1.6em 1.6em;
+  transform: rotate(-9deg);
+  box-shadow: 0 1.4em 3em rgb(0 0 0/0.55);
+}
+.cup::before {
+  content: "";
+  position: absolute;
+  inset: -0.3em 0 auto;
+  height: 1.4em;
+  background: linear-gradient(rgb(218 209 184), rgb(151 141 117));
+  border-radius: 0.45em;
+}
+.cup span {
+  display: block;
+  padding: 1em;
+  background: rgb(213 197 161);
+  color: rgb(22 45 38);
+  font-weight: 600;
+}
+.scene:dir(ltr)::after {
+  transform: scaleX(-1);
+}
+.scene:dir(ltr) .window {
+  min-height: 0;
+}
+.scene:dir(ltr) .brand strong {
+  font-size: clamp(0.86rem, 3.5cqw, 1.35rem);
+}
+.scene:dir(ltr) .brand {
+  color: rgb(175 215 187);
+}
+.scene:dir(ltr) .logos > span:nth-child(2) .brand {
+  color: var(--text);
+}
+.scene:dir(ltr) .logos > span:nth-child(3) .brand {
+  background: rgb(34 75 59);
+  color: white;
+}
+.window {
+  text-align: start;
+  margin: 0 6%;
+  display: flex;
+  position: relative;
+  border-radius: 1em;
+  border: var(--edge);
+  background: linear-gradient(145deg, var(--surface-1), var(--sheet) 70%);
+  box-shadow:
+    0 1.5em 4em rgb(0 0 0/0.36),
+    inset 0 1px rgb(255 255 255/0.04);
+  mask-image: linear-gradient(to bottom, black 74%, rgb(0 0 0/0.56) 99%);
+}
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, var(--canvas), transparent 24%),
+    linear-gradient(
+      65deg,
+      color-mix(in srgb, var(--canvas) 68%, transparent),
+      transparent 36%
+    );
+  pointer-events: none;
+}
+.workspace {
+  flex: 1;
+  min-inline-size: 0;
+}
+.sidebar {
+  display: none;
+}
+.toolbar,
+.tools,
+.filename,
+.owner,
+.sidebar > span,
+.menu > span,
+.editor > span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+}
+.toolbar {
+  padding: 0.9em 1.2em;
+  font-weight: var(--mk-weight-card-title);
+  border-bottom: var(--edge);
+}
+.toolbar > i,
+.status,
+.sidebar [data-active="true"] i {
+  color: var(--hint);
+}
+.tools {
+  margin-inline-start: auto;
+  color: var(--low);
+  gap: 1em;
+}
+.content {
+  display: grid;
+  align-items: center;
+  padding: 1.25em;
+  min-height: 9em;
+}
+.content strong,
+.content b {
+  font-weight: var(--mk-weight-card-title);
+}
+.content bdi {
+  unicode-bidi: isolate;
+}
+.status,
+.action {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  border: var(--edge);
+  padding: 0.18em 0.65em;
+  border-radius: 0.5em;
+  font-size: max(0.78em, 0.75rem);
+  white-space: nowrap;
+  line-height: 1.65;
+  background: color-mix(in srgb, var(--hint) 7%, transparent);
+}
+.status[data-tone="1"] {
+  color: rgb(138 210 180);
+  background: rgb(74 195 162/0.07);
+}
+.status[data-tone="2"] {
+  color: var(--low);
+  background: transparent;
+}
+.rows {
+  display: grid;
+}
+.rows > span,
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+}
+.rows > span {
+  padding: 0.65em 0.3em;
+  border-bottom: var(--edge);
+}
+.rows > span:first-child {
+  padding-top: 0;
+}
+.rows > span:last-child {
+  border: 0;
+  padding-bottom: 0;
+}
+.cell {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.cell bdi {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cell bdi:last-child,
+.tiles strong + span,
+.owner,
+.typeLab bdi {
+  color: var(--low);
+  font-size: max(0.9em, 0.75rem);
+}
+.logos,
+.tiles,
+.board,
+.swatches,
+.steps {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0.8em;
+}
+.logos > span,
+.tiles > span,
+.board > span > span + span,
+.editor,
+.business,
+.access {
+  border-radius: 0.75em;
+  border: var(--edge);
+  background: var(--lift);
+  display: grid;
+  gap: 0.5em;
+  padding: 1em;
+}
+.tiles > span {
+  align-content: start;
+}
+.tiles strong {
+  font-size: 1.06em;
+}
+.logos > span {
+  padding: 0.45em;
+  align-content: start;
+}
+.brand,
+.cover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--surface-1), var(--canvas));
+  height: 6.4em;
+  border-radius: 0.45em;
+}
+.brand strong,
+.cover strong,
+.business strong {
+  font-size: 1.6em;
+  line-height: 1.4;
+}
+.brand bdi,
+.cover bdi,
+.business bdi {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+.logos > span:nth-child(2) .brand {
+  background: linear-gradient(145deg, rgb(55 60 69), rgb(25 28 35));
+}
+.logos > span:nth-child(3) .brand {
+  background: radial-gradient(
+    ellipse at 50% 90%,
+    rgb(40 49 64),
+    var(--surface-0)
+  );
+}
+.scene:dir(rtl) .logos > span:nth-child(3) strong,
+.project > span {
+  display: grid;
+  place-items: center;
+  border: var(--edge);
+  width: 1.95em;
+  aspect-ratio: 1;
+  border-radius: 0.45em;
+  background: linear-gradient(135deg, var(--surface-2), var(--canvas));
+  box-shadow: 0 0.4em 1em rgb(0 0 0/0.38);
+}
+.filename,
+.logos > span > bdi {
+  color: var(--low);
+  padding: 0.18em 0.45em;
+  font-size: max(0.8em, 0.75rem);
+}
+.filename {
+  justify-content: space-between;
+}
+.filename bdi {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.filename i {
+  color: rgb(123 211 175);
+}
+.menu {
+  display: none;
+}
+.board {
+  gap: 0.5em;
+}
+.board > span {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.65em;
+}
+.board > span > span.empty {
+  display: grid;
+  place-items: center;
+  color: var(--low);
+  background: none;
+  border-style: dashed;
+}
+.board > span > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  font-size: max(0.87em, 0.75rem);
+  color: var(--low);
+}
+.board > span > span:first-child::before {
+  content: "";
+  border-radius: 50%;
+  width: 0.55em;
+  height: 0.55em;
+  border: 1px solid currentColor;
+}
+.board > span:nth-child(2) > span:first-child {
+  color: var(--hint);
+}
+.board > span:nth-child(2) > span:first-child::before {
+  background: currentColor;
+}
+.board > span > span + span {
+  gap: 1.35em;
+  padding: 0.8em;
+  font-size: max(0.9em, 0.75rem);
+}
+.board > span > span + span b {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.owner {
+  font-size: 0.75rem;
+}
+.meter {
+  display: block;
+  width: 100%;
+  background: var(--hairline-strong);
+  height: 4px;
+  border-radius: 100px;
+  overflow: clip;
+}
+.meter span {
+  display: block;
+  height: 100%;
+  background: var(--hint);
+  border-radius: inherit;
+}
+.report {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 2em;
+  align-items: center;
+}
+.score {
+  display: grid;
+  place-items: center;
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(var(--hint) 78%, var(--hairline-strong) 0);
+}
+.score::before {
+  content: "";
+  position: absolute;
+  inset: 6%;
+  background: var(--sheet);
+  border-radius: 50%;
+}
+.score bdi {
+  position: relative;
+  font-size: 1.65em;
+  font-weight: var(--mk-weight-card-title);
+}
+.report > span:last-child,
+.report > span > span,
+.typeLab,
+.document {
+  display: grid;
+  gap: 0.75em;
+}
+.report > span > span {
+  font-size: max(0.9em, 0.75rem);
+  gap: 0.3em;
+  color: var(--low);
+}
+.typeLab strong {
+  font-size: 1.65em;
+}
+.document {
+  gap: 1.2em;
+}
+.document > strong {
+  font-size: 1.3em;
+  text-wrap: balance;
+}
+.cover {
+  height: 6em;
+  background: linear-gradient(125deg, rgb(77 45 32), rgb(128 69 38));
+}
+.swatches {
+  gap: 0.55em;
+}
+.swatches > span {
+  display: grid;
+  gap: 0.48em;
+}
+.swatches > span > span {
+  height: 3.5em;
+  border-radius: 0.5em;
+  border: var(--edge);
+}
+.swatches bdi {
+  color: var(--low);
+  font-size: 0.75rem;
+}
+.editor {
+  font-size: 1.15em;
+  line-height: 1.8;
+  gap: 1.2em;
+  background: var(--sheet);
+}
+.editor > span:last-child {
+  justify-content: space-between;
+  color: var(--low);
+}
+.action {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--mk-blue-deep) 34%, var(--sheet));
+  padding: 0.3em 1.2em;
+}
+.access,
+.business {
+  justify-self: center;
+  justify-items: center;
+  width: min(100%, 22em);
+  gap: 0.75em;
+}
+.field {
+  display: grid;
+  align-items: center;
+  min-height: 2.45em;
+  width: 100%;
+  padding-inline: 0.7em;
+  background: var(--sheet);
+  border: var(--edge);
+  color: var(--low);
+  border-radius: 0.5em;
+}
+.password {
+  display: flex;
+  gap: 0.3em;
+}
+.password i {
+  height: 0.35em;
+  width: 0.35em;
+  border-radius: 50%;
+  background: var(--low);
+}
+.steps {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: row;
+}
+.steps > span {
+  display: grid;
+  justify-items: center;
+  gap: 0.4em;
+  color: var(--low);
+  font-size: max(0.9em, 0.75rem);
+}
+.steps > span > span {
+  display: grid;
+  place-items: center;
+  width: 2.1em;
+  height: 2.1em;
+  border: var(--edge);
+  border-radius: 50%;
+}
+.steps > span:nth-child(-n + 3) {
+  color: var(--hint);
+}
+.steps > span:nth-child(3) > span {
+  background: var(--mk-blue-deep);
+  color: white;
+}
+.business {
+  justify-items: start;
+  gap: 0.25em;
+  transform: rotate(-5deg);
+  padding: 1.5em;
+  background: linear-gradient(130deg, var(--surface-2), var(--canvas));
+  box-shadow: 0 1.2em 2em rgb(0 0 0/0.5);
+}
+.business bdi:last-child {
+  margin-top: 3.5em;
+  color: var(--low);
+}
+@container (min-width: 720px) {
+  .scene {
+    font-size: clamp(0.85rem, 1.52cqw, 1.05rem);
+  }
+  .window {
+    margin: 0 5%;
+    min-height: 20em;
+    overflow: clip;
+    box-shadow:
+      0 0 0 4px var(--canvas),
+      0 0 0 5px var(--hairline),
+      0 0 0 10px var(--canvas),
+      0 0 0 11px var(--hairline);
+  }
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    padding: 0.9em;
+    width: 21%;
+    background: var(--surface-0);
+    border-inline-end: var(--edge);
+    gap: 0.23em;
+  }
+  .sidebar > span {
+    font-size: 0.86em;
+    padding: 0.44em 0.7em;
+    color: var(--low);
+    border-radius: 0.45em;
+  }
+  .sidebar .project {
+    padding-block: 0.3em 0.95em;
+    color: var(--text);
+    font-weight: var(--mk-weight-card-title);
+  }
+  .sidebar [data-active="true"] {
+    color: var(--ink);
+    background: var(--hairline);
+  }
+  .content {
+    padding: 1.8em;
+    min-height: 14.5em;
+  }
+  .brand {
+    height: 7.5em;
+  }
+  .menu {
+    display: grid;
+    position: absolute;
+    inset-inline-start: 43%;
+    top: 54%;
+    z-index: 1;
+    width: 12em;
+    padding: 0.38em;
+    border-radius: 0.85em;
+    border: var(--edge);
+    background: linear-gradient(130deg, var(--lift), var(--surface-1));
+    box-shadow: 0 1.25em 3em rgb(0 0 0/0.65);
+    font-size: 0.91em;
+  }
+  .menu > span {
+    padding: 0.55em 0.8em;
+    border-radius: 0.5em;
+  }
+  .menu > span:last-child {
+    background: var(--hairline);
+  }
+  .menu i {
+    color: var(--hint);
+  }
+  .scene[data-scene="assets-logo-files"] .logos > span:first-child {
+    border-color: var(--hint);
+  }
+  .scene[data-scene="strategy-purpose"] .editor,
+  .scene[data-scene="nabeeh-draft-review"] .tiles > span:last-child {
+    box-shadow: 0 1.5em 2.5em rgb(0 0 0/0.5);
+    transform: translateY(0.7em);
+  }
+}
+@container (max-width: 580px) {
+  .cell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .window {
+    margin-inline: 5%;
+  }
+  .content {
+    padding: 1em;
+  }
+  .board {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .board > span > span + span {
+    gap: 0.5em;
+    padding: 0.6em;
+  }
+
+  .board .owner {
+    display: none;
+  }
+  .logos .brand bdi {
+    text-align: center;
+    letter-spacing: 0;
+    line-height: 1.2;
+  }
+  .brand strong {
+    font-size: 1.15em;
+  }
+  .logos > span {
+    min-width: 0;
+  }
+  .filename i {
+    display: none;
+  }
+  .filename {
+    min-width: 0;
+    padding: 0.2em;
+  }
+  .logos,
+  .tiles {
+    gap: 0.5em;
+  }
+  .tiles > span {
+    padding: 0.65em;
+  }
+  .report {
+    gap: 1em;
+  }
+}
+@container (max-width: 440px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .steps > span {
+    display: flex;
+    align-items: center;
+  }
+  .board > span > span:first-child::before {
+    display: none;
+  }
+  .board > span > span + span {
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .swatches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row;
+  }
+  .swatches > span > span {
+    height: 2.5em;
+  }
+  .document .cover {
+    height: 4em;
+  }
+  .content {
+    padding: 0.75em;
+  }
+  .tools i:last-child {
+    display: none !important;
+  }
+  .logos,
+  .tiles {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .brand {
+    width: 6.5em;
+    height: 3.5em;
+  }
+  .logos > span {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+  }
+  .logos > span > bdi {
+    display: none;
+  }
+  .filename i {
+    display: inline-block !important;
+  }
+  .tiles > span {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0.18em 0.65em;
+  }
+  .tiles strong {
+    font-size: 1em;
+  }
+  .tiles strong + span {
+    grid-column: 1/-1;
+  }
+  .rows > span {
+    padding-block: 0.5em;
+  }
+  .swatches bdi {
+    font-size: 0.75rem;
+    letter-spacing: -0.04em;
+  }
+  .toolbar {
+    padding: 0.75em;
+  }
+  .report {
+    grid-template-columns: 1fr 1.65fr;
+  }
+  .score bdi {
+    font-size: 1.2em;
+  }
+  .scene::after {
+    background: linear-gradient(0deg, var(--canvas), transparent 14%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .window,
+  .menu {
+    transition: translate 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .scene::after {
+    transition: opacity 0.4s;
+  }
+  [role="img"]:hover > .scene::after {
+    opacity: 0.55;
+  }
+  [role="img"]:hover > .scene > .window {
+    translate: 0 -3px;
+  }
+  [role="img"]:hover > .scene > .menu {
+    translate: -4px -7px;
+  }
+}
+
+/* Give dialogs and brand samples room outside the dashboard shell. */
+@container (max-width: 719px) {
+  .window:has(.access, .business, .cup, .tiles, .typeLab, .report) {
+    background: none;
+    border-color: transparent;
+    box-shadow: none;
+    mask-image: none;
+  }
+  .window:has(.access, .business, .cup, .report) .toolbar {
+    display: none;
+  }
+  .window:has(.tiles, .typeLab) .toolbar {
+    border: 0;
+    padding-inline: 0.4em;
+    color: var(--low);
+  }
+  .window:has(.tiles, .typeLab) .tools {
+    display: none;
+  }
+  .window:has(.tiles, .typeLab, .report) .content {
+    padding: 0.45em;
+  }
+  .tiles > span {
+    background: linear-gradient(140deg, var(--lift), var(--sheet));
+    box-shadow: 0 1em 1.8em rgb(0 0 0 / 0.25);
+  }
+  .tiles > span:nth-child(2) {
+    position: relative;
+    inset-block-start: 0.65em;
+  }
+  .tiles > span:nth-child(3) {
+    position: relative;
+    inset-block-start: 1.3em;
+  }
+  .access,
+  .business {
+    border: 1px solid var(--hairline-strong);
+    padding: 1.35em;
+    background: linear-gradient(140deg, var(--lift), var(--sheet));
+    box-shadow: 0 1.5em 4em rgb(0 0 0 / 0.5);
+  }
+  .window:has(.access, .business) .workspace::before,
+  .window:has(.access, .business) .workspace::after {
+    content: "";
+    position: absolute;
+    inset: 8% 4%;
+    transform: rotate(-5deg);
+    border-radius: 0.9em;
+    border: var(--edge);
+    background: var(--sheet);
+    z-index: -1;
+  }
+  .window:has(.access, .business) .workspace::after {
+    transform: rotate(5deg);
+  }
+  .window:has(.access, .business) {
+    isolation: isolate;
+  }
+  .report {
+    padding-inline: 3%;
+  }
+  .report .score {
+    box-shadow: 0 0 3em rgb(90 126 255 / 0.1);
+  }
+  .typeLab {
+    padding-block: 1em;
+    border-block: var(--edge);
+  }
+  .typeLab strong {
+    font-size: 1.95em;
+  }
+}
+@container (max-width:440px) {
+  .tiles > span:nth-child(n) {
+    inset-block-start: 0;
+  }
+  .window:has(.tiles) .toolbar {
+    padding-block: 0.2em;
+  }
+}
+.scene:is([data-scene="team-members"], [data-scene="leadership-links"])
+  .cell::before {
+  content: "";
+  height: 2em;
+  width: 2em;
+  border-radius: 50%;
+  border: var(--edge);
+  background:
+    radial-gradient(circle at 50% 36%, var(--low) 15%, transparent 17%),
+    radial-gradient(circle at 50% 96%, var(--low) 32%, transparent 34%),
+    var(--lift);
+  grid-row: 1 / 3;
+}
+.scene:is([data-scene="team-members"], [data-scene="leadership-links"]) .cell {
+  grid-template-columns: auto 1fr;
+  row-gap: 0;
+}
+.scene:is([data-scene="team-members"], [data-scene="leadership-links"])
+  .cell
+  bdi {
+  grid-column: 2;
+}
+.scene[data-scene="team-members"] .cell bdi:last-child {
+  font-size: 0.75rem;
+}
+.scene .status[data-state="approved"] {
+  background: rgb(74 195 162 / 0.07);
+  color: rgb(138 210 180);
+}
+.scene .status[data-state="pending"] {
+  background: var(--hairline);
+  color: var(--low);
+}
+.scene .status[data-state="review"] {
+  background: rgb(184 132 44 / 0.09);
+  color: rgb(221 191 138);
+}

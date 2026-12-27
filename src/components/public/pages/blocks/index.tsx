@@ -1,3 +1,6 @@
+import type { ReactNode } from "react";
+import { FeatureSection } from "./FeatureGuide";
+import { RoadmapBlock } from "./RoadmapBlock";
 import { Words, Eyebrow, Section, SectionHead } from "@/components/ui";
 import type { PageBlock } from "@/content/pages/types";
 import { AudienceTabs } from "../AudienceTabs";
@@ -22,6 +25,13 @@ import { PricedBlock } from "./PricedBlock";
 import { CtaBlock } from "./CtaBlock";
 import { OfferBlock } from "./OfferBlock";
 import { CaptureBlock } from "./CaptureBlock";
+import {
+  HairlineBentoBlock,
+  FeatureRows,
+  SplitHeroBlock,
+} from "./HairlineBlocks";
+import { FeatureTour } from "./FeatureTour";
+import { WorkflowBlock } from "./WorkflowBlock";
 
 /*
  * The block renderers — one file per `PageBlock` kind, dispatched here.
@@ -56,7 +66,9 @@ export function Block({
   ctx,
   index,
   white,
+  breadcrumbs,
 }: {
+  breadcrumbs?: ReactNode;
   block: PageBlock;
   ctx: Ctx;
   index: number;
@@ -66,8 +78,20 @@ export function Block({
   const headingId = `blk-${index}`;
 
   switch (block.kind) {
+    case "roadmap":
+      return <RoadmapBlock block={block} locale={ctx.locale} />;
+    case "featureSection":
+      return <FeatureSection block={block} locale={ctx.locale} headingId={headingId} />;
+    case "featureTour":
+      return (
+        <Section id={block.id} labelledBy={headingId} white={white}>
+          <FeatureTour block={block} locale={ctx.locale} headingId={headingId} />
+        </Section>
+      );
+    case "workflow":
+      return <WorkflowBlock block={block} locale={ctx.locale} headingId={headingId} white={white} />;
     case "hero":
-      return <HeroBlock block={block} ctx={ctx} headingId={headingId} />;
+      return <HeroBlock block={block} ctx={ctx} headingId={headingId} breadcrumbs={breadcrumbs} />;
     case "prose":
       return <ProseBlock block={block} ctx={ctx} headingId={headingId} white={white} />;
     case "numbered":
@@ -103,6 +127,20 @@ export function Block({
           ctx={ctx}
           headingId={headingId}
           white={white}
+          first={index === 0}
+        />
+      );
+    case "splitHero":
+      return <SplitHeroBlock block={block} ctx={ctx} headingId={headingId} breadcrumbs={breadcrumbs} />;
+    case "hairlineRows":
+    case "hairlineSteps":
+      return <FeatureRows block={block} locale={ctx.locale} headingId={headingId} first={index === 0} />;
+    case "hairlineBento":
+      return (
+        <HairlineBentoBlock
+          block={block}
+          ctx={ctx}
+          headingId={headingId}
           first={index === 0}
         />
       );

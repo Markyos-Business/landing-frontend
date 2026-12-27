@@ -146,10 +146,86 @@ export type CardItem = {
   note?: string;
 };
 
+type ScreenSource = { src: string; width: number; height: number };
+
+export type FeatureScreen = ScreenSource & {
+  name: string;
+  alt: string;
+  mobile?: ScreenSource;
+};
+
+type FeatureItem = { title: string; body: string };
+type FeatureGroup<T = FeatureItem> = { title: string; items: T[] };
+
+export type FeatureExample = {
+  icon: IconName;
+  title: string;
+  display?: "swatches" | "comparison";
+  fields: [string, string][];
+};
+
+export type FeatureRow = FeatureItem & {
+  tag?: string;
+  cta?: Cta;
+  secondaryCta?: Cta;
+} & ({ screen: FeatureScreen } | { captureId: string } | { illustration: FeatureExample });
+
+export type PreviewStep = FeatureItem & { screen?: FeatureScreen };
+
+export type FeatureDemo = "identity" | "sync" | "mockup" | "reply" | "language" | "ask" | "prompt" | "projects" | "voice" | "brief" | "studio" | "interview" | SolutionDemo;
+export type SolutionDemo = "assets" | "departments" | "handoff" | "audience" | "guidelines" | "alignment";
+
+export type FeatureOverview = {
+  supportingScreen?: FeatureScreen;
+  exampleFirst?: boolean;
+  exampleInHero?: boolean;
+  benefits: FeatureGroup<FeatureItem & { icon: IconName }>;
+  steps:
+    | (FeatureGroup<FeatureRow> & { layout?: "features" | "steps" | "journey" | "gallery" | "explore"; lead?: string })
+    | (FeatureGroup<PreviewStep> & { layout: "preview" });
+  details?: FeatureGroup & { layout?: "nabeehHub" | "accordion" | "directory" };
+  example: FeatureGroup;
+};
+
 export type PageBlock =
+  | {
+      kind: "roadmap";
+      title: string;
+      lead: string;
+      plannedNote: string;
+      items: import("./roadmap").RoadmapItem[];
+      cta: Cta;
+    }
+  | ({ kind: "featureSection" } & FeatureOverview)
+  | {
+      kind: "featureTour";
+      id?: string;
+      title: string;
+      intro: string;
+      examples: {
+        label: string;
+        title: string;
+        body: string[];
+        captureId: string;
+        alt: string;
+      }[];
+    }
+  | {
+      kind: "workflow";
+      id?: string;
+      title: string;
+      steps: string[];
+      audienceTitle: string;
+      audience: { role: string; body: string }[];
+      plan?: { title: string; body: string; cta: Cta };
+    }
   /** The page opener. One per page, first. */
   | {
       kind: "hero";
+      screen?: FeatureScreen;
+      opener?: FeatureDemo;
+      sample?: FeatureGroup;
+      chat?: boolean;
       eyebrow?: string;
       title: string;
       lead?: string;
@@ -216,6 +292,8 @@ export type PageBlock =
   /** A real table, with a scrollable region on narrow screens. */
   | {
       kind: "table";
+      compact?: boolean;
+      cta?: Cta;
       id?: string;
       eyebrow?: string;
       title?: string;
@@ -259,6 +337,7 @@ export type PageBlock =
     }
   | {
       kind: "faq";
+      related?: { title: string; links: Cta[] };
       id?: string;
       title?: string;
       items: { q: string; a: string; feature?: FeatureId }[];
@@ -561,6 +640,7 @@ export type PageBlock =
     }
   | {
       kind: "capture";
+      alt?: string;
       id?: string;
       eyebrow?: string;
       title: string;
@@ -569,6 +649,55 @@ export type PageBlock =
       cta?: Cta;
       secondaryCta?: Cta;
       flip?: boolean;
+    }
+  /** Split editorial hero with layered product visual (Keyrack + ElevenLabs pattern). */
+  | ({
+      kind: "splitHero";
+      id?: string;
+      eyebrow?: string;
+      title: string;
+      /** Optional substring inside `title` to underline with cobalt accent. */
+      highlight?: string;
+      lead: string;
+      primary: Cta;
+      secondary?: Cta;
+      /** Quiet inline reassurance beside the primary CTA (e.g. trial terms). */
+      note?: string;
+    } & ({ captureId: string } | { accessDemo: true }))
+  /** Architectural alternating asymmetric hairline rows (Holdfast pattern). */
+  | {
+      kind: "hairlineRows";
+      id?: string;
+      title?: string;
+      leadStrong?: string;
+      lead?: string;
+      rows: FeatureRow[];
+    }
+  /** Architectural intro column + 2x2 hairline micro-UI bento (Gantryline pattern). */
+  | {
+      kind: "hairlineBento";
+      id?: string;
+      title: string;
+      leadStrong?: string;
+      lead: string;
+      primary?: Cta;
+      secondary?: Cta;
+      cells: {
+        title: string;
+        body: string;
+        visual: "filter" | "bars" | "toggles" | "team" | "bilingual" | "voice";
+        meta?: string[];
+        link?: Cta;
+      }[];
+    }
+  /** Architectural numbered alternating hairline steps 01/02/03 (Feedbarn pattern). */
+  | {
+      kind: "hairlineSteps";
+      id?: string;
+      title?: string;
+      leadStrong?: string;
+      lead?: string;
+      steps: FeatureRow[];
     }
   /** The closing call to action. One per page, last. */
   | {

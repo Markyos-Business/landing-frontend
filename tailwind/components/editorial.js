@@ -512,21 +512,6 @@ export const editorialStyles = [
   { ".mk-help-row:hover": {
     "background": "var(--surface-2)",
   } },
-  /*
-   * The disclosure mark, turned a quarter so it points along the reading
-   * direction. `rotate` and not a second glyph, and `--mk-dir` carries the
-   * locale's sign, so this is the one chevron on the site that still has a
-   * direction — it marks a row as openable, which is what a chevron is for.
-   * It is not an arrow: nothing here says "forward", it says "there is more".
-   */
-  { ".mk-help-row-mark": {
-    "flex": "none",
-    /* angle-down turned a quarter toward the reading direction: −90° points
-     it right (forward in English), +90° left (forward in Arabic). It was
-     +90° × dir until 21 Nov 2026, which pointed backwards in both. */
-    "rotate": "calc(-90deg * var(--mk-dir))",
-    "color": "var(--text-faint)",
-  } },
   /* ── The article ────────────────────────────────────────────────────────── */
   /*
    * The meta row: three labelled facts under hairlines, across the top.
@@ -764,13 +749,10 @@ export const editorialStyles = [
     "min-block-size": "24px",
     "padding-block": "3px",
     "color": "inherit",
-    "text-decoration": "underline",
-    "text-decoration-color": "transparent",
-    "text-underline-offset": "0.2em",
-    "transition": "text-decoration-color var(--mk-dur-fast) var(--mk-ease)",
+    "transition": "color var(--mk-dur-fast) var(--mk-ease)",
   } },
   { ".mk-help-crumb:hover": {
-    "text-decoration-color": "currentColor",
+    "color": "var(--accent-on-soft)",
   } },
   /* ── The Help Center article (C4, 21 Nov 2026) ──────────────────────────
    *

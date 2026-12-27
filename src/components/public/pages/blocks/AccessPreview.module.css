@@ -1,0 +1,92 @@
+.stage {
+  padding: clamp(0.8rem, 3.4vw, 3.25rem);
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      color-mix(in srgb, var(--mk-blue-deep) 16%, transparent),
+      transparent 65%
+    ),
+    radial-gradient(var(--hairline) 0.8px, transparent 1px) 0 0 / 16px 16px;
+  border: 1px solid var(--hairline);
+  border-radius: 1.5rem;
+  isolation: isolate;
+}
+.panel {
+  padding: clamp(1rem, 2vw, 1.7rem);
+  max-width: 30rem;
+  margin: auto;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 1rem;
+  background: linear-gradient(155deg, var(--surface-1), var(--canvas));
+  box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.3);
+  font-size: var(--fs-ui);
+}
+.heading,
+.access,
+.panel button {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+.heading {
+  font-size: var(--fs-subhead);
+  font-weight: var(--mk-weight-card-title);
+}
+.panel p {
+  margin-block: 0.5rem 1.25rem;
+  color: var(--text-secondary);
+}
+.panel button {
+  width: 100%;
+  color: var(--text-secondary);
+  padding: 0.8rem 0.7rem;
+  margin-block: 0.25rem;
+  border: 1px solid transparent;
+  border-radius: 0.7rem;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+.panel button:hover {
+  background-color: var(--surface-2);
+}
+.panel button[aria-pressed="true"] {
+  background-color: color-mix(in srgb, var(--mk-blue-deep) 14%, transparent);
+  border-color: color-mix(in srgb, var(--mk-demo-pale) 52%, transparent);
+  color: var(--text);
+}
+.panel button > span:first-child {
+  width: 2rem;
+  line-height: 2rem;
+  border-radius: 50%;
+  text-align: center;
+  background: var(--surface-2);
+  border: 1px solid var(--hairline-strong);
+  color: var(--mk-demo-pale);
+}
+.panel button strong {
+  margin-inline-end: auto;
+  color: var(--text);
+}
+.panel button[aria-pressed="false"] > :last-child {
+  visibility: hidden;
+}
+.access {
+  margin-block-start: 1rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--hairline);
+  min-height: 4.7rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+.access > :first-child {
+  color: var(--mk-demo-pale);
+  flex-shrink: 0;
+}
+@media (max-width: 420px) {
+  .panel button {
+    gap: 0.4rem;
+    padding-inline: 0.45rem;
+  }
+}

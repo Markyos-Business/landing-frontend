@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { localeHref } from "@/lib/i18n/href";
 import type { Locale } from "@/lib/i18n/locales";
-import { Icon } from "@/components/ui";
 import type { HelpLabels, HelpPost } from "../types";
 
 /* The heading over the list, the live result count, and the filtered rows. */
@@ -55,11 +54,6 @@ export function ArticleList({
                       .join(" · ")}
                   </span>
                 </span>
-                <Icon
-                  name="chevron"
-                  size={14}
-                  className="mk-help-row-mark"
-                />
               </Link>
             </li>
           ))}

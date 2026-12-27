@@ -638,6 +638,7 @@ Approved key lines (use verbatim): "Build the brand. Hand it over. Keep it alive
 - Lockup by default and on first appearance; mark for favicons and app icons (min 16px); wordmark only when the mark is already on screen. Lockup min 120px wide.
 - Clear space = half the iconmark height.
 - Logos and marks never mirror in RTL.
+- **Amended 26 Dec 2026:** the opening and route transition in `src/components/public/intro` is an approved logo animation. It plays on homepage load and as a fast logo zoom transition between pages, and respects `prefers-reduced-motion`.
 
 ---
 

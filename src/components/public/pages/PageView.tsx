@@ -4,7 +4,6 @@ import type { SiteCopy } from "@/content/types";
 import { localeHref } from "@/lib/i18n/href";
 import type { Locale } from "@/lib/i18n/locales";
 import { pageUrl } from "@/lib/seo";
-import { Icon } from "@/components/ui";
 import { Block } from "./blocks";
 
 /*
@@ -19,25 +18,16 @@ function Breadcrumbs({ doc, locale }: { doc: PageDoc; locale: Locale }) {
   if (!doc.breadcrumbs?.length) return null;
 
   return (
-    <nav aria-label={locale === "ar" ? "مسار التنقل" : "Breadcrumb"} className="mk-load mk-container pt-7">
-      {/* The separators were `--hairline-strong` — rgba(11,11,15,.07), which is
-          a line colour, not an ink: at 1.1:1 on this ground the trail rendered
-          as a row of crumbs with nothing between them. */}
-      <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1.5 text-[length:var(--fs-eyebrow)] text-[var(--text-muted)]">
+    <nav aria-label={locale === "ar" ? "مسار التنقل" : "Breadcrumb"} className="mk-load mk-container relative">
+      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-sm text-[var(--text-secondary)]">
         {doc.breadcrumbs.map((crumb, i) => (
-          <li key={crumb.href} className="flex items-center gap-1">
+          <li key={crumb.href} className="flex items-center gap-2">
             {i > 0 ? (
-              // Rotated rather than mirrored by hand: the chevron points the
-              // way the page reads, which on an Arabic page is leftwards.
-              <Icon
-                name="chevron"
-                size={12}
-                className="flex-none -rotate-90 text-[var(--text-faint)] rtl:rotate-90"
-              />
+              <span aria-hidden="true" className="text-[var(--text-faint)]">·</span>
             ) : null}
             <Link
               href={localeHref(locale, crumb.href)}
-              className="mk-bidi mk-tap rounded px-0.5 transition-colors hover:text-[var(--text)]"
+              className="mk-bidi mk-tap rounded transition-colors hover:text-[var(--accent-on-soft)]"
             >
               {crumb.label}
             </Link>
@@ -45,12 +35,8 @@ function Breadcrumbs({ doc, locale }: { doc: PageDoc; locale: Locale }) {
         ))}
         {/* The current page closes the trail but is not a link — a link to
             where you already are is a dead control. */}
-        <li className="flex items-center gap-1" aria-current="page">
-          <Icon
-            name="chevron"
-            size={12}
-            className="flex-none -rotate-90 text-[var(--text-faint)] rtl:rotate-90"
-          />
+        <li className="flex items-center gap-2" aria-current="page">
+          <span aria-hidden="true" className="text-[var(--text-faint)]">·</span>
           <span className="mk-bidi text-[var(--text)]">{doc.shortTitle ?? doc.title}</span>
         </li>
       </ol>
@@ -89,7 +75,7 @@ function bandRhythm(blocks: PageDoc["blocks"]): boolean[] {
   let previous = false;
   for (const block of blocks) {
     const signpost = block.kind === "prose" && !block.title && !block.body?.length;
-    const banded = block.kind !== "hero" && block.kind !== "cta" && !signpost;
+    const banded = block.kind !== "hero" && block.kind !== "splitHero" && block.kind !== "cta" && !signpost;
     const white: boolean = signpost ? previous : banded && band++ % 2 === 0;
     if (banded || signpost) previous = white;
     out.push(white);
@@ -108,6 +94,8 @@ export function PageView({
 }) {
   const ctx = { locale, chips };
   const bands = bandRhythm(doc.blocks);
+  const breadcrumbs = doc.breadcrumbs?.length ? <Breadcrumbs doc={doc} locale={locale} /> : null;
+  const startsWithHero = doc.blocks[0]?.kind === "hero" || doc.blocks[0]?.kind === "splitHero";
 
   const faq = doc.blocks.find((b) => b.kind === "faq");
 
@@ -170,17 +158,32 @@ export function PageView({
         />
       ) : null}
 
-      <Breadcrumbs doc={doc} locale={locale} />
+      {!startsWithHero && breadcrumbs ? <div className="pt-7">{breadcrumbs}</div> : null}
 
-      {doc.blocks.map((block, i) =>
-        i === 0 ? (
-          <Block key={i} block={block} ctx={ctx} index={i} white={bands[i]} />
-        ) : (
+      {doc.blocks.map((block, i) => {
+        const selfReveals =
+          block.kind === "featureSection" ||
+          block.kind === "hairlineRows" ||
+          block.kind === "hairlineBento" ||
+          block.kind === "hairlineSteps";
+        if (i === 0 || selfReveals) {
+          return (
+            <Block
+              key={i}
+              block={block}
+              ctx={ctx}
+              index={i}
+              white={bands[i]}
+              breadcrumbs={i === 0 ? breadcrumbs : undefined}
+            />
+          );
+        }
+        return (
           <div key={i} data-reveal>
             <Block block={block} ctx={ctx} index={i} white={bands[i]} />
           </div>
-        ),
-      )}
+        );
+      })}
     </>
   );
 }

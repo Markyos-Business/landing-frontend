@@ -1,0 +1,107 @@
+.panels {
+  --edge: 1px solid var(--hairline-strong);
+  margin-block-start: clamp(2rem, 5vw, 4rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: var(--edge);
+  border-radius: 1.25rem;
+  overflow: clip;
+}
+.panels article {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  gap: 1.4rem;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  min-width: 0;
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    var(--surface-1),
+    transparent 66%
+  );
+}
+.panels article + article {
+  border-inline-start: var(--edge);
+}
+.preview {
+  display: grid;
+  align-items: center;
+  padding-block: 1.5rem 2.5rem;
+  mask-image: linear-gradient(black 67%, transparent 100%);
+}
+.preview > * {
+  margin: 0;
+  min-width: 0;
+  border: var(--edge);
+  background: var(--surface-0);
+  border-radius: 1rem;
+  box-shadow: 0 1.75rem 3rem rgb(0 0 0 / 0.45);
+}
+.projects {
+  padding-inline: 1.25rem;
+  font-size: var(--fs-ui);
+}
+.projects li {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 1.4fr minmax(3.5rem, 1fr);
+  gap: 0.75rem;
+  padding-block: 1.35rem;
+}
+.projects li + li {
+  border-block-start: 1px solid var(--hairline);
+}
+.projects b {
+  font-weight: 500;
+}
+.projects span {
+  color: var(--text-secondary);
+}
+.projects li div {
+  display: flex;
+  gap: 0.2rem;
+}
+.projects i {
+  flex: 1;
+  height: 0.3rem;
+  border-radius: 1rem;
+  background: var(--hairline-strong);
+}
+.projects i[data-done="true"] {
+  background: var(--mk-demo-pale);
+}
+.actions {
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  align-self: end;
+}
+@media (max-width: 799px) {
+  .panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .panels article + article {
+    border-inline: 0;
+    border-block-start: var(--edge);
+  }
+}
+@media (max-width: 480px) {
+  .panels article {
+    padding: 1rem;
+    gap: 1rem;
+  }
+  .projects li {
+    grid-template-columns: auto 1fr;
+    padding-block: 0.8rem;
+  }
+  .projects span {
+    text-align: end;
+  }
+  .projects li div {
+    grid-column: span 2;
+  }
+  .preview {
+    padding-block: 0.65rem 1.5rem;
+    mask-image: linear-gradient(black 85%, transparent);
+  }
+}

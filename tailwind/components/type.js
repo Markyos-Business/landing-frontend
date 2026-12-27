@@ -53,7 +53,7 @@ export const typeStyles = [
    * muted, untracked. The brief pairs every title with one of these.
    */
   { ".mk-card-sub": {
-    "font-size": "1rem",
+    "font-size": "var(--fs-card-body)",
     "font-weight": "var(--mk-weight-text)",
     "line-height": "1.4",
     "letter-spacing": "0",
@@ -65,14 +65,6 @@ export const typeStyles = [
    * Negative tracking on an Arabic headline pulls joined letterforms into each
    * other — it is not a tighter line, it is a broken word. The Arabic face also
    * sits optically smaller than Inter at the same size and needs more leading.
-   */
-  /*
-   * The second selector is the heading that carries the Arabic itself rather
-   * than sitting inside something Arabic — an Arabic headline on an English
-   * page. `[dir="rtl"] …` is a descendant selector and cannot match it, and
-   * the `:lang(ar)` rule in the base layer loses to `.mk-h2` here, because a
-   * later layer beats an earlier one whatever the specificity. Without this
-   * line the only Arabic word on 28 English pages was set in Arial.
    */
   { "[dir=\"rtl\"] :where(.mk-display, .mk-h2-lg, .mk-h2, .mk-h3), :lang(ar):where(.mk-display, .mk-h2-lg, .mk-h2, .mk-h3)": {
     "font-family": "var(--font-arabic)",

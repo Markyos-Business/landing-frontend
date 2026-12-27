@@ -75,7 +75,7 @@ export type NavGroup = {
     /** Optional since v5: the Platform menu names its modules without a line. */
     line?: string;
     href: string;
-    icon?: IconName;
+    icon?: IconName | "nabeeh";
     badge?: string;
     /** A feature this row names; its status chip (Coming soon) renders beside it. */
     feature?: import("@/lib/status").FeatureId;
@@ -146,27 +146,15 @@ export type NavItemCopy = {
   grouping?: "audience" | "stage";
   /** The rail at the start edge of a mega menu. Mega menus only. */
   intro?: NavIntro;
-  /**
-   * The featured card, full height beside the columns (v5 §1.3: Nabeeh,
-   * the engine behind every feature). Mega menus only. When present it takes
-   * the rail's place.
-   */
-  featured?: { title: string; line: string; href: string };
-  /** Circle-style side spotlight cards inside the mega menu. */
-  spotlights?: {
+  /** One destination, shown beside the columns and inside the mobile fold. */
+  featured?: {
+    kind: "nabeeh" | "colors";
     eyebrow: string;
-    title: string;
-    body: string;
-    href: string;
-    kind: "nabeeh" | "mcp" | "start";
-  }[];
-  /** Circle-style bottom quick-action strip inside the mega menu. */
-  footerBar?: {
-    icon: IconName;
     title: string;
     line: string;
     href: string;
-  }[];
+    badge?: string;
+  };
   /**
    * The strip of links along the bottom of a menu.
    *

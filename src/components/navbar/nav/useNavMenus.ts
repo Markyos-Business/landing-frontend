@@ -254,13 +254,6 @@ export function useNavMenus() {
     }
   };
 
-  /* A plain link closes whatever menu is open as the pointer reaches it. */
-  const onLinkPointerEnter = () => {
-    cancelHover();
-    cancelClose();
-    setOpen(null);
-  };
-
   const onMenuPointerEnter = (i: number, event: ReactPointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== "mouse") return;
     cancelHover();
@@ -293,7 +286,7 @@ export function useNavMenus() {
     onRootPointerEnter,
     onRootPointerLeave,
     onRootBlur,
-    onLinkPointerEnter,
+    closeNow,
     onMenuPointerEnter,
     onTriggerClick,
   };

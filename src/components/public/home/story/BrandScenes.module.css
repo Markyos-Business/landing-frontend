@@ -1,3 +1,4 @@
+.diagram { width: 100%; min-inline-size: 0; }
 .connections {
   --beat: 3.4s;
   --play: paused;

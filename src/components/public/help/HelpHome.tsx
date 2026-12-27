@@ -154,7 +154,6 @@ export function ArticleRow({ locale, card, withSummary = false }: { locale: Loca
         ) : null}
         <span className="mk-bidi mt-1.5 block text-[length:var(--fs-eyebrow)] text-[var(--text-muted)]">{meta}</span>
       </span>
-      <Icon name="chevron" size={14} className="mk-help-row-mark" />
     </Link>
   );
 }

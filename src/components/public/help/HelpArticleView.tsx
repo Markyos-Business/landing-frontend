@@ -3,7 +3,7 @@ import type { HelpArticle, HelpCard } from "@/lib/content/help";
 import { helpPath } from "@/lib/content/help";
 import { localeHref } from "@/lib/i18n/href";
 import type { Locale } from "@/lib/i18n/locales";
-import { Icon, Section, bodyHtml } from "@/components/ui";
+import { Section, bodyHtml } from "@/components/ui";
 import { Bidi } from "./Bidi";
 import type { TocItem } from "./body";
 import { HELP_COPY } from "./copy";
@@ -122,7 +122,7 @@ export function HelpArticleView({
 function Crumb({ href, label, first = false }: { href: string; label: string; first?: boolean }) {
   return (
     <li className="flex items-center gap-2">
-      {first ? null : <Icon name="chevron" size={12} className="mk-help-row-mark" />}
+      {first ? null : <span aria-hidden="true" className="text-[var(--text-faint)]">·</span>}
       <Link href={href} className="mk-help-crumb">
         {label}
       </Link>

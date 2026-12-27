@@ -1,3 +1,6 @@
+import { nabeeh } from "@/content/pages/ar/feature-guides/nabeeh";
+import { PageView } from "@/components/public/pages/PageView";
+import { getCopyFor } from "@/lib/i18n/dictionary";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { NabeehExperience } from "@/components/public/platform/NabeehExperience";
@@ -18,17 +21,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     locale: lang,
     path: "/platform/nabeeh",
     title: ar
-      ? "نبيه · الذكاء الاصطناعي الذي يعرف علامتك · ماركيوس"
+      ? nabeeh.title
       : "Nabeeh · The AI that knows your brand · Markyos",
     description: ar
-      ? "نبيه هو الذكاء الاصطناعي داخل ماركيوس: مرشد صبور يحلّل الاستبيان، ويكتب الاستراتيجية ونصوص الدليل، ويراجع كل نص بصوت علامتك، باللغتين."
+      ? nabeeh.description
       : "An AI connected to every part of Markyos: it analyses the brief, drafts the strategy and guideline copy, and checks every text in your brand's voice.",
-    ogTitle: ar ? "نبيه يلاحظ ما يفوتك." : "Nabeeh notices what you'd miss.",
+    ogTitle: ar ? nabeeh.title : "Nabeeh notices what you'd miss.",
   });
 }
 
 export default async function NabeehPage({ params }: Props) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  return <NabeehExperience locale={lang} />;
+  const copy = await getCopyFor(lang);
+  if (lang === "ar") {
+    return <PageView doc={nabeeh} locale={lang} chips={copy.chips} />;
+  }
+  return <NabeehExperience locale={lang} chips={copy.chips} />;
 }

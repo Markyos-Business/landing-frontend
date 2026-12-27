@@ -53,7 +53,7 @@ export function NotFoundView({
                 locale={locale}
                 plain={plain}
                 href={link.href}
-                className="mk-bidi text-sm font-medium text-[var(--accent-text)] mk-underline-reveal underline-offset-4"
+                className="mk-bidi text-sm font-medium text-[var(--accent-text)] transition-colors hover:text-[var(--accent-on-soft)] group-hover:text-[var(--accent-on-soft)]"
               >
                 {link.label}
               </To>

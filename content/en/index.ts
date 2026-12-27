@@ -94,25 +94,29 @@ export const copy: SiteCopy = {
               },
             ],
           },
-        ],
-        footerBar: [
           {
-            icon: "grid",
-            title: "All solutions",
-            line: "Find the starting point for your team",
-            href: "/solutions",
-          },
-          {
-            icon: "exchange",
-            title: "Client handoff",
-            line: "Hand over the guide and files together",
-            href: "/solutions/client-handoff",
-          },
-          {
-            icon: "languages",
-            title: "Arabic and English",
-            line: "Give each language room to sound natural",
-            href: "/platform/arabic",
+            heading: "Explore solutions",
+            line: "",
+            items: [
+              {
+                icon: "grid",
+                title: "All solutions",
+                line: "Find the starting point for your team",
+                href: "/solutions",
+              },
+              {
+                icon: "exchange",
+                title: "Client handoff",
+                line: "Hand over the guide and files together",
+                href: "/solutions/client-handoff",
+              },
+              {
+                icon: "languages",
+                title: "Arabic and English",
+                line: "Give each language room to sound natural",
+                href: "/platform/arabic",
+              },
+            ],
           },
         ],
       },
@@ -120,17 +124,18 @@ export const copy: SiteCopy = {
         label: "Product",
         href: "/platform",
         grouping: "audience",
+        featured: {
+          kind: "nabeeh",
+          eyebrow: "Brand AI",
+          title: "Meet Nabeeh",
+          line: "Get answers grounded in your brand strategy and voice.",
+          href: "/platform/nabeeh",
+        },
         groups: [
           {
             heading: "Core workspace",
             line: "",
             items: [
-              {
-                title: "Overview",
-                line: "One workspace for the life of a brand.",
-                href: "/platform",
-                icon: "grid",
-              },
               {
                 title: "Brand strategy",
                 line: "Keep positioning and audience close to every decision.",
@@ -156,13 +161,6 @@ export const copy: SiteCopy = {
             line: "",
             items: [
               {
-                title: "Meet Nabeeh",
-                line: "Your AI brand assistant that knows your brand.",
-                href: "/platform/nabeeh",
-                icon: "magic",
-                badge: "Brand AI",
-              },
-              {
                 title: "Voice checker",
                 line: "Score drafts against your voice with clear reasons.",
                 href: "/solutions/tone-checker",
@@ -173,7 +171,6 @@ export const copy: SiteCopy = {
                 line: "Give compatible MCP clients read-only brand context.",
                 href: "/platform/mcp",
                 icon: "sync",
-                badge: "MCP",
               },
               {
                 title: "Mockup builder",
@@ -183,25 +180,29 @@ export const copy: SiteCopy = {
               },
             ],
           },
-        ],
-        footerBar: [
           {
-            icon: "layers",
-            title: "All features",
-            line: "Explore everything in the platform",
-            href: "/platform",
-          },
-          {
-            icon: "languages",
-            title: "Arabic and English",
-            line: "Independent reading direction per language",
-            href: "/platform/arabic",
-          },
-          {
-            icon: "shieldAlt",
-            title: "Security & roles",
-            line: "Control who can edit or view your brand",
-            href: "/security",
+            heading: "Platform essentials",
+            line: "",
+            items: [
+              {
+                icon: "layers",
+                title: "All features",
+                line: "Explore everything in the platform",
+                href: "/platform",
+              },
+              {
+                icon: "languages",
+                title: "Arabic and English",
+                line: "Independent reading direction per language",
+                href: "/platform/arabic",
+              },
+              {
+                icon: "shieldAlt",
+                title: "Security & roles",
+                line: "Control who can edit or view your brand",
+                href: "/security",
+              },
+            ],
           },
         ],
       },
@@ -213,6 +214,14 @@ export const copy: SiteCopy = {
         label: "Resources",
         href: "/resources",
         grouping: "audience",
+        featured: {
+          kind: "colors",
+          eyebrow: "Markyos tools",
+          title: "Color generator",
+          line: "Build a palette, check contrast and export your colors.",
+          href: "/tools/colors",
+          badge: "Free",
+        },
         groups: [
           {
             heading: "Learn & apply",
@@ -250,25 +259,29 @@ export const copy: SiteCopy = {
               },
             ],
           },
-        ],
-        footerBar: [
           {
-            icon: "info",
-            title: "About us",
-            line: "Why we built Markyos for two languages",
-            href: "/about",
-          },
-          {
-            icon: "chartLine",
-            title: "Roadmap",
-            line: "What is live today and what is planned",
-            href: "/roadmap",
-          },
-          {
-            icon: "envelope",
-            title: "Contact",
-            line: "Ask a question or suggest an improvement",
-            href: "/contact",
+            heading: "Markyos",
+            line: "",
+            items: [
+              {
+                icon: "info",
+                title: "About us",
+                line: "Why we built Markyos for two languages",
+                href: "/about",
+              },
+              {
+                icon: "chartLine",
+                title: "Roadmap",
+                line: "What is live today and what is planned",
+                href: "/roadmap",
+              },
+              {
+                icon: "envelope",
+                title: "Contact",
+                line: "Ask a question or suggest an improvement",
+                href: "/contact",
+              },
+            ],
           },
         ],
       },
@@ -306,6 +319,7 @@ export const copy: SiteCopy = {
         heading: "Resources",
         links: [
           { label: "Blog", href: "/blog" },
+          { label: "Brand color palette generator", href: "/tools/colors" },
           { label: "Guides", href: "/guides" },
           { label: "Comparisons", href: "/compare" },
           { label: "Help center", href: "/help" },
@@ -328,7 +342,7 @@ export const copy: SiteCopy = {
       { label: "Security", href: "/security" },
       { label: "Cookie settings", href: "/cookies" },
     ],
-    copyright: "© 2026 Markyos",
+    copyright: "© 2027 Markyos",
   },
 
   announcement: {
@@ -712,7 +726,7 @@ export const copy: SiteCopy = {
       lineEn: "Every asset. Every instruction. Both directions.",
       lineAr: "كل الأصول. كل الإرشادات. بالاتجاهين.",
       features: [
-        { term: "Full mirroring", line: "every layout, menu and arrow", icon: "exchange" },
+        { term: "Full mirroring", line: "every layout, menu and arrow", icon: "layers" },
         { term: "Arabic and Latin logos", line: "each in its own slot", icon: "copyright" },
         { term: "Both scripts' typefaces", line: "side by side", icon: "font" },
         { term: "Arabic register", line: "set per channel", icon: "comments" },
@@ -780,7 +794,7 @@ export const copy: SiteCopy = {
           name: "Run",
           what: "Live in everything the company writes.",
           who: "Companies",
-          icon: "sync",
+          icon: "link",
         },
       ],
       closing: "One source of truth: a single version of every logo, colour and rule. Nabeeh reads from it.",
