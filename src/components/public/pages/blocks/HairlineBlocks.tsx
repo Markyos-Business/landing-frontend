@@ -157,7 +157,7 @@ export function RowMedia({
   locale: Locale;
   hero: boolean;
 }) {
-  if ("screen" in item) return <FeaturePreview screen={item.screen} />;
+  if ("screen" in item) return <FeaturePreview locale={locale} screen={item.screen} />;
   if ("illustration" in item)
     return <Illustration example={item.illustration} />;
   return (

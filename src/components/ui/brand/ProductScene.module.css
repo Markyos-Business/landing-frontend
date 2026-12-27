@@ -92,22 +92,6 @@
 .scene:dir(ltr)::after {
   transform: scaleX(-1);
 }
-.scene:dir(ltr) .window {
-  min-height: 0;
-}
-.scene:dir(ltr) .brand strong {
-  font-size: clamp(0.86rem, 3.5cqw, 1.35rem);
-}
-.scene:dir(ltr) .brand {
-  color: rgb(175 215 187);
-}
-.scene:dir(ltr) .logos > span:nth-child(2) .brand {
-  color: var(--text);
-}
-.scene:dir(ltr) .logos > span:nth-child(3) .brand {
-  background: rgb(34 75 59);
-  color: white;
-}
 .window {
   text-align: start;
   margin: 0 6%;
@@ -229,9 +213,8 @@
   grid-template-columns: 1fr 1fr;
 }
 .cell bdi {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
 }
 .cell bdi:last-child,
 .tiles strong + span,
@@ -305,7 +288,7 @@
     var(--surface-0)
   );
 }
-.scene:dir(rtl) .logos > span:nth-child(3) strong,
+.scene .logos > span:nth-child(3) strong,
 .project > span {
   display: grid;
   place-items: center;
@@ -326,9 +309,8 @@
   justify-content: space-between;
 }
 .filename bdi {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
 }
 .filename i {
   color: rgb(123 211 175);
@@ -379,9 +361,8 @@
   font-size: max(0.9em, 0.75rem);
 }
 .board > span > span + span b {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
 }
 .owner {
   font-size: 0.75rem;

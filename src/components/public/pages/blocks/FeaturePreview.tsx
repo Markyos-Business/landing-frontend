@@ -1,22 +1,31 @@
 "use client";
+import type { Locale } from "@/lib/i18n/locales";
 
 import { ProductScene } from "./ProductScene";
 import { useState } from "react";
 import type { FeatureScreen, PreviewStep } from "@/content/pages/types";
 import styles from "./FeatureGuide.module.css";
 
-export function FeaturePreview({ screen }: { screen: FeatureScreen }) {
+export function FeaturePreview({
+  screen,
+  locale,
+}: {
+  screen: FeatureScreen;
+  locale: Locale;
+}) {
   return (
     <div className={styles.preview} role="img" aria-label={screen.alt}>
-      <ProductScene name={screen.name} />
+      <ProductScene locale={locale} name={screen.name} />
     </div>
   );
 }
 
 export function FeatureSteps({
+  locale,
   items,
   headingId,
 }: {
+  locale: Locale;
   items: PreviewStep[];
   headingId: string;
 }) {
@@ -60,7 +69,7 @@ export function FeatureSteps({
       </ol>
       {current && (
         <div className={styles.canvas} id={screenId} aria-live="polite">
-          <FeaturePreview key={current.name} screen={current} />
+          <FeaturePreview locale={locale} key={current.name} screen={current} />
         </div>
       )}
     </div>

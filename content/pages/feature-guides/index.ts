@@ -19,26 +19,28 @@ import { arabic } from "./arabic";
 import { mcp } from "./mcp";
 
 // Nabeeh has its own Next.js route.
-export const arabicFeatureGuides = new Map(
-  [
-    companies,
-    studios,
-    freelancers,
-    platform,
-    visualIdentity,
-    guidelineSites,
-    strategyHub,
-    assets,
-    toneChecker,
-    brandVoice,
-    discovery,
-    clientHandoff,
-    mockupBuilder,
-    leadershipAlignment,
-    clientProjects,
-    brandHub,
-    companyRollout,
-    arabic,
-    mcp,
-  ].map((page) => [page.path, page]),
-);
+export function featureGuides(locale: "ar" | "en") {
+  return new Map(
+    [
+      companies,
+      studios,
+      freelancers,
+      platform,
+      visualIdentity,
+      guidelineSites,
+      strategyHub,
+      assets,
+      toneChecker,
+      brandVoice,
+      discovery,
+      clientHandoff,
+      mockupBuilder,
+      leadershipAlignment,
+      clientProjects,
+      brandHub,
+      companyRollout,
+      arabic,
+      mcp,
+    ].map((page) => [page[locale].path, page[locale]]),
+  );
+}

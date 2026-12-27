@@ -10,8 +10,7 @@
   line-height: 1.27;
 }
 .hero:lang(en) h1 {
-  font-size: clamp(2.5rem, 4.3vw, 4.2rem);
-  line-height: 1.1;
+  line-height: 1.12;
 }
 .artwork {
   position: relative;
@@ -119,6 +118,12 @@
   }
   .hero h1 {
     font-size: clamp(1.9rem, 8vw, 2.6rem);
+  }
+  .hero :global(.mk-cta-row) {
+    gap: 0.5rem;
+  }
+  .hero :global(.mk-cta-row .mk-btn) {
+    padding-inline: clamp(0.5rem, 3vw, 1rem);
   }
   .artwork {
     width: min(74%, 20rem);

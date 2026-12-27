@@ -57,9 +57,9 @@ export function FeatureHero({
         </div>
         <div className={`mk-load ${demo ? story.demo : styles.stage}`}>
           {demo ? (
-            <BrandDemo kind={demo} sample={sample} />
+            <BrandDemo locale={locale} kind={demo} sample={sample} />
           ) : (
-            <FeaturePreview screen={screen} />
+            <FeaturePreview locale={locale} screen={screen} />
           )}
         </div>
       </div>
@@ -122,7 +122,7 @@ export function FeatureSection({
             {illustrated.name === "mcp-connect" ? (
               <BrandConnections locale={locale} />
             ) : (
-              <FeaturePreview screen={illustrated} />
+              <FeaturePreview locale={locale} screen={illustrated} />
             )}
           </div>
         )}
@@ -134,7 +134,11 @@ export function FeatureSection({
             <h2 className="mk-h2" id={headingId}>
               {steps.title}
             </h2>
-            <FeatureSteps items={steps.items} headingId={headingId} />
+            <FeatureSteps
+              locale={locale}
+              items={steps.items}
+              headingId={headingId}
+            />
           </div>
         </section>
       ) : steps.layout === "journey" ||

@@ -19,7 +19,7 @@ const hub: PageDoc = {
     {
       kind: "splitHero",
       eyebrow: "Markyos solutions",
-      title: "Find the starting point built for how you work",
+      title: "Choose a path that fits how you work today",
       highlight: "how you work",
       lead: "Whether you are a freelancer preparing for a client call, a studio managing multiple brand engagements, or a company giving every team one trusted reference, Markyos organizes the workflow end to end.",
       primary: { label: "For studios", href: "/solutions/studios" },
@@ -29,7 +29,7 @@ const hub: PageDoc = {
     },
     {
       kind: "hairlineBento",
-      title: "Tailored workflows for every role",
+      title: "Solutions for every team and role",
       leadStrong: "A clear workflow for studios and freelancers, and a live hub for company teams.",
       lead: "Jump straight to the track that matches your current project to see the tools built for it.",
       primary: { label: "For freelancers", href: "/solutions/freelancers" },

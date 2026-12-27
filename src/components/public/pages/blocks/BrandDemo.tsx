@@ -1,5 +1,7 @@
 "use client";
 
+import { localize, type Translate } from "@/content/pages/localize";
+import type { Locale } from "@/lib/i18n/locales";
 import { useId, useState } from "react";
 import { Icon, NabeehDome } from "@/components/ui";
 import type { FeatureDemo, FeatureOverview } from "@/content/pages/types";
@@ -8,42 +10,28 @@ import { SolutionDemo } from "./SolutionDemo";
 import { Cup, Swatches } from "./IdentityControls";
 
 type Sample = FeatureOverview["example"];
-const colors = [
-  ["حبر نجد", "111318"],
-  ["تيراكوتا نجد", "8C4A27"],
-  ["رمادي السطح", "EFEFF1"],
-];
-const questions = [
-  [
-    "الشعار",
-    "أي شعار أرسل للمطبعة؟",
-    "استخدم نسخة الشعار المخصّصة للطباعة بصيغة PDF.",
-    "مكتبة الأصول",
-  ],
-  [
-    "الألوان",
-    "وش لوننا الأساسي؟",
-    "حبر نجد هو اللون الأساسي. تيراكوتا نجد هو اللون المساند.",
-    "الهوية البصرية",
-  ],
-  [
-    "النبرة",
-    "كيف أبلّغ العميل إن طلبه جاهز؟",
-    "قل له «طلبك جاهز، نشوفك بعد شوي». نخاطب العميل بكلمات بسيطة وقريبة.",
-    "نبرة البراند",
-  ],
-];
 
 function Mark() {
   return (
     <div className={s.mark}>
-      <strong>مقهى نجد</strong>
+      <strong lang="ar">مقهى نجد</strong>
       <small dir="ltr">NAJD ROASTERY</small>
     </div>
   );
 }
 
-function Identity({ kind }: { kind: "identity" | "mockup" | "sync" }) {
+function Identity({
+  t,
+  kind,
+}: {
+  t: Translate;
+  kind: "identity" | "mockup" | "sync";
+}) {
+  const colors = [
+    [t("حبر نجد", "Najd Ink"), "111318"],
+    [t("تيراكوتا نجد", "Najd Terracotta"), "8C4A27"],
+    [t("رمادي السطح", "Surface Gray"), "EFEFF1"],
+  ];
   const [choice, setChoice] = useState(1);
   const [view, setView] = useState(0);
   const sync = kind === "sync";
@@ -56,10 +44,11 @@ function Identity({ kind }: { kind: "identity" | "mockup" | "sync" }) {
           <div className={s.source}>
             <div>
               <Icon name="palette" size={20} />
-              الهوية البصرية
+              {t("الهوية البصرية", "Visual identity")}
             </div>
             <strong aria-live="polite">
-              <span>{colors[choice][0]}</span> <bdi dir="ltr">#{colors[choice][1]}</bdi>
+              <span>{colors[choice][0]}</span>{" "}
+              <bdi dir="ltr">#{colors[choice][1]}</bdi>
             </strong>
           </div>
           <div className={s.branch} key={choice} aria-hidden="true">
@@ -68,16 +57,16 @@ function Identity({ kind }: { kind: "identity" | "mockup" | "sync" }) {
           </div>
           <div className={s.targets}>
             <div>
-              <span>موقع الدليل</span>
+              <span>{t("موقع الدليل", "Guideline site")}</span>
               <Mark />
             </div>
             <div>
-              <span>صفحة الفريق</span>
+              <span>{t("صفحة الفريق", "Team page")}</span>
               <div className={s.files} aria-hidden="true">
                 <Icon name="folderOpen" size={23} />{" "}
                 <bdi dir="ltr">RGB · CMYK</bdi>
               </div>
-              <b>ملفات البراند</b>
+              <b>{t("ملفات البراند", "Brand files")}</b>
             </div>
           </div>
         </div>
@@ -87,7 +76,7 @@ function Identity({ kind }: { kind: "identity" | "mockup" | "sync" }) {
           className={s.table}
           data-view={mock ? view : "both"}
           role="img"
-          aria-label={`${mock ? ["كوب", "بطاقة عمل", "لافتة"][view] : "هوية مقهى نجد"} بلون ${colors[choice][0]}`}
+          aria-label={`${mock ? [t("كوب", "Cup"), t("بطاقة عمل", "Business card"), t("لافتة", "Sign")][view] : t("هوية مقهى نجد", "Najd Roastery identity")} ${t("بلون", "in")} ${colors[choice][0]}`}
         >
           <div className={s.card}>
             <small dir="ltr">RIYADH</small>
@@ -106,24 +95,34 @@ function Identity({ kind }: { kind: "identity" | "mockup" | "sync" }) {
       )}
       <div className={s.tools}>
         {mock ? (
-          <div role="group" aria-label="نموذج العرض" className={s.options}>
-            {["كوب", "بطاقة", "لافتة"].map((name, i) => (
-              <button
-                key={name}
-                type="button"
-                aria-controls={id}
-                aria-pressed={view === i}
-                onClick={() => setView(i)}
-              >
-                {name}
-              </button>
-            ))}
+          <div
+            role="group"
+            aria-label={t("نموذج العرض", "Mockup")}
+            className={s.options}
+          >
+            {[t("كوب", "Cup"), t("بطاقة", "Card"), t("لافتة", "Sign")].map(
+              (name, i) => (
+                <button
+                  key={name}
+                  type="button"
+                  aria-controls={id}
+                  aria-pressed={view === i}
+                  onClick={() => setView(i)}
+                >
+                  {name}
+                </button>
+              ),
+            )}
           </div>
         ) : (
-          <span>{sync ? "غيّر اللون في المصدر" : "جرّب ألوان الهوية"}</span>
+          <span>
+            {sync
+              ? t("غيّر اللون في المصدر", "Change the source color")
+              : t("جرّب ألوان الهوية", "Try the brand colors")}
+          </span>
         )}
         <Swatches
-          label="أثر تغيير اللون"
+          label={t("أثر تغيير اللون", "Preview a color")}
           id={id}
           choice={choice}
           setChoice={setChoice}
@@ -135,9 +134,11 @@ function Identity({ kind }: { kind: "identity" | "mockup" | "sync" }) {
 }
 
 function Message({
+  t,
   sample,
   kind,
 }: {
+  t: Translate;
   sample: Sample;
   kind: "reply" | "language" | "prompt";
 }) {
@@ -166,7 +167,11 @@ function Message({
           </div>
         ))}
       </div>
-      <div className={s.options} role="group" aria-label="قارن الصياغة">
+      <div
+        className={s.options}
+        role="group"
+        aria-label={t("قارن الصياغة", "Compare wording")}
+      >
         {sample.items.map(({ title }, i) => (
           <button
             key={title}
@@ -183,35 +188,52 @@ function Message({
   );
 }
 
-const stages = [
-  "الاكتشاف",
-  "الاستراتيجية",
-  "التصميم",
-  "المراجعة",
-  "مسلّم",
-  "منشور",
-];
-const projects = [
-  { name: "نخلة للتمور", stage: 0, task: "أرسل استبيان الاكتشاف للعميل." },
-  {
-    name: "مقهى نجد",
-    stage: 1,
-    task: "راجع التموضع مع الفريق قبل بدء التصميم.",
-  },
-  {
-    name: "مناحل سدر",
-    stage: 3,
-    task: "تابع اعتماد العميل للهوية قبل التسليم.",
-  },
-];
+function Projects({ t, studio }: { t: Translate; studio: boolean }) {
+  const stages = [
+    t("الاكتشاف", "Discovery"),
+    t("الاستراتيجية", "Strategy"),
+    t("التصميم", "Design"),
+    t("المراجعة", "Review"),
+    t("مسلّم", "Delivered"),
+    t("منشور", "Published"),
+  ];
+  const projects = [
+    {
+      name: t("نخلة للتمور", "Nakhla Dates"),
+      stage: 0,
+      task: t(
+        "أرسل استبيان الاكتشاف للعميل.",
+        "Send the client the discovery questionnaire.",
+      ),
+    },
+    {
+      name: t("مقهى نجد", "Najd Roastery"),
+      stage: 1,
+      task: t(
+        "راجع التموضع مع الفريق قبل بدء التصميم.",
+        "Review positioning with the team before design starts.",
+      ),
+    },
+    {
+      name: t("مناحل سدر", "Sidr Honey"),
+      stage: 3,
+      task: t(
+        "تابع اعتماد العميل للهوية قبل التسليم.",
+        "Follow up on client approval before handoff.",
+      ),
+    },
+  ];
 
-function Projects({ studio }: { studio: boolean }) {
   const [index, select] = useState(1);
   const id = useId();
   const current = projects[index];
   return (
     <div className={s.projects} data-studio={studio}>
-      <div role="group" aria-label="اختر مشروعاً" className={s.clients}>
+      <div
+        role="group"
+        aria-label={t("اختر مشروعاً", "Choose a project")}
+        className={s.clients}
+      >
         {projects.map(({ name, stage }, i) => (
           <button
             type="button"
@@ -227,7 +249,7 @@ function Projects({ studio }: { studio: boolean }) {
         ))}
       </div>
       <div className={s.progress} id={id} aria-live="polite">
-        <ol aria-label="مراحل المشروع">
+        <ol aria-label={t("مراحل المشروع", "Project stages")}>
           {stages.map((label, i) => (
             <li
               key={label}
@@ -239,7 +261,7 @@ function Projects({ studio }: { studio: boolean }) {
           ))}
         </ol>
         <div key={index}>
-          <span>الخطوة التالية</span>
+          <span>{t("الخطوة التالية", "Next step")}</span>
           <strong>{current.task}</strong>
         </div>
       </div>
@@ -247,25 +269,65 @@ function Projects({ studio }: { studio: boolean }) {
   );
 }
 
-function Ask() {
+function Ask({ t }: { t: Translate }) {
+  const questions = [
+    [
+      t("الشعار", "Logo"),
+      t("أي شعار أرسل للمطبعة؟", "Which logo do I send to the printer?"),
+      t(
+        "استخدم نسخة الشعار المخصّصة للطباعة بصيغة PDF.",
+        "Use the PDF version prepared for print.",
+      ),
+      t("مكتبة الأصول", "Asset library"),
+    ],
+    [
+      t("الألوان", "Colors"),
+      t("وش لوننا الأساسي؟", "What’s our primary color?"),
+      t(
+        "حبر نجد هو اللون الأساسي. تيراكوتا نجد هو اللون المساند.",
+        "Najd Ink is primary. Najd Terracotta is the accent.",
+      ),
+      t("الهوية البصرية", "Visual identity"),
+    ],
+    [
+      t("النبرة", "Tone"),
+      t(
+        "كيف أبلّغ العميل إن طلبه جاهز؟",
+        "How do I tell a customer their order is ready?",
+      ),
+      t(
+        "قل له «طلبك جاهز، نشوفك بعد شوي». نخاطب العميل بكلمات بسيطة وقريبة.",
+        "Say “Your order’s ready. See you soon.” Keep it simple and friendly.",
+      ),
+      t("نبرة البراند", "Brand voice"),
+    ],
+  ];
+
   const [selected, select] = useState(0);
   const id = useId();
   return (
     <div className={s.ask}>
       <div className={s.subject}>
         <Icon name="book" size={21} />
-        اسأل براندك <small>مقهى نجد</small>
+        {t("اسأل براندك", "Ask your brand")}{" "}
+        <small>{t("مقهى نجد", "Najd Roastery")}</small>
       </div>
       <div className={s.thread} id={id} aria-live="polite">
         {questions.map(([label, q, a, source], i) => (
           <div key={label} aria-hidden={i !== selected}>
             <p>{q}</p>
             <div>{a}</div>
-            <small>المصدر · {source}</small>
+            <small>
+              {t("المصدر ·", "Source ·")} {source}
+            </small>
           </div>
         ))}
       </div>
-      <div className={s.options} role="group" aria-label="جرّب سؤالاً">
+      <div
+        className={s.options}
+        role="group"
+        aria-label={t("جرّب سؤالاً", "Try a question")}
+      >
         {questions.map(([label], i) => (
           <button
             key={label}
@@ -282,13 +344,28 @@ function Ask() {
   );
 }
 
-const tones = [
-  ["رسمية", "نفيدكم بأن طلبكم أصبح جاهزاً للاستلام."],
-  ["مباشرة", "طلبك جاهز للاستلام من المقهى."],
-  ["ودودة", "قهوتك جاهزة، حيّاك!"],
-];
+function Voice({ t }: { t: Translate }) {
+  const tones = [
+    [
+      t("رسمية", "Formal"),
+      t(
+        "نفيدكم بأن طلبكم أصبح جاهزاً للاستلام.",
+        "We are pleased to inform you that your order is ready for pickup.",
+      ),
+    ],
+    [
+      t("مباشرة", "Direct"),
+      t(
+        "طلبك جاهز للاستلام من المقهى.",
+        "Your order is ready for pickup at the café.",
+      ),
+    ],
+    [
+      t("ودودة", "Friendly"),
+      t("قهوتك جاهزة، حيّاك!", "Your coffee’s ready. Come on in!"),
+    ],
+  ];
 
-function Voice() {
   const [level, setLevel] = useState(2);
   const id = useId();
   return (
@@ -304,12 +381,12 @@ function Voice() {
           max="2"
           step="1"
           value={level}
-          aria-label="جرّب نبرة الرسالة"
+          aria-label={t("جرّب نبرة الرسالة", "Try a message tone")}
           aria-valuetext={tones[level][0]}
           aria-controls={id}
           onChange={(event) => setLevel(Number(event.target.value))}
         />
-        <div role="group" aria-label="نبرة الرسالة">
+        <div role="group" aria-label={t("نبرة الرسالة", "Message tone")}>
           {tones.map(([label], i) => (
             <button
               key={label}
@@ -327,28 +404,44 @@ function Voice() {
   );
 }
 
-const clues = [
-  [
-    "التجربة",
-    "نبي العميل يأخذ قهوته بسرعة.",
-    "نبي جلسات هادئة يطوّل فيها.",
-    "إذا نجحت تجربة واحدة أولاً، أيّهما تختار؟",
-  ],
-  [
-    "الجمهور",
-    "نستهدف طلاب الجامعة.",
-    "نسعّر القهوة كمنتج فاخر.",
-    "كم يدفع الطالب عادةً مقابل كوب قهوة قبل المحاضرة؟",
-  ],
-];
+function Brief({ t, interview }: { t: Translate; interview: boolean }) {
+  const clues = [
+    [
+      t("التجربة", "Experience"),
+      t(
+        "نبي العميل يأخذ قهوته بسرعة.",
+        "We want customers to get coffee quickly.",
+      ),
+      t(
+        "نبي جلسات هادئة يطوّل فيها.",
+        "We want quiet seating where people linger.",
+      ),
+      t(
+        "إذا نجحت تجربة واحدة أولاً، أيّهما تختار؟",
+        "If only one experience worked, which would you choose?",
+      ),
+    ],
+    [
+      t("الجمهور", "Audience"),
+      t("نستهدف طلاب الجامعة.", "We’re targeting university students."),
+      t("نسعّر القهوة كمنتج فاخر.", "We price coffee as a luxury product."),
+      t(
+        "كم يدفع الطالب عادةً مقابل كوب قهوة قبل المحاضرة؟",
+        "What would a student typically pay for coffee before class?",
+      ),
+    ],
+  ];
 
-function Brief({ interview }: { interview: boolean }) {
   const [topic, setTopic] = useState(0);
   const [, written, call, question] = clues[topic];
   const id = useId();
   return (
     <div className={s.brief} data-interview={interview}>
-      <div className={s.options} role="group" aria-label="موضوع التحليل">
+      <div
+        className={s.options}
+        role="group"
+        aria-label={t("موضوع التحليل", "Analysis topic")}
+      >
         {clues.map(([label], i) => (
           <button
             key={label}
@@ -364,17 +457,19 @@ function Brief({ interview }: { interview: boolean }) {
       <div id={id} aria-live="polite">
         <div className={s.evidence} key={topic}>
           <div>
-            <small>من الاستبيان</small>
+            <small>{t("من الاستبيان", "Questionnaire")}</small>
             <p>{written}</p>
           </div>
           <div>
-            <small>من المكالمة</small>
+            <small>{t("من المكالمة", "Call notes")}</small>
             <p>{call}</p>
           </div>
           <div>
             <small>
               <NabeehDome size={23} />
-              {interview ? "سؤالك في المكالمة" : "سؤال يقترحه المساعد نبيه"}
+              {interview
+                ? t("سؤالك في المكالمة", "Your question on the call")
+                : t("سؤال يقترحه المساعد نبيه", "Nabeeh suggests asking")}
             </small>
             <p>{question}</p>
           </div>
@@ -385,21 +480,24 @@ function Brief({ interview }: { interview: boolean }) {
 }
 
 export function BrandDemo({
+  locale,
   kind,
   sample,
 }: {
   kind: FeatureDemo;
+  locale: Locale;
   sample?: Sample;
 }) {
-  if (kind === "ask") return <Ask />;
-  if (kind === "voice") return <Voice />;
+  const t = localize(locale);
+  if (kind === "ask") return <Ask t={t} />;
+  if (kind === "voice") return <Voice t={t} />;
   if (kind === "brief" || kind === "interview")
-    return <Brief interview={kind === "interview"} />;
+    return <Brief t={t} interview={kind === "interview"} />;
   if (kind === "projects" || kind === "studio")
-    return <Projects studio={kind === "studio"} />;
+    return <Projects t={t} studio={kind === "studio"} />;
   if (kind === "identity" || kind === "sync" || kind === "mockup")
-    return <Identity kind={kind} />;
+    return <Identity t={t} kind={kind} />;
   if (kind === "reply" || kind === "language" || kind === "prompt")
-    return sample ? <Message sample={sample} kind={kind} /> : null;
-  return <SolutionDemo kind={kind} />;
+    return sample ? <Message t={t} sample={sample} kind={kind} /> : null;
+  return <SolutionDemo locale={locale} t={t} kind={kind} />;
 }

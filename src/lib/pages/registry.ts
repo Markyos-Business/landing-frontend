@@ -1,6 +1,5 @@
 import type { PageDoc } from "@/content/pages/types";
 import { pages as arabicPages } from "@/content/pages/ar";
-import { arabicFeatureGuides } from "@/content/pages/ar/feature-guides";
 import { pages as englishPages } from "@/content/pages/en";
 import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/lib/i18n/locales";
 
@@ -41,7 +40,7 @@ import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/lib/i18n/locales";
  */
 
 const BY_LOCALE: Record<Locale, Map<string, PageDoc>> = {
-  ar: new Map(arabicPages.map((page) => [page.path, arabicFeatureGuides.get(page.path) ?? page])),
+  ar: new Map(arabicPages.map((page) => [page.path, page])),
   en: new Map(englishPages.map((page) => [page.path, page])),
 };
 

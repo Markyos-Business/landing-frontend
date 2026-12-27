@@ -1315,7 +1315,7 @@ export const homeStoryStyles = [
     "background": "radial-gradient(ellipse at 40% 20%, var(--surface-1), var(--canvas) 80%)",
     "border": "1px solid var(--hairline)",
   } },
-  { ".mk-capture-frame[data-localized=en] .mk-capture-open": {
+  { ".mk-capture-frame[data-preview=scene] .mk-capture-open": {
     "container-type":"inline-size",
     "block-size":"clamp(20rem, 27vw, 26rem)",
   } },

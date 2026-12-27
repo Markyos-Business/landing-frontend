@@ -1,3 +1,4 @@
+import type { Locale } from "@/lib/i18n/locales";
 import type { ReactNode } from "react";
 import { Icon, type IconName } from "../primitives";
 import s from "./ProductScene.module.css";
@@ -13,12 +14,32 @@ export type Panel = {
 
 function statusTone(label: string) {
   if (
-    ["معتمد", "مكتمل", "منشور", "متصل", "تنزيل", "مطابق", "Approved"].includes(
-      label,
-    )
+    [
+      "معتمد",
+      "مكتمل",
+      "منشور",
+      "متصل",
+      "تنزيل",
+      "مطابق",
+      "Approved",
+      "Complete",
+      "Published",
+      "Connected",
+      "Download",
+      "Match",
+    ].includes(label)
   )
     return "approved";
-  if (["قيد الإجابة", "بانتظار الاعتماد", "خارج اللوحة"].includes(label))
+  if (
+    [
+      "قيد الإجابة",
+      "بانتظار الاعتماد",
+      "خارج اللوحة",
+      "In progress",
+      "Pending approval",
+      "Outside palette",
+    ].includes(label)
+  )
     return "review";
   return "pending";
 }
@@ -63,10 +84,12 @@ export function Tiles({ items }: { items: Row[] }) {
 
 export function PreviewSurface({
   name,
+  locale = "en",
   panel,
   sidebar,
 }: {
   name: string;
+  locale?: Locale;
   panel: Panel;
   sidebar?: ReactNode;
 }) {
@@ -93,11 +116,11 @@ export function PreviewSurface({
         <span className={s.menu}>
           <span>
             <Icon name="copy" size={17} />
-            نسخ الرابط
+            {locale === "ar" ? "نسخ الرابط" : "Copy link"}
           </span>
           <span>
             <Icon name="package" size={17} />
-            تنزيل الملف
+            {locale === "ar" ? "تنزيل الملف" : "Download file"}
           </span>
         </span>
       )}

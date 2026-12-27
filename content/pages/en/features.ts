@@ -481,10 +481,10 @@ export const featurePages: PageDoc[] = [
     shortTitle: "Sharing and viewers",
     title: "Sharing and viewers · Markyos",
     description:
-      "Share the right level of access and point teammates to Ask the Brand for everyday questions.",
+      "Share what each person needs and point teammates to Ask the Brand for everyday questions.",
     breadcrumbs: PLATFORM_TRAIL,
     header: {
-      title: "Clear permissions, instant brand answers",
+      title: "Clear permissions and answers for your team",
       leadStrong: "Choose who edits and who views, and review roles at any time.",
       lead: "Point teammates to Ask the Brand for everyday questions about products and terms.",
     },
