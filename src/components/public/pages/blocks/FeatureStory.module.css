@@ -438,6 +438,8 @@
 .outline li > i,
 .illustrated li > i {
   grid-row: span 2;
+  /* Keep the icon square: the folder glyphs are rotated, and a stretched box swings them out of the row. */
+  align-self: start;
 }
 .illustrated {
   align-items: center;
