@@ -38,7 +38,7 @@
 }
 .options button[aria-pressed=true] {
   background: var(--mk-blue-soft);
-  border-color: color-mix(in srgb, var(--mk-blue) 22%, transparent);
+  border-color: color-mix(in srgb, var(--mk-blue) 36%, transparent);
   color: var(--mk-blue-ink);
 }
 .options small { margin-inline-start: auto; color: var(--text-muted); font-size: var(--fs-eyebrow); }

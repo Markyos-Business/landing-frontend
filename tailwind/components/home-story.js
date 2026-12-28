@@ -341,7 +341,7 @@ export const homeStoryStyles = [
   } },
   { ".mk-hs-app-stages li[data-state=\"now\"]": {
     "background": "var(--mk-blue-soft)",
-    "box-shadow": "inset 0 0 0 1px color-mix(in srgb, var(--mk-blue) 22%, transparent)",
+    "box-shadow": "inset 0 0 0 1px color-mix(in srgb, var(--mk-blue) 36%, transparent)",
     "color": "var(--text)",
   } },
   { ".mk-hs-app-ring": {
