@@ -8,6 +8,7 @@ export const controlsStyles = [
   } },
   { ".mk-outline": {
     "background": "var(--ghost-fill)",
+    "box-shadow": "inset 0 0 0 1px var(--hairline-strong)",
     "border": "0",
     "color": "var(--text)",
   } },

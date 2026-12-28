@@ -2,7 +2,7 @@
  * The homepage, copy v6, in the reference design's language (direction A).
  *
  * Start-aligned headlines, plain muted eyebrows, product pictures that
- * stand upright and come flat on scroll, edged cards with no shadow, rows of
+ * stand upright and come flat on scroll, lightly raised cards, rows of
  * four features with no boxes at all, and one joined pricing panel. Every
  * rule is logical, so the Arabic page is the mirror of the English one
  * without a second rule.
@@ -83,15 +83,15 @@ export const homeStoryStyles = [
     "overflow": "clip",
     "border-radius": "16px",
     "background": "var(--surface-2)",
-    "box-shadow": "inset 0 0 0 1px var(--hairline-strong)",
+    "box-shadow": "var(--lift-card)",
     "transition": "box-shadow 250ms var(--mk-ease), background-color 250ms var(--mk-ease)",
   } },
   { ".mk-hs-card .mk-outline, .mk-hs-plan .mk-outline": {
     "background": "var(--canvas)",
-    "box-shadow": "inset 0 0 0 1px var(--hairline-strong)",
+    "box-shadow": "inset 0 0 0 1px var(--hairline-strong), var(--shadow-small)",
   } },
   { ".mk-hs-card:hover": {
-    "box-shadow": "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 34%, var(--hairline-strong))",
+    "box-shadow": "inset 0 0 0 1px var(--mk-blue-edge), var(--shadow-panel)",
   } },
   { ".mk-hs-card-title": {
     "margin": "0",
@@ -169,14 +169,13 @@ export const homeStoryStyles = [
     "inset-block-start": "-30%",
     "inset-inline": "10% 25%",
     "block-size": "80%",
-    "background": "none",
+    "background": "radial-gradient(closest-side, var(--mk-blue-soft), transparent)",
     "opacity": "0.75",
     "pointer-events": "none",
   } },
   /* The shader background (HeroShader.tsx). It fades in after its first
      frame and fades out into the page under the product shot. */
   { ".mk-hs-hero-shader": {
-    "filter": "invert(1) grayscale(1) contrast(.9) brightness(1.06)",
     "position": "absolute",
     "inset": "0",
     "display": "block",
@@ -229,10 +228,10 @@ export const homeStoryStyles = [
     "gap": "0.375rem",
     /* A 44px target on touch without making the line taller on desktop. */
     "min-block-size": "2rem",
-    "color": "var(--text-secondary)",
+    "color": "var(--mk-blue-ink)",
     "transition": "color var(--mk-dur-fast) var(--mk-ease)",
   } },
-  { ".mk-hs-hero-demo:hover": { "color": "var(--accent-on-soft)" } },
+  { ".mk-hs-hero-demo:hover": { "color": "var(--mk-blue-deep)" } },
   { "@media (pointer: coarse)": { ".mk-hs-hero-demo": { "min-block-size": "2.75rem" } } },
   { ".mk-hs-hero-stage": {
     "position": "relative",
@@ -253,7 +252,7 @@ export const homeStoryStyles = [
     "min-block-size": "29rem",
     "border-radius": "18px",
     "background": "var(--canvas)",
-    "box-shadow": "inset 0 0 0 1px var(--hairline-strong), 0 60px 120px -40px rgba(20,24,40,.22)",
+    "box-shadow": "inset 0 0 0 1px var(--hairline-strong), 0 6px 16px -6px rgb(16 32 68 / .12), 0 44px 96px -32px rgb(23 53 125 / .28)",
     "font-size": "0.8125rem",
     "color": "var(--text-secondary)",
     "transform-origin": "50% 100%",
@@ -341,7 +340,7 @@ export const homeStoryStyles = [
   } },
   { ".mk-hs-app-stages li[data-state=\"now\"]": {
     "background": "var(--mk-blue-soft)",
-    "box-shadow": "inset 0 0 0 1px color-mix(in srgb, var(--mk-blue) 36%, transparent)",
+    "box-shadow": "inset 0 0 0 1px var(--mk-blue-edge)",
     "color": "var(--text)",
   } },
   { ".mk-hs-app-ring": {
@@ -383,8 +382,8 @@ export const homeStoryStyles = [
     "align-items": "center",
     "padding": "1.125rem",
     "border-radius": "12px",
-    "background": "var(--surface-2)",
-    "box-shadow": "inset 0 0 0 1px var(--hairline)",
+    "background": "linear-gradient(125deg, var(--surface-2), var(--mk-blue-soft))",
+    "box-shadow": "inset 0 0 0 1px color-mix(in srgb, var(--mk-blue) 20%, transparent)",
     "line-height": "1.7",
     "color": "var(--text)",
   } },
@@ -476,7 +475,7 @@ export const homeStoryStyles = [
     "padding": "12px",
     "border-radius": "10px",
     "background": "var(--canvas)",
-    "box-shadow": "inset 0 0 0 1px var(--hairline-strong)",
+    "box-shadow": "inset 0 0 0 1px var(--hairline-strong), var(--shadow-small)",
     "transition": "translate 400ms var(--mk-ease)",
   } },
   { ".mk-hs-lang:first-child": { "translate": "0 -8px" } },
@@ -615,6 +614,7 @@ export const homeStoryStyles = [
     "inset-inline": "44% 12%",
     "background": "var(--solid)",
     "color": "var(--solid-ink)",
+    "box-shadow": "var(--shadow-accent)",
   } },
   /* On a phone the bars are too short for their labels at the desktop
      spans, so each one gets three fifths of the row, still overlapping in
@@ -776,7 +776,7 @@ export const homeStoryStyles = [
     "inset": "0",
     "border-radius": "18px",
     "background": "var(--canvas)",
-    "box-shadow": "inset 0 0 0 1px var(--hairline), 0 40px 80px -30px rgba(20,24,40,.22)",
+    "box-shadow": "var(--lift-blue)",
     "transition": "translate 600ms var(--mk-ease)",
   } },
   { ".mk-hs-guide-sheet-3": { "translate": "0 -3.5rem", "opacity": "0.4" } },
@@ -878,7 +878,7 @@ export const homeStoryStyles = [
     "padding": "1rem",
     "border-radius": "16px",
     "background": "var(--canvas)",
-    "box-shadow": "inset 0 0 0 1px var(--hairline), 0 40px 80px -30px rgba(20,24,40,.22)",
+    "box-shadow": "var(--lift-blue)",
   } },
   { ".mk-hs-asset-library": {
     "grid-area": "label",
@@ -1025,7 +1025,7 @@ export const homeStoryStyles = [
     "margin-block-start": "clamp(2rem, 4vw, 3rem)",
     "border-radius": "18px",
     "overflow": "clip",
-    "box-shadow": "inset 0 0 0 1px var(--hairline-strong)",
+    "box-shadow": "var(--lift-blue)",
   } },
   { "@media (width >= 48rem)": {
     ".mk-hs-plans": { "grid-template-columns": "repeat(3, minmax(0, 1fr))" },
@@ -1039,7 +1039,11 @@ export const homeStoryStyles = [
     "flex-direction": "column",
     "gap": "1rem",
     "padding": "1.75rem",
-    "background": "var(--surface-2)",
+    "background": "var(--canvas)",
+  } },
+  { ".mk-hs-plan[data-lit=\"true\"]": {
+    "background": "linear-gradient(180deg, var(--mk-blue-soft), var(--canvas))",
+    "box-shadow": "inset 0 3px 0 var(--mk-blue)",
   } },
   { ".mk-hs-plan-name": {
     "margin": "0",
@@ -1128,10 +1132,9 @@ export const homeStoryStyles = [
     "border-block-start": "1px solid var(--hairline)",
   } },
   { ".mk-hs-final-glow": {
-    "filter": "invert(1) grayscale(1)",
     "position": "absolute",
     "inset": "0",
-    "background": "linear-gradient(90deg,rgb(9 10 17 / .95) 5%,rgb(9 10 17 / .6) 58%,rgb(9 10 17 / .18)), url(/brand/mk-cobalt.webp) 50% 48% / cover",
+    "background": "linear-gradient(90deg, rgb(246 249 255 / .98) 5%, rgb(233 241 255 / .91) 58%, rgb(192 214 255 / .65)), url(/brand/mk-cobalt.webp) 50% 48% / cover",
     "pointer-events": "none",
   } },
   { "[dir=\"rtl\"] .mk-hs-final-glow": { "transform": "scaleX(-1)" } },
@@ -1295,7 +1298,7 @@ export const homeStoryStyles = [
     "padding": "clamp(1.75rem, 3.5vw, 2.75rem)",
     "border-radius": "22px",
     "background": "var(--surface-2)",
-    "box-shadow": "inset 0 0 0 1px var(--hairline)",
+    "box-shadow": "var(--lift-card)",
   } },
   { ".mk-v7-faq-grid": {
     "display": "grid",

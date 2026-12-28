@@ -39,19 +39,16 @@ export const pricingStyles = [
     "flex-direction": "column",
     "border-radius": "22px",
     "background": "var(--surface-1)",
-    "box-shadow": "inset 0 0 0 1px var(--hairline-strong)",
+    "box-shadow": "var(--lift-card)",
     "transition":
       "box-shadow var(--mk-dur-base) var(--mk-ease), background-color var(--mk-dur-base) var(--mk-ease), translate var(--mk-dur-base) var(--mk-ease), filter var(--mk-dur-base) var(--mk-ease)",
   } },
   { "@media (hover: hover) and (pointer: fine)": [
     { ".mk-plan:hover": {
-      "box-shadow": "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 32%, var(--hairline-strong))",
+      "box-shadow": "inset 0 0 0 1px var(--mk-blue-edge), var(--shadow-panel)",
     } },
     { ".mk-plan-lit:hover": {
-      "box-shadow":
-        "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 52%, transparent)," +
-        "0 0 0 5px color-mix(in oklab, var(--accent-edge) 11%, transparent)," +
-        "0 36px 84px -24px color-mix(in oklab, var(--accent-edge) 52%, transparent)",
+      "box-shadow": "inset 0 0 0 2px var(--mk-blue), var(--shadow-panel)",
     } },
   ] },
 
@@ -84,10 +81,7 @@ export const pricingStyles = [
       "linear-gradient(to bottom," +
       " color-mix(in oklab, var(--accent-edge) 9%, transparent)," +
       " transparent 44%), var(--surface-1)",
-    "box-shadow":
-      "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 38%, transparent)," +
-      "0 0 0 5px color-mix(in oklab, var(--accent-edge) 8%, transparent)," +
-      "0 34px 80px -26px color-mix(in oklab, var(--accent-edge) 45%, transparent)",
+    "box-shadow": "inset 0 0 0 1px var(--mk-blue-edge), var(--shadow-panel)",
   } },
 
   /* -- The badge on the recommended card ----------------------------------
@@ -533,9 +527,9 @@ export const pricingStyles = [
     "padding-block": "clamp(2.5rem, 5vw, 4rem) clamp(3.5rem, 6vw, 5rem)",
   } },
   { ".mk-p52-hero > .mk-aurora": {
-    "background": "linear-gradient(180deg,black,rgb(7 10 23 / .66) 45%,black 98%), url(/brand/mk-cobalt.webp) center/cover",
+    "background": "linear-gradient(180deg, white, rgb(221 233 255 / .83) 45%, white 98%), url(/brand/mk-cobalt.webp) center/cover",
     "animation": "none",
-    "filter": "invert(1) grayscale(1)",
+    "filter": "none",
     "inset": "0",
     "opacity": "1",
     "block-size": "min(58rem,75%)",
@@ -588,7 +582,7 @@ export const pricingStyles = [
     "inline-size": "calc((100% - 6px) / 2)",
     "border-radius": "var(--radius-pill)",
     "background": "var(--surface-1)",
-    "box-shadow": "0 1px 2px oklch(1 0 0 / 0.12), 0 4px 10px -4px oklch(0 0 0 / 0.65)",
+    "box-shadow": "var(--shadow-small)",
     "transition": "transform 360ms cubic-bezier(0.32, 0.72, 0, 1)",
   } },
   { "@media (prefers-reduced-motion: reduce)": {

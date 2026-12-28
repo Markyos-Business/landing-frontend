@@ -28,7 +28,7 @@
   border-radius: 1.45rem;
   background: var(--surface-0);
   overflow: clip;
-  box-shadow: 0 1.8rem 4rem rgb(0 0 0 / 0.24);
+  box-shadow: var(--shadow-panel);
 }
 .sample[data-color="0"] {
   --main: var(--ink);

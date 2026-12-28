@@ -27,7 +27,7 @@
   content: "";
   position: absolute;
   inset: -30%;
-  background: none;
+  background: radial-gradient(closest-side, rgb(46 102 255 / .14), transparent);
 }
 .stack {
   position: absolute;
@@ -47,7 +47,7 @@
     inset 0 0 1cqw rgb(236 246 255 / 0.6),
     0 0.48cqw 0.15cqw rgb(133 169 239),
     -0.38cqw 0.85cqw 0.35cqw rgb(21 47 106),
-    -5cqw 9cqw 10cqw rgb(0 4 24 / 0.55);
+    -4cqw 8cqw 9cqw rgb(12 37 104 / .28);
   transform: translateZ(var(--z));
 }
 .palette {

@@ -50,7 +50,7 @@
   background: linear-gradient(150deg, var(--mk-demo-tile), var(--mk-demo-well) 60%);
   border: 1px solid var(--hairline-strong);
   border-radius: 22px;
-  box-shadow: 0 18px 70px -32px color-mix(in srgb, var(--mk-demo-core) 18%, transparent);
+  box-shadow: var(--shadow-panel);
 }
 .header {
   padding-block-end: 1rem;
@@ -106,7 +106,7 @@
   margin-block-start: .875rem;
   border-end-start-radius: 4px;
   background: var(--canvas);
-  box-shadow: inset 0 0 0 1px var(--hairline);
+  box-shadow: var(--lift-card);
   color: var(--text-secondary);
 }
 .response strong { color: var(--text); }
@@ -116,14 +116,14 @@
   width: 100%;
   border: 1px solid color-mix(in srgb, var(--mk-demo-line) 60%, transparent);
   background: var(--canvas);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--mk-demo-line) 5.5%, transparent);
+  box-shadow: var(--shadow-small);
   padding: .875rem;
   border-radius: 15px;
   font-size: .93rem;
   text-align: start;
   justify-content: space-between;
 }
-.prompt:hover { border-color: var(--mk-demo-pale); }
+.prompt:hover { border-color: var(--mk-blue-edge); }
 .prompt > :last-child {
   display: grid;
   place-items: center;
