@@ -262,7 +262,7 @@ export const transitionStyles = [
       "pointer-events": "none",
       "opacity": "0",
       "background":
-        "radial-gradient(360px circle at var(--mx, 50%) var(--my, 20%), oklch(0.62 0.2 258 / 0.13), transparent 72%)",
+        "radial-gradient(360px circle at var(--mx, 50%) var(--my, 20%), rgba(20,24,40,.04), transparent 72%)",
       "transition": "opacity 280ms var(--ease-smooth)",
     } },
     { ":where(.mk-spot, .mk-plan, .mk-card, .mk-p52-addon, .mk-nabeeh-card, .mk-nabeeh-stage):hover::before": {

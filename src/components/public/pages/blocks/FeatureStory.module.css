@@ -375,7 +375,7 @@
   padding: var(--gap);
   border: var(--rim);
   border-radius: 1.35rem;
-  background: linear-gradient(140deg, rgb(32 35 44), var(--surface-1));
+  background: var(--surface-2);
   min-height: 14rem;
   display: grid;
   align-items: center;

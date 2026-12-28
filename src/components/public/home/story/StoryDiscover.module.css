@@ -35,7 +35,7 @@
   border: var(--edge);
   background: var(--surface-0);
   border-radius: 1rem;
-  box-shadow: 0 1.75rem 3rem rgb(0 0 0 / 0.45);
+  box-shadow: 0 1.75rem 3rem rgba(20,24,40,.22);
 }
 .projects {
   padding-inline: 1.25rem;

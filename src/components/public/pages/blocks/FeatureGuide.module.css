@@ -7,7 +7,7 @@
   );
   --line: 1px solid color-mix(in srgb, var(--text) 13%, transparent);
   --muted: color-mix(in srgb, var(--text) 72%, var(--surface-0));
-  --blue: color-mix(in srgb, var(--mk-blue-deep) 56%, white);
+  --blue: var(--text);
   --space: clamp(3.75rem, 7.5vw, 6.75rem);
   color: var(--text);
 }

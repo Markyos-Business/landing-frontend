@@ -18,7 +18,7 @@ export const cookieStyles = [
     "padding": "1rem 1.25rem",
     "border-radius": "var(--radius-card)",
     "background": "var(--surface-2)",
-    "box-shadow": "inset 0 0 0 1px var(--hairline-strong), 0 24px 48px -12px rgba(0, 0, 0, 0.7)",
+    "box-shadow": "inset 0 0 0 1px var(--hairline-strong), 0 24px 48px -12px rgba(20,24,40,.22)",
     "font-size": "var(--fs-ui)",
   } },
   { ".mk-cookie-actions": {

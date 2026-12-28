@@ -65,7 +65,7 @@ export const disclosureStyles = [
       "transition": "background-color var(--mk-dur-fast) var(--mk-ease)",
     },
     ".mk-faq-summary:hover": {
-      "background": "rgba(0, 153, 255, 0.04)",
+      "background": "rgba(20, 24, 40, 0.04)",
     },
   } },
 ];

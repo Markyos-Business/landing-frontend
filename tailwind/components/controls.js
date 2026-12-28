@@ -1,37 +1,11 @@
 export const controlsStyles = [
   /* Controls: fills, bands, tables and the billing switch. Registered by tailwind.config.js, in order. */
   /* ── Controls ────────────────────────────────────────────────────────────── */
-  /*
-   * The primary action: the electric blue, white label.
-   *
-   * White-on-near-black until 18 Nov 2026. The brief makes the one accent the
-   * primary button, and white on this blue measures about 8.6:1, so the label
-   * is comfortable at 13px as well as 15.
-   *
-   * The inset lip is the brief's detail and worth keeping: a 1px white
-   * highlight along the top edge at 22%, which reads as a light source above
-   * the page and is the difference between a blue rectangle and a button.
-   */
   { ".mk-solid": {
     "background": "var(--solid)",
     "color": "var(--solid-ink)",
     "box-shadow": "var(--solid-lip)",
   } },
-  /*
-   * The secondary action: a ghost fill, no edge.
-   *
-   * This has now been three things. On the black site it was `--surface-2`
-   * (#1A1A1A on #000), a step you could see. Re-pointed for the light page it
-   * became #F4F6FA on #F7F8FA -- a 1.01:1 step, so the fill stopped being an
-   * affordance and these buttons read as floating labels; the fix then was to
-   * make the edge the affordance.
-   *
-   * On this ground the fill works again, and the brief is explicit that the
-   * secondary button has a fill and *no* border: white at 8% over a near-black
-   * page is a clearly visible object, and dropping the ring means the two CTAs
-   * beside each other differ by fill alone, which is what makes the pair read
-   * as one control with a primary.
-   */
   { ".mk-outline": {
     "background": "var(--ghost-fill)",
     "border": "0",
@@ -56,7 +30,7 @@ export const controlsStyles = [
        is always the lighter of the two -- instead of being a sheet of white
        across a near-black page. */
     "background": "var(--surface-1)",
-    "box-shadow": "0 0 0 1px rgba(255, 255, 255, 0.064)",
+    "box-shadow": "0 0 0 1px var(--hairline)",
   } },
   /*
    * Centre an absolutely-positioned decoration on the inline axis.

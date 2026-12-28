@@ -2,7 +2,7 @@
   --edge: 1px solid color-mix(in srgb, var(--text) 11%, transparent);
   --ink: color-mix(in srgb, var(--text) 92%, transparent);
   --low: color-mix(in srgb, var(--text) 62%, transparent);
-  --hint: color-mix(in srgb, var(--mk-blue-deep) 43%, white);
+  --hint: var(--text);
   --sheet: color-mix(in srgb, var(--surface-1) 65%, var(--canvas));
   --lift: color-mix(in srgb, var(--text) 5%, var(--sheet));
   position: absolute;
@@ -72,7 +72,7 @@
   );
   border-radius: 0.75em 0.75em 1.6em 1.6em;
   transform: rotate(-9deg);
-  box-shadow: 0 1.4em 3em rgb(0 0 0/0.55);
+  box-shadow: 0 1.4em 3em rgba(20,24,40,.22);
 }
 .cup::before {
   content: "";
@@ -101,7 +101,7 @@
   border: var(--edge);
   background: linear-gradient(145deg, var(--surface-1), var(--sheet) 70%);
   box-shadow:
-    0 1.5em 4em rgb(0 0 0/0.36),
+    0 1.5em 4em rgba(20,24,40,.22),
     inset 0 1px rgb(255 255 255/0.04);
   mask-image: linear-gradient(to bottom, black 74%, rgb(0 0 0/0.56) 99%);
 }
@@ -178,8 +178,8 @@
   background: color-mix(in srgb, var(--hint) 7%, transparent);
 }
 .status[data-tone="1"] {
-  color: rgb(138 210 180);
-  background: rgb(74 195 162/0.07);
+  color: var(--success);
+  background: var(--mk-state-approved-soft);
 }
 .status[data-tone="2"] {
   color: var(--low);
@@ -297,7 +297,7 @@
   aspect-ratio: 1;
   border-radius: 0.45em;
   background: linear-gradient(135deg, var(--surface-2), var(--canvas));
-  box-shadow: 0 0.4em 1em rgb(0 0 0/0.38);
+  box-shadow: 0 0.4em 1em rgba(20,24,40,.22);
 }
 .filename,
 .logos > span > bdi {
@@ -313,7 +313,7 @@
   line-height: 1.4;
 }
 .filename i {
-  color: rgb(123 211 175);
+  color: var(--success);
 }
 .menu {
   display: none;
@@ -524,7 +524,7 @@
   transform: rotate(-5deg);
   padding: 1.5em;
   background: linear-gradient(130deg, var(--surface-2), var(--canvas));
-  box-shadow: 0 1.2em 2em rgb(0 0 0/0.5);
+  box-shadow: 0 1.2em 2em rgba(20,24,40,.22);
 }
 .business bdi:last-child {
   margin-top: 3.5em;
@@ -586,7 +586,7 @@
     border-radius: 0.85em;
     border: var(--edge);
     background: linear-gradient(130deg, var(--lift), var(--surface-1));
-    box-shadow: 0 1.25em 3em rgb(0 0 0/0.65);
+    box-shadow: 0 1.25em 3em rgba(20,24,40,.22);
     font-size: 0.91em;
   }
   .menu > span {
@@ -604,7 +604,7 @@
   }
   .scene[data-scene="strategy-purpose"] .editor,
   .scene[data-scene="nabeeh-draft-review"] .tiles > span:last-child {
-    box-shadow: 0 1.5em 2.5em rgb(0 0 0/0.5);
+    box-shadow: 0 1.5em 2.5em rgba(20,24,40,.22);
     transform: translateY(0.7em);
   }
 }
@@ -822,7 +822,7 @@
     padding-inline: 3%;
   }
   .report .score {
-    box-shadow: 0 0 3em rgb(90 126 255 / 0.1);
+    box-shadow: none;
   }
   .typeLab {
     padding-block: 1em;
@@ -866,14 +866,14 @@
   font-size: 0.75rem;
 }
 .scene .status[data-state="approved"] {
-  background: rgb(74 195 162 / 0.07);
-  color: rgb(138 210 180);
+  background: var(--mk-state-approved-soft);
+  color: var(--success);
 }
 .scene .status[data-state="pending"] {
   background: var(--hairline);
   color: var(--low);
 }
 .scene .status[data-state="review"] {
-  background: rgb(184 132 44 / 0.09);
-  color: rgb(221 191 138);
+  background: var(--mk-state-review-soft);
+  color: var(--mk-state-review);
 }

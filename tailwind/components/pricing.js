@@ -533,9 +533,9 @@ export const pricingStyles = [
     "padding-block": "clamp(2.5rem, 5vw, 4rem) clamp(3.5rem, 6vw, 5rem)",
   } },
   { ".mk-p52-hero > .mk-aurora": {
-    "background": "linear-gradient(180deg,var(--canvas),rgb(7 10 23 / .66) 45%,var(--canvas) 98%), url(/brand/mk-cobalt.webp) center/cover",
+    "background": "linear-gradient(180deg,black,rgb(7 10 23 / .66) 45%,black 98%), url(/brand/mk-cobalt.webp) center/cover",
     "animation": "none",
-    "filter": "none",
+    "filter": "invert(1) grayscale(1)",
     "inset": "0",
     "opacity": "1",
     "block-size": "min(58rem,75%)",
@@ -911,7 +911,7 @@ export const pricingStyles = [
       " transparent 52%), var(--surface-1)",
     "box-shadow":
       "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 28%, var(--hairline-strong))," +
-      "0 28px 64px -26px oklch(0.485 0.291 264.1 / 0.28)",
+      "0 28px 64px -26px rgba(20,24,40,.22)",
   } },
   { ".mk-nabeeh-card-head": {
     "display": "flex",
@@ -1025,7 +1025,7 @@ export const pricingStyles = [
     "background": "linear-gradient(180deg, var(--accent-edge) 0%, var(--accent) 100%)",
     "box-shadow":
       "inset 0 1px 0 oklch(1 0 0 / 0.28)," +
-      "0 18px 48px -14px oklch(0.485 0.291 264.1 / 0.65)",
+      "0 18px 48px -14px rgba(20,24,40,.22)",
   } },
   { ".mk-nabeeh-eyes": {
     "animation": "mk-nabeeh-blink 4.4s ease-in-out infinite",
@@ -1053,7 +1053,7 @@ export const pricingStyles = [
       " transparent 58%), var(--surface-1)",
     "box-shadow":
       "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 30%, var(--hairline-strong))," +
-      "0 32px 72px -28px oklch(0.485 0.291 264.1 / 0.35)",
+      "0 32px 72px -28px rgba(20,24,40,.22)",
   } },
   { ".mk-nabeeh-arena": {
     "position": "relative",
@@ -1067,7 +1067,7 @@ export const pricingStyles = [
     "inline-size": "15rem",
     "block-size": "15rem",
     "border-radius": "50%",
-    "background": "radial-gradient(50% 50% at 50% 50%, oklch(0.485 0.291 264.1 / 0.32), transparent 72%)",
+    "background": "none",
     "pointer-events": "none",
     "animation": "mk-nabeeh-pulse 4.8s ease-in-out infinite",
   } },
@@ -1127,7 +1127,7 @@ export const pricingStyles = [
     "inline-size": "11rem",
     "block-size": "11rem",
     "border-radius": "50%",
-    "background": "radial-gradient(50% 50% at 50% 50%, oklch(0.485 0.291 264.1 / 0.28), transparent 72%)",
+    "background": "none",
     "pointer-events": "none",
   } },
   { ".mk-nabeeh-node": {
@@ -1155,7 +1155,7 @@ export const pricingStyles = [
     "color": "var(--text)",
     "box-shadow":
       "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 52%, transparent)," +
-      "0 8px 24px -12px oklch(0.485 0.291 264.1 / 0.45)",
+      "0 8px 24px -12px rgba(20,24,40,.22)",
   } },
   { ".mk-nabeeh-node-dot": {
     "inline-size": "0.45rem",

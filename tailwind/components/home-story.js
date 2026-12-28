@@ -8,8 +8,6 @@
  * without a second rule.
  */
 
-const COBALT = "oklch(0.485 0.291 264.1)";
-
 export const homeStoryStyles = [
   /* ── Shared ─────────────────────────────────────────────────────────── */
   { ".mk-hs-section": {
@@ -84,9 +82,13 @@ export const homeStoryStyles = [
     "position": "relative",
     "overflow": "clip",
     "border-radius": "16px",
-    "background": "oklch(0.18 0.004 286 / 0.6)",
+    "background": "var(--surface-2)",
     "box-shadow": "inset 0 0 0 1px var(--hairline-strong)",
     "transition": "box-shadow 250ms var(--mk-ease), background-color 250ms var(--mk-ease)",
+  } },
+  { ".mk-hs-card .mk-outline, .mk-hs-plan .mk-outline": {
+    "background": "var(--canvas)",
+    "box-shadow": "inset 0 0 0 1px var(--hairline-strong)",
   } },
   { ".mk-hs-card:hover": {
     "box-shadow": "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 34%, var(--hairline-strong))",
@@ -167,13 +169,14 @@ export const homeStoryStyles = [
     "inset-block-start": "-30%",
     "inset-inline": "10% 25%",
     "block-size": "80%",
-    "background": `radial-gradient(closest-side, color-mix(in oklab, ${COBALT} 55%, transparent), transparent 75%)`,
+    "background": "none",
     "opacity": "0.75",
     "pointer-events": "none",
   } },
   /* The shader background (HeroShader.tsx). It fades in after its first
      frame and fades out into the page under the product shot. */
   { ".mk-hs-hero-shader": {
+    "filter": "invert(1) grayscale(1) contrast(.9) brightness(1.06)",
     "position": "absolute",
     "inset": "0",
     "display": "block",
@@ -249,8 +252,8 @@ export const homeStoryStyles = [
     "grid-template-columns": "13rem 19rem minmax(0, 1fr)",
     "min-block-size": "29rem",
     "border-radius": "18px",
-    "background": "oklch(0.17 0.004 286)",
-    "box-shadow": "inset 0 0 0 1px var(--hairline-strong), 0 60px 120px -40px oklch(0 0 0 / 0.9)",
+    "background": "var(--canvas)",
+    "box-shadow": "inset 0 0 0 1px var(--hairline-strong), 0 60px 120px -40px rgba(20,24,40,.22)",
     "font-size": "0.8125rem",
     "color": "var(--text-secondary)",
     "transform-origin": "50% 100%",
@@ -309,7 +312,7 @@ export const homeStoryStyles = [
     "border-radius": "8px",
   } },
   { ".mk-hs-app-nav li[data-active=\"true\"]": {
-    "background": "oklch(1 0 0 / 0.06)",
+    "background": "var(--secondary)",
     "color": "var(--text)",
   } },
   { ".mk-hs-app-label": {
@@ -337,8 +340,8 @@ export const homeStoryStyles = [
     "border-radius": "8px",
   } },
   { ".mk-hs-app-stages li[data-state=\"now\"]": {
-    "background": `color-mix(in oklab, ${COBALT} 28%, transparent)`,
-    "box-shadow": `inset 0 0 0 1px color-mix(in oklab, ${COBALT} 60%, transparent)`,
+    "background": "var(--secondary)",
+    "box-shadow": "inset 0 0 0 1px var(--hairline-strong)",
     "color": "var(--text)",
   } },
   { ".mk-hs-app-ring": {
@@ -380,8 +383,8 @@ export const homeStoryStyles = [
     "align-items": "center",
     "padding": "1.125rem",
     "border-radius": "12px",
-    "background": "linear-gradient(120deg, var(--surface-1), color-mix(in srgb, var(--mk-blue-deep) 12%, var(--surface-1)))",
-    "box-shadow": `inset 0 0 0 1px color-mix(in oklab, ${COBALT} 55%, transparent)`,
+    "background": "var(--surface-2)",
+    "box-shadow": "inset 0 0 0 1px var(--hairline)",
     "line-height": "1.7",
     "color": "var(--text)",
   } },
@@ -395,7 +398,7 @@ export const homeStoryStyles = [
   { ".mk-hs-app-actions span": {
     "padding": "0.375rem 0.75rem",
     "border-radius": "8px",
-    "background": "oklch(1 0 0 / 0.06)",
+    "background": "var(--secondary)",
     "box-shadow": "inset 0 0 0 1px var(--hairline-strong)",
     "color": "var(--text)",
   } },
@@ -410,7 +413,7 @@ export const homeStoryStyles = [
     "padding": "0.875rem 1rem",
     "max-inline-size": "34rem",
     "border-radius": "10px",
-    "background": "oklch(1 0 0 / 0.04)",
+    "background": "var(--secondary)",
     "box-shadow": "inset 0 0 0 1px var(--hairline)",
     "font-size": "var(--fs-ui)",
     "line-height": "1.7",
@@ -472,7 +475,7 @@ export const homeStoryStyles = [
     "block-size": "104px",
     "padding": "12px",
     "border-radius": "10px",
-    "background": "oklch(0.2 0.004 286)",
+    "background": "var(--canvas)",
     "box-shadow": "inset 0 0 0 1px var(--hairline-strong)",
     "transition": "translate 400ms var(--mk-ease)",
   } },
@@ -491,7 +494,7 @@ export const homeStoryStyles = [
     "display": "block",
     "block-size": "4px",
     "border-radius": "2px",
-    "background": "oklch(1 0 0 / 0.18)",
+    "background": "var(--hairline-strong)",
   } },
   { ".mk-hs-lang i[data-short=\"true\"]": { "inline-size": "60%" } },
   /* The road from the first question to the handoff, in the reading
@@ -507,12 +510,12 @@ export const homeStoryStyles = [
     "inset-inline": "17px",
     "inset-block-start": "50%",
   } },
-  { ".mk-hs-journey-track": { "border-block-start": "1px dashed oklch(1 0 0 / 0.25)" } },
+  { ".mk-hs-journey-track": { "border-block-start": "1px dashed var(--mk-demo-line)" } },
   { ".mk-hs-journey-fill": {
     "block-size": "2px",
     "margin-block-start": "-0.5px",
-    "background": "oklch(0.62 0.2 262)",
-    "box-shadow": "0 0 10px oklch(0.62 0.2 262 / 0.7)",
+    "background": "var(--solid)",
+    "box-shadow": "none",
     "transform-origin": "0% 50%",
   } },
   { "[dir=\"rtl\"] .mk-hs-journey-fill": { "transform-origin": "100% 50%" } },
@@ -524,8 +527,8 @@ export const homeStoryStyles = [
     "margin-block-start": "-5px",
     "margin-inline-start": "-5px",
     "border-radius": "999px",
-    "border": "1px solid oklch(1 0 0 / 0.7)",
-    "background": "oklch(0.17 0.004 286)",
+    "border": "1px solid var(--mk-demo-line)",
+    "background": "var(--canvas)",
   } },
   { ".mk-hs-journey-node[data-at=\"1\"]": { "inset-inline-start": "38%" } },
   { ".mk-hs-journey-node[data-at=\"2\"]": { "inset-inline-start": "62%" } },
@@ -537,20 +540,20 @@ export const homeStoryStyles = [
     "margin": "-17px 0 0",
     "border": "0",
     "box-shadow": "inset 0 0 0 1px var(--hairline-strong)",
-    "background": "oklch(0.2 0.004 286)",
+    "background": "var(--canvas)",
     "color": "var(--text-secondary)",
   } },
   { ".mk-hs-journey-end[data-at=\"start\"]": { "inset-inline-start": "0" } },
   { ".mk-hs-journey-end[data-at=\"end\"]": {
     "inset-inline-end": "0",
-    "background": "oklch(0.62 0.2 262)",
-    "box-shadow": "0 0 0 4px oklch(0.62 0.2 262 / 0.2), 0 0 18px oklch(0.62 0.2 262 / 0.8)",
+    "background": "var(--solid)",
+    "box-shadow": "none",
     "color": "oklch(1 0 0)",
     "animation": "mk-hs-pulse 2.6s ease-in-out infinite",
   } },
   { "@keyframes mk-hs-pulse": {
-    "0%, 100%": { "box-shadow": "0 0 0 4px oklch(0.62 0.2 262 / 0.2), 0 0 18px oklch(0.62 0.2 262 / 0.8)" },
-    "50%": { "box-shadow": "0 0 0 8px oklch(0.62 0.2 262 / 0.08), 0 0 26px oklch(0.62 0.2 262 / 0.9)" },
+    "0%, 100%": { "box-shadow": "0 0 0 4px var(--secondary)" },
+    "50%": { "box-shadow": "0 0 0 8px var(--surface-2)" },
   } },
   { ".mk-hs-who-nabeeh": {
     "transition": "translate 400ms var(--mk-ease), rotate 400ms var(--mk-ease)",
@@ -598,20 +601,20 @@ export const homeStoryStyles = [
   { ".mk-hs-bar[data-bar=\"1\"]": {
     "inset-block-start": "1rem",
     "inset-inline": "1% 70%",
-    "background": "oklch(0.72 0.17 295 / 0.16)",
-    "box-shadow": "inset 0 0 0 1px oklch(0.72 0.17 295 / 0.45)",
+    "background": "var(--secondary)",
+    "box-shadow": "inset 0 0 0 1px var(--hairline-strong)",
   } },
   { ".mk-hs-bar[data-bar=\"2\"]": {
     "inset-block-start": "4.5rem",
     "inset-inline": "24% 48%",
-    "background": "oklch(0.84 0.16 85 / 0.14)",
-    "box-shadow": "inset 0 0 0 1px oklch(0.84 0.16 85 / 0.45)",
+    "background": "var(--secondary)",
+    "box-shadow": "inset 0 0 0 1px var(--hairline-strong)",
   } },
   { ".mk-hs-bar[data-bar=\"3\"]": {
     "inset-block-start": "8rem",
     "inset-inline": "44% 12%",
-    "background": `color-mix(in oklab, ${COBALT} 24%, transparent)`,
-    "box-shadow": `inset 0 0 0 1px color-mix(in oklab, ${COBALT} 70%, transparent)`,
+    "background": "var(--solid)",
+    "color": "var(--solid-ink)",
   } },
   /* On a phone the bars are too short for their labels at the desktop
      spans, so each one gets three fifths of the row, still overlapping in
@@ -628,8 +631,8 @@ export const homeStoryStyles = [
     "inset-block": "-1.25rem 0",
     "inset-inline-start": "60%",
     "inline-size": "2px",
-    "background": "oklch(0.62 0.2 262)",
-    "box-shadow": "0 0 14px oklch(0.62 0.2 262 / 0.9)",
+    "background": "var(--solid)",
+    "box-shadow": "none",
   } },
   /* Start at 30% of each item's entry, then stagger columns in scroll distance.
    * clip (not hidden) on the wrappers keeps the page as the scroll source.
@@ -746,7 +749,7 @@ export const homeStoryStyles = [
     "gap": "0.25rem",
     "padding": "0.75rem 0.875rem",
     "border-radius": "8px",
-    "background": "oklch(1 0 0 / 0.05)",
+    "background": "var(--secondary)",
   } },
   { ".mk-hs-cell span": { "font-size": "0.75rem", "color": "var(--text-faint)" } },
   { ".mk-hs-cell b": { "font-size": "var(--fs-ui)", "font-weight": "500", "color": "var(--text)" } },
@@ -772,8 +775,8 @@ export const homeStoryStyles = [
     "position": "absolute",
     "inset": "0",
     "border-radius": "18px",
-    "background": "oklch(0.18 0.004 286)",
-    "box-shadow": "inset 0 0 0 1px var(--hairline-strong), 0 40px 80px -30px oklch(0 0 0 / 0.9)",
+    "background": "var(--canvas)",
+    "box-shadow": "inset 0 0 0 1px var(--hairline), 0 40px 80px -30px rgba(20,24,40,.22)",
     "transition": "translate 600ms var(--mk-ease)",
   } },
   { ".mk-hs-guide-sheet-3": { "translate": "0 -3.5rem", "opacity": "0.4" } },
@@ -820,8 +823,8 @@ export const homeStoryStyles = [
     "inset-inline-end": "2rem",
     "padding": "0.25rem 0.625rem",
     "border-radius": "6px",
-    "background": "var(--mk-state-approved-soft, oklch(0.78 0.17 155 / 0.14))",
-    "color": "oklch(0.8 0.15 155)",
+    "background": "var(--mk-state-approved-soft)",
+    "color": "var(--mk-state-approved)",
     "font-size": "0.75rem",
   } },
   /* On a phone the sheet is a third the width, so it tilts less, keeps a
@@ -874,8 +877,8 @@ export const homeStoryStyles = [
     "inline-size": "min(20rem, 100%)",
     "padding": "1rem",
     "border-radius": "16px",
-    "background": "oklch(0.18 0.004 286)",
-    "box-shadow": "inset 0 0 0 1px var(--hairline-strong)",
+    "background": "var(--canvas)",
+    "box-shadow": "inset 0 0 0 1px var(--hairline), 0 40px 80px -30px rgba(20,24,40,.22)",
   } },
   { ".mk-hs-asset-library": {
     "grid-area": "label",
@@ -925,7 +928,7 @@ export const homeStoryStyles = [
   { ".mk-hs-asset-action": {
     "padding": "0.25rem 0.625rem",
     "border-radius": "8px",
-    "background": "oklch(1 0 0 / 0.06)",
+    "background": "var(--secondary)",
     "box-shadow": "inset 0 0 0 1px var(--hairline-strong)",
     "font-size": "0.75rem",
     "font-style": "normal",
@@ -937,8 +940,8 @@ export const homeStoryStyles = [
     "inset-inline-end": "0.5rem",
     "padding": "0.125rem 0.5rem",
     "border-radius": "6px",
-    "background": "oklch(0.2 0.01 160 / 0.85)",
-    "color": "oklch(0.85 0.15 155)",
+    "background": "var(--mk-state-approved-soft)",
+    "color": "var(--mk-state-approved)",
     "font-size": "0.75rem",
     "font-style": "normal",
     "line-height": "1.6",
@@ -1006,7 +1009,7 @@ export const homeStoryStyles = [
     "86%, 100%": { "opacity": "0", "scale": "1" },
   } },
   { "@keyframes mk-asset-press": {
-    "0%, 27%, 38%, 100%": { "background": "oklch(1 0 0 / 0.06)", "color": "var(--text-secondary)" },
+    "0%, 27%, 38%, 100%": { "background": "var(--secondary)", "color": "var(--text-secondary)" },
     "30%, 34%": { "background": "var(--mk-blue)", "color": "white" },
   } },
   { "@keyframes mk-asset-travel": {
@@ -1036,9 +1039,7 @@ export const homeStoryStyles = [
     "flex-direction": "column",
     "gap": "1rem",
     "padding": "1.75rem",
-  } },
-  { ".mk-hs-plan[data-lit=\"true\"]": {
-    "background": `linear-gradient(to bottom, color-mix(in oklab, ${COBALT} 26%, transparent), color-mix(in oklab, ${COBALT} 6%, transparent))`,
+    "background": "var(--surface-2)",
   } },
   { ".mk-hs-plan-name": {
     "margin": "0",
@@ -1127,14 +1128,13 @@ export const homeStoryStyles = [
     "border-block-start": "1px solid var(--hairline)",
   } },
   { ".mk-hs-final-glow": {
+    "filter": "invert(1) grayscale(1)",
     "position": "absolute",
     "inset": "0",
     "background": "linear-gradient(90deg,rgb(9 10 17 / .95) 5%,rgb(9 10 17 / .6) 58%,rgb(9 10 17 / .18)), url(/brand/mk-cobalt.webp) 50% 48% / cover",
     "pointer-events": "none",
   } },
   { "[dir=\"rtl\"] .mk-hs-final-glow": { "transform": "scaleX(-1)" } },
-  { ".mk-hs-final .mk-solid": { "background": "white", "color":"var(--surface-0)", "box-shadow":"none" } },
-  { ".mk-hs-final .mk-solid:hover": { "background": "rgb(224 232 255)" } },
   { ".mk-hs-final-title": {
     "margin": "0",
     "font-size": "var(--fs-h2)",
@@ -1202,7 +1202,7 @@ export const homeStoryStyles = [
     "padding": "1.5rem",
   } },
   { ".mk-page-card-link": { "color": "inherit", "text-decoration": "none" } },
-  { ".mk-page-card-link:hover": { "background": "oklch(0.2 0.004 286 / 0.7)" } },
+  { ".mk-page-card-link:hover": { "background": "var(--surface-2)" } },
   { ".mk-page-bullets": {
     "margin-block": "1rem 0",
     "padding": "0",
@@ -1294,8 +1294,8 @@ export const homeStoryStyles = [
     "margin-inline": "auto",
     "padding": "clamp(1.75rem, 3.5vw, 2.75rem)",
     "border-radius": "22px",
-    "background": "linear-gradient(to bottom, color-mix(in oklab, var(--accent-edge) 8%, transparent), transparent 55%), var(--surface-1)",
-    "box-shadow": "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 26%, var(--hairline-strong))",
+    "background": "var(--surface-2)",
+    "box-shadow": "inset 0 0 0 1px var(--hairline)",
   } },
   { ".mk-v7-faq-grid": {
     "display": "grid",
@@ -1364,7 +1364,7 @@ export const homeStoryStyles = [
     "position": "absolute",
     "inset": "15% 18%",
     "border-radius": "999px",
-    "background": `radial-gradient(closest-side, color-mix(in oklab, ${COBALT} 38%, transparent), transparent 76%)`,
+    "background": "none",
     "pointer-events": "none",
   } },
   { ".mk-capture-grid": {

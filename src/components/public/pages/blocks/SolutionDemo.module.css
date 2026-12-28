@@ -492,10 +492,10 @@
 }
 .responses b {
   font-weight: 500;
-  color: rgb(149 215 186);
+  color: var(--success);
 }
 .responses b[data-different="true"] {
-  color: rgb(255 201 142);
+  color: var(--warning);
 }
 @media (prefers-reduced-motion: no-preference) {
   .asset,

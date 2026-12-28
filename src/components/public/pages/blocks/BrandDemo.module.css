@@ -1,6 +1,6 @@
 .voice,
 .brief {
-  --rim: 1px solid rgb(255 255 255 / 0.18);
+  --rim: 1px solid var(--hairline-strong);
   display: grid;
   align-content: center;
   gap: 1.6rem;
@@ -106,8 +106,8 @@
   justify-content: center;
 }
 .brief .options button:not([aria-pressed="true"]) {
-  background: rgb(14 16 35 / 0.72);
-  color: white;
+  background: var(--surface-2);
+  color: var(--text);
 }
 .evidence {
   display: grid;
@@ -135,8 +135,8 @@
 }
 .evidence > div:last-child {
   grid-column: 1/-1;
-  background: rgb(16 20 32);
-  color: white;
+  background: var(--surface-2);
+  color: var(--text);
   font-size: var(--fs-body);
   border: var(--rim);
 }
@@ -150,7 +150,7 @@
   inset-inline-start: 50%;
   width: 1px;
   height: 2.6rem;
-  background: linear-gradient(rgb(231 245 255 / 0.24), white);
+  background: var(--hairline-strong);
 }
 @media (max-width: 560px) {
   .brief {
@@ -211,7 +211,7 @@
 .projects {
   max-inline-size: 55rem;
   padding: clamp(0.85rem, 2.25vw, 1.65rem);
-  background: linear-gradient(160deg, rgb(24 31 48), var(--surface-1) 70%);
+  background: var(--surface-2);
 }
 .clients,
 .progress ol {
@@ -235,7 +235,7 @@
   border-color: var(--muted);
 }
 .clients button[aria-pressed="true"] {
-  background: rgb(49 98 224 / 0.19);
+  background: var(--secondary);
   border-color: var(--blue);
 }
 .clients button span {
@@ -244,7 +244,7 @@
   display: grid;
   place-items: center;
   background: rgb(171 211 173);
-  color: var(--surface-0);
+  color: var(--text);
   border-radius: 0.8rem;
   grid-row: span 2;
   font-size: 1.35rem;
@@ -276,7 +276,7 @@
   content: "";
   height: 0.3rem;
   border-radius: 1rem;
-  background: rgb(255 255 255 / 0.12);
+  background: var(--hairline-strong);
 }
 .progress li[aria-current] {
   font-weight: var(--mk-weight-card-title);
@@ -902,12 +902,7 @@
 }
 
 .projects[data-studio="true"] {
-  background: linear-gradient(
-    140deg,
-    rgb(73 105 172),
-    rgb(24 33 59) 68%,
-    var(--surface-0)
-  );
+  background: var(--surface-2);
   max-width: 38rem;
   padding: clamp(1rem, 3vw, 2rem);
   container-type: inline-size;
@@ -923,7 +918,7 @@
   background: color-mix(in srgb, var(--surface-0) 80%, transparent);
 }
 .projects[data-studio="true"] .clients button[aria-pressed="true"] {
-  background: var(--surface-2);
+  background: var(--secondary);
   border-color: var(--blue);
   box-shadow: 0 0.45rem 1.8rem rgb(0 0 0/0.2);
 }

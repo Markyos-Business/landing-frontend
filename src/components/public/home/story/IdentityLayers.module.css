@@ -27,7 +27,7 @@
   content: "";
   position: absolute;
   inset: -30%;
-  background: radial-gradient(closest-side, rgb(21 78 250 / 0.34), transparent);
+  background: none;
 }
 .stack {
   position: absolute;

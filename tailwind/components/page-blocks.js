@@ -106,7 +106,7 @@ export const pageBlocksStyles = [
     "padding-inline-end": "18px",
     "border-radius": "var(--radius-widget)",
     "background": "var(--surface-1)",
-    "box-shadow": "0 0 0 1px rgba(255, 255, 255, 0.096),\n    0 12px 26px -20px rgba(0, 0, 0, 0.6)",
+    "box-shadow": "0 0 0 1px var(--hairline),\n    0 12px 26px -20px rgba(20,24,40,.22)",
     "font-size": "var(--fs-ui)",
     "line-height": "1.6",
     "color": "var(--text-secondary)",
@@ -186,7 +186,7 @@ export const pageBlocksStyles = [
     "inset-inline-start": "-8%",
     "inline-size": "48%",
     "border-radius": "50%",
-    "background": "radial-gradient(\n    50% 50% at 50% 50%,\n    rgba(0, 153, 255, 0.13),\n    rgba(0, 153, 255, 0) 70%\n  )",
+    "background": "radial-gradient(\n    50% 50% at 50% 50%,\n    rgba(20, 24, 40, 0.13),\n    rgba(20, 24, 40, 0) 70%\n  )",
   } },
   /* The tint has to clear the shell's own 10px, or the first and last rows'
    fills square off the corners they sit in. */
