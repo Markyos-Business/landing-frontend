@@ -79,6 +79,7 @@ const browser = await launch();
 const problems = [];
 
 for (const vp of VIEWPORTS) {
+  const layouts = new Map();
   const page = await browser.newPage({ viewport: { width: vp.width, height: vp.height } });
   const errors = [];
   const failed = [];
@@ -101,6 +102,14 @@ for (const vp of VIEWPORTS) {
       clientW: document.documentElement.clientWidth,
       h1: document.querySelectorAll("h1").length,
       dir: document.documentElement.dir,
+      // Check the rendered templates too. The registry alone cannot detect a
+      // separate locale route, missing illustration or replaced interactive demo.
+      layout: [...document.querySelectorAll(
+        "main :is(section,h1,h2,h3,details,img,[data-scene],[data-opener],input,button,[data-capture],video,[role=img],[data-kind],[data-mode],form)",
+      )].map((el) => [
+        el.tagName, el.dataset.scene, el.dataset.opener, el.dataset.capture,
+        el.dataset.kind, el.dataset.mode, el.getAttribute("role"),
+      ].filter(Boolean).join(":")),
       // Whatever pokes past the viewport is what actually causes the sideways
       // scroll, so name it rather than only reporting that it happened.
       wide: [...document.querySelectorAll("body *")]
@@ -117,6 +126,17 @@ for (const vp of VIEWPORTS) {
     }
     if (m.h1 !== 1) problems.push(`${vp.name} ${url} has ${m.h1} h1`);
     const wantDir = url.startsWith("/en") ? "ltr" : "rtl";
+    const route = url.replace(/^\/en(?=\/|$)/, "") || "/";
+    // CMS articles and collection sizes can legitimately vary by language.
+    if (!/^\/(blog|guides|help|compare|whats-new)(\/|$)/.test(route)) {
+      const other = layouts.get(route);
+      if (other && JSON.stringify(other) !== JSON.stringify(m.layout)) {
+        const index = Array.from({ length: Math.max(other.length, m.layout.length) })
+          .findIndex((_, i) => other[i] !== m.layout[i]);
+        problems.push(`${vp.name} ${route} locale layout mismatch at ${index}: ${other[index]} vs ${m.layout[index]}`);
+      }
+      layouts.set(route, m.layout);
+    }
     if (m.dir !== wantDir) problems.push(`${vp.name} ${url} dir=${m.dir} want ${wantDir}`);
     if (errors.length) problems.push(`${vp.name} ${url} console: ${errors.slice(0, 2).join(" | ")}`);
     if (failed.length) problems.push(`${vp.name} ${url} request: ${failed.slice(0, 2).join(" | ")}`);

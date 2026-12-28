@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { getLocale } from "@/lib/i18n/dictionary";
 import { HOME } from "@/content/home";
 import { launchOfferLine, teaserPlans } from "@/content/current-pricing";
@@ -11,11 +12,13 @@ import { StoryBuild } from "@/components/public/home/story/StoryBuild";
 import { StoryNabeeh } from "@/components/public/home/story/StoryNabeeh";
 import { StoryMcp } from "@/components/public/home/story/StoryMcp";
 import { StoryPricing } from "@/components/public/home/story/StoryPricing";
+import { StoryResources } from "@/components/public/home/story/StoryResources";
 import { StoryFaq, StoryFinal, StoryFounder } from "@/components/public/home/story/StoryEnd";
 
 export async function generateMetadata() {
   const locale = await getLocale();
-  return { title: { absolute: locale === "ar" ? "ماركيوس · إدارة العلامات التجارية بالذكاء الاصطناعي" : "Markyos · AI Brand Management in Arabic and English" } };
+  // Arabic inherits the homepage metadata from the locale layout.
+  return locale === "ar" ? {} : { title: { absolute: "Markyos · AI Brand Management in Arabic and English" } };
 }
 
 export default async function HomePage() {
@@ -60,6 +63,9 @@ export default async function HomePage() {
       <StoryMcp copy={copy.nabeeh.mcpCard} locale={locale} />
       <StoryPricing copy={copy.pricing} cards={cards} offerLine={offerLine} locale={locale} />
       <StoryFounder copy={copy.founder} />
+      <Suspense fallback={null}>
+        <StoryResources locale={locale} />
+      </Suspense>
       <StoryFaq copy={copy.faq} />
       <StoryFinal copy={copy.final} locale={locale} />
     </>

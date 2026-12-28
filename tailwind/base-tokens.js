@@ -308,13 +308,9 @@ export const baseTheme = {
     "danger": "var(--danger)",
   },
   fontFamily: {
-    /* The Arabic face sits in the display chain on purpose: Bricolage carries no
-     * Arabic glyphs, so without it every Arabic heading fell through to a generic
-     * system sans instead of the matched-weight Arabic type. Font fallback is
-     * per-character, so Latin still renders in Bricolage. */
-    "display": "var(--font-bricolage), var(--font-plex-arabic), \"Inter\", var(--font-inter), sans-serif",
-    "sans": "var(--font-inter), \"Inter\", system-ui, sans-serif",
-    "arabic": "var(--font-plex-arabic), var(--font-inter), sans-serif",
+    "display": "var(--font-site)",
+    "sans": "var(--font-site)",
+    "arabic": "var(--font-site)",
     "mono": "ui-monospace, Menlo, monospace",
   },
   borderRadius: {

@@ -22,54 +22,34 @@ export const proseStyles = [
     "color": "var(--text)",
     "font-family": "var(--font-display)",
     "line-height": "1.25",
-    /* Overridden for Arabic just below — see that rule for why it has to be
-     repeated here rather than inherited. */
+    "font-weight": "var(--mk-weight-card-title)",
     /* More space above a heading than below it, so a heading belongs to the
      text that follows rather than floating between two blocks. */
     "margin-block-start": "2em",
     "margin-block-end": "0.6em",
   } },
-  /*
-   * An article heading written in Arabic.
-   *
-   * `.mk-prose h2` sets `--font-display` in this layer, and the `:lang(ar)`
-   * rule in the base layer cannot reach it: a later layer wins regardless of
-   * specificity. Every heading in every Arabic article was therefore set in
-   * the Latin stack, which has no Arabic glyphs and falls through to Arial.
-   *
-   * Body copy in the same articles was never affected — it inherits, and
-   * nothing in this layer re-declares a family for it.
-   *
-   * `:is()` and not `:where()`: `.mk-prose h2` is (0,1,1), and a selector
-   * built from `:where()` contributes nothing to specificity, so the first
-   * attempt at this rule computed to (0,1,0) and lost silently. `:lang(ar)
-   * .mk-prose :is(h2, h3, h4)` is (0,2,1) and wins.
-   */
   { ":lang(ar) .mk-prose :is(h2, h3, h4)": {
     "font-family": "var(--font-arabic)",
     "letter-spacing": "0",
     "line-height": "var(--mk-lh-display-ar)",
   } },
   { ".mk-prose h2": {
-    "font-size": "1.625rem",
+    "font-size": "var(--fs-subhead)",
   } },
   { ".mk-prose h3": {
-    "font-size": "1.3125rem",
+    "font-size": "1.25rem",
   } },
   { ".mk-prose h4": {
-    "font-size": "1.125rem",
+    "font-size": "var(--fs-h3)",
   } },
-  /* White and underlined, not coloured. The underline is the affordance; blue
-   arrives on hover, which is the one place this site uses it as ink. */
   { ".mk-prose a": {
-    "color": "var(--text)",
-    "text-decoration": "underline",
-    "text-underline-offset": "0.2em",
-    /* Blue arrives over the site's hover duration rather than at once. */
-    "transition": "color var(--mk-dur-fast) var(--mk-ease)",
+    "color": "var(--accent-on-soft)",
+    "font-weight": "600",
+    "transition": "color var(--mk-dur-fast) var(--mk-ease), background-color var(--mk-dur-fast) var(--mk-ease)",
   } },
   { ".mk-prose a:hover": {
-    "color": "var(--accent)",
+    "color": "var(--text)",
+    "background-color": "var(--accent-soft)",
   } },
   { ".mk-prose strong": {
     "color": "var(--text)",

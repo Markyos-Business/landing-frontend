@@ -400,7 +400,7 @@ export function PricingExperience({
                           className="mk-p52-group-btn"
                         >
                           <span className="mk-bidi">{group.title}</span>
-                          <Icon name="chevron" size={14} className={`transition-transform ${expanded ? "rotate-180" : ""}`} />
+                          <Icon name="plus" size={14} className={`transition-transform ${expanded ? "rotate-45" : ""}`} />
                         </button>
                       </th>
                     </tr>

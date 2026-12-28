@@ -5,7 +5,8 @@ import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import type { NavCopy, NavItemCopy, SiteCopy } from "@/content/types";
 import { localeHref } from "@/lib/i18n/href";
 import type { Locale } from "@/lib/i18n/locales";
-import { Chip, Icon } from "@/components/ui";
+import { Chip, Icon, NabeehDome } from "@/components/ui";
+import { MenuFeature } from "./nav/MenuFeature";
 import { LangSwitch } from "./LangSwitch";
 
 /*
@@ -40,6 +41,9 @@ const row = (i: number) => ({ "--i": Math.min(i, 9) }) as CSSProperties;
 function RowLink({ row, locale, chips }: { row: NonNullable<NavItemCopy["groups"]>[number]["items"][number]; locale: Locale; chips?: SiteCopy["chips"] }) {
   return (
     <Link href={localeHref(locale, row.href)} className="flex min-h-11 items-center gap-2 py-2 text-[length:var(--fs-ui)] text-[var(--text)]">
+      {row.icon === "nabeeh" ? <NabeehDome size={24} /> : row.icon ? (
+        <Icon name={row.icon} size={18} className="shrink-0 text-[var(--text-muted)]" />
+      ) : null}
       <span className="mk-bidi">{row.title}</span>
       {row.feature && chips ? <Chip feature={row.feature} chips={chips} /> : null}
     </Link>
@@ -240,13 +244,9 @@ export function MobileNav({ copy, chips, locale }: { copy: NavCopy; chips?: Site
                       ) : null}
 
                       {item.featured ? (
-                        <Link
-                          href={localeHref(locale, item.featured.href)}
-                          className="mk-nav-feature-sm mb-3 block"
-                        >
-                          <span className="mk-bidi block text-[length:var(--fs-ui)] font-medium text-[var(--text)]">{item.featured.title}</span>
-                          <span className="mk-bidi block text-[length:var(--fs-eyebrow)] text-[var(--text-muted)]">{item.featured.line}</span>
-                        </Link>
+                        <div className="py-4">
+                          <MenuFeature feature={item.featured} locale={locale} />
+                        </div>
                       ) : null}
 
                       {/* One group (Solutions, v5): its rows, with no second fold. */}

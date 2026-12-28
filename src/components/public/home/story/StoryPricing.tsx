@@ -51,7 +51,7 @@ export function StoryPricing({
                 {price ? (
                   <p className="mk-hs-plan-price">
                     <b dir="ltr">{price}</b>
-                    <span className="mk-bidi">{plan.type === "company" ? (locale === "ar" ? "شهرياً لكل علامة" : "per brand per month") : plan.unit}</span>
+                    <span className="mk-bidi">{plan.type === "company" ? (locale === "ar" ? "شهرياً لكل براند" : "per brand per month") : plan.unit}</span>
                   </p>
                 ) : null}
                 <p className="mk-hs-plan-line mk-page-dir">{plan.line}</p>

@@ -410,8 +410,8 @@ export const navStyles = [
   { ".mk-nav-rail-title": {
     "font-family": "var(--font-display)",
     "font-size": "var(--fs-h3)",
-    "font-weight": "500",
-    "line-height": "1.25",
+    "font-weight": "var(--mk-weight-card-title)",
+    "line-height": "1.3",
     "letter-spacing": "-0.01em",
     "color": "var(--text)",
     "text-wrap": "balance",
@@ -526,17 +526,12 @@ export const navStyles = [
     /* Blue, for the reason given on `.mk-nav-rail-link` just above. */
     "color": "var(--mk-blue-ink)",
   } },
-  /* The underline is drawn at rest in transparent and fades in, so it eases
-     like every other hover here instead of snapping (see
-     `.mk-underline-reveal` in buttons.js, the same move). */
+
   { ".mk-nav-rail-link, .mk-nav-more": {
-    "text-decoration-line": "underline",
-    "text-decoration-color": "transparent",
-    "text-underline-offset": "0.25em",
-    "transition": "text-decoration-color var(--mk-dur-fast) var(--mk-ease)",
+    "transition": "color var(--mk-dur-fast) var(--mk-ease)",
   } },
   { ".mk-nav-rail-link:hover, .mk-nav-more:hover": {
-    "text-decoration-color": "currentColor",
+    "color": "var(--accent-on-soft)",
   } },
   /* Resources: four approved labels and no descriptions under them, so it is a
    list and not a third mega menu. It keeps the same frame. */
@@ -626,10 +621,7 @@ export const navStyles = [
     "text-decoration": "none",
     "font-weight": "500",
   } },
-  { ".mk-announce-link:hover": {
-    "text-decoration": "underline",
-    "text-underline-offset": "0.2em",
-  } },
+  { ".mk-announce-link:hover": { "opacity": "0.86" } },
   /* The deck writes two wordings, long and short below 810px. Both are in
      the markup and CSS picks -- a width measured in JavaScript would paint
      the wrong one first. 50.625rem is 810px, the same breakpoint the hero
@@ -704,14 +696,7 @@ export const navStyles = [
   { ".mk-announce .mk-offer-clock": {
     "gap": "0.375rem 0.5rem",
   } },
-  /* The label that stands in for the deck's arrow — see AnnouncementBar.tsx.
-     Underlined at rest, because it is the one part of the bar that states
-     the action, and hidden with the long wording below 810px where the bar
-     is already carrying its short line and a clock. */
-  { ".mk-announce-cta": {
-    "text-decoration": "underline",
-    "text-underline-offset": "0.2em",
-  } },
+  { ".mk-announce-cta": { "font-weight": "700" } },
   { ".mk-announce-close": {
     "position": "absolute",
     "inset-inline-end": "0.5rem",
@@ -745,37 +730,58 @@ export const navStyles = [
     ".mk-announce-close": { "inline-size": "2.75rem", "block-size": "2.75rem" },
   } },
 
-  /* ── Circle-inspired structured mega menu ─────────────────────────────── */
+  /* Mega menus share the header's measured content width. */
   { ".mk-mega-panel": {
-    "max-inline-size": "min(64rem, calc(100vw - 2rem))",
+    "inline-size": "var(--mk-nav-max, 100%)",
+    "border-radius": "var(--radius-card)",
   } },
-  { ".mk-mega-shell": {
+  { ".mk-mega-panel:not([hidden])": {
     "display": "flex",
-    "align-items": "stretch",
   } },
-  { ".mk-mega-main": {
-    "display": "flex",
-    "flex-direction": "column",
-    "flex": "1 1 auto",
+  { ".mk-mega-rail": {
+    "flex": "0 0 29%",
     "min-inline-size": "0",
+    "padding": "2rem 1.5rem",
+    "background": "var(--surface-2)",
+    "border-inline-start": "1px solid var(--hairline)",
   } },
   { ".mk-mega-cols": {
     "display": "grid",
-    "grid-template-columns": "repeat(var(--mk-nav-cols, 2), minmax(15.5rem, 18.5rem))",
-    "gap": "1.75rem",
-    "padding": "1.5rem 1.75rem",
+    "flex": "1",
+    "min-inline-size": "0",
+    "grid-template-columns": "repeat(var(--mk-nav-cols, 3), minmax(0, 1fr))",
+    "grid-template-rows": "auto repeat(var(--mk-nav-rows), auto)",
+    "align-content": "start",
+    "gap": "0.65rem",
+    "padding": "2rem 1rem",
   } },
   { ".mk-mega-col": {
     "display": "flex",
     "flex-direction": "column",
-    "gap": "0.75rem",
+    "gap": "1rem",
+  } },
+  { "@supports (grid-template-rows: subgrid)": {
+    ".mk-mega-cols > .mk-mega-col": {
+      "display": "grid",
+      "grid-row": "1 / -1",
+      "grid-template-rows": "subgrid",
+      "grid-template-columns": "minmax(0, 1fr)",
+    },
+    ".mk-mega-col > .mk-mega-list": {
+      "display": "grid",
+      "grid-row": "2 / -1",
+      "grid-template-rows": "subgrid",
+      "grid-template-columns": "minmax(0, 1fr)",
+    },
   } },
   { ".mk-mega-heading": {
     "font-size": "var(--fs-eyebrow)",
     "font-weight": "600",
-    "letter-spacing": "0.06em",
+    "letter-spacing": "0.08em",
     "text-transform": "uppercase",
     "color": "var(--accent-on-soft)",
+  } },
+  { ".mk-mega-col > .mk-mega-heading": {
     "padding-inline": "0.625rem",
   } },
   { "[dir=\"rtl\"] .mk-mega-heading": {
@@ -785,7 +791,7 @@ export const navStyles = [
   { ".mk-mega-list": {
     "display": "flex",
     "flex-direction": "column",
-    "gap": "0.25rem",
+    "gap": "0.55rem",
     "list-style": "none",
     "margin": "0",
     "padding": "0",
@@ -794,35 +800,24 @@ export const navStyles = [
     "display": "flex",
     "align-items": "flex-start",
     "gap": "0.75rem",
-    "padding": "0.55rem 0.625rem",
+    "padding": "0.625rem",
     "border-radius": "var(--radius-widget)",
-    "transition": "background-color 160ms var(--mk-ease)",
   } },
-  { ".mk-mega-item:hover": {
+  { ".mk-mega-item:is(:hover, :focus-visible)": {
     "background": "var(--surface-2)",
   } },
   { ".mk-mega-icon": {
-    "display": "grid",
-    "place-items": "center",
     "flex": "none",
-    "inline-size": "2rem",
-    "block-size": "2rem",
-    "margin-block-start": "0.1rem",
-    "border-radius": "var(--mk-r-button)",
-    "background": "var(--surface-2)",
-    "border": "1px solid var(--hairline)",
-    "color": "var(--text-muted)",
-    "transition": "background-color 160ms var(--mk-ease), color 160ms var(--mk-ease), border-color 160ms var(--mk-ease)",
+    "margin-block-start": "0.05rem",
+    "color": "var(--text)",
   } },
-  { ".mk-mega-item:hover .mk-mega-icon": {
-    "background": "var(--accent-soft)",
-    "border-color": "color-mix(in oklab, var(--accent) 40%, transparent)",
+  { ".mk-mega-item:is(:hover, :focus-visible) .mk-mega-icon": {
     "color": "var(--accent-on-soft)",
   } },
   { ".mk-mega-copy": {
     "display": "flex",
     "flex-direction": "column",
-    "gap": "0.125rem",
+    "gap": "0.325rem",
     "min-inline-size": "0",
   } },
   { ".mk-mega-title-row": {
@@ -850,118 +845,7 @@ export const navStyles = [
     "border": "1px solid color-mix(in oklab, var(--accent) 32%, transparent)",
   } },
   { ".mk-mega-line": {
-    "font-size": "var(--fs-eyebrow)",
-    "line-height": "1.45",
-    "color": "var(--text-muted)",
-  } },
-  { ".mk-mega-footer": {
-    "display": "grid",
-    "grid-template-columns": "repeat(3, minmax(0, 1fr))",
-    "gap": "0.75rem",
-    "padding": "0.875rem 1.75rem",
-    "border-block-start": "1px solid var(--hairline)",
-    "background": "color-mix(in oklab, var(--surface-1) 65%, transparent)",
-    "border-end-start-radius": "var(--radius-card)",
-  } },
-  { ".mk-mega-footer-item": {
-    "display": "flex",
-    "align-items": "center",
-    "gap": "0.625rem",
-    "padding": "0.5rem 0.625rem",
-    "border-radius": "var(--radius-widget)",
-    "transition": "background-color 160ms var(--mk-ease)",
-  } },
-  { ".mk-mega-footer-item:hover": {
-    "background": "var(--surface-2)",
-  } },
-  { ".mk-mega-footer-icon": {
-    "display": "grid",
-    "place-items": "center",
-    "flex": "none",
-    "inline-size": "1.875rem",
-    "block-size": "1.875rem",
-    "border-radius": "var(--mk-r-button)",
-    "background": "var(--accent-soft)",
-    "color": "var(--accent-on-soft)",
-  } },
-  { ".mk-mega-footer-title": {
-    "font-size": "var(--fs-ui)",
-    "font-weight": "600",
-    "line-height": "1.3",
-    "color": "var(--text)",
-  } },
-  { ".mk-mega-spotlights": {
-    "display": "flex",
-    "flex-direction": "column",
-    "gap": "1rem",
-    "flex": "none",
-    "inline-size": "15.5rem",
-    "padding": "1.5rem",
-    "background": "var(--surface-1)",
-    "border-inline-start": "1px solid var(--hairline)",
-    "border-start-end-radius": "var(--radius-card)",
-    "border-end-end-radius": "var(--radius-card)",
-  } },
-  { "@media (width < 72rem)": {
-    ".mk-mega-spotlights": {
-      "display": "none",
-    },
-  } },
-  { ".mk-mega-spot": {
-    "display": "flex",
-    "flex-direction": "column",
-    "gap": "0.45rem",
-    "padding": "0.625rem",
-    "margin": "-0.625rem",
-    "border-radius": "var(--radius-widget)",
-    "transition": "background-color 160ms var(--mk-ease)",
-  } },
-  { ".mk-mega-spot:hover": {
-    "background": "var(--surface-2)",
-  } },
-  { ".mk-mega-spot-eyebrow": {
-    "font-size": "var(--fs-eyebrow)",
-    "font-weight": "600",
-    "letter-spacing": "0.06em",
-    "text-transform": "uppercase",
-    "color": "var(--accent-on-soft)",
-  } },
-  { "[dir=\"rtl\"] .mk-mega-spot-eyebrow": {
-    "letter-spacing": "0",
-    "text-transform": "none",
-  } },
-  { ".mk-mega-spot-visual": {
-    "display": "grid",
-    "place-items": "center",
-    "block-size": "5.5rem",
-    "border-radius": "var(--radius-widget)",
-    "border": "1px solid color-mix(in oklab, var(--accent) 28%, var(--hairline-strong))",
-    "background": "radial-gradient(circle at 50% 35%, color-mix(in oklab, var(--accent) 32%, transparent), var(--surface-2) 78%)",
-    "margin-block": "0.15rem",
-  } },
-  { ".mk-mega-spot-glyph": {
-    "display": "inline-flex",
-    "align-items": "center",
-    "gap": "0.5rem",
-    "padding": "0.5rem 0.9rem",
-    "border-radius": "999px",
-    "background": "var(--surface-0)",
-    "border": "1px solid color-mix(in oklab, var(--accent) 35%, transparent)",
-    "color": "var(--accent-on-soft)",
-  } },
-  { ".mk-mega-spot-tag": {
-    "font-size": "var(--fs-eyebrow)",
-    "font-weight": "700",
-    "letter-spacing": "0.06em",
-  } },
-  { ".mk-mega-spot-title": {
-    "font-size": "var(--fs-ui)",
-    "font-weight": "600",
-    "line-height": "1.35",
-    "color": "var(--text)",
-  } },
-  { ".mk-mega-spot-body": {
-    "font-size": "var(--fs-eyebrow)",
+    "font-size": "0.875rem",
     "line-height": "1.45",
     "color": "var(--text-muted)",
   } },

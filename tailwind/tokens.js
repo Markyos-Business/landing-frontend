@@ -280,31 +280,17 @@ export const themeTokens = [
     "--mk-state-rejected": "#ff0066",
     "--mk-state-info": "#00ccff",
     /* type -- the brief's section 2 scale, on Inter and Thmanya */
-    "--font-display": "var(--font-inter), \"Inter\", var(--font-thmanya), var(--font-plex-arabic), system-ui,\n    sans-serif",
-    "--font-arabic": "var(--font-thmanya), var(--font-plex-arabic), system-ui, sans-serif",
+    "--font-site": "var(--font-thmanya), var(--font-inter), var(--font-plex-arabic), system-ui, sans-serif",
+    "--font-display": "var(--font-site)",
+    "--font-arabic": "var(--font-site)",
     "--font-mono": "ui-monospace, \"SF Mono\", \"Cascadia Code\", Consolas, monospace",
-    /*
-     * Scaled down with the homepage hero, 19 Nov 2026.
-     *
-     * This was clamp(2.75rem, 6vw, 5.5rem) -- the same curve
-     * `--mk-fs-hero` had, and 86.4px on a 1440px desktop. `.mk-display`
-     * is worn by exactly one element, the `<h1>` of every content
-     * page's hero, so the fifty-one inner pages opened at the same
-     * size the homepage did and had the same fault: 832px of headline
-     * over 225px of height, before the lead or the buttons.
-     *
-     * It follows `--mk-fs-hero` to 4.6vw/68px so the two kinds of hero
-     * still open at one size. If one moves again, move both.
-     */
-    "--fs-display": "clamp(2.375rem, 4.6vw, 4.25rem)",
-    /* 44 -> 88, hero display */
-    "--fs-h2-lg": "clamp(1.75rem, 3.6vw, 2.75rem)",
-    /* 28 -> 44, and the big statement line */
+    "--fs-display": "clamp(2.25rem, 5vw, 3.75rem)",
     "--fs-h2": "clamp(1.75rem, 3.6vw, 2.75rem)",
-    /* 28 -> 44, one h2 size */
-    "--fs-d3": "clamp(1.75rem, 3.6vw, 2.75rem)",
-    /* 28 -> 44 -- founder, faq */
+    "--fs-h2-lg": "var(--fs-h2)",
+    "--fs-d3": "var(--fs-h2)",
+    "--fs-subhead": "clamp(1.25rem, 2vw, 1.625rem)",
     "--fs-h3": "1.125rem",
+    "--fs-card-body": "1rem",
     /* 18 -- card titles, at weight 600 */
     "--fs-lead": "clamp(1.0625rem, 1.4vw, 1.1875rem)",
     /* 17 -> 19 -- hero subtitle, card subtitles */

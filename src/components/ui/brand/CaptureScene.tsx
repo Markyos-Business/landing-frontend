@@ -1,0 +1,104 @@
+import { localize } from "@/content/pages/localize";
+import type { Locale } from "@/lib/i18n/locales";
+import { Tiles, type Panel } from "./PreviewSurface";
+
+export function capturePanel(id: string, locale: Locale): Panel | undefined {
+  const t = localize(locale);
+  switch (id) {
+    case "S04":
+      return {
+        title: t("لوحة المشاريع", "Project board"),
+        icon: "grid",
+        view: (
+          <Tiles
+            items={[
+              [
+                t("نخلة", "Nakhla"),
+                t("مراجعة الموجز", "Review brief"),
+                t("الاكتشاف", "Discovery"),
+              ],
+              [
+                t("بيت السدو", "Sadu House"),
+                t("اختيار الخطوط", "Choose fonts"),
+                t("الهوية", "Identity"),
+              ],
+              [
+                t("مدار", "Madar"),
+                t("اعتماد الدليل", "Approve guide"),
+                t("التسليم", "Handoff"),
+              ],
+            ]}
+          />
+        ),
+      };
+    case "S05":
+      return {
+        title: t("مركز البراند", "Brand hub"),
+        icon: "book",
+        rows: [
+          [
+            t("الهوية البصرية", "Visual identity"),
+            t("ملفات البراند", "Brand files"),
+            t("معتمد", "Approved"),
+          ],
+          [
+            t("نبرة البراند", "Brand voice"),
+            t("المصطلحات والأمثلة", "Glossary and examples"),
+            t("معتمد", "Approved"),
+          ],
+          [
+            t("دليل الهوية", "Brand guidelines"),
+            "nakhla.markyos.com",
+            t("منشور", "Published"),
+          ],
+        ],
+      };
+    case "S06":
+      return {
+        title: t("فحص النبرة", "Tone checker"),
+        icon: "scan",
+        view: (
+          <Tiles
+            items={[
+              [
+                t("قبل التعديل", "Before"),
+                t("طلبك بيوصل قريب.", "Your order will arrive soon."),
+                t("موعد غير واضح", "Unclear date"),
+              ],
+              [
+                t("بصوت البراند", "In our voice"),
+                t(
+                  "نعتذر عن التأخير. طلبك يوصلك بكرة.",
+                  "Sorry for the delay. Your order will arrive tomorrow.",
+                ),
+                t("موعد محدد", "Clear date"),
+              ],
+            ]}
+          />
+        ),
+      };
+    case "S16":
+      return {
+        title: t("اسأل براندك", "Ask your brand"),
+        icon: "comments",
+        rows: [
+          [
+            t("السؤال", "Question"),
+            t("كيف ننادي العميل؟", "What do we call our customers?"),
+          ],
+          [t("الإجابة", "Answer"), t("ضيوفنا", "Our guests")],
+          [t("المصدر", "Source"), t("قاموس البراند", "Brand glossary")],
+        ],
+      };
+    case "S18":
+      return {
+        title: t("الأعضاء والأدوار", "Members and roles"),
+        icon: "users",
+        rows: [
+          [t("نورة السبيعي", "Noura Alsubaie"), t("مالك", "Owner")],
+          [t("سعد القحطاني", "Saad Alqahtani"), t("محرّر", "Editor")],
+          [t("ريم الشهري", "Reem Alshehri"), t("مشاهد", "Viewer")],
+        ],
+      };
+  }
+}

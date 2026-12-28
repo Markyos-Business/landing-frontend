@@ -33,7 +33,7 @@ export const baseStyles = [
     "min-height": "100%",
     "background": "var(--canvas)",
     "color": "var(--text)",
-    "font-family": "var(--font-inter), var(--font-thmanya), system-ui, sans-serif",
+    "font-family": "var(--font-site)",
     "-webkit-font-smoothing": "antialiased",
     /* Inter's alternate glyph set, exactly the four the design system names:
      single-storey a, tailed l, alternate 1, flat-top 3. They warm Inter up
@@ -59,67 +59,28 @@ export const baseStyles = [
     "background": "var(--primary)",
     "color": "var(--primary-foreground)",
   } },
-  /*
-   * Arabic gets the Arabic face for body text too, not only for headings.
-   *
-   * Keyed off the `dir` attribute rather than a class, so it follows the one
-   * thing that is always correct for the locale being rendered and cannot fall
-   * out of step with it.
-   *
-   * Matched on the element rather than on `body`, so it also catches an Arabic
-   * island inside an English page — the product mock in the hero is a real
-   * Arabic brand hub shown to English readers, and it has to be set in the
-   * Arabic face whichever locale the page around it is in.
-   */
-  { "[dir=\"rtl\"]": {
-    "font-family": "var(--font-arabic)",
-    /* Thmanya Sans sits optically smaller than Inter at the same size, and the
-     Arabic script needs more leading to stay readable with its ascenders.
-     1.6 is the design system's text leading for Arabic. */
+  /* The same stack serves both scripts, including mixed-language lines. */
+  { "body:lang(ar), [dir=\"rtl\"]": {
     "line-height": "var(--mk-lh-text-ar)",
   } },
-  /*
-   * Declared Arabic is set in the Arabic face, and this rule is why the brand
-   * face is used at all.
-   *
-   * `[dir="rtl"]` above matches `<html>`, but `body` re-declares
-   * `font-family` on the next line, and a declaration on `body` beats what its
-   * descendants would otherwise inherit from `<html>`. So every paragraph,
-   * nav link and footer link on an Arabic page was resolving against the body
-   * stack instead.
-   *
-   * That stack is `var(--font-inter), var(--font-thmanya), …`, which looks
-   * harmless and is not: next/font expands `--font-inter` to
-   * `Inter, "Inter Fallback"`, and "Inter Fallback" is a metric-adjusted local
-   * face — Arial on Windows — that *does* carry Arabic glyphs. Inter has none,
-   * so the browser fell through to Arial and stopped, one position before
-   * Thmanya. Headings escaped it only because they get an explicit rule later.
-   * Measured with CSS.getPlatformFontsForNode, not read off the stack: the
-   * computed `font-family` named Thmanya the whole time while the engine was
-   * painting Arial.
-   *
-   * Keyed on `:lang(ar)` rather than on direction, because the thing that
-   * decides a typeface is the language, not the way the line runs — and it is
-   * `lang` that a screen reader reads too. It therefore also catches an Arabic
-   * island inside an English page, which `[dir="rtl"]` on an ancestor cannot:
-   * the language switch, and the name of an Arabic-only page in the notice
-   * that stands in for its English edition.
-   */
-  { ":lang(ar)": {
-    "font-family": "var(--font-arabic)",
-  } },
-  /* Arabic display copy: never tracked — tracking breaks the joins between
-   letters — and 1.3 rather than the text leading. */
-  { "[dir=\"rtl\"] :where(h1, h2, h3)": {
-    "letter-spacing": "0",
-    "line-height": "var(--mk-lh-display-ar)",
+  { "button, input, select, textarea, optgroup, option": {
+    "font-family": "inherit",
+    "font-feature-settings": "inherit",
   } },
   { "h1, h2, h3": {
-    "font-family": "var(--font-display)",
-    /* Display type is set tight; the token carries the brand's own tracking. */
-    "letter-spacing": "var(--g-hero-tracking, -0.02em)",
+    "font-family": "var(--font-site)",
     "text-wrap": "balance",
     "margin": "0",
+  } },
+  { "h1": { "letter-spacing": "var(--g-hero-tracking)" } },
+  { "h2": { "letter-spacing": "var(--g-h2-tracking)" } },
+  { "h3": { "letter-spacing": "-0.01em" } },
+  /* Arabic display copy: always set in Thmanya Sans (never Inter Fallback / Arial),
+   never tracked — tracking breaks the joins between letters — and 1.3 leading. */
+  { "[dir=\"rtl\"] :where(h1, h2, h3), :lang(ar):where(h1, h2, h3)": {
+    "font-family": "var(--font-arabic)",
+    "letter-spacing": "0",
+    "line-height": "var(--mk-lh-display-ar)",
   } },
   { "p": {
     "text-wrap": "pretty",

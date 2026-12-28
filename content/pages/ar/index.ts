@@ -1,3 +1,4 @@
+import { featureGuides } from "../feature-guides/index";
 import type { PageDoc } from "../types";
 import { audiencePages } from "./solutions-audience";
 import { featurePages } from "./features";
@@ -37,6 +38,7 @@ import { legalPages } from "./legal";
  * against the competitor's own site with the date shown.
  */
 
+const guides = featureGuides("ar");
 export const pages: PageDoc[] = [
   ...audiencePages,
   ...featurePages,
@@ -44,4 +46,4 @@ export const pages: PageDoc[] = [
   ...pricingPages,
   ...resourcePages,
   ...legalPages,
-];
+].map((page) => guides.get(page.path) ?? page);

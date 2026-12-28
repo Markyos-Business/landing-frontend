@@ -16,7 +16,7 @@ const resources: PageDoc = {
   blocks: [
     {
       kind: "hero",
-      title: "What are you working on?",
+      title: "What do you need to get done today?",
       lead: "Find practical advice for the next client interview, the first version of a guide or a final copy review.",
       buttons: [
         { label: "Browse guides", href: "/guides" },
@@ -57,7 +57,7 @@ const about: PageDoc = {
   shortTitle: "About Markyos",
   title: "About Markyos · Markyos",
   description:
-    "A brand guide is only the beginning. Why we built Markyos for teams working in Arabic and English.",
+    "What happens to a brand after handoff?. Why we built Markyos for teams working in Arabic and English.",
   breadcrumbs: [HOME],
   priority: 0.7,
   blocks: [
@@ -86,7 +86,7 @@ const contact: PageDoc = {
   shortTitle: "Contact",
   title: "Contact · Markyos",
   description:
-    "Tell us what you need. Choose a topic and include enough detail for us to understand the request.",
+    "What would you like to ask us?. Choose a topic and include enough detail for us to understand the request.",
   breadcrumbs: [HOME],
   priority: 0.6,
   blocks: [

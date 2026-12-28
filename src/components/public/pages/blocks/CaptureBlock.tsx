@@ -67,7 +67,7 @@ export function CaptureBlock({
       <div className="mk-v7-split-media">
         <CaptureFrame
           captureId={block.captureId}
-          label={block.title}
+          label={block.alt ?? block.title}
           locale={ctx.locale}
           hero={first}
         />

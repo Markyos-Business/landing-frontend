@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
-import { NabeehCharacter, NabeehDome, type NabeehMood } from "@/components/ui";
+import { useEffect, useId, useState, useSyncExternalStore, type ReactNode } from "react";
+import type { NabeehMood } from "@/components/ui";
+import { NabeehChatPanel, NabeehExchange } from "../home/story/NabeehChatPanel";
+import css from "../home/story/NabeehPreview.module.css";
 import type { Locale } from "@/lib/i18n/locales";
 
 /*
@@ -9,7 +11,7 @@ import type { Locale } from "@/lib/i18n/locales";
  *
  * A short conversation that keeps turning over: a question appears, Nabeeh
  * thinks for a moment, the answer arrives word by word with its source, the
- * pair rests, and the next question replaces it. The chips under the thread are
+ * pair rests, and the next question replaces it. The topics beside the thread are
  * the same questions as a picker, so a visitor can jump to the one they care
  * about; hovering or focusing the card pauses the loop so nothing moves while
  * it is being read.
@@ -24,14 +26,14 @@ type Turn = {
   topic: string;
   question: string;
   answer: string;
+  detail: string;
+  href: string;
   source: string;
   mood: NabeehMood;
 };
 
 type ChatCopy = {
-  speaker: string;
   project: string;
-  badge: string;
   from: { you: string; nabeeh: string };
   sourceLabel: string;
   pick: string;
@@ -40,59 +42,60 @@ type ChatCopy = {
 
 const CHAT: Record<Locale, ChatCopy> = {
   ar: {
-    speaker: "نبيه",
-    project: "مشروع نخلة · الاستراتيجية",
-    badge: "مثال توضيحي",
-    from: { you: "أنت", nabeeh: "نبيه" },
+    project: "مقهى نجد · الاستراتيجية",
+    from: { you: "أنت", nabeeh: "المساعد نبيه" },
     sourceLabel: "المصدر",
     pick: "اختر سؤالاً",
     turns: [
       {
         topic: "تناقض في الإجابات",
-        question: "عميلي كتب إنه يبي علامة فاخرة، وجمهوره طلاب الجامعة. وش أسوي؟",
-        answer:
-          "هذا تناقض يستاهل وقفة. اسأله: الطالب اللي في بالك، كم يصرف على كوب القهوة؟ جوابه يحدد لك مستوى الفخامة المناسب.",
-        source: "استبيان الاكتشاف، القسم 3",
+        question: "عميلي كاتب في الاستبيان إنه يبي خدمة سريعة، وفي المكالمة قال يبي جلسات مسائية هادئة. أي واحد أعتمد؟",
+        answer: "ممكن تجمع بين الاثنين في وقتين مختلفين.",
+        detail: "اسأله أولاً «لو نجحت فترة واحدة فقط، أيهما تختار؟» إجابته تساعدك تحدّد التموضع.",
+        href: "/solutions/discovery",
+        source: "استبيان الاكتشاف، ومكالمة 20 ديسمبر",
         mood: "asking",
       },
       {
-        topic: "صوت العلامة",
-        question: "هل تناسب هذه الجملة صوتنا؟ «نقدّم لكم أفضل الحلول المتكاملة».",
-        answer:
-          "تقييمها 42 من 100. علامتكم تكتب جملاً قصيرة ومباشرة، وكلمة «حلول» ليست في مفرداتكم المعتمدة. جرّب: «نصمّم لك ما يناسبك».",
+        topic: "صوت البراند",
+        question: "هل تناسب هذه الجملة صوتنا؟ «نفيدكم بأن طلبكم أصبح جاهزاً».",
+        answer: "نبرة مقهى نجد قريبة ومباشرة.",
+        detail: "عبارة «نفيدكم بأن» رسمية أكثر من اللازم. جرّب «قهوتك جاهزة، حيّاك».",
+        href: "/solutions/tone-checker",
         source: "دليل الصوت، فحص النبرة",
         mood: "showing",
       },
       {
         topic: "سؤال ناقص",
         question: "عميلي ما جاوب عن جمهوره المستهدف. أكمل التصميم بدونه؟",
-        answer:
-          "لا أنصح. هذا أهم سؤال ناقص قبل التصميم. جهّزت لك صياغة قصيرة تعيدها له، ونفتح الاستراتيجية حين يجيب.",
+        answer: "لا أنصح.",
+        detail: "هذا أهم سؤال ناقص قبل التصميم. جهّزت لك صياغة قصيرة تعيدها له، ونفتح الاستراتيجية حين يجيب.",
+        href: "/solutions/discovery",
         source: "استبيان الاكتشاف، القسم 2",
         mood: "attentive",
       },
       {
-        topic: "ألوان العلامة",
-        question: "ما اللون الأساسي في علامتنا، ومتى أستخدمه؟",
-        answer:
-          "الأزرق الداكن، للعناوين والأزرار فقط. أما الخلفيات فللأبيض والرمادي الفاتح. تبي أفتح لك صفحة الألوان؟",
-        source: "مركز العلامة، صفحة الألوان",
+        topic: "ألوان البراند",
+        question: "ما اللون الأساسي في براندنا، ومتى أستخدمه؟",
+        answer: "اللون الأساسي هو «حبر نجد».",
+        detail: "استخدمه للنصوص على خلفية فاتحة مثل «ورق أبيض نقي»، وتلقى قيمته في صفحة الألوان.",
+        href: "/platform/visual-identity",
+        source: "مركز البراند، صفحة الألوان",
         mood: "showing",
       },
       {
         topic: "لا أعرف",
         question: "كم ميزانية حملة الربع القادم؟",
-        answer:
-          "ما لقيتها في المركز، فما أبي أخمّن. تبي أسجّلها كسؤال مفتوح في الاستراتيجية حتى نرجع لها؟",
+        answer: "ما لقيتها في المركز، فما أبي أخمّن.",
+        detail: "تبي أسجّلها كسؤال مفتوح في الاستراتيجية حتى نرجع لها؟",
+        href: "/platform/strategy-hub",
         source: "",
         mood: "respecting",
       },
     ],
   },
   en: {
-    speaker: "Nabeeh",
     project: "Nakhla project · Strategy",
-    badge: "Illustrative example",
     from: { you: "You", nabeeh: "Nabeeh" },
     sourceLabel: "Source",
     pick: "Pick a question",
@@ -100,40 +103,45 @@ const CHAT: Record<Locale, ChatCopy> = {
       {
         topic: "A contradiction",
         question: "My client wants a premium brand, and their audience is university students. What do I do?",
-        answer:
-          "That tension is worth stopping on. Ask: the student you have in mind, how much do they spend on a coffee? Their answer sets how premium it can be.",
+        answer: "That tension is worth stopping on.",
+        detail: "Ask: the student you have in mind, how much do they spend on a coffee? Their answer sets how premium it can be.",
+        href: "/solutions/discovery",
         source: "Discovery form, section 3",
         mood: "asking",
       },
       {
         topic: "Brand voice",
         question: "Does this line fit our voice? “We deliver the best integrated solutions.”",
-        answer:
-          "It scores 42 out of 100. Your brand writes short, direct lines, and “solutions” is not in your approved vocabulary. Try: “We design what fits you.”",
+        answer: "It scores 42 out of 100.",
+        detail: "Your brand writes short, direct lines, and “solutions” is not in your approved vocabulary. Try: “We design what fits you.”",
+        href: "/solutions/tone-checker",
         source: "Voice guide, tone check",
         mood: "showing",
       },
       {
         topic: "A missing answer",
         question: "My client never answered who the audience is. Can I design without it?",
-        answer:
-          "I would not. It is the most important gap before design. I drafted a short reply you can send back, and we open the strategy once they answer.",
+        answer: "I would not.",
+        detail: "It is the most important gap before design. I drafted a short reply you can send back, and we open the strategy once they answer.",
+        href: "/solutions/discovery",
         source: "Discovery form, section 2",
         mood: "attentive",
       },
       {
         topic: "Brand colours",
         question: "What is our main colour, and when do I use it?",
-        answer:
-          "Deep blue, for headings and buttons only. Backgrounds stay white and light grey. Want me to open the colour page?",
+        answer: "Deep blue, for headings and buttons only.",
+        detail: "Backgrounds stay white and light grey. Want me to open the colour page?",
+        href: "/platform/visual-identity",
         source: "Brand hub, colour page",
         mood: "showing",
       },
       {
         topic: "I don't know",
         question: "What is the budget for next quarter's campaign?",
-        answer:
-          "I can't find it in the hub, so I won't guess. Want me to log it as an open question in the strategy so we come back to it?",
+        answer: "I can't find it in the hub, so I won't guess.",
+        detail: "Want me to log it as an open question in the strategy so we come back to it?",
+        href: "/platform/strategy-hub",
         source: "",
         mood: "respecting",
       },
@@ -159,18 +167,30 @@ const reducedOnServer = () => true;
 
 const wordsOf = (text: string) => text.split(" ");
 
-export function NabeehHeroChat({ locale }: { locale: Locale }) {
+function typedText(text: string, shown: number) {
+  const words = wordsOf(text);
+  const count = Math.max(0, Math.min(shown, words.length));
+  return (
+    <>
+      {words.slice(0, count).join(" ")}
+      {count < words.length && <span className="invisible">{` ${words.slice(count).join(" ")}`}</span>}
+    </>
+  );
+}
+
+export function NabeehHeroChat({ locale, children }: { locale: Locale; children: ReactNode }) {
   const copy = CHAT[locale];
   const reduced = useSyncExternalStore(subscribeReduced, reducedNow, reducedOnServer);
 
   const [active, setActive] = useState(0);
   const [phase, setPhase] = useState<Phase>("rest");
   const [shown, setShown] = useState(Number.POSITIVE_INFINITY);
-  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
 
   const turn = copy.turns[active] ?? copy.turns[0];
-  const total = wordsOf(turn.answer).length;
-  const running = !reduced && !paused;
+  const total = wordsOf(turn.answer).length + wordsOf(turn.detail).length;
+  const running = !reduced && !hovered && !focused;
 
   useEffect(() => {
     if (!running) return;
@@ -213,83 +233,41 @@ export function NabeehHeroChat({ locale }: { locale: Locale }) {
     settle();
   };
 
-  const hold = () => {
-    setPaused(true);
-    settle();
-  };
-
   const mood: NabeehMood = phase === "thinking" || phase === "question" ? "thinking" : turn.mood;
   const dir = locale === "ar" ? "rtl" : "ltr";
 
+  const panel = useId();
+  const next = (active + 1) % copy.turns.length;
+
   return (
-    <div className="mk-nabeeh-chat-wrap">
-      <figure
-        className="mk-nabeeh-chat"
-        dir={dir}
-        onMouseEnter={hold}
-        onMouseLeave={() => setPaused(false)}
-        onFocus={hold}
-        onBlur={() => setPaused(false)}
-      >
-        <figcaption className="mk-nabeeh-chat-head">
-          <span className="inline-flex items-center gap-2 font-medium text-[var(--text)]">
-            <NabeehDome size={22} />
-            <span className="mk-bidi">{copy.speaker}</span>
-          </span>
-          <span className="mk-nabeeh-chat-project mk-bidi">{copy.project}</span>
-          <span className="mk-nabeeh-chat-badge mk-bidi">{copy.badge}</span>
-        </figcaption>
-
-        <div className="mk-nabeeh-thread">
-          {copy.turns.map((t, i) => {
-            const on = i === active;
-            const words = wordsOf(t.answer);
-            const count = on ? Math.min(shown, words.length) : words.length;
-            const visible = words.slice(0, count).join(" ");
-            const hidden = words.slice(count).join(" ");
-            const state = on ? phase : "rest";
-            return (
-              <div
-                key={t.topic}
-                className="mk-nabeeh-turn"
-                data-active={on}
-                data-phase={state}
-                aria-hidden={on ? undefined : true}
-              >
-                <p className="mk-nabeeh-bubble mk-nabeeh-bubble-q mk-page-dir">
-                  <span className="sr-only">{copy.from.you}: </span>
-                  {t.question}
-                </p>
-
-                <div className="mk-nabeeh-answer">
-                  <p className="mk-nabeeh-bubble mk-nabeeh-bubble-a mk-page-dir">
-                    <span className="sr-only">{copy.from.nabeeh}: </span>
-                    <span>{visible}</span>
-                    {hidden ? <span className="mk-nabeeh-unshown">{` ${hidden}`}</span> : null}
-                  </p>
-                  <span className="mk-nabeeh-typing" aria-hidden="true">
-                    <span className="mk-nabeeh-dot-1" />
-                    <span className="mk-nabeeh-dot-2" />
-                    <span className="mk-nabeeh-dot-3" />
-                  </span>
-                  {t.source ? (
-                    <p className="mk-nabeeh-source mk-page-dir">
-                      <span className="text-[var(--text-faint)]">{copy.sourceLabel}</span>
-                      <span>{t.source}</span>
-                    </p>
-                  ) : null}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        <div role="group" aria-label={copy.pick} className="mk-nabeeh-picks">
+    <div
+      className="mk-sh-grid mk-nabeeh-preview"
+      dir={dir}
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") {
+          setHovered(true);
+          settle();
+        }
+      }}
+      onPointerLeave={() => setHovered(false)}
+      onFocus={() => {
+        setFocused(true);
+        settle();
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
+      }}
+    >
+      <div>
+        {children}
+        <div role="group" aria-label={copy.pick} className={css.options}>
           {copy.turns.map((t, i) => (
             <button
               key={t.topic}
               type="button"
+              aria-controls={panel}
               aria-pressed={i === active}
+              onPointerEnter={(event) => { if (event.pointerType === "mouse") pick(i); }}
               onClick={() => pick(i)}
               className="mk-nabeeh-pick mk-bidi"
             >
@@ -297,14 +275,58 @@ export function NabeehHeroChat({ locale }: { locale: Locale }) {
             </button>
           ))}
         </div>
+      </div>
 
-        <div className="mk-nabeeh-dome-stage" aria-hidden="true">
-          <div className="mk-nabeeh-dome-rise">
-            {/* 52px: the designer's face is a whole tile, and this strip is 60px tall. */}
-            <NabeehCharacter size={52} mood={mood} />
-          </div>
+      <NabeehChatPanel
+        id={panel}
+        locale={locale}
+        mood={mood}
+        caption={copy.project}
+        href={turn.href}
+        onReset={() => pick(0)}
+        onPrompt={() => pick(next)}
+        prompt={
+          <span className="grid">
+            {copy.turns.map((t, i) => (
+              <span key={t.topic} className={`[grid-area:1/1] self-center ${next === i ? "" : "invisible"}`} aria-hidden={next !== i}>
+                {t.question}
+              </span>
+            ))}
+          </span>
+        }
+      >
+        <div className={`${css.messages} mk-nabeeh-thread`} aria-live={running ? "off" : "polite"} aria-atomic="true">
+          {copy.turns.map((t, i) => {
+            const on = i === active;
+            const state = on ? phase : "rest";
+            const { answer: lead, detail } = t;
+            const count = on ? shown : Infinity;
+            return (
+              <div
+                key={t.topic}
+                className="mk-nabeeh-turn"
+                data-active={on}
+                data-phase={state}
+                aria-hidden={!on}
+              >
+                <NabeehExchange
+                  question={<><span className="sr-only">{copy.from.you}: </span>{t.question}</>}
+                  answer={<><span className="sr-only">{copy.from.nabeeh}: </span>{typedText(lead, count)}</>}
+                  detail={typedText(detail, count - wordsOf(lead).length)}
+                  source={t.source && <span><span className="sr-only">{copy.sourceLabel}: </span>{t.source}</span>}
+                  typing={
+                    <span className="mk-nabeeh-typing" aria-hidden="true">
+                      <span className="mk-nabeeh-dot-1" />
+                      <span className="mk-nabeeh-dot-2" />
+                      <span className="mk-nabeeh-dot-3" />
+                    </span>
+                  }
+                />
+              </div>
+            );
+          })}
         </div>
-      </figure>
+      </NabeehChatPanel>
     </div>
   );
 }

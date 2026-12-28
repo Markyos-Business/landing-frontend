@@ -48,12 +48,10 @@ export const overrides: DeepPartial<SiteCopy> = {
   // from the English — the share title is the hero headline, not the page
   // title, because a link preview is read on its own.
   meta: {
-    title: "ماركيوس · مركز علامتك التجارية، بالعربية والإنجليزية",
-    description:
-      "من استبيان الاكتشاف إلى دليل الهوية وصوت العلامة، علامتك كلها في مكان واحد وباللغتين. للاستوديوهات والمستقلين والشركات. ابدأ مجاناً.",
-    ogTitle: "الاستوديو يبنيها، والشركة تُحْيِيها.",
-    ogDescription:
-      "علامتك كلها في مكان واحد، ومعها نبيه: مرشد يعرفها ويعمل معك في كل خطوة. بالعربية والإنجليزية، على قدم المساواة.",
+    title: "ماركيوس · منصة إدارة البراند بالعربية والإنجليزية",
+    description: "اجمع استراتيجية براندك وهويته وملفاته في مكان واحد، ويجيب المساعد نبيه فريقك منها. جرّب 14 يوماً مجاناً، دون بطاقة.",
+    ogTitle: "براندك في مكان واحد، وفريقك كله يعمل منه.",
+    ogDescription: "اجمع استراتيجية براندك وهويته وملفاته في مكان واحد، ويجيب المساعد نبيه فريقك منها. جرّب 14 يوماً مجاناً، دون بطاقة.",
   },
 
   // §0.4. Resolved per locale from src/lib/status.ts, so a feature that ships
@@ -88,7 +86,7 @@ export const overrides: DeepPartial<SiteCopy> = {
         grouping: "audience",
         groups: [
           {
-            heading: "لمن تبني العلامة",
+            heading: "لمن تبني البراند",
             line: "",
             items: [
               {
@@ -105,7 +103,7 @@ export const overrides: DeepPartial<SiteCopy> = {
               },
               {
                 title: "للشركات",
-                line: "ساعد فريقك على استخدام العلامة كل يوم.",
+                line: "ساعد فريقك على استخدام البراند كل يوم.",
                 href: "/solutions/companies",
                 icon: "building",
               },
@@ -135,25 +133,29 @@ export const overrides: DeepPartial<SiteCopy> = {
               },
             ],
           },
-        ],
-        footerBar: [
           {
-            icon: "grid",
-            title: "كل الحلول",
-            line: "اختر المسار الذي يناسب فريقك",
-            href: "/solutions",
-          },
-          {
-            icon: "exchange",
-            title: "تسليم العلامة",
-            line: "سلّم الدليل والملفات لعميلك معاً",
-            href: "/solutions/client-handoff",
-          },
-          {
-            icon: "languages",
-            title: "العربية والإنجليزية",
-            line: "علامة واحدة بصوت طبيعي في كل لغة",
-            href: "/platform/arabic",
+            heading: "استكشف الحلول",
+            line: "",
+            items: [
+              {
+                icon: "grid",
+                title: "كل الحلول",
+                line: "اختر المسار الذي يناسب فريقك",
+                href: "/solutions",
+              },
+              {
+                icon: "exchange",
+                title: "تسليم البراند",
+                line: "سلّم الدليل والملفات لعميلك معاً",
+                href: "/solutions/client-handoff",
+              },
+              {
+                icon: "languages",
+                title: "العربية والإنجليزية",
+                line: "براند واحد بصوت طبيعي في كل لغة",
+                href: "/platform/arabic",
+              },
+            ],
           },
         ],
       },
@@ -161,25 +163,26 @@ export const overrides: DeepPartial<SiteCopy> = {
         label: "المنصة",
         href: "/platform",
         grouping: "audience",
+        featured: {
+          kind: "nabeeh",
+          eyebrow: "مساعدك وخبير البراند",
+          title: "المساعد نبيه",
+          line: "مساعدك الشخصي الذكي الذي يعرف تفاصيل براندك.",
+          href: "/platform/nabeeh",
+        },
         groups: [
           {
             heading: "الأساسيات",
             line: "",
             items: [
               {
-                title: "نظرة عامة",
-                line: "ابنِ العلامة وأدرها من مكان واحد.",
-                href: "/platform",
-                icon: "grid",
-              },
-              {
-                title: "استراتيجية العلامة",
+                title: "استراتيجية البراند",
                 line: "دوّن التموضع والجمهور كمرجع لكل قرار.",
                 href: "/platform/strategy-hub",
                 icon: "bullseye",
               },
               {
-                title: "الأصول ودليل الهوية",
+                title: "مكتبة الأصول",
                 line: "ملفات معتمدة ومرتبطة بأقسام الدليل.",
                 href: "/platform/assets",
                 icon: "folderOpen",
@@ -197,15 +200,8 @@ export const overrides: DeepPartial<SiteCopy> = {
             line: "",
             items: [
               {
-                title: "نبيه",
-                line: "مساعدك الذكي الذي يعرف تفاصيل علامتك.",
-                href: "/platform/nabeeh",
-                icon: "magic",
-                badge: "ذكاء العلامة",
-              },
-              {
                 title: "فحص النبرة",
-                line: "راجع النصوص على صوت علامتك مع سبب كل ملاحظة.",
+                line: "راجع النصوص على صوت براندك مع سبب كل ملاحظة.",
                 href: "/solutions/tone-checker",
                 icon: "check",
               },
@@ -214,7 +210,6 @@ export const overrides: DeepPartial<SiteCopy> = {
                 line: "اربط أدواتك المتوافقة عبر MCP للقراءة فقط.",
                 href: "/platform/mcp",
                 icon: "sync",
-                badge: "MCP",
               },
               {
                 title: "نماذج التطبيق",
@@ -224,25 +219,29 @@ export const overrides: DeepPartial<SiteCopy> = {
               },
             ],
           },
-        ],
-        footerBar: [
           {
-            icon: "layers",
-            title: "كل المزايا",
-            line: "استكشف كل ما تقدمه المنصة",
-            href: "/platform",
-          },
-          {
-            icon: "languages",
-            title: "العربية والإنجليزية",
-            line: "اتجاه كتابة مستقل لكل لغة",
-            href: "/platform/arabic",
-          },
-          {
-            icon: "shieldAlt",
-            title: "الأمان والصلاحيات",
-            line: "راجع من يستطيع الوصول لعلامتك",
-            href: "/security",
+            heading: "حول المنصة",
+            line: "",
+            items: [
+              {
+                icon: "layers",
+                title: "كل المزايا",
+                line: "استكشف كل ما تقدمه المنصة",
+                href: "/platform",
+              },
+              {
+                icon: "languages",
+                title: "العربية والإنجليزية",
+                line: "اتجاه كتابة مستقل لكل لغة",
+                href: "/platform/arabic",
+              },
+              {
+                icon: "shieldAlt",
+                title: "الأمان والصلاحيات",
+                line: "راجع من يستطيع الوصول لبراندك",
+                href: "/security",
+              },
+            ],
           },
         ],
       },
@@ -254,6 +253,14 @@ export const overrides: DeepPartial<SiteCopy> = {
         label: "الموارد",
         href: "/resources",
         grouping: "audience",
+        featured: {
+          kind: "colors",
+          eyebrow: "أدوات ماركيوس",
+          title: "مولّد ألوان البراند",
+          line: "نسّق ألوان هويتك وافحص تباينها وصدّر اللوحة.",
+          href: "/tools/colors",
+          badge: "مجاني",
+        },
         groups: [
           {
             heading: "تعلّم وطبّق",
@@ -261,7 +268,7 @@ export const overrides: DeepPartial<SiteCopy> = {
             items: [
               {
                 title: "المدونة",
-                line: "من كواليس إدارة العلامات والقرارات التصميمية.",
+                line: "من كواليس إدارة البراندات والقرارات التصميمية.",
                 href: "/blog",
                 icon: "penSquare",
               },
@@ -291,25 +298,29 @@ export const overrides: DeepPartial<SiteCopy> = {
               },
             ],
           },
-        ],
-        footerBar: [
           {
-            icon: "info",
-            title: "عن ماركيوس",
-            line: "لماذا بنينا المنصة بالعربية والإنجليزية",
-            href: "/about",
-          },
-          {
-            icon: "chartLine",
-            title: "خطط التطوير",
-            line: "ما المتاح اليوم وما نعمل عليه",
-            href: "/roadmap",
-          },
-          {
-            icon: "envelope",
-            title: "تواصل معنا",
-            line: "اسألنا أو اقترح تحسيناً",
-            href: "/contact",
+            heading: "ماركيوس",
+            line: "",
+            items: [
+              {
+                icon: "info",
+                title: "عن ماركيوس",
+                line: "لماذا بنينا المنصة بالعربية والإنجليزية",
+                href: "/about",
+              },
+              {
+                icon: "chartLine",
+                title: "خطط التطوير",
+                line: "ما المتاح اليوم وما نعمل عليه",
+                href: "/roadmap",
+              },
+              {
+                icon: "envelope",
+                title: "تواصل معنا",
+                line: "اسألنا أو اقترح تحسيناً",
+                href: "/contact",
+              },
+            ],
           },
         ],
       },
@@ -327,10 +338,10 @@ export const overrides: DeepPartial<SiteCopy> = {
         heading: "المنصة",
         links: [
           { label: "نظرة عامة", href: "/platform" },
-          { label: "نبيه", href: "/platform/nabeeh" },
-          { label: "استراتيجية العلامة", href: "/platform/strategy-hub" },
-          { label: "الأصول ودليل الهوية", href: "/platform/assets" },
-          { label: "فحص النبرة", href: "/platform/tone-checker" },
+          { label: "المساعد نبيه", href: "/platform/nabeeh" },
+          { label: "استراتيجية البراند", href: "/platform/strategy-hub" },
+          { label: "مكتبة الأصول", href: "/platform/assets" },
+          { label: "فحص النبرة", href: "/solutions/tone-checker" },
           { label: "ربط أدوات الذكاء الاصطناعي", href: "/platform/mcp" },
         ],
       },
@@ -347,6 +358,7 @@ export const overrides: DeepPartial<SiteCopy> = {
         heading: "الموارد",
         links: [
           { label: "المدونة", href: "/blog" },
+          { label: "مولّد ألوان البراند", href: "/tools/colors" },
           { label: "الأدلة", href: "/guides" },
           { label: "المقارنات", href: "/compare" },
           { label: "مركز المساعدة", href: "/help" },
@@ -361,7 +373,7 @@ export const overrides: DeepPartial<SiteCopy> = {
         ],
       },
     ],
-    line: "علامتك في بيتها، بلغتيها.",
+    line: "براندك في مكان واحد، باللغتين.",
     legalHeading: "قانوني",
     legal: [
       { label: "الخصوصية", href: "/privacy" },
@@ -369,7 +381,7 @@ export const overrides: DeepPartial<SiteCopy> = {
       { label: "الأمان", href: "/security" },
       { label: "إعدادات ملفات الارتباط", href: "/cookies" },
     ],
-    copyright: "© 2026 ماركيوس",
+    copyright: "© 2027 ماركيوس",
   },
 
   announcement: {
@@ -738,7 +750,7 @@ export const overrides: DeepPartial<SiteCopy> = {
       lineEn: "Every asset. Every instruction. Both directions.",
       lineAr: "كل الأصول. كل الإرشادات. بالاتجاهين.",
       features: [
-        { term: "انعكاس كامل", line: "لكل تخطيط وقائمة وسهم", icon: "exchange" },
+        { term: "انعكاس كامل", line: "لكل تخطيط وقائمة وسهم", icon: "layers" },
         { term: "شعار عربي ولاتيني", line: "لكل منهما خانته", icon: "copyright" },
         { term: "خطوط الكتابتين", line: "جنباً إلى جنب", icon: "font" },
         { term: "مستوى العربية", line: "مضبوط لكل قناة", icon: "comments" },
@@ -809,7 +821,7 @@ export const overrides: DeepPartial<SiteCopy> = {
           name: "أدِر",
           what: "تعيش في كل ما تكتبه الشركة.",
           who: "الشركات",
-          icon: "sync",
+          icon: "link",
         },
       ],
       closing: "مصدر واحد للحقيقة: لكل شعار ولون وقاعدة نسخة واحدة. ونبيه يقرأ منها.",
@@ -1148,7 +1160,7 @@ export const overrides: DeepPartial<SiteCopy> = {
             { name: "نصّك لا يُحفظ", line: "نحفظ الدرجة، لا الكلمات." },
           ],
           link: { label: "صوت العلامة", href: "/platform/brand-voice" },
-          link2: { label: "فحص النبرة", href: "/platform/tone-checker" },
+          link2: { label: "فحص النبرة", href: "/solutions/tone-checker" },
         },
         {
           n: 9,

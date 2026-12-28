@@ -63,9 +63,7 @@ export function NotTranslated({
             lang={DEFAULT_LOCALE}
             className="mk-btn mk-solid"
           >
-            {/* The Arabic face explicitly: this string sits in an otherwise
-                English, left-to-right page, so it does not inherit it. */}
-            <span style={{ fontFamily: "var(--font-arabic)" }} dir="rtl">
+            <span dir="rtl">
               اقرأ الصفحة بالعربية
             </span>
           </Link>
@@ -73,7 +71,7 @@ export function NotTranslated({
           {fallback ? (
             <Link
               href={localeHref(locale, fallback.href)}
-              className="mk-tap inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent-text)] mk-underline-reveal underline-offset-4"
+              className="mk-tap inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent-text)] transition-colors hover:text-[var(--accent-on-soft)] group-hover:text-[var(--accent-on-soft)]"
             >
               {fallback.label}
             </Link>
@@ -81,7 +79,7 @@ export function NotTranslated({
 
           <Link
             href={localeHref(locale, "/")}
-            className="mk-tap inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent-text)] mk-underline-reveal underline-offset-4"
+            className="mk-tap inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent-text)] transition-colors hover:text-[var(--accent-on-soft)] group-hover:text-[var(--accent-on-soft)]"
           >
             English homepage
           </Link>

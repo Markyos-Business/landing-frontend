@@ -28,7 +28,7 @@ export function HelpCategoryView({ locale, page }: { locale: Locale; page: HelpC
           </li>
           {page.parent ? (
             <li className="flex items-center gap-2">
-              <Icon name="chevron" size={12} className="mk-help-row-mark" />
+              <span aria-hidden="true" className="text-[var(--text-faint)]">·</span>
               <Link href={localeHref(locale, helpPath(page.parent.slug))} className="mk-help-crumb">
                 {page.parent.title}
               </Link>
