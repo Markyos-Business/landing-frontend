@@ -50,11 +50,11 @@ button.node { cursor: pointer; }
   color: var(--text-secondary);
 }
 .node:is(:hover, :focus-visible, [aria-pressed=true]) {
-  border-color: var(--mk-demo-pale);
+  border-color: var(--mk-blue);
   background-color: var(--mk-demo-tile-on);
   color: var(--text);
 }
-.node[aria-pressed=true] .caption { color: var(--mk-demo-pale); }
+.node[aria-pressed=true] .caption { color: var(--mk-blue-ink); }
 .openai, .claude, .mcp {
   width: 52%;
   aspect-ratio: 1;
@@ -132,7 +132,7 @@ button.node { cursor: pointer; }
 }
 @keyframes receive {
   0%, 34%, 70%, 100% { filter: none; }
-  48% { filter: brightness(1.25) drop-shadow(0 0 9px color-mix(in srgb, var(--mk-demo-pulse) 60%, transparent)); }
+  48% { filter: brightness(1.25) drop-shadow(0 0 9px color-mix(in srgb, var(--text) 12%, transparent)); }
 }
 /* A third of a three-beat cycle per tool: wait for the pulse, then go. */
 @keyframes deliver {

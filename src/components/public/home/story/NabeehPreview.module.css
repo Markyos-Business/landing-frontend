@@ -37,9 +37,9 @@
   font-weight: 500;
 }
 .options button[aria-pressed=true] {
-  background: var(--secondary);
-  border-color: color-mix(in srgb, var(--mk-demo-line) 40%, transparent);
-  color: var(--text);
+  background: var(--mk-blue-soft);
+  border-color: color-mix(in srgb, var(--mk-blue) 22%, transparent);
+  color: var(--mk-blue-ink);
 }
 .options small { margin-inline-start: auto; color: var(--text-muted); font-size: var(--fs-eyebrow); }
 .chat {
@@ -131,7 +131,7 @@
   width: 32px;
   height: 32px;
   color: white;
-  background: var(--solid);
+  background: var(--mk-blue);
   border-radius: 9px;
 }
 .footer {

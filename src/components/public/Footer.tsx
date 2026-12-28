@@ -40,7 +40,7 @@ export function Footer({ copy, locale, hidden }: { copy: FooterCopy; locale: Loc
                   aria-label={locale === "ar" ? ar : label}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="grid size-11 place-items-center rounded-xl border border-[var(--hairline-strong)] text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)] focus-visible:outline-2 focus-visible:outline-offset-2"
+                  className="grid size-11 place-items-center rounded-xl border border-[var(--hairline-strong)] text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--mk-blue-ink)] focus-visible:outline-2 focus-visible:outline-offset-2"
                 >
                   <Icon name={icon} size={22} />
                 </a>
@@ -68,7 +68,7 @@ export function Footer({ copy, locale, hidden }: { copy: FooterCopy; locale: Loc
                   <li key={`${column.heading}-${link.label}`}>
                     <Link
                       href={localeHref(locale, link.href)}
-                      className="mk-bidi mk-tap block py-[0.4375rem] [@media(pointer:coarse)]:py-3 text-[length:var(--fs-ui)] text-[var(--text-muted)] transition-colors hover:text-[var(--text)]"
+                      className="mk-bidi mk-tap block py-[0.4375rem] [@media(pointer:coarse)]:py-3 text-[length:var(--fs-ui)] text-[var(--text-muted)] transition-colors hover:text-[var(--mk-blue-ink)]"
                     >
                       {link.label}
                     </Link>
