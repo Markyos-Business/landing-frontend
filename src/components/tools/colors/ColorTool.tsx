@@ -290,7 +290,7 @@ function BrandForm({
       }}
     >
       <fieldset>
-        <legend>{ar ? "وش الانطباع اللي تبغى يتركه براندك؟" : "How should your brand feel?"}</legend>
+        <legend>{ar ? "ما الانطباع الذي تريد أن يتركه براندك؟" : "How should your brand feel?"}</legend>
         <p>
           {ar
             ? "اختر من صفة إلى ثلاث. الصفة الأولى لها التأثير الأكبر."
