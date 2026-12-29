@@ -31,7 +31,7 @@ async function draw(colors: string[], locale: Locale, url: string, format: Color
   ctx.font = "500 30px " + family;
   ctx.textAlign = ar ? "left" : "right";
   ctx.direction = ar ? "rtl" : "ltr";
-  ctx.fillText(ar ? "لوحة ألوان العلامة" : "Brand color palette", ar ? 60 : sheet.width - 60, 95);
+  ctx.fillText(ar ? "لوحة ألوان البراند" : "Brand color palette", ar ? 60 : sheet.width - 60, 95);
   colors.forEach((color, i) => {
     const x = 60 + (ar ? colors.length - 1 - i : i) * cellWidth;
     ctx.fillStyle = color;

@@ -683,7 +683,7 @@ export function Editor({
           locale={locale}
           cta={{
             href: "/start",
-            label: ar ? "ابنِ علامتك كاملة في ماركيوس" : "Build your brand in Markyos",
+            label: ar ? "ابنِ براندك كاملاً في ماركيوس" : "Build your brand in Markyos",
           }}
         />
       </div>
@@ -794,7 +794,7 @@ function Contrast({ colors, ar, format }: { format: ColorFormat; colors: string[
           <article key={i}>
             <div className="ct-sample" style={{ color: a, background: b }}>
               <span lang="ar" dir="rtl">
-                لكل علامة قصّة.
+                لكل براند قصّة.
               </span>
               <span lang="en" dir="ltr">
                 Every brand has a story.

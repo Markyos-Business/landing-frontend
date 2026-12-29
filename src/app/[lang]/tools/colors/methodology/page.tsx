@@ -3,9 +3,9 @@ import { isLocale } from "@/lib/i18n/locales";
 import { brandTitle, pageMetadata } from "@/lib/seo";
 import { Button } from "@/components/ui";
 type Props = { params: Promise<{ lang: string }> };
-const title = { ar: "سيكولوجية الألوان في العلامة التجارية", en: "Color psychology in branding" };
+const title = { ar: "سيكولوجية الألوان في البراند", en: "Color psychology in branding" };
 const intro = {
-  ar: "كيف ننتقل من صفات العلامة إلى لوحة ألوان؟ تعرّف على اختيارات التصميم وراء المولّد، وما نعرفه عن ارتباط الألوان بالمشاعر وحدود هذه المعرفة.",
+  ar: "كيف ننتقل من صفات البراند إلى لوحة ألوان؟ تعرّف على اختيارات التصميم وراء المولّد، وما نعرفه عن ارتباط الألوان بالمشاعر وحدود هذه المعرفة.",
   en: "How brand traits become a palette, which decisions come from design practice and what research into color associations can tell us.",
 };
 export async function generateMetadata({ params }: Props) {
