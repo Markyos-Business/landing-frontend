@@ -141,7 +141,7 @@ export function ColorTool({
               {!recipe && (
                 <p>
                   {ar
-                    ? "اختر نشاطك وصفات علامتك لنقترح لك ثلاث لوحات ألوان متناسقة مجانًا، دون تسجيل. أو تخطَّ النموذج لتجربة ألوان عشوائية."
+                    ? "اختر نشاطك وصفات براندك لنقترح لك ثلاث لوحات ألوان متناسقة مجانًا، دون تسجيل. أو تخطَّ النموذج لتجربة ألوان عشوائية."
                     : "Get three free palettes based on your brand traits and industry. Skip for random colors. No sign-up needed."}
                 </p>
               )}
@@ -290,7 +290,7 @@ function BrandForm({
       }}
     >
       <fieldset>
-        <legend>{ar ? "وش الانطباع اللي تبغى تتركه علامتك؟" : "How should your brand feel?"}</legend>
+        <legend>{ar ? "وش الانطباع اللي تبغى يتركه براندك؟" : "How should your brand feel?"}</legend>
         <p>
           {ar
             ? "اختر من صفة إلى ثلاث. الصفة الأولى لها التأثير الأكبر."
