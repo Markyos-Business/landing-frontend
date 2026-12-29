@@ -6,6 +6,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { bodyHtml } from "../src/components/ui/composites/body-html.ts";
 import { prepareHelpBody, readingMinutes, videoSource } from "../src/components/public/help/body.ts";
 
 const opts = (locale: "en" | "ar") => ({
@@ -13,6 +14,15 @@ const opts = (locale: "en" | "ar") => ({
   origin: "https://api.example.com",
   anchorLabel: (h: string) => `Link to ${h}`,
   videoTitle: (n: number) => `Video ${n}`,
+});
+
+test("CMS links and empty table cells use plain labels in both languages", () => {
+  const link = '<a href="/en/brand-kit">Brand kit &rarr;</a>';
+  assert.equal(bodyHtml(link, "en"), '<a href="/en/brand-kit">Brand kit</a>');
+  assert.equal(bodyHtml('<a href="/help">المساعدة ←</a>', "ar"), '<a href="/help">المساعدة</a>');
+  assert.equal(bodyHtml('<td data-label="باقة">—</td>', "ar"), '<td data-label="باقة">غير متاح</td>');
+  assert.equal(bodyHtml("<td>–</td><td>10–20</td><code>a -> b</code>", "en"),
+    "<td>Not available</td><td>10–20</td><code>a -> b</code>");
 });
 
 test("headings get ids, anchors and a table of contents", () => {

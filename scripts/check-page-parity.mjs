@@ -66,11 +66,18 @@ const plain = (value) => JSON.parse(JSON.stringify(value));
 const arPages = plain(load(path.join(root, "content/pages/ar/index.ts")).pages);
 const enPages = plain(load(path.join(root, "content/pages/en/index.ts")).pages);
 
+const nabeeh = load(path.join(root, "content/pages/feature-guides/nabeeh.ts")).nabeeh;
+const home = load(path.join(root, "content/home.ts")).HOME;
+arPages.push({ path: "/", ...plain(home.ar) });
+enPages.push({ path: "/", ...plain(home.en) });
+arPages.push(plain(nabeeh.ar));
+enPages.push(plain(nabeeh.en));
+
 /* Strings under these keys are tokens, not prose: they must be identical. */
 const TOKEN = new Set([
   "kind", "id", "feature", "icon", "mock", "cols", "align", "topic", "param", "numeric",
   "rowHeaders", "emphasiseLast", "strong", "recommended", "opens", "closes", "priority",
-  "path", "href", "target", "tab", "variant", "tone", "size", "external",
+  "layout", "opener", "src", "captureId", "display", "path", "href", "target", "tab", "variant", "tone", "size", "external",
 ]);
 
 const ARABIC_INDIC = "٠١٢٣٤٥٦٧٨٩";

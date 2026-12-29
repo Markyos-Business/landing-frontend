@@ -131,21 +131,21 @@ const teaserCopy = {
   ar: {
     names: { freelancer: "مستقل", studio: "استوديو", company: "شركة" },
     who: {
-      freelancer: "لمن يدير علامات عدد من العملاء وحده.",
-      studio: "للاستوديوهات التي تدير علامات عملائها مع فريق. والعلامة التي تسلّمها لا تُحتسب.",
-      company: "لشركة تدير علامتها بنفسها، مع فحص النبرة و«اسأل علامتك».",
+      freelancer: "لمن يدير براندات عدد من العملاء وحده.",
+      studio: "للاستوديوهات التي تدير براندات عملائها مع فريق. والبراند الذي تسلّمه لا يُحتسب.",
+      company: "لشركة تدير براندها بنفسها، مع فحص النبرة و«اسأل براندك».",
     },
     period: {
       freelancer: "شهرياً",
       studio: "شهرياً",
-      company: "شهرياً لكل علامة",
+      company: "شهرياً لكل براند",
     },
     yearlyPeriod: {
       freelancer: "سنوياً",
       studio: "سنوياً",
-      company: "سنوياً لكل علامة",
+      company: "سنوياً لكل براند",
     },
-    activeBrands: "العلامات النشطة",
+    activeBrands: "البراندات النشطة",
     members: "الفريق",
     editors: "المحرّرون",
     viewers: "المشاهدون",
@@ -226,10 +226,10 @@ export function currentPricingTeaser(locale: Locale): PricingTeaserCopy {
     yearlyBadge: ar ? "شهران مجاناً" : "2 months free",
     recommendedLabel: teaserCopy[locale].badge,
     studioNote: ar
-      ? "تبدأ مجاناً دائماً بعلامة واحدة ومشروع جديد كل 30 يوماً، مع شارة «صُنع بماركيوس»."
+      ? "تبدأ مجاناً دائماً ببراند واحد ومشروع جديد كل 30 يوماً، مع شارة «صُنع بماركيوس»."
       : "Start free anytime with 1 brand and 1 new project every 30 days, with the \"Made with Markyos\" badge.",
     companyNote: ar
-      ? "وباقة مجانية للشركات: علامة واحدة، ومحرّر واحد و25 مشاهداً، مع فحص النبرة و«اسأل علامتك»."
+      ? "وباقة مجانية للشركات: براند واحد، ومحرّر واحد و25 مشاهداً، مع فحص النبرة و«اسأل براندك»."
       : "Plus Company Free: 1 brand, 1 editor and 25 viewers, with the tone check and Ask the Brand.",
     underBoth: ar
       ? "الأسعار بالدولار الأمريكي عبر PayPal، وسنوياً تحصل على شهرين مجاناً."
@@ -318,7 +318,7 @@ export function resolvePriced(
       ]);
     }
     rows.push([
-      ar ? "العلامات النشطة" : "Active brands",
+      ar ? "البراندات النشطة" : "Active brands",
       String(plans.free.brands ?? 1),
       { text: figures.limits.brands === null ? teaserCopy[locale].unlimited : String(figures.limits.brands), strong: true },
     ]);
@@ -341,7 +341,7 @@ export function resolvePriced(
     numeric: true,
     head: ["", freeLabel, { text: paidName, strong: true }],
     rows,
-    note: ar ? "العلامة التي تسلّمها لعميلك لا تُحتسب من حدّ العلامات النشطة." : "Brands you hand off to clients do not count against your active brand limit.",
+    note: ar ? "البراند الذي تسلّمه لعميلك لا يُحتسب من حدّ البراندات النشطة." : "Brands you hand off to clients do not count against your active brand limit.",
   };
 }
 
@@ -398,7 +398,7 @@ function offerMonthsWords(locale: Locale, months: number): string {
 export function launchOfferLine(locale: Locale, pct: number, months: number): string {
   const m = offerMonthsWords(locale, months);
   return locale === "ar"
-    ? `خصم الإطلاق ${pct}% على اشتراكك الشهري لأول ${m}.`
+    ? `خصم الإطلاق ${pct}% على الاشتراك الشهري لأول ${m}.`
     : `Get ${pct}% off your first ${m} on a monthly plan.`;
 }
 
@@ -637,7 +637,7 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
     pickIf: ar ? "تريد أن تجرّب ماركيوس على مشروع واحد." : "You want to try Markyos on one project.",
     bullets: ar
       ? [
-          freeBrands === 1 ? "علامة نشطة واحدة" : `${freeBrands} علامات نشطة`,
+          freeBrands === 1 ? "براند نشط واحد" : `${freeBrands} براندات نشطة`,
           "مشروع جديد كل 30 يوماً",
           "استبيانات اكتشاف بلا حدود",
           "تحليل أول مجاني للمشروع",
@@ -678,15 +678,15 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
       : "You work alone, with one to three clients at a time.",
     bullets: ar
       ? [
-          `حتى ${flBrands} علامات نشطة`,
-          `${n(aiFl?.expert, 40)} رسالة للمساعد الاستراتيجي`,
+          `حتى ${flBrands} براندات نشطة`,
+          `${n(aiFl?.expert, 40)} رسالة لنبيه`,
           `${n(aiFl?.section_copy, 30)} نصاً لأقسام الدليل`,
           `${n(aiFl?.mockup, 15)} موك اب بالذكاء الاصطناعي`,
           "بلا شارة «صُنع بماركيوس»",
         ]
       : [
           `Up to ${flBrands} active brands`,
-          `${n(aiFl?.expert, 40)} strategy assistant messages`,
+          `${n(aiFl?.expert, 40)} Nabeeh messages`,
           `${n(aiFl?.section_copy, 30)} guideline section drafts`,
           `${n(aiFl?.mockup, 15)} AI mockups`,
           "No \"Made with Markyos\" badge",
@@ -715,9 +715,9 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
       : `You have a team of up to ${stMembers}, and up to ${stBrands} live brands.`,
     bullets: ar
       ? [
-          `حتى ${stBrands} علامات نشطة، والمسلّمة لا تُحتسب`,
+          `حتى ${stBrands} براندات نشطة، والمسلّمة لا تُحتسب`,
           `${stMembers} أعضاء`,
-          `${n(aiSt?.expert, 150)} رسالة للمساعد الاستراتيجي`,
+          `${n(aiSt?.expert, 150)} رسالة لنبيه`,
           `${n(aiSt?.section_copy, 100)} نص لأقسام الدليل`,
           `${n(aiSt?.mockup, 40)} موك اب بالذكاء الاصطناعي`,
           "نطاق خاص قبل التسليم، قريباً",
@@ -725,7 +725,7 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
       : [
           `Up to ${stBrands} active brands; handed off ones don't count`,
           `${stMembers} members`,
-          `${n(aiSt?.expert, 150)} strategy assistant messages`,
+          `${n(aiSt?.expert, 150)} Nabeeh messages`,
           `${n(aiSt?.section_copy, 100)} guideline section drafts`,
           `${n(aiSt?.mockup, 40)} AI mockups`,
           "Custom domain before handoff, coming soon",
@@ -744,15 +744,15 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
     yearlySubline: ar ? "خطة الاستوديو مع إضافات شهرية مرنة" : "Studio plan plus flexible monthly add-ons",
     launchMonthlyNote: null,
     pickIf: ar
-      ? `معك أكثر من ${stMembers} أعضاء أو أكثر من ${stBrands} علامات نشطة.`
+      ? `معك أكثر من ${stMembers} أعضاء أو أكثر من ${stBrands} براندات نشطة.`
       : `You have more than ${stMembers} members or more than ${stBrands} live brands.`,
     bullets: ar
       ? [
           extraBrandsProse
-            ? `${extraBrandsCount} علامات نشطة و50 جيجابايت إضافية بـ ${extraBrandsProse} شهرياً`
-            : `${extraBrandsCount} علامات نشطة و50 جيجابايت إضافية`,
+            ? `${extraBrandsCount} براندات نشطة و50 جيجابايت إضافية بـ ${extraBrandsProse} شهرياً`
+            : `${extraBrandsCount} براندات نشطة و50 جيجابايت إضافية`,
           extraSeatProse ? `عضو إضافي بـ ${extraSeatProse} شهرياً` : "عضو إضافي شهرياً",
-          "حزمة نبيه الإضافية (100 مهمة كتابة و60 رسالة للمساعد)",
+          "حزمة نبيه الإضافية (100 مهمة كتابة و60 رسالة لنبيه)",
           "حزمة موك اب الإضافية (60 موك اب)",
         ]
       : [
@@ -760,7 +760,7 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
             ? `+${extraBrandsCount} active brands and 50 GB for ${extraBrandsPrice} a month`
             : `+${extraBrandsCount} active brands and 50 GB add-on`,
           extraSeatPrice ? `Extra member for ${extraSeatPrice} a month` : "Extra member monthly add-on",
-          "Nabeeh pack (100 writing tasks + 60 assistant messages)",
+          "Nabeeh pack (100 writing tasks + 60 Nabeeh messages)",
           "Mockup pack (60 AI mockups)",
         ],
     cta: { label: ar ? `جرّب الاستوديو ${trialDays} يوماً` : `Try Studio for ${trialDays} days`, href: signup("studio") },
@@ -769,7 +769,7 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
   const companyFreeCard: PricingV52Card = {
     id: "company-free",
     name: ar ? "الشركات المجانية" : "Company Free",
-    line: ar ? "علامتك في مكان واحد، مجاناً." : "Your brand in one place, free.",
+    line: ar ? "براندك في مكان واحد، مجاناً." : "Your brand in one place, free.",
     free: true,
     monthlyPrice: ar ? "مجاناً" : "Free",
     monthlyUnit: "",
@@ -778,14 +778,14 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
     yearlySubline: null,
     launchMonthlyNote: null,
     pickIf: ar
-      ? "استلمت علامتك من استوديو، أو تريد أن تجرّب."
+      ? "استلمت براندك من استوديو، أو تريد أن تجرّب."
       : "Your studio handed you the brand, or you want to try it.",
     bullets: ar
       ? [
-          "علامة واحدة",
+          "براند واحد",
           `محرّر واحد (${freeCompanyEditors}) و25 مشاهداً`,
           `${n(aiCoFree?.quick_check, 25)} مراجعة نبرة سريعة`,
-          `${n(aiCoFree?.ask, 20)} سؤالاً لـ«اسأل علامتك»`,
+          `${n(aiCoFree?.ask, 20)} سؤالاً لـ«اسأل براندك»`,
           `${n(aiCoFree?.writing, 5)} مراجعات معمّقة أو إعادة صياغة أو ترجمة`,
           "شارة «صُنع بماركيوس» ظاهرة",
         ]
@@ -806,9 +806,9 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
     line: ar ? "شركتك كلها، بصوت واحد." : "Your whole company, one voice.",
     highlighted: true,
     monthlyPrice: m(co?.monthly),
-    monthlyUnit: ar ? "شهرياً لكل علامة" : "/ month per brand",
+    monthlyUnit: ar ? "شهرياً لكل براند" : "/ month per brand",
     yearlyPrice: m(yearlyOnSale(co)),
-    yearlyUnit: ar ? "سنوياً لكل علامة" : "/ year per brand",
+    yearlyUnit: ar ? "سنوياً لكل براند" : "/ year per brand",
     yearlySubline:
       co?.monthly && yearlyOnSale(co)
         ? ar
@@ -817,13 +817,13 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
         : null,
     launchMonthlyNote: launchNoteFor(co?.monthly),
     pickIf: ar
-      ? "تدير علامة شركتك، وتريد أن يستعملها الجميع."
+      ? "تدير براند شركتك، وتريد أن يستعمله الجميع."
       : "You run your company's brand and want everyone to use it.",
     bullets: ar
       ? [
-          `${coEditors} محرّرين لكل علامة ومشاهدون بلا حدود`,
+          `${coEditors} محرّرين لكل براند ومشاهدون بلا حدود`,
           `${n(aiCo?.quick_check, 1000)} مراجعة نبرة سريعة`,
-          `${n(aiCo?.ask, 500)} سؤال لـ«اسأل علامتك»`,
+          `${n(aiCo?.ask, 500)} سؤال لـ«اسأل براندك»`,
           `${n(aiCo?.writing, 80)} مراجعة معمّقة أو إعادة صياغة أو ترجمة`,
           "نطاق خاص، قريباً",
           "دعوة استوديو مجاناً",
@@ -842,7 +842,7 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
   const enterpriseCard: PricingV52Card = {
     id: "enterprise",
     name: ar ? "المؤسسات" : "Enterprise",
-    line: ar ? "لعدة علامات وفرق كبيرة." : "For many brands and large teams.",
+    line: ar ? "لعدة براندات وفرق كبيرة." : "For many brands and large teams.",
     comingSoon: true,
     monthlyPrice: null,
     monthlyUnit: "",
@@ -851,7 +851,7 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
     yearlySubline: null,
     launchMonthlyNote: null,
     bullets: ar
-      ? ["دخول موحّد (SSO)", "لوحة صحة العلامة", "دعم مخصّص"]
+      ? ["دخول موحّد (SSO)", "لوحة صحة البراند", "دعم مخصّص"]
       : ["Single sign-on", "Brand health dashboard", "Dedicated support"],
     cta: { label: ar ? "انضم لقائمة الانتظار" : "Join the waitlist", href: "/contact?topic=sales" },
   };
@@ -874,7 +874,7 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
       {
         title: ar ? "العمل" : "Work",
         rows: [
-          { label: ar ? "العلامات النشطة" : "Active brands", cells: [txt(String(freeBrands)), txt(String(flBrands), true), txt(String(stBrands))] },
+          { label: ar ? "البراندات النشطة" : "Active brands", cells: [txt(String(freeBrands)), txt(String(flBrands), true), txt(String(stBrands))] },
           { label: ar ? "مشاريع جديدة كل 30 يوماً" : "New projects every 30 days", cells: [txt("1"), txt(String(flBrands)), txt(String(stBrands))] },
           { label: ar ? "المقاعد" : "Seats", cells: [txt("1"), txt("1"), txt(String(stMembers))] },
           { label: ar ? "التخزين" : "Storage", cells: [txt("2 GB"), txt("20 GB"), txt("100 GB")] },
@@ -904,12 +904,12 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
         ],
       },
       {
-        title: ar ? "نبيه، شهرياً" : "Nabeeh, each month",
+        title: ar ? "المساعد نبيه، شهرياً" : "Nabeeh, each month",
         rows: [
           { label: ar ? "التحليل الأول لكل مشروع جديد" : "First analysis on every new project", cells: [txt(n(aiFree?.analysis_first, 1)), txt(ar ? `حتى ${n(aiFl?.analysis_first, 3)}` : `Up to ${n(aiFl?.analysis_first, 3)}`), txt(ar ? `حتى ${n(aiSt?.analysis_first, 10)}` : `Up to ${n(aiSt?.analysis_first, 10)}`)] },
           { label: ar ? "إعادة التحليل" : "Analysis re-runs", cells: [blk, txt(n(aiFl?.analysis_rerun, 5)), txt(n(aiSt?.analysis_rerun, 15))] },
           { label: ar ? "نص أقسام الدليل" : "Guideline section drafts", cells: [txt(n(aiFree?.section_copy, 5)), txt(n(aiFl?.section_copy, 30)), txt(n(aiSt?.section_copy, 100))] },
-          { label: ar ? "رسائل المساعد الاستراتيجي" : "Strategy assistant messages", cells: [blk, txt(n(aiFl?.expert, 40)), txt(n(aiSt?.expert, 150))] },
+          { label: ar ? "رسائل نبيه" : "Nabeeh messages", cells: [blk, txt(n(aiFl?.expert, 40)), txt(n(aiSt?.expert, 150))] },
           { label: ar ? "موك اب بالذكاء الاصطناعي" : "AI mockups", cells: [txt(n(aiFree?.mockup, 3)), txt(n(aiFl?.mockup, 15)), txt(n(aiSt?.mockup, 40))] },
           { label: ar ? "موصّل الذكاء الاصطناعي" : "AI Connector", cells: [blk, chk, chk] },
         ],
@@ -918,7 +918,7 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
         title: ar ? "إضافات" : "Add-ons",
         rows: [
           { label: ar ? "عضو إضافي" : "Extra member", cells: [blk, blk, txt(extraSeatPrice ? `${extraSeatPrice} ${ar ? "شهرياً" : "/mo"}` : ar ? "متاح" : "Available")] },
-          { label: ar ? `${extraBrandsCount} علامات نشطة و50 جيجابايت` : `${extraBrandsCount} more active brands and 50 GB`, cells: [blk, blk, txt(extraBrandsPrice ? `${extraBrandsPrice} ${ar ? "شهرياً" : "/mo"}` : ar ? "متاح" : "Available")] },
+          { label: ar ? `${extraBrandsCount} براندات نشطة و50 جيجابايت` : `${extraBrandsCount} more active brands and 50 GB`, cells: [blk, blk, txt(extraBrandsPrice ? `${extraBrandsPrice} ${ar ? "شهرياً" : "/mo"}` : ar ? "متاح" : "Available")] },
           { label: ar ? "حزمة نبيه" : "Nabeeh pack", cells: [blk, chk, chk] },
           { label: ar ? "حزمة الموك اب" : "Mockup pack", cells: [blk, chk, chk] },
         ],
@@ -931,17 +931,17 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
     title: ar ? "الشركات" : "Companies",
     columns: [
       { id: "company-free", name: companyFreeCard.name, monthly: companyFreeCard.monthlyPrice, yearly: companyFreeCard.yearlyPrice, unit: "", cta: companyFreeCard.cta },
-      { id: "company", name: companyCard.name, monthly: companyCard.monthlyPrice, yearly: companyCard.yearlyPrice, unit: ar ? "شهرياً لكل علامة" : "/mo per brand", highlighted: true, cta: companyCard.cta },
+      { id: "company", name: companyCard.name, monthly: companyCard.monthlyPrice, yearly: companyCard.yearlyPrice, unit: ar ? "شهرياً لكل براند" : "/mo per brand", highlighted: true, cta: companyCard.cta },
     ],
     groups: [
       {
         title: ar ? "العمل" : "Work",
         rows: [
-          { label: ar ? "العلامات" : "Brands", cells: [txt("1"), txt(extraCoBrandPrice ? (ar ? `1، وكل إضافية ${extraCoBrandPrice}` : `1, each extra ${extraCoBrandPrice}`) : "1+")] },
-          { label: ar ? "المحرّرون" : "Editors", cells: [txt(String(freeCompanyEditors)), txt(extraCoEditorPrice ? (ar ? `${coEditors} لكل علامة، والإضافي ${extraCoEditorPrice}` : `${coEditors} per brand, each extra ${extraCoEditorPrice}`) : String(coEditors))] },
+          { label: ar ? "البراندات" : "Brands", cells: [txt("1"), txt(extraCoBrandPrice ? (ar ? `1، وكل إضافي ${extraCoBrandPrice}` : `1, each extra ${extraCoBrandPrice}`) : "1+")] },
+          { label: ar ? "المحرّرون" : "Editors", cells: [txt(String(freeCompanyEditors)), txt(extraCoEditorPrice ? (ar ? `${coEditors} لكل براند، والإضافي ${extraCoEditorPrice}` : `${coEditors} per brand, each extra ${extraCoEditorPrice}`) : String(coEditors))] },
           { label: ar ? "المشاهدون" : "Viewers", cells: [txt("25"), inf] },
           { label: ar ? "استوديو متعاون" : "Studio collaborator", cells: [txt("1"), txt("1")] },
-          { label: ar ? "التخزين" : "Storage", cells: [txt("2 GB"), txt(ar ? "25 GB لكل علامة" : "25 GB per brand")] },
+          { label: ar ? "التخزين" : "Storage", cells: [txt("2 GB"), txt(ar ? "25 GB لكل براند" : "25 GB per brand")] },
         ],
       },
       {
@@ -949,7 +949,7 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
         rows: [
           { label: ar ? "مركز الأصول واستلام الملفات" : "Asset library and file intake", cells: [chk, chk] },
           { label: ar ? "مركز الاستراتيجية باللغتين" : "Bilingual strategy hub", cells: [chk, chk] },
-          { label: ar ? "صوت العلامة وقاموس المصطلحات" : "Brand voice and term base", cells: [chk, chk] },
+          { label: ar ? "صوت البراند وقاموس المصطلحات" : "Brand voice and term base", cells: [chk, chk] },
           { label: ar ? "استبيان القيادة" : "Leadership questionnaire", cells: [chk, chk] },
           { label: ar ? "تصاميم موقع الدليل" : "Guideline site looks", cells: [txt("2"), txt("8")] },
           { label: ar ? "لوحات الإلهام والتوجيه الفني" : "Moodboards and art direction", soon: true, cells: [blk, { kind: "soon" }] },
@@ -969,14 +969,14 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
         ],
       },
       {
-        title: ar ? "نبيه، شهرياً لكل علامة" : "Nabeeh, each month, per brand",
+        title: ar ? "المساعد نبيه، شهرياً لكل براند" : "Nabeeh, each month, per brand",
         rows: [
           { label: ar ? "تقرير التوافق الأول" : "First alignment report", cells: [chk, chk] },
           { label: ar ? "إعادة تقرير التوافق" : "Alignment report re-runs", cells: [blk, txt(n(aiCo?.analysis_rerun, 3))] },
           { label: ar ? "مراجعات نبرة سريعة" : "Quick tone checks", cells: [txt(n(aiCoFree?.quick_check, 25)), txt(n(aiCo?.quick_check, 1000), true)] },
-          { label: ar ? "«اسأل علامتك»" : "Ask the Brand", cells: [txt(n(aiCoFree?.ask, 20)), txt(n(aiCo?.ask, 500), true)] },
-          { label: ar ? "مراجعة معمّقة، وإعادة صياغة، وترجمة بصوت العلامة" : "Deep check, rewrite, translate in your voice", cells: [txt(n(aiCoFree?.writing, 5)), txt(n(aiCo?.writing, 80))] },
-          { label: ar ? "رسائل المساعد الاستراتيجي" : "Strategy assistant messages", cells: [blk, txt(n(aiCo?.expert, 50))] },
+          { label: ar ? "«اسأل براندك»" : "Ask the Brand", cells: [txt(n(aiCoFree?.ask, 20)), txt(n(aiCo?.ask, 500), true)] },
+          { label: ar ? "مراجعة معمّقة، وإعادة صياغة، وترجمة بصوت البراند" : "Deep check, rewrite, translate in your voice", cells: [txt(n(aiCoFree?.writing, 5)), txt(n(aiCo?.writing, 80))] },
+          { label: ar ? "رسائل نبيه" : "Nabeeh messages", cells: [blk, txt(n(aiCo?.expert, 50))] },
           { label: ar ? "موك اب بالذكاء الاصطناعي" : "AI mockups", cells: [txt(n(aiCoFree?.mockup, 3)), txt(n(aiCo?.mockup, 30))] },
           { label: ar ? "المشاهدون يراجعون كتاباتهم" : "Viewers check their own writing", cells: [blk, chk] },
           { label: ar ? "موصّل الذكاء الاصطناعي" : "AI Connector", cells: [blk, chk] },
@@ -985,7 +985,7 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
       {
         title: ar ? "إضافات" : "Add-ons",
         rows: [
-          { label: ar ? "علامة إضافية" : "Extra brand", cells: [blk, txt(extraCoBrandPrice ? `${extraCoBrandPrice} ${ar ? "شهرياً" : "/mo"}` : ar ? "متاح" : "Available")] },
+          { label: ar ? "براند إضافي" : "Extra brand", cells: [blk, txt(extraCoBrandPrice ? `${extraCoBrandPrice} ${ar ? "شهرياً" : "/mo"}` : ar ? "متاح" : "Available")] },
           { label: ar ? "محرّر إضافي" : "Extra editor", cells: [blk, txt(extraCoEditorPrice ? `${extraCoEditorPrice} ${ar ? "شهرياً" : "/mo"}` : ar ? "متاح" : "Available")] },
           { label: ar ? "حزمة نبيه" : "Nabeeh pack", cells: [blk, chk] },
           { label: ar ? "حزمة الموك اب" : "Mockup pack", cells: [blk, chk] },
@@ -1006,7 +1006,7 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
     },
     {
       id: "extra-brands",
-      name: ar ? `${extraBrandsCount} علامات نشطة و50 جيجابايت` : `${extraBrandsCount} more active brands and 50 GB`,
+      name: ar ? `${extraBrandsCount} براندات نشطة و50 جيجابايت` : `${extraBrandsCount} more active brands and 50 GB`,
       detail: ar ? "مساحة أكبر لمشاريع عملاء جارية معاً." : "More room for active client projects running in parallel.",
       price: extraBrandsPrice,
       cadence: ar ? "شهرياً" : "/ month",
@@ -1014,8 +1014,8 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
     },
     {
       id: "extra-company-brand",
-      name: ar ? "علامة إضافية" : "Extra brand",
-      detail: ar ? "علامة مستقلة بحدودها ومحرّريها ومشاهديها بلا حدود." : "A separate brand with its own limits, editors, and unlimited viewers.",
+      name: ar ? "براند إضافي" : "Extra brand",
+      detail: ar ? "براند مستقل بحدوده ومحرّريه ومشاهديه بلا حدود." : "A separate brand with its own limits, editors, and unlimited viewers.",
       price: extraCoBrandPrice,
       cadence: ar ? "شهرياً" : "/ month",
       tabs: ["companies"],
@@ -1023,7 +1023,7 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
     {
       id: "extra-company-editor",
       name: ar ? "محرّر إضافي" : "Extra editor",
-      detail: ar ? "لمن يحتاج أكثر من 5 محرّرين على علامة واحدة." : "When a brand needs more than 5 editors.",
+      detail: ar ? "لمن يحتاج أكثر من 5 محرّرين على براند واحد." : "When a brand needs more than 5 editors.",
       price: extraCoEditorPrice,
       cadence: ar ? "شهرياً" : "/ month",
       tabs: ["companies"],
@@ -1031,7 +1031,7 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
     {
       id: "nabeeh-pack",
       name: ar ? "حزمة نبيه" : "Nabeeh pack",
-      detail: ar ? "100 مهمة كتابة و60 رسالة استراتيجية بعد حدّك الشهري." : "100 writing tasks and 60 assistant messages after your monthly limit.",
+      detail: ar ? "100 مهمة كتابة و60 رسالة لنبيه بعد حدّك الشهري." : "100 writing tasks and 60 Nabeeh messages after your monthly limit.",
       price: null,
       cadence: ar ? "تُشترى مرة واحدة · صالحة 12 شهراً" : "One-time pack · valid 12 months",
       tabs: ["freelancers", "studios", "companies"],
@@ -1059,7 +1059,7 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
           rows: [
             { name: ar ? "مستقل" : "Freelancer", usual: formatMoney(fl.monthly, cur), launch: formatMoney(discountCents(fl.monthly, pct), cur) },
             { name: ar ? "استوديو" : "Studio", usual: formatMoney(st.monthly, cur), launch: formatMoney(discountCents(st.monthly, pct), cur) },
-            { name: ar ? "شركة (لكل علامة)" : "Company (per brand)", usual: formatMoney(co.monthly, cur), launch: formatMoney(discountCents(co.monthly, pct), cur) },
+            { name: ar ? "شركة (لكل براند)" : "Company (per brand)", usual: formatMoney(co.monthly, cur), launch: formatMoney(discountCents(co.monthly, pct), cur) },
           ],
           note: ar
             ? "للاشتراك الشهري فقط، ومرة واحدة لكل مساحة عمل. لا يشمل الإضافات أو الحزم."
@@ -1111,7 +1111,7 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
     },
     buildersScaleNote: {
       lead: ar
-        ? `فريقك أكبر من ${stMembers} أعضاء أو أكثر من ${stBrands} علامات نشطة؟ توسّع من باقة الاستوديو بإضافات شهرية مرنة.`
+        ? `فريقك أكبر من ${stMembers} أعضاء أو أكثر من ${stBrands} براندات نشطة؟ توسّع من باقة الاستوديو بإضافات شهرية مرنة.`
         : `More than ${stMembers} members or ${stBrands} active brands? Scale Studio with flexible monthly add-ons.`,
       ctaLabel: ar ? "شاهد الإضافات" : "See add-ons",
     },
@@ -1144,7 +1144,7 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
           cardId: "freelancer",
         },
         {
-          who: ar ? `معك فريق حتى ${stMembers}، وحتى ${stBrands} علامات` : `A team of up to ${stMembers}, and up to ${stBrands} brands`,
+          who: ar ? `معك فريق حتى ${stMembers}، وحتى ${stBrands} براندات` : `A team of up to ${stMembers}, and up to ${stBrands} brands`,
           plan: ar ? "استوديو" : "Studio",
           tab: "studios",
           cardId: "studio",
@@ -1156,16 +1156,16 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
           cardId: "bigger-team",
         },
         {
-          who: ar ? "استلمت علامتك من استوديو، أو تجرّب" : "Your studio handed you the brand, or you're trying it",
+          who: ar ? "استلمت براندك من استوديو، أو تجرّب" : "Your studio handed you the brand, or you're trying it",
           plan: ar ? "الشركات المجانية" : "Company Free",
           tab: "companies",
           cardId: "company-free",
         },
         {
-          who: ar ? "تدير علامة شركتك مع فريقك" : "Running your company's brand with your team",
+          who: ar ? "تدير براند شركتك مع فريقك" : "Running your company's brand with your team",
           plan: extraCoBrandProse
             ? ar
-              ? `شركة، وكل علامة إضافية ${extraCoBrandProse}`
+              ? `شركة، وكل براند إضافي ${extraCoBrandProse}`
               : `Company, with each extra brand at ${extraCoBrandProse}`
             : ar
               ? "شركة"
@@ -1188,7 +1188,7 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
       companies: companiesTable,
     },
     limits: {
-      eyebrow: ar ? "حدود نبيه" : "How Nabeeh's limits work",
+      eyebrow: ar ? "حدود المساعد نبيه" : "How Nabeeh's limits work",
       headline: ar ? "لكل ميزة حدّها. ولا فاتورة مفاجئة." : "Every feature has its own limit. No surprise bills.",
       points: ar
         ? [
@@ -1196,7 +1196,7 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
             "عند الوصول للحد، نُريك أرخص ترقية أو حزمة تحلّه فوراً.",
             "الحدود تتجدد شهرياً دون ترحيل.",
             "في باقة الشركة، لكل مشاهد سقف يومي يحمي رصيد الفريق.",
-            "قراءة علامتك عبر ChatGPT أو Claude من موصّل الذكاء الاصطناعي لا تُحتسب من الحدود.",
+            "قراءة براندك عبر ChatGPT أو Claude من موصّل الذكاء الاصطناعي لا تُحتسب من الحدود.",
           ]
         : [
             "Each feature has its own monthly limit. If one runs out, the rest keep working.",
@@ -1214,16 +1214,16 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
             ["التحليل الأول وإعادة التحليل", "3 و2", "5 و3", "·"],
             ["إعادة تقرير التوافق", "·", "·", "1"],
             ["نص الأقسام أو مهام الكتابة", "15", "25", "20"],
-            ["رسائل المساعد الاستراتيجي", "15", "40", "15"],
+            ["رسائل نبيه", "15", "40", "15"],
             ["موك اب بالذكاء الاصطناعي", "5", "10", "8"],
             ["مراجعات نبرة سريعة", "·", "·", "250"],
-            ["«اسأل علامتك»", "·", "·", "125"],
+            ["«اسأل براندك»", "·", "·", "125"],
           ]
         : [
             ["First analyses and re-runs", "3 and 2", "5 and 3", "·"],
             ["Alignment report re-runs", "·", "·", "1"],
             ["Section drafts or writing tasks", "15", "25", "20"],
-            ["Strategy assistant messages", "15", "40", "15"],
+            ["Nabeeh messages", "15", "40", "15"],
             ["AI mockups", "5", "10", "8"],
             ["Quick tone checks", "·", "·", "250"],
             ["Ask the Brand", "·", "·", "125"],
@@ -1264,9 +1264,9 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
             {
               title: "الباقات",
               items: [
-                { q: "ما العلامة النشطة؟", a: "علامة تعمل عليها الآن. بعد تسليمها للعميل، لا تُحتسب عليك." },
+                { q: "ما البراند النشط؟", a: "براند تعمل عليه الآن. بعد تسليمه للعميل، لا يُحتسب عليك." },
                 { q: "من يُحتسب محرّراً؟", a: "من يعدّل المحتوى فقط. المشاهدون بلا حدود ومجاناً." },
-                { q: "أين فحص النبرة؟", a: "في باقة الشركة، لأنه لمن يكتب باسم العلامة يومياً." },
+                { q: "أين فحص النبرة؟", a: "في باقة الشركة، لأنه لمن يكتب باسم البراند يومياً." },
                 { q: "هل أحتاج استوديو؟", a: "لا. تبدأ الشركة وحدها مباشرة." },
               ],
             },
@@ -1282,9 +1282,9 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
               ],
             },
             {
-              title: "نبيه",
+              title: "المساعد نبيه",
               items: [
-                { q: "هل يصمّم نبيه الشعارات؟", a: "أبداً. يقرأ ويكتب فقط، والموك اب يستخدم أصولك المعتمدة." },
+                { q: "هل يصمّم المساعد نبيه الشعارات؟", a: "أبداً. يقرأ ويكتب فقط، والموك اب يستخدم أصولك المعتمدة." },
                 { q: "إن انتهى حدّ ميزة؟", a: "تتوقف وحدها حتى الشهر التالي أو شراء حزمة. وتبقى البقية تعمل." },
                 { q: "هل أربط ChatGPT أو Claude؟", a: "نعم، في الباقات المدفوعة. قراءة فقط، ولا تُحتسب من حدودك." },
               ],
@@ -1329,7 +1329,7 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
         ? `جرّب أي باقة مدفوعة ${trialDays} يوماً مجاناً، دون بطاقة دفع.`
         : `Try any paid plan free for ${trialDays} days. No card needed.`,
       studioCta: { label: ar ? "أصمّم هويات لعملائي" : "I design brands for clients", href: signup("studio") },
-      companyCta: { label: ar ? "أدير علامة شركتي" : "I run my company's brand", href: signup("company") },
+      companyCta: { label: ar ? "أدير براند شركتي" : "I run my company's brand", href: signup("company") },
       note: ar
         ? `جرّب ${trialDays} يوماً مجاناً، دون بطاقة دفع.`
         : `Try it free for ${trialDays} days. No card needed.`,

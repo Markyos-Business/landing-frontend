@@ -26,6 +26,8 @@ import { formStyles } from "./forms.js";
 import { homeStoryStyles } from "./home-story.js";
 import { nabeehStyles } from "./nabeeh.js";
 import { cookieStyles } from "./cookie.js";
+import { introStyles } from "./intro.js";
+import { hairlineStyles } from "./hairline.js";
 
 export const componentStyles = [
   foundationStyles,
@@ -49,6 +51,8 @@ export const componentStyles = [
   homeStoryStyles,
   nabeehStyles,
   cookieStyles,
+  introStyles,
+  hairlineStyles,
   motionStyles,
   transitionStyles,
 ];

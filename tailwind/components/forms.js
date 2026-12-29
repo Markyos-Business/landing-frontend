@@ -254,9 +254,6 @@ export const formStyles = [
   { ".mk-form-status:empty": {
     "display": "none",
   } },
-  { ".mk-form-status a": {
-    "color": "var(--text)",
-    "text-decoration": "underline",
-    "text-underline-offset": "0.2em",
-  } },
+  { ".mk-form-status a": { "color": "var(--accent-on-soft)", "font-weight": "600" } },
+  { ".mk-form-status a:hover": { "color": "var(--text)" } },
 ];

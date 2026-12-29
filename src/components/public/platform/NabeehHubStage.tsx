@@ -7,11 +7,8 @@ import type { Locale } from "@/lib/i18n/locales";
 /*
  * Interactive Hub-and-Spoke Visual for /platform/nabeeh#every-part.
  *
- * The animated Nabeeh character sits at the glowing center core surrounded by
- * the 10 platform touchpoints (5 on each flank on desktop, clean pill grid on
- * mobile). Hovering, focusing, or clicking any touchpoint turns Nabeeh's eyes
- * toward it, adapts his mood, lights the connector beam, and updates the live
- * detail panel below.
+ * Each task updates the character and the live detail panel on hover,
+ * keyboard focus or tap.
  */
 
 export type NabeehPartRow = {
@@ -50,9 +47,14 @@ export function NabeehHubStage({
   const sideIdx = isStart ? active : active - half;
   const rtl = locale === "ar";
   const xDir = isStart ? (rtl ? 3.2 : -3.2) : rtl ? -3.2 : 3.2;
-  const yDir = (sideIdx - 2) * 1.1;
+  const sideLength = isStart ? startSide.length : endSide.length;
+  const yDir = (sideIdx - (sideLength - 1) / 2) * 1.1;
 
-  const renderNode = (row: NabeehPartRow, idx: number, side: "start" | "end") => {
+  const renderNode = (
+    row: NabeehPartRow,
+    idx: number,
+    side: "start" | "end",
+  ) => {
     const isActive = active === idx;
     return (
       <li key={row.where}>
@@ -68,7 +70,9 @@ export function NabeehHubStage({
           <span className="mk-nabeeh-node-dot" aria-hidden="true" />
           <span className="truncate">{row.where}</span>
           {row.comingSoon ? (
-            <span className="mk-nabeeh-pill ms-auto shrink-0">{comingLabel}</span>
+            <span className="mk-nabeeh-pill ms-auto shrink-0">
+              {comingLabel}
+            </span>
           ) : null}
         </button>
       </li>
@@ -90,7 +94,7 @@ export function NabeehHubStage({
             gaze={{ x: xDir, y: yDir }}
           />
           <span className="mk-bidi mt-3 text-[length:var(--fs-eyebrow)] font-medium text-[var(--mk-blue-ink)]">
-            {locale === "ar" ? "نبيه · مصدر واحد" : "Nabeeh · One hub"}
+            {locale === "ar" ? "المساعد نبيه" : "Nabeeh · One hub"}
           </span>
         </div>
 
@@ -99,30 +103,41 @@ export function NabeehHubStage({
         </ul>
       </div>
 
-      {/* Live readout for the selected station */}
-      {current ? (
-        <div key={active} className="mk-nabeeh-hub-detail mk-price-tick" aria-live="polite">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className="mk-p52-index">{`0${active + 1}`.slice(-2)}</span>
-              <h3 className="text-[length:var(--fs-h3)] font-medium text-[var(--text)] mk-bidi">
-                {current.where}
-              </h3>
-              {current.comingSoon ? (
-                <span className="mk-nabeeh-pill">{comingLabel}</span>
+      {/* Keep every example in the initial HTML and reserve the tallest one's space. */}
+      <div className="grid" aria-live="polite" aria-atomic="true">
+        {rows.map((row, index) => (
+          <div
+            key={row.where}
+            aria-hidden={index !== active}
+            className={`mk-nabeeh-hub-detail [grid-area:1/1] ${index === active ? "mk-price-tick" : "invisible"}`}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="mk-p52-index">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="text-[length:var(--fs-h3)] font-medium text-[var(--text)] mk-bidi">
+                  {row.where}
+                </h3>
+                {row.comingSoon ? (
+                  <span className="mk-nabeeh-pill">{comingLabel}</span>
+                ) : null}
+              </div>
+              {forLabel && row.forWho ? (
+                <span className="text-[length:var(--fs-eyebrow)] text-[var(--text-muted)] mk-bidi">
+                  {forLabel}:{" "}
+                  <strong className="font-medium text-[var(--text)]">
+                    {row.forWho}
+                  </strong>
+                </span>
               ) : null}
             </div>
-            {forLabel && current.forWho ? (
-              <span className="text-[length:var(--fs-eyebrow)] text-[var(--text-muted)] mk-bidi">
-                {forLabel}: <strong className="font-medium text-[var(--text)]">{current.forWho}</strong>
-              </span>
-            ) : null}
+            <p className="mk-page-dir mt-3 text-[length:var(--fs-ui)] leading-[1.7] text-[var(--text-secondary)]">
+              {row.what}
+            </p>
           </div>
-          <p className="mk-page-dir mt-3 text-[length:var(--fs-ui)] leading-[1.7] text-[var(--text-secondary)]">
-            {current.what}
-          </p>
-        </div>
-      ) : null}
+        ))}
+      </div>
     </div>
   );
 }

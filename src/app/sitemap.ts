@@ -38,6 +38,8 @@ export const revalidate = 3600;
 const ROUTES: Entry[] = [
   { path: "", priority: 1, locales: LOCALES },
   { path: "/platform/nabeeh", priority: 0.85, locales: LOCALES },
+  { path: "/tools/colors", priority: 0.85, locales: LOCALES },
+  { path: "/tools/colors/methodology", priority: 0.55, locales: LOCALES },
   ...PUBLISHED_PATHS.map(({ path, priority }) => ({
     path,
     priority,

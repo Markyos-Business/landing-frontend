@@ -63,7 +63,7 @@ export function Nav({ items, locale }: { items: NavItemCopy[]; locale: Locale })
     onRootPointerEnter,
     onRootPointerLeave,
     onRootBlur,
-    onLinkPointerEnter,
+    closeNow,
     onMenuPointerEnter,
     onTriggerClick,
   } = useNavMenus();
@@ -81,6 +81,9 @@ export function Nav({ items, locale }: { items: NavItemCopy[]; locale: Locale })
       onPointerEnter={onRootPointerEnter}
       onPointerLeave={onRootPointerLeave}
       onBlur={onRootBlur}
+      onClick={(event) => {
+        if (event.target instanceof Element && event.target.closest("a")) closeNow();
+      }}
     >
       {/*
        * The frame, first in the DOM so that every panel paints over it.
@@ -102,7 +105,7 @@ export function Nav({ items, locale }: { items: NavItemCopy[]; locale: Locale })
               key={item.href}
               href={localeHref(locale, item.href)}
               className="mk-nav-link mk-bidi"
-              onPointerEnter={onLinkPointerEnter}
+              onPointerEnter={closeNow}
             >
               {item.label}
             </Link>

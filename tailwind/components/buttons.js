@@ -239,25 +239,4 @@ export const buttonsStyles = [
       },
     } },
   ] },
-  /*
-   * A text link whose underline arrives on hover, rather than snapping in.
-   *
-   * The line is always drawn and only its colour changes, transparent to the
-   * link's own, so nothing on the line moves and the change can ease over the
-   * same 170ms every other hover on the site takes. On a link itself it
-   * answers its own hover; on a title inside a card that is the link
-   * (`.group`), it answers the card's — which is what `hover:underline` and
-   * `group-hover:underline` did instantly. Hover-capable pointers only, as
-   * Tailwind's `hover:` was, so a tap does not leave a line behind.
-   */
-  { ".mk-underline-reveal": {
-    "text-decoration-line": "underline",
-    "text-decoration-color": "transparent",
-    "transition": "text-decoration-color var(--mk-dur-fast) var(--mk-ease)",
-  } },
-  { "@media (hover: hover)": {
-    ".mk-underline-reveal:hover, .group:hover .mk-underline-reveal": {
-      "text-decoration-color": "currentColor",
-    },
-  } },
 ];

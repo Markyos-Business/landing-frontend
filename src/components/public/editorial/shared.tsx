@@ -5,6 +5,7 @@ import type { Locale } from "@/lib/i18n/locales";
 import { Eyebrow, Icon, Mark } from "@/components/ui";
 import { HeroShader } from "@/components/public/home/story/HeroShader";
 import type { CollectionCopy } from "./copy";
+import styles from "./IndexHero.module.css";
 
 export function formatDate(value: string, locale: Locale): string | null {
   if (!value) return null;
@@ -108,16 +109,7 @@ export function ProvisionalNote({ text }: { text: string }) {
   );
 }
 
-/*
- * The resources' hero: the blog, the guides, the comparisons, what's new and
- * the help centre.
- *
- * Laid out like every content page's hero (HeroBlock): eyebrow, display
- * title and lead on the start edge, so the articles below line up under the
- * title rather than under a centred block. The ground is the homepage's blue
- * shader, with the same glow underneath as its fallback when WebGL does not
- * draw (10 Dec 2026: the aurora was a dim band cut off by a short hero).
- */
+/* The help centre keeps its full width search. Collections share cover art. */
 export function IndexHero({
   copy,
   headingId = "coll-heading",
@@ -136,15 +128,28 @@ export function IndexHero({
       className="mk-index-hero"
       {...(marker ? { "data-help-center": "" } : {})}
     >
-      <div className="mk-hs-hero-glow" aria-hidden="true" />
-      <HeroShader className="mk-hs-hero-shader" />
-      <div className="mk-seq-load mk-container relative z-[1] flex flex-col items-start">
-        <Eyebrow>{copy.eyebrow}</Eyebrow>
-        <h1 id={headingId} className="mk-load-move mk-display mk-page-hero-title mk-bidi mt-5 max-w-[48rem]">
-          {copy.title}
-        </h1>
-        {copy.lead ? <p className="mk-load-move mk-hs-hero-line mk-bidi">{copy.lead}</p> : null}
-        {children}
+      {marker && (
+        <>
+          <div className="mk-hs-hero-glow" aria-hidden="true" />
+          <HeroShader className="mk-hs-hero-shader" />
+        </>
+      )}
+      <div className={"mk-container relative z-[1] " + (marker ? "" : styles.shelf)}>
+        <div className="mk-seq-load flex flex-col items-start">
+          <Eyebrow>{copy.eyebrow}</Eyebrow>
+          <h1 id={headingId} className="mk-load-move mk-display mk-page-hero-title mk-bidi mt-5 max-w-[48rem]">
+            {copy.title}
+          </h1>
+          {copy.lead ? <p className="mk-load-move mk-hs-hero-line mk-bidi">{copy.lead}</p> : null}
+          {children}
+        </div>
+        {!marker && (
+          <div className={styles.editions} aria-hidden="true">
+            <div />
+            <div />
+            <div />
+          </div>
+        )}
       </div>
     </section>
   );

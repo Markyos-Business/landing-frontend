@@ -23,7 +23,7 @@ export const layoutStyles = [
    as separate things. Shorter than Band's, because these sections are
    shorter. */
   { ".mk-section": {
-    "padding-block": "clamp(5.5rem, 10vw, 8.5rem)",
+    "padding-block": "clamp(3.75rem, 7.5vw, 6.75rem)",
   } },
   /*
    * Prose measure.

@@ -1,4 +1,4 @@
-import { Words, Chip, Section, SectionHead } from "@/components/ui";
+import { Button, Words, Chip, Section, SectionHead } from "@/components/ui";
 import type { Cell, PageBlock } from "@/content/pages/types";
 import { T, Note, type Ctx } from "./shared";
 
@@ -103,7 +103,7 @@ export function TableBlock({
         // between rows go with it — the alternating tint separates them.
         className={`${block.title ? "mt-10" : ""} mk-still mk-table-shell max-md:overflow-x-auto overscroll-x-contain focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]`}
       >
-        <table className="w-full min-w-[40rem] border-collapse text-start">
+        <table className={`w-full border-collapse text-start ${block.compact ? "max-md:table-fixed max-md:[&_:is(td,th)]:px-1.5 max-md:[&_:is(td,th)]:text-[0.8125rem]" : "min-w-[40rem]"}`}>
           {block.head?.length ? (
             <thead>
               <tr>
@@ -155,6 +155,11 @@ export function TableBlock({
       </div>
 
       {block.note ? <Note className="mk-rise mt-6">{block.note}</Note> : null}
+      {block.cta && (
+        <div className="mt-6">
+          <Button cta={block.cta} locale={ctx.locale} variant="outline" />
+        </div>
+      )}
     </Section>
   );
 }

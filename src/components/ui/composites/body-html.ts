@@ -49,5 +49,12 @@ export function optimiseImages(html: string): string {
 
 /** Everything a body's HTML needs before it is rendered. */
 export function bodyHtml(html: string, locale: TableLocale): string {
-  return optimiseImages(wrapTables(html, locale));
+  // Older CMS entries include decorative arrows in link labels and dashes
+  // for empty comparison cells. Leave URLs, code and numeric ranges intact.
+  const copy = html
+    .replace(/(?:\s|&nbsp;)+(?:[←→↗↖]|&[lr]arr;)\s*(?=<\/a>)/gi, "")
+    .replace(/(<td\b[^>]*>)\s*(?:[—–-]|&[mn]dash;)\s*<\/td>/gi,
+      (_, cell: string) => cell + (locale === "ar" ? "غير متاح" : "Not available") + "</td>",
+    );
+  return optimiseImages(wrapTables(copy, locale));
 }

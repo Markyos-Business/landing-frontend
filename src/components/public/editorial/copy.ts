@@ -79,11 +79,11 @@ export type CollectionCopy = {
  */
 export const HUB_META: Record<"blog" | "guides" | "compare" | "whatsNew", Record<Locale, { title: string; description: string }>> = {
   blog: {
-    ar: { title: "المدونة · ماركيوس", description: "ما تعلّمناه من بناء العلامات التجارية وتسليمها: مقالات عن الهوية، والاستراتيجية، والكتابة بالعربية والإنجليزية." },
+    ar: { title: "المدونة · ماركيوس", description: "ما تعلّمناه من بناء البراندات وتسليمها: مقالات عن الهوية، والاستراتيجية، والكتابة بالعربية والإنجليزية." },
     en: { title: "Blog · Markyos", description: "What building brands taught us: articles on identity, strategy, handoff and writing a brand in Arabic and English." },
   },
   guides: {
-    ar: { title: "أدلة وقوالب مجانية للعلامات · ماركيوس", description: "أدلة وقوالب مجانية لمن يبني العلامات التجارية، بالعربية والإنجليزية. خذها مجاناً، واستخدمها في مشروعك غداً." },
+    ar: { title: "أدلة وقوالب مجانية للبراندات · ماركيوس", description: "أدلة وقوالب مجانية لمن يبني البراندات، بالعربية والإنجليزية. خذها مجاناً، واستخدمها في مشروعك غداً." },
     en: { title: "Free brand guides and templates · Markyos", description: "Free guides and templates for people who build brands, in Arabic and English. Take them free, and use them on your next project tomorrow." },
   },
   compare: {
@@ -100,7 +100,7 @@ export const COLLECTIONS: Record<Collection, Record<Locale, CollectionCopy>> = {
   blog: {
     ar: {
       eyebrow: "الموارد",
-      title: "من كواليس إدارة العلامات",
+      title: "من كواليس إدارة البراندات",
       lead: "كيف تتحول إجابة في اجتماع إلى قرار تصميمي؟ وكيف تحافظ الشركة على صوتها بعد التسليم؟ اقرأ عن الأسئلة التي تواجه المصممين والفرق أثناء العمل.",
       empty: "لا توجد مقالات بعد. الأولى قيد الكتابة.",
       back: "المدونة",

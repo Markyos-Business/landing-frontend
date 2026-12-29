@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { smoothWheel } from "./smoothWheel";
 
 /*
  * Site-wide progressive motion runtime:
@@ -19,6 +20,8 @@ const SPOT_SELECTOR =
 export function MotionStage() {
   const pathname = usePathname();
 
+  useEffect(smoothWheel, [pathname]);
+
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) {
@@ -27,6 +30,28 @@ export function MotionStage() {
     }
 
     let observer: IntersectionObserver | null = null;
+    let scrollRaf = 0;
+
+    const revealVisible = () => {
+      const vh = window.innerHeight || 900;
+      const pending = document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-revealed='true'])");
+      for (const el of pending) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= vh * 1.02) {
+          el.setAttribute("data-revealed", "true");
+          observer?.unobserve(el);
+        }
+      }
+    };
+
+    const onScroll = () => {
+      if (scrollRaf) return;
+      scrollRaf = window.requestAnimationFrame(() => {
+        scrollRaf = 0;
+        revealVisible();
+      });
+    };
+
     // Defer arming past Suspense boundary hydration so SSR attributes never mismatch.
     const timer = window.setTimeout(() => {
       document.documentElement.setAttribute("data-motion-ready", "true");
@@ -36,7 +61,7 @@ export function MotionStage() {
 
       for (const el of targets) {
         const rect = el.getBoundingClientRect();
-        if (rect.top < vh * 0.94) {
+        if (rect.top <= vh * 1.02) {
           el.setAttribute("data-revealed", "true");
         } else {
           el.removeAttribute("data-revealed");
@@ -46,13 +71,13 @@ export function MotionStage() {
       observer = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
-            if (entry.isIntersecting) {
+            if (entry.isIntersecting || entry.boundingClientRect.top <= (window.innerHeight || 900)) {
               entry.target.setAttribute("data-revealed", "true");
               observer?.unobserve(entry.target);
             }
           }
         },
-        { rootMargin: "0px 0px -6% 0px", threshold: 0.04 },
+        { rootMargin: "0px 0px 80px 0px", threshold: 0.01 },
       );
 
       for (const el of targets) {
@@ -60,10 +85,14 @@ export function MotionStage() {
           observer.observe(el);
         }
       }
-    }, 120);
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+    }, 60);
 
     return () => {
       window.clearTimeout(timer);
+      if (scrollRaf) window.cancelAnimationFrame(scrollRaf);
+      window.removeEventListener("scroll", onScroll);
       observer?.disconnect();
     };
   }, [pathname]);

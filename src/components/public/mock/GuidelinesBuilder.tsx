@@ -205,7 +205,7 @@ export function GuidelinesBuilder({ locale }: { locale: Locale }) {
           </span>
           <span
             className="rounded-[var(--radius-pill)] bg-[var(--surface-3)] px-2 py-0.5 text-[var(--text)]"
-            style={{ fontFamily: "var(--font-arabic)" }}
+            lang="ar"
           >
             ع
           </span>

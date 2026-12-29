@@ -19,7 +19,7 @@ import type { Locale } from "@/lib/i18n/locales";
  *   outline  a card's own surface with a card's own edge. What a CTA *inside*
  *            a card wears, so it belongs to the card rather than competing
  *            with the hero from halfway down the page.
- *   link     accent text, underlined on hover. "Compare all plans", "See the
+ *   link     accent text, highlighted on hover. "Compare all plans", "See the
  *            full roadmap" — a way out of a section, not an ask.
  *
  * ── No arrows ─────────────────────────────────────────────────────────────
@@ -40,7 +40,7 @@ type Tone = "page" | "deep";
 // either. The hit area grows; the text does not move.
 const LINK =
   "mk-tap inline-flex items-center gap-1.5 text-sm font-medium " +
-  "mk-underline-reveal underline-offset-4";
+  "transition-colors hover:text-[var(--accent-on-soft)] group-hover:text-[var(--accent-on-soft)]";
 
 /*
  * Every resting fill, as one class per (variant, tone).

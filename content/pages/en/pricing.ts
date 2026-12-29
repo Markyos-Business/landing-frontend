@@ -1,4 +1,5 @@
 import { currentPricingPage } from "../../current-pricing.ts";
+import { roadmapItems } from "../roadmap";
 import type { PageDoc } from "../types";
 import { HOME } from "./_shared";
 
@@ -10,41 +11,17 @@ const roadmap: PageDoc = {
   path: "/roadmap",
   shortTitle: "Roadmap",
   title: "Roadmap · Markyos",
-  description: "What is available in Markyos during private beta, and what is planned next.",
+  description: "Explore the Markyos product roadmap for brand management. See what’s available now, what we’re working on and what’s planned after the private beta.",
   breadcrumbs: [HOME],
   priority: 0.7,
   blocks: [
     {
-      kind: "hero",
-      title: "Roadmap",
-      lead: "What is available today, and what we are building next based on feedback from private beta teams.",
-    },
-    {
-      kind: "terms",
-      title: "Available during private beta",
-      cols: 1,
-      items: [
-        {
-          term: "Client handoff and MCP read access",
-          body: "Our team assists with client handoff. Compatible AI tools can read approved brand information through MCP on paid plans.",
-        },
-      ],
-    },
-    {
-      kind: "terms",
-      title: "What's planned?",
-      cols: 1,
-      items: [
-        {
-          term: "Self-service transfers and approved AI edits",
-          body: "We're planning self service transfers and edits through connected AI tools that require your approval. Priorities may change as we learn from beta teams.",
-        },
-      ],
-    },
-    {
-      kind: "cta",
-      title: "Have an idea that would help your team?",
-      buttons: [{ label: "Suggest an improvement", href: "/contact?topic=feature" }],
+      kind: "roadmap",
+      title: "Product roadmap",
+      lead: "What's ready, what we're working on, and what comes next.",
+      plannedNote: "We order plans by what our users need, so we don't attach dates.",
+      items: roadmapItems("en"),
+      cta: { label: "Suggest an improvement", href: "/contact?topic=feature" },
     },
   ],
 };

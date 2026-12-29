@@ -1,13 +1,29 @@
 import Link from "next/link";
-import type { Article, Collection } from "@/lib/content";
+import { content, type Article, type Collection } from "@/lib/content";
+import { publishedLinks } from "./published-links";
 import { localeHref } from "@/lib/i18n/href";
 import type { Locale } from "@/lib/i18n/locales";
 import { pageUrl } from "@/lib/seo";
-import { Section, Icon, type IconName, Mark, RichText } from "@/components/ui";
+import { Button, Section, Icon, type IconName, Mark, RichText } from "@/components/ui";
 import { Bidi } from "@/components/public/help/Bidi";
 import { PATH, COLLECTIONS, UI } from "./copy";
 import { formatDate, Cover, ProvisionalNote } from "./shared";
 import { JsonLd } from "@/components/public/seo/JsonLd";
+
+const featureLinks: Record<string, { label: Record<Locale, string>; href: string }[]> = {
+  "visual-identity-components": [
+    { label: { ar: "إدارة الهوية البصرية", en: "Visual identity" }, href: "/platform/visual-identity" },
+    { label: { ar: "مكتبة الأصول", en: "Asset library" }, href: "/platform/assets" },
+  ],
+  "arabic-latin-font-pairing": [
+    { label: { ar: "جرّب الخطوط في الهوية البصرية", en: "Pair your fonts" }, href: "/platform/visual-identity" },
+    { label: { ar: "دليل الهوية التفاعلي", en: "Interactive guidelines" }, href: "/solutions/guideline-sites" },
+  ],
+  "bilingual-brand-naming": [
+    { label: { ar: "استراتيجية البراند", en: "Brand strategy" }, href: "/platform/strategy-hub" },
+    { label: { ar: "فحص نبرة البراند", en: "Check your tone" }, href: "/solutions/tone-checker" },
+  ],
+};
 
 /* ── the article ──────────────────────────────────────────────────────────── */
 
@@ -20,7 +36,7 @@ import { JsonLd } from "@/components/public/seo/JsonLd";
  * question a reader asks before they commit to reading: how old is this, what
  * is it about, how long will it take, who wrote it.
  */
-export function ArticleView({
+export async function ArticleView({
   collection,
   locale,
   post,
@@ -28,8 +44,10 @@ export function ArticleView({
   collection: Collection;
   locale: Locale;
   post: Article;
-  }) {
+}) {
+  const body = await publishedLinks(post.body, async (target) => Boolean(await content.getArticle(target)));
   const copy = COLLECTIONS[collection][locale];
+  const features = collection === "blog" ? featureLinks[post.slug] : undefined;
   const ui = UI[locale];
   const published = post.publishedAt ? formatDate(post.publishedAt, locale) : null;
   const url = pageUrl(locale, `/${PATH[collection]}/${post.slug}`);
@@ -58,7 +76,6 @@ export function ArticleView({
           href={localeHref(locale, `/${PATH[collection]}`)}
           className="mk-bidi mk-tap inline-flex items-center gap-1.5 text-[length:var(--fs-ui)] font-medium text-[var(--accent-text)] transition-colors duration-200 hover:text-[var(--mk-blue-ink)]"
         >
-          <Icon name="chevron" size={13} className="rotate-90 rtl:-rotate-90" />
           {copy.back}
         </Link>
       </nav>
@@ -141,7 +158,17 @@ export function ArticleView({
             </div>
           ) : null}
 
-          <RichText data={post.body} locale={locale} />
+          <RichText data={body} locale={locale} />
+          {features?.length ? (
+            <aside className="mt-10 border-t border-[var(--hairline)] pt-7">
+              <h2 className="mk-h3">{locale === "ar" ? "طبّق ما قرأت في ماركيوس" : "Try it in Markyos"}</h2>
+              <div className="mt-5 flex flex-wrap gap-3">
+                {features.map(({ href, label }) => (
+                  <Button key={href} cta={{ href, label: label[locale] }} locale={locale} variant="outline" size="sm" />
+                ))}
+              </div>
+            </aside>
+          ) : null}
         </article>
       </div>
     </Section>
@@ -185,7 +212,7 @@ function ShareRail({ url, title, label }: { url: string; title: string; label: s
           rel="noopener noreferrer"
           className="mk-share-link"
         >
-          <Icon name={link.name} size={16} label={`${label} — ${link.label}`} />
+          <Icon name={link.name} size={16} label={`${label} · ${link.label}`} />
         </a>
       ))}
     </nav>

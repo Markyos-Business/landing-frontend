@@ -733,7 +733,7 @@ const AR: MockCopy = {
   },
 
   leadership: {
-    question: "«علامتنا في كلمة واحدة…»",
+    question: "«براندنا في كلمة واحدة…»",
     answers: [
       { role: "الرئيس التنفيذي", word: "فاخرة" },
       { role: "المبيعات", word: "في المتناول" },
@@ -743,7 +743,7 @@ const AR: MockCopy = {
     disagreeLabel: "اختلاف",
     disagreeLine: "الرئيس التنفيذي والمبيعات يريان تموضعاً سعرياً مختلفاً.",
     unansweredLabel: "بلا إجابة",
-    unansweredLine: "لمن ليست هذه العلامة؟",
+    unansweredLine: "لمن ليس هذا البراند؟",
   },
 
   studio: {
@@ -802,7 +802,7 @@ const AR: MockCopy = {
       to: "05 نوفمبر 2026",
     },
     health: {
-      heading: "صحة العلامة",
+      heading: "صحة البراند",
       stats: [
         { label: "فُحص اليوم", value: "84" },
         { label: "مطابق", value: "86%" },
@@ -836,7 +836,7 @@ const AR: MockCopy = {
       { label: "موقع الدليل", value: "منشور", good: true },
       { label: "حساب العميل", value: "شركة" },
     ],
-    planLabel: "اشتراك العلامة",
+    planLabel: "اشتراك البراند",
     planValue: "ينتقل إلى قهوة نخلة",
     planNote: "ويشترك العميل من حسابه هو.",
   },
@@ -848,7 +848,7 @@ const AR: MockCopy = {
         label: "المحرّرون",
         count: "6 من 10",
         price: "مدفوع",
-        line: "يغيّرون العلامة: الأصول، والدليل، والصوت، والصفحات.",
+        line: "يغيّرون البراند: الأصول، والدليل، والصوت، والصفحات.",
       },
       {
         label: "المشاهدون",
@@ -948,7 +948,7 @@ const AR: MockCopy = {
     name: "نخلة",
     initial: "ن",
     url: "nakhla.markyos.com/guidelines",
-    coverTitle: ["إرشادات", "العلامة"],
+    coverTitle: ["إرشادات", "البراند"],
     tabs: ["طبقات", "إدراج", "القالب", "الموقع"],
     activeTab: "القالب",
     railLead: "محرر الإرشادات",

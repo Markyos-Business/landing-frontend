@@ -1,23 +1,17 @@
-import { Button, Icon, Words, wordCount } from "@/components/ui";
+import { Button, Icon, NabeehDome, Words, wordCount } from "@/components/ui";
 import type { HomeCopy } from "@/content/home";
 import type { Locale } from "@/lib/i18n/locales";
 import { HeroShader } from "./HeroShader";
+import layers from "./IdentityLayers.module.css";
 
-/*
- * 1. The hero: the line, two ways in, and the platform itself, tilted away
- * from the reader like a desk seen from the doorway.
- *
- * The picture is the product's own layout, drawn with the site's tokens: the
- * studio sidebar, the Nakhla project's stages, and the strategy page open on
- * positioning with Nabeeh's question under it. It carries the page's `dir`,
- * because the product is bilingual and shows each reader their own edition.
- */
-
-export function StoryHero({ copy, locale }: { copy: HomeCopy["hero"]; locale: Locale }) {
+export function StoryHero({
+  copy,
+  locale,
+}: {
+  copy: HomeCopy["hero"];
+  locale: Locale;
+}) {
   const m = copy.mock;
-  // Break after the first comma so each clause stays on its own line(s):
-  // "من أول فكرة إلى كل رسالة، / نبيه يعرف علامتك." rather than splitting
-  // the first clause across lines. A title with no comma is one run.
   const cut = copy.title.search(/[،,]\s/);
   const head = cut < 0 ? copy.title : copy.title.slice(0, cut + 1);
   const tail = cut < 0 ? "" : copy.title.slice(cut + 2);
@@ -27,15 +21,20 @@ export function StoryHero({ copy, locale }: { copy: HomeCopy["hero"]; locale: Lo
           once its first frame has drawn. */}
       <div className="mk-hs-hero-glow" aria-hidden="true" />
       <HeroShader className="mk-hs-hero-shader" />
-      <div className="mk-container relative z-[1]">
+      <div className={`mk-container relative z-[1] ${layers.hero}`}>
         <div className="mk-seq-load max-w-[54rem]">
-          <h1 id="hero-heading" className="mk-display mk-hs-hero-title text-[var(--text)] mk-bidi">
+          <h1
+            id="hero-heading"
+            className="mk-display mk-hs-hero-title text-[var(--text)] mk-bidi"
+          >
             <Words load>{head}</Words>
             {tail ? (
               <>
                 {" "}
                 <br />
-                <Words load offset={wordCount(head)}>{tail}</Words>
+                <Words load offset={wordCount(head)}>
+                  {tail}
+                </Words>
               </>
             ) : null}
           </h1>
@@ -51,8 +50,14 @@ export function StoryHero({ copy, locale }: { copy: HomeCopy["hero"]; locale: Lo
             <p className="mk-hs-hero-note">{copy.reassurance}</p>
             <a className="mk-hs-hero-demo" href={copy.demoLink.href}>
               <span>{copy.demoLink.label}</span>
-              <Icon name="arrowDown" size={14} />
             </a>
+          </div>
+        </div>
+        <div className={layers.artwork} aria-hidden="true">
+          <div className={layers.stack}>
+            <div className={layers.palette} />
+            <div className={layers.print} />
+            <div className={layers.glass} />
           </div>
         </div>
       </div>
@@ -67,6 +72,14 @@ export function StoryHero({ copy, locale }: { copy: HomeCopy["hero"]; locale: Lo
             <ul className="mk-hs-app-nav">
               {m.nav.map((item, i) => (
                 <li key={item} data-active={i === 0}>
+                  <Icon
+                    name={
+                      (["grid", "book", "commentDots", "folderOpen"] as const)[
+                        i
+                      ]
+                    }
+                    size={16}
+                  />
                   {item}
                 </li>
               ))}
@@ -87,7 +100,11 @@ export function StoryHero({ copy, locale }: { copy: HomeCopy["hero"]; locale: Lo
                   <span className="mk-hs-app-ring" />
                   <span className="mk-hs-app-stage-name">{stage.name}</span>
                   <span className="mk-hs-app-stage-state">
-                    {stage.state === "done" ? m.doneLabel : stage.state === "now" ? m.nowLabel : ""}
+                    {stage.state === "done"
+                      ? m.doneLabel
+                      : stage.state === "now"
+                        ? m.nowLabel
+                        : ""}
                   </span>
                 </li>
               ))}
@@ -98,6 +115,7 @@ export function StoryHero({ copy, locale }: { copy: HomeCopy["hero"]; locale: Lo
             <p className="mk-hs-app-panel-title">{m.panelTitle}</p>
             <p className="mk-hs-app-panel-body">{m.panelBody}</p>
             <div className="mk-hs-app-nabeeh">
+              <NabeehDome size={32} />
               <p>
                 <b>{m.nabeehLabel}</b> {m.suggestion}
               </p>

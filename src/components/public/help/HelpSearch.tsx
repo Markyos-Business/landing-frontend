@@ -284,7 +284,6 @@ function Result({
           {[hit.categoryTitle, c.articleType[hit.type]].filter(Boolean).join(" · ")}
         </span>
       </span>
-      <Icon name="chevron" size={14} className="mk-help-row-mark" />
     </Link>
   );
 }
@@ -342,7 +341,6 @@ function CardList({ title, cards, locale }: { title: string; cards: HelpCard[]; 
                   {[card.categoryTitle, c.articleType[card.type]].filter(Boolean).join(" · ")}
                 </span>
               </span>
-              <Icon name="chevron" size={14} className="mk-help-row-mark" />
             </Link>
           </li>
         ))}

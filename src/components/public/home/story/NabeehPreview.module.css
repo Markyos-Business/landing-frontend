@@ -24,8 +24,8 @@
   align-items: center;
   gap: .625rem;
 }
-.layout button { cursor: pointer; }
-.layout button:focus-visible { outline: 2px solid var(--mk-demo-pale); outline-offset: 2px; }
+.options button, .chat button { cursor: pointer; }
+.options button:focus-visible, .chat button:focus-visible { outline: 2px solid var(--mk-demo-pale); outline-offset: 2px; }
 .options button {
   text-align: start;
   min-height: 46px;
@@ -41,14 +41,7 @@
   border-color: color-mix(in srgb, var(--mk-demo-line) 40%, transparent);
   color: var(--text);
 }
-.options button > :last-child {
-  margin-inline-start: auto;
-  rotate: -90deg;
-  opacity: .45;
-}
-.options:dir(rtl) button > :last-child { rotate: 90deg; }
-.options button[aria-pressed=true] > :last-child { opacity: 1; color: var(--mk-demo-pale); }
-.options small { color: var(--text-muted); font-size: var(--fs-eyebrow); }
+.options small { margin-inline-start: auto; color: var(--text-muted); font-size: var(--fs-eyebrow); }
 .chat {
   min-width: 0;
   display: flex;
@@ -63,8 +56,8 @@
   padding-block-end: 1rem;
   border-block-end: 1px solid var(--hairline);
 }
-.header span:not(:first-child) { font-size: .8rem; color: var(--text-muted); }
-.header > span::before {
+.header > span:not(:first-child) { font-size: .8rem; color: var(--text-muted); }
+.header > span:not(:first-child)::before {
   content: "";
   display: inline-block;
   margin-inline-end: 6px;
@@ -79,8 +72,9 @@
   color: var(--text-secondary);
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  font-size: .875rem;
+  min-inline-size: 44px;
+  min-block-size: 36px;
   border-radius: 10px;
 }
 .header button:hover { background: color-mix(in srgb, var(--mk-text-1) 5.5%, transparent); }
@@ -103,6 +97,11 @@
   background: var(--mk-demo-bubble);
   color: white;
 }
+.reply {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.reply > * { grid-area: 1 / 1; }
 .response {
   margin-block-start: .875rem;
   border-end-start-radius: 4px;
@@ -149,8 +148,12 @@
 @media (width < 56rem) {
   .options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
   .options button { padding: .55rem; font-size: .84rem; border-color: var(--hairline); }
-  .options small, .options button > :last-child { display: none; }
+  .options small { display: none; }
+  .options button:last-child:nth-child(odd) { grid-column: 1/-1; }
   .messages { font-size: .94rem; min-height: 19rem; }
+}
+@media (width < 23rem) {
+  .header > span:not(:first-child) { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .messages[data-waiting] { opacity: 0; }
