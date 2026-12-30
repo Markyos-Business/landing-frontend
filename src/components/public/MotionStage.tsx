@@ -31,13 +31,15 @@ export function MotionStage() {
         if (calm.matches || el.matches(":focus-within") || entry.boundingClientRect.top < innerHeight * .6) continue;
         const panel = el.matches(panels);
         if (!panel && (el.matches("h1,h2") || el.querySelector("h1,h2"))) continue;
+        // Stagger adjacent cards, but never displace the page's reading column.
+        const card = el.parentElement?.matches(".mk-hs-plans,.mk-hs-resources,.mk-hs-who-grid");
         const motion = el.animate(
-          panel
-            ? [{ translate: "0 14px", opacity: .45 }, { translate: "0 0", opacity: 1 }]
-            : [{ opacity: .6 }, { opacity: 1 }],
-          { duration: panel ? 560 : 240, delay, easing: "cubic-bezier(.45,0,.15,1)", fill: "backwards" },
+          panel || card
+            ? [{ translate: "0 32px", opacity: .4 }, { translate: "0 0", opacity: 1 }]
+            : [{ opacity: .62 }, { opacity: 1 }],
+          { duration: panel || card ? 940 : 620, delay, easing: "cubic-bezier(.2,.65,.26,1)", fill: "backwards" },
         );
-        delay = Math.min(90, delay + 45);
+        delay = Math.min(200, delay + 100);
         active.set(el, motion);
         motion.onfinish = motion.oncancel = () => active.delete(el);
       }

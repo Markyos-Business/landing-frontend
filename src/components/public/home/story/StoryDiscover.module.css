@@ -162,5 +162,5 @@
   background: var(--mk-solid);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .track li { transition: color var(--mk-press), background-color var(--mk-press); }
+  .track li { transition: color var(--mk-appear), background-color var(--mk-appear); }
 }

@@ -212,7 +212,10 @@ html, body {
   --mk-r-button: 10px;
   --mk-press: .12s;
   --mk-appear: .24s;
-  --mk-rise: .56s;
+  --mk-rise: .8s;
+  --mk-chatgpt: #10A37F;
+  --mk-claude: #D97757;
+  --mk-grain: url("/brand/patterns/grain.webp");
   --mk-hover-outline: inset 0 0 0 1px var(--mk-line-strong);
   --mk-ease: cubic-bezier(.45, 0, .15, 1);
   --mk-h1: clamp(34px, 4.35vw, 58px);
@@ -235,8 +238,9 @@ html, body {
   .mk-announce-link:hover, .mk-footer nav a:hover, .mk-footer a[lang]:hover,
   main nav a.mk-tap:hover, main a.mk-text-action:hover {
     opacity: 1;
-    font-weight: 700;
-    text-decoration: none;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
   }
   .mk-prose a:hover { text-decoration-thickness: 2px; }
 }
@@ -290,6 +294,12 @@ html, body {
 }
 @media (max-width: 380px) {
   main .mk-btn:is(.mk-solid,.mk-outline) { padding-inline: 15px; font-size: 16px; }
+  main .mk-hs-who-card .mk-btn {
+    white-space: normal;
+    max-inline-size: 100%;
+    text-align: center;
+    padding-block: 7px;
+  }
   header .mk-btn.mk-btn-sm.mk-solid { padding-inline: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -354,15 +364,15 @@ main :is([data-branded],.mk-chat-hero) nav ol { font-size: 15px; }
 /* Tie previews to the first part of their entrance, including when reversing.
    Keep focused content still and leave text and anchor destinations in place. */
 @keyframes mk-preview-enter {
-  from { translate: 0 22px; opacity: .65; }
-  to { translate: 0 0; opacity: 1; }
+  from { translate: 0 52px; scale: .954; opacity: .55; }
+  to { translate: 0 0; scale: 1; opacity: 1; }
 }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     main :is([data-preview-panel],[data-swap]):not(:focus-within) {
-      animation: mk-preview-enter linear backwards;
+      animation: mk-preview-enter cubic-bezier(.24,.44,.3,1) backwards;
       animation-timeline: view(block);
-      animation-range: entry 0% entry 42%;
+      animation-range: entry 0% cover 48%;
     }
   }
 }

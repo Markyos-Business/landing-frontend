@@ -48,7 +48,7 @@ export async function StoryResources({ locale }: { locale: Locale }) {
                   href={localeHref(locale, `/blog/${post.slug}`)}
                   className="mk-hs-card mk-spot group flex h-full flex-col"
                 >
-                  <span className={css.art}>
+                  <span className={css.art} data-pattern={patterns[index]}>
                     <Image unoptimized src={`/brand/patterns/markyos-pattern-${patterns[index]}-ink-v1.svg`}
                       width={1920} height={1080} alt="" />
                   </span>

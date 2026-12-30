@@ -23,6 +23,7 @@ export function ProjectTimeline({ timeline }: { timeline: HomeCopy["discover"]["
     let manual = false;
     let selection: { week: number; top: number } | undefined;
     let previous = -1;
+    let lastFrame = 0;
     let touchStart = 0;
     const takeOver = () => { manual = true; };
     const touch = (event: TouchEvent) => { touchStart = event.touches[0].clientX; };
@@ -32,14 +33,22 @@ export function ProjectTimeline({ timeline }: { timeline: HomeCopy["discover"]["
     const wheel = (event: WheelEvent) => {
       if (event.deltaX || event.shiftKey) takeOver();
     };
-    function draw() {
+    function draw(now: number) {
       frame = 0;
       if (!el || !viewport) return;
       const top = el.getBoundingClientRect().top;
-      const progress = Math.max(0, Math.min(1, (.9 - top / window.innerHeight) / .75));
+      const progress = Math.max(0, Math.min(1, (.99 - top / window.innerHeight) / .94));
       // A small scroll or the browser bar resizing should not undo a tap.
       if (selection && !calm.matches && Math.abs(scrollY - selection.top) > 60) selection = undefined;
-      const week = selection?.week ?? (calm.matches ? .5 : progress * 4.6);
+      const target = selection?.week ?? (calm.matches ? .5 : progress * 4.6);
+      const delta = target - previous;
+      // Ease the indicator and the bars together. Never intercept a wheel or a swipe.
+      const follow = !selection && !calm.matches && !manual && previous >= 0 &&
+        Math.abs(delta) > .004 && Math.abs(delta) < 2;
+      const dt = Math.min(40, now - lastFrame);
+      lastFrame = now;
+      const week = follow ? previous + delta * (1 - Math.exp(-dt / 135)) : target;
+      if (follow) frame = requestAnimationFrame(draw);
       // On narrow screens keep the playhead visible until the reader pans.
       const width = viewport.clientWidth;
       const trackWidth = el.offsetWidth;

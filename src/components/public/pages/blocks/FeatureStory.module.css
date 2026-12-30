@@ -132,7 +132,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-block-size: clamp(19rem, 46vh, 32rem);
+  min-block-size: clamp(22rem, 60vh, 39rem);
   padding-block: 2.5rem;
   border-bottom: var(--rim);
   position: relative;
@@ -165,13 +165,15 @@
   align-self: start;
   top: calc(50vh - min(28vh, 16rem) + 2rem);
   margin-block: 2.5rem;
-  transition: opacity var(--mk-appear) var(--mk-ease);
+  transition: opacity .54s ease, translate .72s var(--mk-ease);
   min-width: 0;
 }
 .journey[data-sticky] .scene[data-current="false"] {
   transition:
-    opacity 160ms,
-    visibility 0s linear 160ms;
+    opacity .24s ease,
+    translate .5s var(--mk-ease),
+    visibility 0s linear .24s;
+  translate: 0 12px;
   visibility: hidden;
   opacity: 0;
   pointer-events: none;
@@ -527,7 +529,7 @@
   @supports (animation-timeline: view()) {
     @keyframes lift {
       from {
-        transform: translateY(18px);
+        transform: translateY(36px) scale(.95);
       }
       to {
         transform: none;
@@ -535,9 +537,9 @@
     }
     .journey:not([data-sticky]) .exhibit > [role="img"],
     .gallery article .exhibit > [role="img"] {
-      animation: lift linear both;
+      animation: lift ease-out backwards;
       animation-timeline: view();
-      animation-range: entry 0% entry 95%;
+      animation-range: entry 0% cover 48%;
     }
   }
 }

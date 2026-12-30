@@ -1,6 +1,6 @@
 .diagram { width: 100%; min-inline-size: 0; }
 .connections {
-  --beat: 3.4s;
+  --beat: 4.6s;
   --play: paused;
   position: relative;
   display: grid;
@@ -14,6 +14,20 @@
   background: none;
 }
 .connections[data-playing] { --play: running; }
+.connections::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    var(--mk-grain),
+    radial-gradient(ellipse at 30% 22%, color-mix(in srgb, var(--mk-chatgpt) 24%, white), transparent 54%),
+    radial-gradient(ellipse at 28% 67%, color-mix(in srgb, var(--mk-claude) 30%, white), transparent 50%),
+    white;
+  background-blend-mode: soft-light, normal, normal, normal;
+  mask-image: radial-gradient(ellipse 63% 52% at 45% 50%, black 16%, transparent 97%);
+}
+.connections:dir(rtl)::before { transform: scaleX(-1); }
 .column {
   display: grid;
   grid-template-rows: repeat(3, 1fr);
@@ -29,7 +43,7 @@
 }
 .node, .column button {
   position: relative;
-  width: 48px;
+  width: clamp(46px, 4.2vw, 56px);
   aspect-ratio: 1;
   display: grid;
   place-items: center;
@@ -40,10 +54,11 @@
   color: var(--mk-demo-ink);
 }
 .column button { cursor: pointer; }
+@media (max-width: 480px) { .node .caption { font-size: 12px; } }
 .caption {
   position: absolute;
   top: calc(100% + 5px);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.5;
   white-space: nowrap;
   color: var(--text-secondary);
@@ -53,14 +68,24 @@
 .column button[aria-selected=true] img { filter: brightness(0) invert(1); }
 .column button[aria-selected=true] .caption { color: var(--mk-text-1); font-weight: 500; }
 .openai, .claude, .mcp {
-  width: 52%;
+  width: 60%;
   aspect-ratio: 1;
-  background-color: var(--text);
-  mask: var(--logo) center / contain no-repeat;
 }
-.openai { --logo: url('/brand/connectors/openai.svg'); }
-.mcp { --logo: url('/brand/connectors/mcp.svg'); }
-.claude { --logo: url('/brand/connectors/claude-color.svg'); }
+.openai {
+  background-color: var(--mk-chatgpt);
+  mask: url('/brand/connectors/openai.svg') center / contain no-repeat;
+}
+.claude { background: url('/brand/connectors/claude-color.svg') center / contain no-repeat; }
+.mcp { background: url('/brand/connectors/mcp.svg') center / contain no-repeat; }
+.node:has(.openai), .route:first-child { --source: var(--mk-chatgpt); }
+.node:has(.claude), .route:nth-child(2) { --source: var(--mk-claude); }
+.node:has(.openai, .claude) {
+  border-color: color-mix(in srgb, var(--source) 36%, white);
+  background: color-mix(in srgb, var(--source) 5%, white);
+}
+.route .incoming {
+  background: linear-gradient(90deg, var(--source, var(--mk-demo-wire)), var(--mk-demo-wire));
+}
 
 /* The endpoints sit at the centres of the outer columns and rows. */
 .tracks {
@@ -105,7 +130,7 @@
   }
   /* Tool half: Markyos to the tool. Head of the light on the left. */
   .incoming::after {
-    background: linear-gradient(270deg, transparent 42%, var(--mk-demo-pulse) 51%, var(--mk-demo-spark) 59%, white 60%, transparent 62%);
+    background: linear-gradient(270deg, transparent 32%, var(--source, var(--mk-demo-pulse)) 52%, white 59%, transparent 63%);
     transform: translateX(62%);
     animation: deliver calc(3 * var(--beat)) linear infinite;
   }
@@ -120,16 +145,11 @@
     animation: fetch var(--beat) linear infinite;
   }
   .outgoing[data-selected=true]::after { opacity: 1; }
-  .core { animation: receive var(--beat) ease-in-out infinite; }
-  .core, .incoming::after, .outgoing::after { animation-play-state: var(--play); }
+  .incoming::after, .outgoing::after { animation-play-state: var(--play); }
 }
 @keyframes fetch {
   0% { transform: translateX(-62%); }
   40%, 100% { transform: translateX(60%); }
-}
-@keyframes receive {
-  0%, 34%, 70%, 100% { filter: none; }
-  48% { filter: brightness(1.25); }
 }
 /* A third of a three-beat cycle per tool: wait for the pulse, then go. */
 @keyframes deliver {
@@ -146,6 +166,6 @@
 .value { display: flex; margin-block: .375rem; }
 .answer small { color: var(--text-muted); }
 @media (prefers-reduced-motion: no-preference) {
-  .answer > div { animation: arrive var(--mk-appear) var(--mk-ease); }
+  .answer > div { animation: arrive .48s var(--mk-ease); }
 }
 @keyframes arrive { from { opacity: 0; transform: translateY(6px); } }

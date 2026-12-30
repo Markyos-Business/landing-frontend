@@ -44,7 +44,13 @@
   background: var(--mk-canvas);
 }
 .shadow {
-  display: none;
+  position: absolute;
+  inset: 0;
+  background:
+    var(--mk-grain),
+    radial-gradient(ellipse 66% 78% at 28% 73%, color-mix(in srgb, var(--main) 34%, white), transparent),
+    radial-gradient(ellipse 78% 84% at 85% 28%, rgb(255 225 188), white);
+  background-blend-mode: soft-light, normal, normal;
 }
 .bag {
   position: absolute;
@@ -213,6 +219,29 @@
     }
     .sample:hover .cup {
       transform: translate(1%, 0) rotate(-2deg);
+    }
+  }
+}
+
+/* The cup and the bag settle separately. The pointer can still rotate them. */
+@keyframes unpack {
+  from { translate: var(--start-x) 14%; rotate: var(--angle); }
+  to { translate: 0 0; rotate: 0deg; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .desk { view-timeline-name: --unpack; }
+    .bag, .cup {
+      --start-x: 17%;
+      --angle: 12deg;
+      animation: unpack cubic-bezier(.18,.5,.28,1) backwards;
+      animation-timeline: --unpack;
+      animation-range: entry 0% cover 49%;
+    }
+    .cup {
+      --start-x: -6%;
+      --angle: -9deg;
+      animation-range: cover 6% cover 55%;
     }
   }
 }
