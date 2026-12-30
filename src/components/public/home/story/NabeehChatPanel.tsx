@@ -1,66 +1,87 @@
-import type { ReactNode } from "react";
-import { Button, Icon, NabeehCharacter, NabeehDome, type NabeehMood } from "@/components/ui";
+"use client";
+
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { Icon, NabeehFace, type NabeehState } from "@/components/ui";
 import type { Locale } from "@/lib/i18n/locales";
+import { localeHref } from "@/lib/i18n/href";
+import { PreviewTabs } from "./PreviewTabs";
 import css from "./NabeehPreview.module.css";
 
-type PanelProps = {
-  id: string;
-  locale: Locale;
-  mood?: NabeehMood;
-  children: ReactNode;
-  prompt: ReactNode;
-  caption: string;
+type Turn = {
+  topic: string;
+  question: string;
+  answer: string;
+  detail: string;
+  source: string;
   href: string;
-  onReset: () => void;
-  onPrompt: () => void;
+  state: NabeehState;
+  badge?: string;
+  caption?: string;
 };
 
-export function NabeehChatPanel({
-  id, locale, mood, children, prompt, caption, href, onReset, onPrompt,
-}: PanelProps) {
+export function NabeehChatPanel({ locale, label, turns, children, action }: {
+  locale: Locale;
+  label: string;
+  turns: Turn[];
+  children: ReactNode;
+  action?: ReactNode;
+}) {
+  const id = useId();
   const ar = locale === "ar";
+  const [active, setActive] = useState(0);
+  const [thinking, setThinking] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  function select(index: number) {
+    window.clearTimeout(timer.current);
+    setActive(index);
+    const wait = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setThinking(wait);
+    if (wait) timer.current = window.setTimeout(() => setThinking(false), 900);
+  }
+  const turn = turns[active];
+  const next = (active + 1) % turns.length;
+  const tabs = (
+    <PreviewTabs id={id} label={label} locale={locale} active={active} select={select}
+      vertical={!!action} className={action ? css.options : css.topics}
+      items={turns.map(t => <>{t.topic}{t.badge && <small>{t.badge}</small>}</>)} />
+  );
   return (
-    <div data-preview-panel className={css.chat} id={id}>
-      <div className={css.header}>
-        {mood ? <NabeehCharacter size={36} mood={mood} /> : <NabeehDome locale={locale} size={36} />}
-        <strong>{ar ? "المساعد نبيه" : "Nabeeh"}</strong>
-        <span>{ar ? "معاينة تفاعلية" : "Interactive preview"}</span>
-        <button type="button" aria-label={ar ? "إعادة المعاينة" : "Reset preview"} onClick={onReset}>
-          {ar ? "إعادة" : "Reset"}
-        </button>
-      </div>
-      {children}
-      <button className={css.prompt} type="button" onClick={onPrompt}>
-        <span>{prompt}</span>
-        <span><Icon name="commentDots" size={18} /></span>
-      </button>
-      <div className={css.footer}>
-        <span>{caption}</span>
-        <Button cta={{ label: ar ? "استكشف الميزة" : "Explore feature", href }}
-          locale={locale} variant="outline" size="sm" />
+    <div className={css.layout} data-preview>
+      <div>{children}{action && tabs}{action}</div>
+      <div>
+        {!action && tabs}
+        <div data-preview-panel className={css.chat} role="tabpanel" id={id} aria-labelledby={id + "-" + active}>
+          <div className={css.header}>
+            <NabeehFace locale={locale} size={36} label="" />
+            <strong>{ar ? "المساعد نبيه" : "Nabeeh"}</strong>
+            <span>{ar ? "معاينة تفاعلية" : "Interactive preview"}</span>
+            <button type="button" onClick={() => select(active)}>
+              <Icon name="history" size={16} />{ar ? "إعادة" : "Replay"}
+            </button>
+          </div>
+          <div className={css.log} aria-live="polite" aria-atomic="true" aria-busy={thinking}>
+            <p className={css.question}>{turn.question}</p>
+            <div className={css.reply}>
+              <NabeehFace locale={locale} state={thinking ? "thinking" : turn.state} size={36} label="" />
+              {thinking ? <span className={css.dots}><i /><i /><i /></span> : (
+                <div>
+                  <strong>{turn.answer}</strong>
+                  <p>{turn.detail}</p>
+                  {turn.source && <small><Icon name="book" size={15} />{turn.source}</small>}
+                </div>
+              )}
+            </div>
+          </div>
+          {action && <button className={css.prompt} type="button" onClick={() => select(next)}>
+            {turns[next].question}<span><Icon name="arrowUp" size={18} /></span>
+          </button>}
+          <div className={css.footer}>
+            <span>{turn.caption ?? turn.topic}</span>
+            <a href={localeHref(locale, turn.href)}>{ar ? "استكشف الميزة" : "Explore feature"}</a>
+          </div>
+        </div>
       </div>
     </div>
-  );
-}
-
-export function NabeehExchange({ question, answer, detail, source, typing }: {
-  question: ReactNode;
-  answer: ReactNode;
-  detail: ReactNode;
-  source?: ReactNode;
-  typing?: ReactNode;
-}) {
-  return (
-    <>
-      <p className={`${css.question} mk-nabeeh-bubble-q`}>{question}</p>
-      <div className={css.reply}>
-        <div className={`${css.response} mk-nabeeh-bubble-a`}>
-          <strong>{answer}</strong>
-          <p>{detail}</p>
-          {source && <small><Icon name="book" size={15} />{source}</small>}
-        </div>
-        {typing}
-      </div>
-    </>
   );
 }

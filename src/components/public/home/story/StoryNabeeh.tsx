@@ -1,5 +1,5 @@
 import { NabeehPreview } from "./NabeehPreview";
-import { Button, Icon } from "@/components/ui";
+import { Icon } from "@/components/ui";
 import type { HomeCopy } from "@/content/home";
 import type { Locale } from "@/lib/i18n/locales";
 import { StoryEyebrow, StoryLead } from "./parts";
@@ -28,7 +28,6 @@ export function StoryNabeeh({ copy, locale }: { copy: HomeCopy["nabeeh"]; locale
               <strong>{copy.control.title}</strong> {copy.control.body}
             </span>
           </p>
-          <Button className="mt-5" cta={copy.link} locale={locale} variant="solid" />
         </NabeehPreview>
       </div>
     </section>

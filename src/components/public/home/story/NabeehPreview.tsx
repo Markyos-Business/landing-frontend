@@ -1,11 +1,8 @@
-"use client";
-
-import { useId, useState, type ReactNode } from "react";
-import { NabeehChatPanel, NabeehExchange } from "./NabeehChatPanel";
+import type { ReactNode } from "react";
+import { Button, type NabeehState } from "@/components/ui";
+import { NabeehChatPanel } from "./NabeehChatPanel";
 import type { HomeCopy } from "@/content/home";
 import type { Locale } from "@/lib/i18n/locales";
-import css from "./NabeehPreview.module.css";
-import { usePreviewMotion } from "./usePreviewMotion";
 
 type Copy = HomeCopy["nabeeh"];
 type Exchange = [question: string, answer: string, detail: string];
@@ -59,65 +56,20 @@ function conversations(ar: boolean, voice: Copy["voiceCard"]) {
 }
 
 export function NabeehPreview({ copy, locale, children }: { copy: Copy; locale: Locale; children: ReactNode }) {
-  const ar = locale === "ar";
-  const panel = useId();
-  const chat = usePreviewMotion(true);
-  const [selected, setSelected] = useState(copy.voiceCard.link.href);
-  const [followUp, setFollowUp] = useState(false);
-  const active = copy.rows.find(row => row.href === selected) ?? copy.rows[0];
-  const thread = conversations(ar, copy.voiceCard)[active.href];
-  const [question, answer, detail] = thread[followUp ? 1 : 0];
-  function select(href: string) {
-    if (href === selected) return;
-    setSelected(href);
-    setFollowUp(false);
-  }
-
+  const threads = conversations(locale === "ar", copy.voiceCard);
+  const states: NabeehState[] = ["asking", "listening", "resting", "listening", "flagging", "resting"];
+  const turns = copy.rows.map((row, i) => {
+    const [question, answer, detail] = threads[row.href][0];
+    return {
+      question, answer, detail, href: row.href, topic: row.name, source: row.name,
+      badge: row.companies ? copy.companiesTag : undefined, caption: row.does,
+      state: states[i],
+    };
+  });
   return (
-    <div className={css.layout} data-preview>
-      <div>
-        {children}
-        <div className={css.options} role="group" aria-label={copy.listLabel}>
-          {copy.rows.map((row, i) => (
-            <button key={row.href} type="button" aria-controls={panel}
-              tabIndex={active.href === row.href ? 0 : -1}
-              aria-pressed={active.href === row.href}
-              onKeyDown={event => {
-                const count = copy.rows.length;
-                const positions: Record<string, number> = {
-                  ArrowDown: i + 1, ArrowUp: i - 1,
-                  ArrowRight: i + (ar ? -1 : 1), ArrowLeft: i + (ar ? 1 : -1),
-                  Home: 0, End: count - 1,
-                };
-                const target = positions[event.key];
-                if (target === undefined) return;
-                event.preventDefault();
-                const buttons = event.currentTarget.parentElement?.querySelectorAll("button");
-                buttons?.[(target + count) % count].focus();
-              }}
-              onPointerEnter={event => { if (event.pointerType === "mouse") select(row.href); }}
-              onFocus={() => select(row.href)} onClick={() => select(row.href)}>
-              <span>{row.name}</span>
-              {row.companies && <small>{copy.companiesTag}</small>}
-            </button>
-          ))}
-        </div>
-      </div>
-      <NabeehChatPanel
-        id={panel}
-        locale={locale}
-        caption={active.does}
-        href={active.href}
-        onReset={() => { setSelected(copy.voiceCard.link.href); setFollowUp(false); }}
-        onPrompt={() => setFollowUp(!followUp)}
-        prompt={followUp ? (ar ? "ارجع للسؤال الأول" : "Back to the first question") : thread[1][0]}
-      >
-        <div ref={chat} className={css.messages} aria-live="polite" aria-atomic="true">
-          <div key={question}>
-            <NabeehExchange question={question} answer={answer} detail={detail} source={active.name} />
-          </div>
-        </div>
-      </NabeehChatPanel>
-    </div>
+    <NabeehChatPanel locale={locale} label={copy.listLabel} turns={turns}
+      action={<Button className="mt-5" cta={copy.link} locale={locale} variant="solid" />}>
+      {children}
+    </NabeehChatPanel>
   );
 }
