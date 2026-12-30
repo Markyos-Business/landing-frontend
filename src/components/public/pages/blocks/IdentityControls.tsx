@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { KeyboardEvent, ReactNode } from "react";
 import s from "./BrandDemo.module.css";
 
 export function Cup({ children }: { children: ReactNode }) {
@@ -35,9 +35,32 @@ export function Swatches({
           title={name}
           aria-controls={id}
           aria-pressed={choice === i}
+          {...choiceKeys(choice === i)}
           onClick={() => setChoice(i)}
         />
       ))}
     </div>
   );
+}
+
+export function choiceKeys(selected: boolean) {
+  return {
+    tabIndex: selected ? 0 : -1,
+    onKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
+      const button = event.currentTarget;
+      const options = Array.from(button.parentElement!.querySelectorAll("button"));
+      const i = options.indexOf(button);
+      const forward = button.matches(":dir(rtl)") ? -1 : 1;
+      const positions: Record<string, number> = {
+        ArrowDown: i + 1, ArrowUp: i - 1, ArrowRight: i + forward,
+        ArrowLeft: i - forward, Home: 0, End: options.length - 1,
+      };
+      const target = positions[event.key];
+      if (target === undefined) return;
+      event.preventDefault();
+      const next = options[(target + options.length) % options.length];
+      next.focus();
+      next.click();
+    },
+  };
 }

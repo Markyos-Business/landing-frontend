@@ -117,7 +117,7 @@
 }
 .workflow {
   border-block: var(--line);
-  background: color-mix(in srgb, var(--text) 2%, var(--surface-0));
+  background: var(--mk-canvas);
 }
 .walkthrough {
   display: grid;
@@ -286,4 +286,26 @@
   .stage {
     min-block-size: 21rem;
   }
+}
+
+.benefits[data-nabeeh] { gap: 24px; }
+.benefits[data-nabeeh] li {
+  display: block;
+  border-radius: 28px;
+  padding: 26px 36px 36px;
+  box-shadow: inset 0 0 0 1.5px var(--mk-line);
+}
+.benefits[data-nabeeh] .expression {
+  display: grid;
+  place-items: end center;
+  height: 170px;
+  border-block-end: 1.5px solid var(--mk-line);
+  margin: 0 -36px 28px;
+}
+.benefits[data-nabeeh] h3 { font-size: 21px; font-weight: 500; }
+.benefits[data-nabeeh] p { margin-block-start: 8px; }
+@media (max-width: 760px) {
+  .benefits[data-nabeeh] { grid-template-columns: minmax(0,1fr); }
+  .benefits[data-nabeeh] li { padding: 16px 22px 26px; border-radius: 22px; }
+  .benefits[data-nabeeh] .expression { margin-inline: -22px; }
 }

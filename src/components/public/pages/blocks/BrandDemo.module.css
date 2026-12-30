@@ -730,6 +730,7 @@
   gap: 0.4rem;
 }
 .options button {
+  min-height: 44px;
   font-weight: var(--mk-weight-text-medium);
   font-size: var(--fs-ui);
   cursor: pointer;
@@ -741,7 +742,7 @@
     color 0.22s;
 }
 .options button:hover {
-  background: rgb(128 128 128 / 0.18);
+  border-color: var(--mk-line-strong);
 }
 .options button[aria-pressed="true"] {
   background: var(--text);
@@ -784,17 +785,20 @@
   max-width: 92%;
 }
 .thread p {
-  background: var(--mk-demo-bubble);
-  border-end-end-radius: 4px;
-  justify-self: end;
+  background: var(--mk-solid);
+  color: white;
+  border-end-start-radius: 6px;
+  justify-self: start;
 }
 .thread > div > div {
-  background: var(--surface-2);
-  border-end-start-radius: 4px;
-  justify-self: start;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 0;
+  justify-self: end;
 }
 .thread small {
-  justify-self: start;
+  justify-self: end;
   color: var(--muted);
 }
 @media (max-width: 480px) {
@@ -894,12 +898,63 @@
   color: var(--muted);
   font-size: var(--fs-ui);
 }
-@container (max-width:450px) {
-  .projects[data-studio="true"] .progress li span {
-    position: absolute;
-    clip-path: inset(50%);
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-  }
+@container (max-width: 450px) {
+  .projects[data-studio="true"] .progress li span { font-size: 13px; }
 }
+@container (max-width: 360px) {
+  .projects[data-studio="true"] .progress ol { grid-template-columns: repeat(3,minmax(0,1fr)); row-gap: 12px; }
+}
+
+.projects[data-studio="true"], .brief[data-interview="true"], .lab[data-kind="sync"], .ask {
+  background: white;
+  border: 0;
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 1.5px var(--mk-line-strong);
+}
+.projects[data-studio="true"] .clients button {
+  min-height: 62px;
+  border: 0;
+  border-radius: 15px;
+  box-shadow: inset 0 0 0 1.5px var(--mk-line);
+}
+.projects[data-studio="true"] .clients button:hover {
+  box-shadow: inset 0 0 0 1.5px var(--mk-line-strong);
+}
+.projects[data-studio="true"] .clients button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--mk-line-strong);
+  background: white;
+}
+.projects[data-studio="true"] .clients button span { background: rgb(27 77 62); color: white; font-weight: 500; }
+.projects[data-studio="true"] .clients button:nth-child(2) span { background: rgb(140 74 39); }
+.projects[data-studio="true"] .clients button:nth-child(3) span { background: rgb(201 138 0); }
+.lab[data-kind="sync"] .network { background: transparent; }
+.lab[data-kind="sync"] .source { border: 1.5px solid var(--mk-line-strong); }
+.brief[data-interview="true"] { padding: 22px; min-height: 0; gap: 18px; }
+.brief[data-interview="true"] .options { justify-content: flex-start; }
+.brief[data-interview="true"] .evidence { gap: 56px 12px; }
+.brief[data-interview="true"] .evidence > div:not(:last-child)::after {
+  height: 28px;
+  width: calc(50% + 6px);
+  background: none;
+  border-block-end: 1px solid var(--mk-line-strong);
+  border-inline-start: 1px solid var(--mk-line-strong);
+  border-end-start-radius: 10px;
+}
+.brief[data-interview="true"] .evidence > div:nth-child(2)::after {
+  inset-inline-start: auto;
+  inset-inline-end: 50%;
+  transform: scaleX(-1);
+}
+.brief[data-interview="true"] .evidence > div:last-child::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-end: 100%;
+  width: 1px;
+  height: 29px;
+  background: var(--mk-line-strong);
+}
+.brief[data-interview="true"] .evidence > div:last-child { background: var(--mk-solid); color: white; }
+.brief[data-interview="true"] .evidence > div:last-child small { color: white; }
+.swatches button { width: 44px; height: 44px; }
+.swatches button:hover { border-color: var(--mk-line-strong); }

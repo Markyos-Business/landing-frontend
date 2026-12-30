@@ -553,3 +553,5 @@
     transition: none;
   }
 }
+
+.hero[data-branded][data-opener="ask"] .demo { padding: 0; border: none; background: white; }

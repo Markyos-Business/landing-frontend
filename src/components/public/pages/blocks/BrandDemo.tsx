@@ -3,11 +3,11 @@
 import { localize, type Translate } from "@/content/pages/localize";
 import type { Locale } from "@/lib/i18n/locales";
 import { useId, useState } from "react";
-import { Icon, NabeehDome } from "@/components/ui";
+import { Icon, NabeehFace } from "@/components/ui";
 import type { FeatureDemo, FeatureOverview } from "@/content/pages/types";
 import s from "./BrandDemo.module.css";
 import { SolutionDemo } from "./SolutionDemo";
-import { Cup, Swatches } from "./IdentityControls";
+import { choiceKeys, Cup, Swatches } from "./IdentityControls";
 
 type Sample = FeatureOverview["example"];
 
@@ -178,6 +178,7 @@ function Message({
             type="button"
             aria-controls={id}
             aria-pressed={selected === i}
+            {...choiceKeys(selected === i)}
             onClick={() => select(i)}
           >
             {title}
@@ -240,6 +241,7 @@ function Projects({ t, studio }: { t: Translate; studio: boolean }) {
             key={name}
             aria-controls={id}
             aria-pressed={index === i}
+            {...choiceKeys(index === i)}
             onClick={() => select(i)}
           >
             <span aria-hidden="true">{name[0]}</span>
@@ -269,7 +271,7 @@ function Projects({ t, studio }: { t: Translate; studio: boolean }) {
   );
 }
 
-function Ask({ t }: { t: Translate }) {
+function Ask({ t, locale }: { t: Translate; locale: Locale }) {
   const questions = [
     [
       t("الشعار", "Logo"),
@@ -316,7 +318,7 @@ function Ask({ t }: { t: Translate }) {
         {questions.map(([label, q, a, source], i) => (
           <div key={label} aria-hidden={i !== selected}>
             <p>{q}</p>
-            <div>{a}</div>
+            <div><NabeehFace locale={locale} size={36} state="listening" label="" />{a}</div>
             <small>
               {t("المصدر ·", "Source ·")} {source}
             </small>
@@ -334,6 +336,7 @@ function Ask({ t }: { t: Translate }) {
             type="button"
             aria-controls={id}
             aria-pressed={selected === i}
+            {...choiceKeys(selected === i)}
             onClick={() => select(i)}
           >
             {label}
@@ -448,6 +451,7 @@ function Brief({ t, interview, locale }: { t: Translate; interview: boolean; loc
             type="button"
             aria-controls={id}
             aria-pressed={i === topic}
+            {...choiceKeys(topic === i)}
             onClick={() => setTopic(i)}
           >
             {label}
@@ -466,7 +470,7 @@ function Brief({ t, interview, locale }: { t: Translate; interview: boolean; loc
           </div>
           <div>
             <small>
-              <NabeehDome locale={locale} size={32} />
+              <NabeehFace locale={locale} state="asking" size={32} label="" />
               {interview
                 ? t("سؤالك في المكالمة", "Your question on the call")
                 : t("سؤال يقترحه المساعد نبيه", "Nabeeh suggests asking")}
@@ -489,7 +493,7 @@ export function BrandDemo({
   sample?: Sample;
 }) {
   const t = localize(locale);
-  if (kind === "ask") return <Ask t={t} />;
+  if (kind === "ask") return <Ask t={t} locale={locale} />;
   if (kind === "voice") return <Voice t={t} />;
   if (kind === "brief" || kind === "interview")
     return <Brief locale={locale} t={t} interview={kind === "interview"} />;

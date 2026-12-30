@@ -6,7 +6,7 @@ import type {
 } from "@/content/pages/types";
 import type { Cta } from "@/content/types";
 import type { Locale } from "@/lib/i18n/locales";
-import { Button, Icon } from "@/components/ui";
+import { Button, Icon, NabeehFace } from "@/components/ui";
 import { BrandConnections } from "../../home/story/BrandScenes";
 import { NabeehHubStage } from "@/components/public/platform/NabeehHubStage";
 import { FeatureRows, RowMedia } from "./HairlineBlocks";
@@ -22,6 +22,7 @@ export function FeatureHero({
   cta,
   screen,
   opener,
+  branded,
   sample,
   locale,
   breadcrumbs,
@@ -30,6 +31,7 @@ export function FeatureHero({
   lead?: string;
   cta?: Cta;
   screen: FeatureScreen;
+  branded: boolean;
   opener?: FeatureDemo;
   sample?: FeatureOverview["example"];
   locale: Locale;
@@ -40,15 +42,16 @@ export function FeatureHero({
   return (
     <section
       className={`${styles.hero} ${story.hero}`}
-      data-opener={opener}
+      data-opener={opener} data-branded={branded || undefined}
       aria-labelledby="feature-title"
     >
-      {breadcrumbs}
+      {!branded && breadcrumbs}
       <div
         className={`mk-container ${styles.opener}`}
         data-split={split || undefined}
       >
         <div className={`mk-load ${styles.pitch}`}>
+          {branded && breadcrumbs}
           <h1 className="mk-display mk-page-dir" id="feature-title">
             {title}
           </h1>
@@ -108,10 +111,13 @@ export function FeatureSection({
         data-reveal
       >
         <h2 className="mk-h2">{benefits.title}</h2>
-        <ul className={styles.benefits}>
-          {benefits.items.map(({ title, body, icon }) => (
+        <ul className={styles.benefits} data-nabeeh={details?.layout === "nabeehHub" || undefined}>
+          {benefits.items.map(({ title, body, icon }, i) => (
             <li key={title} className="mk-page-dir">
-              <Icon name={icon} size={30} />
+              {details?.layout === "nabeehHub" ? (
+                <div className={styles.expression}><NabeehFace boxed={false} size={150} locale={locale} label=""
+                  state={(["listening", "flagging", "asking"] as const)[i]} /></div>
+              ) : <Icon name={icon} size={30} />}
               <h3>{title}</h3>
               <p>{body}</p>
             </li>

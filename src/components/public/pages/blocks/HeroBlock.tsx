@@ -1,3 +1,4 @@
+import { HomeLines } from "../../home/story/HomeLines";
 import type { ReactNode } from "react";
 import { NabeehHeroChat } from "@/components/public/platform/NabeehHeroChat";
 import { FeatureHero } from "./FeatureGuide";
@@ -22,6 +23,7 @@ export function HeroBlock({
   if (block.screen) {
     return (
       <FeatureHero
+        branded={["/platform", "/solutions/companies", "/solutions/studios", "/solutions/freelancers"].includes(ctx.path ?? "")}
         title={block.title}
         lead={block.lead}
         cta={block.buttons?.[0]}
@@ -33,20 +35,34 @@ export function HeroBlock({
       />
     );
   }
+  if (ctx.path === "/about") {
+    return (
+      <section data-branded aria-labelledby={headingId}>
+        <div className="mk-container" data-split>
+          <div className="mk-chat-copy">
+            {breadcrumbs}
+            <h1 id={headingId}>{block.title}</h1>
+            <p>{block.lead}</p>
+          </div>
+          <HomeLines variant="about" />
+        </div>
+      </section>
+    );
+  }
   if (block.chat) {
     return (
-      <section aria-labelledby={headingId} className="mk-sh-hero">
-        {breadcrumbs ? <div className="pb-[clamp(1.25rem,2.5vw,2rem)]">{breadcrumbs}</div> : null}
+      <section aria-labelledby={headingId} className="mk-chat-hero">
         <div className="mk-container">
           <NabeehHeroChat locale={ctx.locale}>
-            <div className="mk-sh-copy mk-seq-load">
+            <div className="mk-chat-copy">
+              {breadcrumbs}
               {block.eyebrow ? <span className="mk-hl-pill mk-bidi">{block.eyebrow}</span> : null}
-              <h1 id={headingId} className="mk-sh-title mk-bidi">
+              <h1 id={headingId} className="mk-bidi">
                 <T>
                   <AccentedTitle title={block.title} load />
                 </T>
               </h1>
-              {block.lead ? <p className="mk-sh-lead mk-page-dir">{block.lead}</p> : null}
+              {block.lead ? <p className="mk-page-dir">{block.lead}</p> : null}
               {block.buttons?.length || block.links?.length ? (
                 <div className="mk-sh-actions">
                   <Buttons
