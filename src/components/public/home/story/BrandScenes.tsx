@@ -69,7 +69,7 @@ export function BrandConnections({ locale }: { locale: Locale }) {
         <div key={index}>
           <strong>{examples[index][1]}</strong>
           <div className={css.value}><bdi>{examples[index][2]}</bdi></div>
-          <small>{ar ? "مثال توضيحي من دليل نخلة · قراءة فقط" : "Illustration from Nakhla’s guide · Read only"}</small>
+          <small>{ar ? "مثال توضيحي من دليل نخلة" : "Illustration from Nakhla’s guide"}</small>
         </div>
       </div>
     </div>

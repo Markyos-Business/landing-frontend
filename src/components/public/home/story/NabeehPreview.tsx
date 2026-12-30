@@ -35,10 +35,10 @@ function conversations(ar: boolean, voice: Copy["voiceCard"]) {
     ],
     "/platform/mcp": ar ? [
       ["وش يعرف ChatGPT عن نخلة بعد الربط؟", "النبرة والمصطلحات المعتمدة.", "تطلب منه وصفاً بالإنجليزية، فيكتب الاسم Nakhla كما هو في دليلك."],
-      ["هل يقدر يعدّل الدليل؟", "الربط للقراءة فقط.", "تقدر الأداة تقترح تعديلًا في المحادثة. تغيير الاسم المعتمد يتم داخل ماركيوس."],
+      ["هل يقدر يعدّل الدليل؟", "ليس من تلقاء نفسه.", "يقترح تعديلات على الاستراتيجية، وتنتظر في المسودات حتى توافق. أما الاسم المعتمد فتغيّره أنت داخل ماركيوس."],
     ] : [
       ["What can my writing assistant read?", "Approved terms and voice guidelines.", "For example, it can look up the approved English spelling, Nakhla, while drafting a product description."],
-      ["Can it change the name in the guide?", "The connection is read-only.", "Your assistant can suggest a change in chat. You update the approved name inside Markyos."],
+      ["Can it change the name in the guide?", "Not by itself.", "It can suggest Strategy changes, which wait in Drafts until you approve them. You update the approved name inside Markyos."],
     ],
     "/solutions/tone-checker": ar ? [
       [voice.title + " " + voice.beforeText, "«قريب» لا تحدد موعداً.", "نخلة تعتذر مباشرة وتذكر الموعد. إن تأكد التوصيل غداً، فاكتب اليوم في الرد."],
