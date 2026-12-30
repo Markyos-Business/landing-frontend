@@ -8,6 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { choiceKeys } from "./IdentityControls";
 import s from "./FeatureStory.module.css";
 
 type Item = { title: string; body: string };
@@ -68,10 +69,7 @@ function Explorer({ items, panels, headingId }: Walk) {
             type="button"
             aria-controls={id}
             aria-pressed={active === i}
-            onPointerEnter={(event) => {
-              if (event.pointerType === "mouse") select(i);
-            }}
-            onFocus={() => select(i)}
+            {...choiceKeys(active === i)}
             onClick={() => select(i)}
           >
             <span className={s.index} dir="ltr" aria-hidden="true">

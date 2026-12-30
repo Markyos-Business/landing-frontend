@@ -81,7 +81,7 @@ export function Block({
     case "roadmap":
       return <RoadmapBlock block={block} locale={ctx.locale} />;
     case "featureSection":
-      return <FeatureSection block={block} locale={ctx.locale} headingId={headingId} />;
+      return <FeatureSection path={ctx.path} block={block} locale={ctx.locale} headingId={headingId} />;
     case "featureTour":
       return (
         <Section id={block.id} labelledBy={headingId} white={white}>

@@ -835,3 +835,65 @@
 .projectBoard > div + div { border-block-start: 1px solid var(--mk-line); }
 .projectBoard small, .projectBoard span { font-size: 15px; color: var(--mk-text-3); }
 .projectBoard strong { display: block; font-weight: 500; font-size: 18px; }
+
+.projectWindow {
+  width: 100%;
+  --low: var(--mk-text-3);
+  --edge: 1px solid var(--mk-line);
+  color: var(--mk-text-1);
+  box-shadow: inset 0 0 0 1.5px var(--mk-line-strong);
+  border-radius: 20px;
+  line-height: 1.65;
+  font-size: 16px;
+}
+.projectWindow strong { font-weight: 500; }
+.projectHeading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  font-weight: 500;
+  border-block-end: var(--edge);
+}
+.projectHeading span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgb(140 74 39);
+  color: white;
+}
+.projectBody { display: grid; grid-template-columns: 156px minmax(0, 1fr); }
+.projectBody > ul {
+  display: block;
+  padding: 14px 10px;
+  border-inline-end: var(--edge);
+  font-size: 15px;
+  color: var(--low);
+}
+.projectBody > ul li { padding: 8px 12px; border-radius: 9px; }
+.projectBody > ul li:first-child { font-weight: 500; color: var(--mk-text-1); box-shadow: inset 0 0 0 1.5px var(--mk-line-strong); }
+.projectBody > div { padding: 22px; }
+.projectBody > div > strong { display: block; font-size: 18px; margin-block-end: 18px; }
+.phaseGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.phaseGrid small { color: var(--low); font-size: 15px; }
+.phaseGrid > div > div { margin-block-start: 6px; padding: 12px; border-radius: 14px; box-shadow: inset 0 0 0 1.5px var(--mk-line); }
+.phaseGrid strong { display: block; }
+.projectBody .document > strong { color: var(--low); font-size: 16px; font-weight: 400; }
+.projectBody .swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.projectBody .swatches > span > span { height: auto; aspect-ratio: 1.1; border-radius: 12px; }
+.projectBody .swatches bdi { text-align: center; font-size: 13px; direction: ltr; }
+@media (max-width: 1080px) {
+  .phaseGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .projectBody { grid-template-columns: minmax(0, 1fr); }
+  .projectBody > ul { display: none; }
+  .projectBody > div { padding: 18px; }
+}
+@media (max-width: 380px) {
+  .projectBody .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .phaseGrid { gap: 8px; }
+  .phaseGrid > div > div { padding: 8px; }
+}

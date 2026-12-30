@@ -311,3 +311,28 @@
   .benefits[data-nabeeh] li { padding: 16px 22px 26px; border-radius: 22px; }
   .benefits[data-nabeeh] .expression { width: calc(100% + 44px); margin-inline: -22px; }
 }
+
+.section[data-plain-list] {
+  width: min(1120px, 100% - 2 * var(--mk-gutter));
+  padding-inline: 0;
+  align-items: center;
+}
+.section[data-plain-list] > div { display: block; width: 100%; }
+@media (min-width: 981px) {
+  .section[data-plain-list] { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); column-gap: 72px; }
+  .section[data-plain-list] > div { padding: 0; border: 0; min-height: 0; }
+}
+.section[data-plain-list] h2 { font-size: var(--mk-h2); line-height: 1.42; margin-block-end: 32px; }
+.section[data-plain-list] .benefits { display: block; }
+.section[data-plain-list] .benefits li {
+  display: block;
+  padding-block: 24px;
+  border-block-start: 1px solid var(--mk-line);
+}
+.section[data-plain-list] .benefits li:last-child { border-block-end: 1px solid var(--mk-line); }
+.section[data-plain-list] .benefits h3 { margin: 0; font-size: 21px; font-weight: 500; line-height: 1.55; }
+.section[data-plain-list] .benefits p { margin-block-start: 4px; font-size: 17px; }
+@media (max-width: 980px) {
+  .section[data-plain-list] { grid-template-columns: minmax(0, 1fr); }
+  .section[data-plain-list] > div { padding: 0; border: 0; grid-column: 1; grid-row: auto; margin-block-start: 36px; min-height: 0; }
+}

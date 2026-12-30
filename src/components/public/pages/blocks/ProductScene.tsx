@@ -53,8 +53,8 @@ function Logos({
   );
 }
 
-function Board({ t }: { t: Translate }) {
-  const phases = [
+function projectPhases(t: Translate) {
+  return [
     {
       label: t("الاكتشاف", "Discovery"),
       project: t("نخلة للتمور", "Nakhla Dates"),
@@ -87,6 +87,10 @@ function Board({ t }: { t: Translate }) {
       progress: 100,
     },
   ];
+}
+
+function Board({ t }: { t: Translate }) {
+  const phases = projectPhases(t);
   return (
     <span className={s.board}>
       {phases.map(({ label, project, detail, progress }) => (
@@ -846,8 +850,8 @@ const panels = {
   en: makePanels(localize("en")),
 };
 
-function Sidebar({ t, name }: { t: Translate; name: string }) {
-  const sections = [
+function projectSections(t: Translate) {
+  return [
     ["project", "layers", t("نظرة عامة", "Overview")],
     ["discovery", "form", t("الاكتشاف", "Discovery")],
     ["strategy", "bullseye", t("الاستراتيجية", "Strategy")],
@@ -857,6 +861,10 @@ function Sidebar({ t, name }: { t: Translate; name: string }) {
     ["team", "users", t("الفريق", "Team")],
   ] as const;
 
+}
+
+function Sidebar({ t, name }: { t: Translate; name: string }) {
+  const sections = projectSections(t);
   const area = name.split("-")[0];
   return (
     <span className={s.sidebar}>
@@ -879,6 +887,38 @@ function Sidebar({ t, name }: { t: Translate; name: string }) {
         </span>
       ))}
     </span>
+  );
+}
+
+export function ProjectWindow({ name, locale }: { name: string; locale: Locale }) {
+  const t = localize(locale);
+  const phases = projectPhases(t);
+  return (
+    <div className={s.projectWindow}>
+      <div className={s.projectHeading}>
+        <span aria-hidden="true">{t("ن", "N")}</span>{t("مقهى نجد", "Najd Roastery")}
+      </div>
+      <div className={s.projectBody}>
+        <ul>{projectSections(t).map(([id, , label]) => <li key={id}>{label}</li>)}</ul>
+        <div>
+          <strong>{panels[locale][name].title}</strong>
+          {name === "project-board" ? (
+            <div className={s.phaseGrid}>
+              {phases.filter(phase => phase.project).map(({ label, project, detail, progress }) => (
+                <div key={project}>
+                  <small>{progress === 100 ? t("التسليم", "Handoff") : label}</small>
+                  <div>
+                    <strong>{project}</strong>
+                    <small>{detail.replace(/[٠-٩]/g, n => String("٠١٢٣٤٥٦٧٨٩".indexOf(n)))}
+                      {progress === 100 && (locale === "ar" ? "، " : ", ") + label}</small>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : <DocumentPage t={t} />}
+        </div>
+      </div>
+    </div>
   );
 }
 
