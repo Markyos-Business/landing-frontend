@@ -26,7 +26,7 @@ function projects(locale: Locale): [string, string, string][] {
 
 export function ProjectBoard({ locale }: { locale: Locale }) {
   return (
-    <figure className={css.board}>
+    <figure className={css.projectBoard}>
       <figcaption>{locale === "ar" ? "لوحة المشاريع" : "Project board"}</figcaption>
       {projects(locale).map(([name, task, stage]) => (
         <div key={name}>
