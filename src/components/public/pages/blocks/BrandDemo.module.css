@@ -32,7 +32,6 @@
   overflow: hidden;
   background: rgb(135 179 247);
   filter: hue-rotate(var(--tone));
-  box-shadow: 0 1rem 2.2rem -0.7rem rgb(35 68 190 / 0.28);
 }
 .orb::before,
 .orb::after {
@@ -121,7 +120,6 @@
   border: var(--line);
   color: var(--text);
   border-radius: 1rem;
-  box-shadow: 0 0.8rem 2rem rgb(0 0 0 / 0.18);
   font-size: var(--fs-card-body);
   text-wrap: pretty;
 }
@@ -135,10 +133,10 @@
 }
 .evidence > div:last-child {
   grid-column: 1/-1;
-  background: var(--surface-2);
-  color: var(--text);
+  background: var(--mk-canvas);
+  color: var(--mk-text-1);
   font-size: var(--fs-body);
-  border: var(--rim);
+  border: 1.5px solid var(--mk-line-strong);
 }
 .evidence > div:last-child small {
   color: var(--mk-demo-pale);
@@ -205,7 +203,6 @@
   border: var(--rim);
   background: var(--surface-1);
   border-radius: 1.6rem;
-  box-shadow: 0 1.75rem 4rem rgb(0 0 0 / 0.21);
   overflow: clip;
 }
 .projects {
@@ -373,35 +370,7 @@
   isolation: isolate;
   overflow: hidden;
   aspect-ratio: 1.34;
-  background: linear-gradient(
-    127deg,
-    rgb(224 204 175),
-    rgb(191 165 134) 62%,
-    rgb(147 120 96)
-  );
-}
-.table::before,
-.table::after {
-  position: absolute;
-  content: "";
-  inset: -20%;
-  pointer-events: none;
-}
-.table::before {
-  background: repeating-linear-gradient(
-    137deg,
-    transparent 0 8cqw,
-    rgb(255 249 232 / 0.26) 9cqw 15cqw
-  );
-  filter: blur(1.5cqw);
-}
-.table::after {
-  background: linear-gradient(
-    130deg,
-    transparent 48%,
-    rgb(61 30 15 / 0.22) 89%
-  );
-  mix-blend-mode: multiply;
+  background: var(--mk-canvas);
 }
 .mark {
   display: grid;
@@ -478,8 +447,6 @@
   top: 27%;
   inset-inline-end: 55%;
   transform: rotate(13deg);
-  filter: drop-shadow(-1cqw 2cqw 1.2cqw rgb(59 32 13 / 0.3))
-    drop-shadow(-4cqw 7cqw 3cqw rgb(52 23 8 / 0.36));
 }
 .paper {
   position: absolute;
@@ -623,21 +590,17 @@
   padding: clamp(1.25rem, 5cqw, 2.5rem);
   --rim: var(--line);
   color: var(--text);
-  background:
-    radial-gradient(var(--hairline) 1px, transparent 1px) 0 0 / 16px 16px,
-    var(--preview-backdrop);
+  background: var(--preview-backdrop);
 }
 .source,
 .targets > div {
   border: var(--rim);
   border-radius: 1rem;
   background: var(--surface-1);
-  box-shadow: 0 0.7rem 1.5rem -0.6rem rgb(25 52 112 / 0.18);
   padding: 1rem;
 }
 .source {
   min-inline-size: 53%;
-  box-shadow: 0 5px 40px rgb(0 68 255 / 0.14);
 }
 .source > div,
 .targets span {
@@ -750,17 +713,7 @@
 .ask,
 .message {
   padding: clamp(1.25rem, 3vw, 2rem);
-  background: linear-gradient(145deg, rgb(36 39 48), var(--surface-1));
-}
-
-.message[data-kind="prompt"] {
-  background:
-    radial-gradient(
-      ellipse at bottom left,
-      rgb(0 76 243 / 0.32),
-      transparent 70%
-    ),
-    var(--surface-1);
+  background: var(--mk-canvas);
 }
 .subject {
   font-size: 1rem;
@@ -920,7 +873,6 @@
 .projects[data-studio="true"] .clients button[aria-pressed="true"] {
   background: var(--secondary);
   border-color: var(--blue);
-  box-shadow: 0 0.45rem 1.8rem rgb(0 0 0/0.2);
 }
 .projects[data-studio="true"] .clients button span {
   grid-row: auto;
@@ -950,15 +902,4 @@
     height: 1px;
     overflow: hidden;
   }
-}
-.brief[data-interview="true"] {
-  background: linear-gradient(
-    142deg,
-    rgb(138 161 204),
-    rgb(48 66 109) 52%,
-    rgb(27 35 62)
-  );
-}
-.brief[data-interview="true"] .evidence > div:last-child {
-  box-shadow: 0 0.65rem 2.5rem rgb(0 0 0/0.28);
 }

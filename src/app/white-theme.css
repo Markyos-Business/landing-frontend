@@ -1,0 +1,199 @@
+/* Markyos marketing site, white direction: theme only.
+   Load it AFTER the current global stylesheet, on the marketing site only (not app.markyos.com).
+   It gives the variables the site already uses new values, so every repeated page turns white with no redesign.
+   Blue belongs to Nabeeh and to the keyboard focus ring. The --mk-nabeeh-* variables are deliberately not touched. */
+:root {
+  color-scheme: light;
+  /* ground: white everywhere, no grey panels */
+  --mk-canvas: #FFFFFF;
+  --mk-panel-1: #FFFFFF;
+  --mk-panel-2: #FFFFFF;
+  --mk-panel-3: #FFFFFF;
+  --canvas: #FFFFFF;
+  --surface-0: #FFFFFF;
+  --surface-1: #FFFFFF;
+  --surface-2: #FFFFFF;
+  --surface-3: #FFFFFF;
+  /* text on white: ink 18.6 to 1, quiet 8.1 to 1 */
+  --mk-text-1: #111318;
+  --mk-text-2: #22252D;
+  --mk-text-3: #4B505B;
+  --mk-text-4: #4B505B;
+  --text: #111318;
+  --text-secondary: #22252D;
+  --text-muted: #4B505B;
+  --text-faint: #4B505B;
+  /* lines carry the structure, not fills */
+  --mk-line: #E5E7EB;
+  --mk-line-subtle: #E5E7EB;
+  --mk-line-strong: #111318;
+  --hairline: #E5E7EB;
+  --hairline-strong: #C9CDD4;
+  --chip-edge: #E5E7EB;
+  --mk-fill-2: #FFFFFF;
+  --mk-fill-2-hover: #F7F7F8;
+  --mk-data-bar: #111318;
+  --mk-glass: #FFFFFF;
+  --mk-scrim: #11131866;
+  --scrim: #11131866;
+  --scrim-ink: #FFFFFF;
+  /* the strong colour is ink */
+  --mk-solid: #111318;
+  --mk-solid-ink: #FFFFFF;
+  --mk-solid-hover: #22252D;
+  --solid: #111318;
+  --solid-ink: #FFFFFF;
+  --mk-blue: #111318;
+  --mk-blue-deep: #111318;
+  --mk-blue-edge: #111318;
+  --mk-blue-soft: #F7F7F8;
+  --accent: #111318;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #F7F7F8;
+  --accent-ring: #0055FF;
+  --accent-on-soft: #111318;
+  --accent-text: #111318;
+  --accent-edge: #111318;
+  --mk-focus: #0055FF;
+  /* states: small, always with a word */
+  --mk-state-approved: #157F3C;
+  --mk-state-approved-soft: #E4F7EA;
+  --mk-state-review: #6B38E8;
+  --mk-state-review-soft: #F1EAFE;
+  --mk-state-expiring: #8F5F00;
+  --mk-state-expiring-soft: #FFF6DB;
+  --mk-state-rejected: #BE1250;
+  --mk-state-rejected-soft: #FDE8EF;
+  --mk-state-info: #22252D;
+  --mk-state-info-soft: #F7F7F8;
+  --success: #157F3C;
+  --warning: #8F5F00;
+  --danger: #BE1250;
+  --danger-ink: #FFFFFF;
+  --status-ink: #FFFFFF;
+  /* no glow, no beam, no light pool. "0 0 #0000" stays valid inside a longer shadow list; "none" would not */
+  --mk-glow: 0 0 #0000;
+  --mk-glow-soft: 0 0 #0000;
+  --mk-glow-inset: 0 0 #0000;
+  --mk-glow-text: 0 0 #0000;
+  --mk-beam: 0 0 #0000;
+  --glow: transparent;
+  --mk-light-pool: linear-gradient(transparent,transparent);
+  --mk-shadow-raised: 0 0 #0000;
+  --shadow-pop: 0 12px 32px #1113181A;
+  --shadow-modal: 0 0 #0000;
+  --hover-shift: brightness(.96);
+  --chrome-mark-invert: none;
+  --scrollbar-thumb: #C9CDD4;
+  --scrollbar-thumb-hover: #9AA0AB;
+
+  /* Additional aliases used by the light-interface branch. Keep the thin
+     outlines in --lift-card and --lift-blue when removing elevation. */
+  --foreground: var(--mk-text-1);
+  --card-foreground: var(--mk-text-1);
+  --ring: var(--mk-focus);
+  --solid-hover: var(--mk-solid-hover);
+  --solid-lip: 0 0 #0000;
+  --shadow-small: 0 0 #0000;
+  --shadow-panel: 0 0 #0000;
+  --shadow-accent: 0 0 #0000;
+  --mk-demo-ink: var(--mk-text-1);
+  --mk-demo-pale: var(--mk-text-1);
+  --mk-demo-line: var(--mk-line-strong);
+  --mk-demo-wire: var(--hairline-strong);
+  --mk-demo-field: var(--mk-canvas);
+  --mk-deep-near: var(--mk-canvas);
+  --mk-deep-far: var(--mk-canvas);
+  --mk-on-deep: var(--mk-text-1);
+  --mk-weight-display: 500;
+  --mk-weight-card-title: 500;
+}
+
+html, body {
+  background: var(--mk-canvas);
+  color: var(--mk-text-1);
+}
+
+:focus-visible {
+  outline: 3px solid var(--mk-focus);
+  outline-offset: 3px;
+}
+
+:where(h1, h2, h3, h4, h5, h6, strong, b, th, .mk-plan-amount, .mk-hs-app-studio,
+  .mk-hs-app-panel-title, .mk-hs-feature-title, .mk-hs-card-title, .mk-hs-plan-name) {
+  font-weight: 500;
+}
+
+/* Keep the current navigation and home layout, with an opaque canvas. */
+.mk-site-header,
+.mk-announce {
+  background: var(--mk-canvas);
+  color: var(--mk-text-1);
+}
+
+.mk-announce {
+  border-block-end: 1px solid var(--mk-line);
+}
+
+.mk-announce :is(.mk-announce-close, .mk-offer-cell b, .mk-offer-cell small,
+  .mk-offer-clock-label, .mk-offer-window) {
+  color: var(--mk-text-1);
+}
+
+.mk-announce-cta {
+  font-weight: 500;
+}
+
+.mk-site-header::before,
+.mk-glow,
+.mk-aurora,
+.mk-deep::before,
+.mk-deep-wave,
+.mk-hs-hero-glow,
+.mk-hs-hero-shader,
+.mk-hs-final-glow {
+  display: none;
+}
+
+.mk-hs-app {
+  box-shadow: inset 0 0 0 1.5px var(--mk-line-strong);
+}
+
+.mk-deep,
+.mk-plan-lit,
+.mk-hs-app-nabeeh,
+.mk-hs-plan[data-lit="true"] {
+  background: var(--mk-canvas);
+}
+
+:is(.mk-reach, a.mk-card, .mk-help-row):is(:hover, :focus-within) {
+  filter: none;
+}
+
+.mk-route-beam {
+  background: var(--mk-solid);
+  box-shadow: none;
+}
+
+.mk-cookie,
+.mk-note,
+.mk-help-search,
+.mk-btn.mk-deep-outline,
+.mk-switch-knob {
+  box-shadow: inset 0 0 0 1px var(--hairline-strong);
+}
+
+.mk-help-search:focus-within {
+  box-shadow: inset 0 0 0 1.5px var(--mk-focus);
+}
+
+.mk-cover[data-tone] {
+  background: var(--mk-canvas);
+  --mk-cover-ink: var(--mk-text-1);
+}
+
+.mk-prose a {
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

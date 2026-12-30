@@ -1,10 +1,10 @@
 .scene {
-  --edge: 1px solid color-mix(in srgb, var(--text) 11%, transparent);
-  --ink: color-mix(in srgb, var(--text) 92%, transparent);
-  --low: color-mix(in srgb, var(--text) 62%, transparent);
-  --hint: var(--text);
-  --sheet: color-mix(in srgb, var(--surface-1) 65%, var(--canvas));
-  --lift: color-mix(in srgb, var(--text) 5%, var(--sheet));
+  --edge: 1px solid var(--mk-line);
+  --ink: var(--mk-text-1);
+  --low: var(--mk-text-3);
+  --hint: var(--mk-text-1);
+  --sheet: var(--mk-canvas);
+  --lift: var(--mk-panel-1);
   position: absolute;
   inset: 0;
   display: grid;
@@ -72,7 +72,6 @@
   );
   border-radius: 0.75em 0.75em 1.6em 1.6em;
   transform: rotate(-9deg);
-  box-shadow: 0 1.4em 3em rgba(20,24,40,.22);
 }
 .cup::before {
   content: "";
@@ -89,34 +88,14 @@
   color: rgb(22 45 38);
   font-weight: 600;
 }
-.scene:dir(ltr)::after {
-  transform: scaleX(-1);
-}
 .window {
   text-align: start;
   margin: 0 6%;
   display: flex;
   position: relative;
   border-radius: 1em;
-  border: var(--edge);
-  background: linear-gradient(145deg, var(--surface-1), var(--sheet) 70%);
-  box-shadow:
-    0 1.5em 4em rgba(20,24,40,.22),
-    inset 0 1px rgb(255 255 255/0.04);
-  mask-image: linear-gradient(to bottom, black 74%, rgb(0 0 0/0.56) 99%);
-}
-.scene::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(0deg, var(--canvas), transparent 24%),
-    linear-gradient(
-      65deg,
-      color-mix(in srgb, var(--canvas) 68%, transparent),
-      transparent 36%
-    );
-  pointer-events: none;
+  border: 1.5px solid var(--mk-line-strong);
+  background: var(--sheet);
 }
 .workspace {
   flex: 1;
@@ -262,7 +241,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, var(--surface-1), var(--canvas));
+  background: var(--sheet);
   height: 6.4em;
   border-radius: 0.45em;
 }
@@ -279,14 +258,8 @@
   letter-spacing: 0.08em;
 }
 .logos > span:nth-child(2) .brand {
-  background: linear-gradient(145deg, rgb(55 60 69), rgb(25 28 35));
-}
-.logos > span:nth-child(3) .brand {
-  background: radial-gradient(
-    ellipse at 50% 90%,
-    rgb(40 49 64),
-    var(--surface-0)
-  );
+  background: var(--mk-solid);
+  color: var(--mk-solid-ink);
 }
 .scene .logos > span:nth-child(3) strong,
 .project > span {
@@ -296,8 +269,7 @@
   width: 1.95em;
   aspect-ratio: 1;
   border-radius: 0.45em;
-  background: linear-gradient(135deg, var(--surface-2), var(--canvas));
-  box-shadow: 0 0.4em 1em rgba(20,24,40,.22);
+  background: var(--sheet);
 }
 .filename,
 .logos > span > bdi {
@@ -523,8 +495,7 @@
   gap: 0.25em;
   transform: rotate(-5deg);
   padding: 1.5em;
-  background: linear-gradient(130deg, var(--surface-2), var(--canvas));
-  box-shadow: 0 1.2em 2em rgba(20,24,40,.22);
+  background: var(--sheet);
 }
 .business bdi:last-child {
   margin-top: 3.5em;
@@ -538,11 +509,6 @@
     margin: 0 5%;
     min-height: 20em;
     overflow: clip;
-    box-shadow:
-      0 0 0 4px var(--canvas),
-      0 0 0 5px var(--hairline),
-      0 0 0 10px var(--canvas),
-      0 0 0 11px var(--hairline);
   }
   .sidebar {
     display: flex;
@@ -585,8 +551,7 @@
     padding: 0.38em;
     border-radius: 0.85em;
     border: var(--edge);
-    background: linear-gradient(130deg, var(--lift), var(--surface-1));
-    box-shadow: 0 1.25em 3em rgba(20,24,40,.22);
+    background: var(--sheet);
     font-size: 0.91em;
   }
   .menu > span {
@@ -604,7 +569,6 @@
   }
   .scene[data-scene="strategy-purpose"] .editor,
   .scene[data-scene="nabeeh-draft-review"] .tiles > span:last-child {
-    box-shadow: 0 1.5em 2.5em rgba(20,24,40,.22);
     transform: translateY(0.7em);
   }
 }
@@ -737,20 +701,11 @@
   .score bdi {
     font-size: 1.2em;
   }
-  .scene::after {
-    background: linear-gradient(0deg, var(--canvas), transparent 14%);
-  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .window,
   .menu {
     transition: translate 0.48s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .scene::after {
-    transition: opacity 0.4s;
-  }
-  [role="img"]:hover > .scene::after {
-    opacity: 0.55;
   }
   [role="img"]:hover > .scene > .window {
     translate: 0 -3px;
@@ -765,8 +720,6 @@
   .window:has(.access, .business, .cup, .tiles, .typeLab, .report) {
     background: none;
     border-color: transparent;
-    box-shadow: none;
-    mask-image: none;
   }
   .window:has(.access, .business, .cup, .report) .toolbar {
     display: none;
@@ -782,10 +735,6 @@
   .window:has(.tiles, .typeLab, .report) .content {
     padding: 0.45em;
   }
-  .tiles > span {
-    background: linear-gradient(140deg, var(--lift), var(--sheet));
-    box-shadow: 0 1em 1.8em rgb(0 0 0 / 0.25);
-  }
   .tiles > span:nth-child(2) {
     position: relative;
     inset-block-start: 0.65em;
@@ -798,8 +747,7 @@
   .business {
     border: 1px solid var(--hairline-strong);
     padding: 1.35em;
-    background: linear-gradient(140deg, var(--lift), var(--sheet));
-    box-shadow: 0 1.5em 4em rgb(0 0 0 / 0.5);
+    background: var(--sheet);
   }
   .window:has(.access, .business) .workspace::before,
   .window:has(.access, .business) .workspace::after {
@@ -820,9 +768,6 @@
   }
   .report {
     padding-inline: 3%;
-  }
-  .report .score {
-    box-shadow: none;
   }
   .typeLab {
     padding-block: 1em;

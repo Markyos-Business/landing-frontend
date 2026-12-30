@@ -54,7 +54,7 @@
 }
 .ct-tool :is(button, select, input, summary):focus-visible,
 .ct-faq summary:focus-visible {
-  outline: 2px solid var(--ring);
+  outline: 3px solid var(--mk-focus);
   outline-offset: 3px;
 }
 .ct-tool button:not(:disabled):hover,
@@ -149,11 +149,8 @@
   inset-block: 3px;
   inset-inline-start: 3px;
   inline-size: calc((100% - 6px) / 3);
-  background: var(--canvas);
+  background: var(--ct-blue);
   border-radius: 8px;
-  box-shadow:
-    inset 0 1px 0 #ffffff17,
-    0 2px 5px #0004;
   z-index: -1;
   transform: translateX(var(--shift, 0%));
 }
@@ -174,7 +171,7 @@
   font-size: 0.88rem;
 }
 .ct-price button[aria-pressed="true"] {
-  color: var(--text);
+  color: var(--mk-solid-ink);
 }
 .ct-industry,
 .ct-format {
@@ -205,7 +202,6 @@
 .ct-format select:open,
 .ct-harmony select:open {
   border-color: var(--mk-blue-deep);
-  box-shadow: 0 0 0 3px var(--mk-blue-soft);
 }
 :is(.ct-industry, .ct-format, .ct-harmony) select:open + i {
   transform: rotate(180deg);
@@ -229,7 +225,7 @@
     border-radius: 14px;
     margin-block: 6px;
     max-height: min(360px, 44svh);
-    box-shadow: 0 14px 36px #0007;
+    box-shadow: var(--shadow-pop);
     color: var(--text);
     overscroll-behavior: contain;
     scrollbar-width: thin;
@@ -467,7 +463,7 @@
   color: black;
   border-radius: 14px;
   z-index: 100;
-  box-shadow: 0 8px 36px rgb(0 0 0 / 0.28);
+  border: 1px solid var(--ct-edge);
 }
 [dir="rtl"] .ct-toast:not(:empty) {
   transform: translateX(50%);
@@ -631,7 +627,7 @@ body:has(.mk-announce) .ct-workspace {
 .ct-top h1 {
   margin-inline-end: auto;
   font-size: clamp(1.18rem, 1.7vw, 1.5rem);
-  font-weight: 600;
+  font-weight: 500;
 }
 .ct-tool h1 {
   inline-size: fit-content;
@@ -806,11 +802,11 @@ body:has(.mk-announce) .ct-workspace {
   min-height: 34px;
   border-radius: 50%;
   background: white;
-  color: #131318;
-  box-shadow: 0 2px 12px #0003;
+  color: var(--mk-text-1);
+  border: 1px solid var(--ct-edge);
 }
 .ct-tile .ct-insert:hover {
-  background: #141418;
+  background: var(--mk-solid);
   color: white;
 }
 .ct-swatches[data-dragging="true"] .ct-insert {
@@ -916,7 +912,7 @@ body:has(.mk-announce) .ct-workspace {
 .ct-swatches .ct-tile[data-lifted="true"] {
   position: relative;
   z-index: 2;
-  box-shadow: 0 0 32px rgb(0 0 0 / 0.32);
+  outline: 2px solid var(--mk-line-strong);
   cursor: grabbing;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -1066,7 +1062,7 @@ body:has(.mk-announce) .ct-workspace {
     padding: 6px;
     border-radius: 16px;
     margin-block: 10px;
-    box-shadow: 0 14px 54px #0006;
+    box-shadow: var(--shadow-pop);
   }
   .ct-tool .ct-harmony option {
     min-height: 48px;
@@ -1123,11 +1119,9 @@ body:has(.ct-dialog[open]) {
   max-height: 92dvh;
   padding: 0;
   overscroll-behavior: contain;
-  box-shadow: 0 24px 100px #0007;
 }
 .ct-dialog::backdrop {
-  background: #0008;
-  backdrop-filter: blur(5px);
+  background: var(--mk-scrim);
 }
 .ct-dialog > div {
   padding: 0 clamp(16px, 3vw, 28px) 26px;
@@ -1144,7 +1138,7 @@ body:has(.ct-dialog[open]) {
 }
 .ct-dialog h2 {
   font-size: 1.38rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 .ct-dialog header button {
   margin-inline-end: -10px;

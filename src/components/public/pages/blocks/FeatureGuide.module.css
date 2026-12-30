@@ -1,13 +1,9 @@
 .hero,
 .guide {
-  --preview-backdrop: radial-gradient(
-    ellipse at 60% 20%,
-    var(--surface-1),
-    var(--canvas) 80%
-  );
-  --line: 1px solid color-mix(in srgb, var(--text) 13%, transparent);
-  --muted: color-mix(in srgb, var(--text) 72%, var(--surface-0));
-  --blue: var(--text);
+  --preview-backdrop: var(--mk-canvas);
+  --line: 1px solid var(--mk-line);
+  --muted: var(--mk-text-3);
+  --blue: var(--mk-text-1);
   --space: clamp(3.75rem, 7.5vw, 6.75rem);
   color: var(--text);
 }
