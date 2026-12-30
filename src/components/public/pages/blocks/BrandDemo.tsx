@@ -404,7 +404,7 @@ function Voice({ t }: { t: Translate }) {
   );
 }
 
-function Brief({ t, interview }: { t: Translate; interview: boolean }) {
+function Brief({ t, interview, locale }: { t: Translate; interview: boolean; locale: Locale }) {
   const clues = [
     [
       t("التجربة", "Experience"),
@@ -466,7 +466,7 @@ function Brief({ t, interview }: { t: Translate; interview: boolean }) {
           </div>
           <div>
             <small>
-              <NabeehDome size={23} />
+              <NabeehDome locale={locale} size={32} />
               {interview
                 ? t("سؤالك في المكالمة", "Your question on the call")
                 : t("سؤال يقترحه المساعد نبيه", "Nabeeh suggests asking")}
@@ -492,7 +492,7 @@ export function BrandDemo({
   if (kind === "ask") return <Ask t={t} />;
   if (kind === "voice") return <Voice t={t} />;
   if (kind === "brief" || kind === "interview")
-    return <Brief t={t} interview={kind === "interview"} />;
+    return <Brief locale={locale} t={t} interview={kind === "interview"} />;
   if (kind === "projects" || kind === "studio")
     return <Projects t={t} studio={kind === "studio"} />;
   if (kind === "identity" || kind === "sync" || kind === "mockup")

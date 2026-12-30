@@ -442,7 +442,7 @@ export function PricingExperience({
           <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-start">
             <div>
               <div className="mb-3 inline-flex items-center gap-2.5">
-                <NabeehDome size={28} />
+                <NabeehDome locale={locale} size={28} />
                 <span className="mk-eyebrow mk-bidi text-[var(--mk-blue-ink)]">{model.limits.eyebrow}</span>
               </div>
               <h2 id="limits-h" className="mk-h2 mk-bidi">{model.limits.headline}</h2>

@@ -6,5 +6,4 @@ export type PanelProps = {
   hidden: boolean;
   item: NavItemCopy;
   locale: Locale;
-  panelRef: (node: HTMLDivElement | null) => void;
 };

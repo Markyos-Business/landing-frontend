@@ -11,7 +11,6 @@ import { Analytics } from "@/components/public/Analytics";
 import { CookieBanner } from "@/components/public/CookieBanner";
 import { companyText } from "@/components/public/v5/copy";
 import { MotionStage } from "@/components/public/MotionStage";
-import { Intro } from "@/components/public/intro/Intro";
 import { getCopyFor } from "@/lib/i18n/dictionary";
 import { isLocale, LOCALES, LOCALE_DIR } from "@/lib/i18n/locales";
 import { pageMetadata } from "@/lib/seo";
@@ -81,7 +80,6 @@ export default async function RootLayout({
   return (
     <html lang={lang} dir={LOCALE_DIR[lang]} className={fontVariables} data-scroll-behavior="smooth">
       <body>
-        <Intro />
         {/* First tab stop on every page. The header holds a nav, a language
             switcher and two CTAs, which is a lot to tab past to reach the
             content a screen-reader user came for. */}

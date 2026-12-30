@@ -40,14 +40,14 @@ import type { Locale } from "@/lib/i18n/locales";
  * Exported, because `LogoTrace` needs the same two numbers.
  *
  * It traces the same artwork and has to size its stage to the same ratio; two
- * copies of "1698.77 / 412.51" in two files is the kind of duplication that
+ * copies of "1667.43 / 350.1" in two files is the kind of duplication that
  * survives a brand-file replacement and then renders the new lockup in the
  * old lockup's box.
  */
 export const LOCKUP = {
   /* w/h from each file's own viewBox, so the box is never the wrong shape. */
   ar: { file: "markyos-lockup-ar", ratio: 1698.77 / 412.51 },
-  en: { file: "markyos-lockup", ratio: 2139.19 / 412.51 },
+  en: { file: "markyos-lockup", ratio: 2110.07 / 401.4 },
 } as const;
 
 function masked(file: string, height: number, ratio: number): CSSProperties {
@@ -67,13 +67,11 @@ function masked(file: string, height: number, ratio: number): CSSProperties {
  * The lockup — the iconmark and the wordmark together.
  *
  * §12: the default, and always the first time the brand appears on a page.
- * Minimum 120px wide, which at the Latin lockup's 5.19:1 is a height of 24px
- * and at the Arabic lockup's 4.12:1 is 30px — so `height` should not go
- * below 24.
+ * Use the supplied ratio and leave a minimum of 120px for the lockup.
  */
 export function Logo({
   locale = "en",
-  height = 24,
+  height = 28,
   className = "",
   title = locale === "ar" ? "ماركيوس" : "Markyos",
 }: {

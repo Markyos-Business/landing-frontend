@@ -115,7 +115,7 @@ export function StoryHero({
             <p className="mk-hs-app-panel-title">{m.panelTitle}</p>
             <p className="mk-hs-app-panel-body">{m.panelBody}</p>
             <div className="mk-hs-app-nabeeh">
-              <NabeehDome size={32} />
+              <NabeehDome locale={locale} size={32} />
               <p>
                 <b>{m.nabeehLabel}</b> {m.suggestion}
               </p>

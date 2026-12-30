@@ -22,7 +22,7 @@ export function NabeehChatPanel({
   return (
     <div data-preview-panel className={css.chat} id={id}>
       <div className={css.header}>
-        {mood ? <NabeehCharacter size={36} mood={mood} /> : <NabeehDome size={36} />}
+        {mood ? <NabeehCharacter size={36} mood={mood} /> : <NabeehDome locale={locale} size={36} />}
         <strong>{ar ? "المساعد نبيه" : "Nabeeh"}</strong>
         <span>{ar ? "معاينة تفاعلية" : "Interactive preview"}</span>
         <button type="button" aria-label={ar ? "إعادة المعاينة" : "Reset preview"} onClick={onReset}>

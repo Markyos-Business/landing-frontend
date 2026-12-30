@@ -3,7 +3,7 @@ import type { FooterCopy } from "@/content/types";
 import { localeHref } from "@/lib/i18n/href";
 import type { Locale } from "@/lib/i18n/locales";
 import { LangSwitch } from "@/components/navbar/LangSwitch";
-import { FooterLogo } from "./FooterLogo";
+import { Logo } from "@/components/ui";
 import { Icon } from "@/components/ui/primitives/Icon";
 
 const socialLinks = [
@@ -26,11 +26,11 @@ const socialLinks = [
 export function Footer({ copy, locale, hidden }: { copy: FooterCopy; locale: Locale; hidden?: Set<string> }) {
   const columns = copy.legalHeading ? [...copy.columns, { heading: copy.legalHeading, links: copy.legal }] : copy.columns;
   return (
-    <footer>
-      <div className="mk-container mk-rule py-12 sm:py-16">
+    <footer className="mk-footer">
+      <div className="mk-container pt-16 pb-10">
         <div className="mk-seq mk-seq-end grid grid-cols-2 gap-x-6 gap-y-9 sm:gap-10 lg:grid-cols-7">
           <div className="col-span-2 flex flex-col items-start gap-3">
-            <FooterLogo locale={locale} />
+            <Link href={localeHref(locale, "/")} className="py-2"><Logo locale={locale} height={28} /></Link>
             <p className="mk-bidi text-[length:var(--fs-ui)] text-[var(--text-muted)]">{copy.line}</p>
             <div className="flex gap-2">
               {socialLinks.map(({ icon, label, ar, href }) => (
@@ -79,7 +79,7 @@ export function Footer({ copy, locale, hidden }: { copy: FooterCopy; locale: Loc
           ))}
         </div>
 
-        <div className="mk-rise mk-rise-end mt-12 flex flex-wrap items-center justify-between gap-4 sm:mt-16">
+        <div className="mk-rise mk-rise-end mk-rule pt-6 mt-12 flex flex-wrap items-center justify-between gap-4 sm:mt-16">
           <p className="mk-bidi text-[length:var(--fs-eyebrow)] text-[var(--text-muted)]">{copy.copyright ?? copy.line}</p>
           <LangSwitch locale={locale} label="Language" />
         </div>
