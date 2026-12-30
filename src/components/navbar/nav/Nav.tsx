@@ -35,7 +35,7 @@ export function Nav({ items, locale }: { items: NavItemCopy[]; locale: Locale })
       {items.map((item, i) => {
         if (!item.groups?.length && !item.links?.length) {
           return <Link key={item.href} href={localeHref(locale, item.href)} onPointerEnter={event => onMenuPointerEnter(null, event)} onPointerLeave={cancelHover} onFocus={closeNow}>
-            {item.label}
+            <span className={css.label} data-label={item.label}>{item.label}</span>
           </Link>;
         }
         const Panel = item.groups?.length ? MegaPanel : ListPanel;
@@ -44,7 +44,7 @@ export function Nav({ items, locale }: { items: NavItemCopy[]; locale: Locale })
           <div key={item.href} onPointerLeave={cancelHover} onPointerEnter={event => onMenuPointerEnter(i, event)}>
             <button type="button" ref={node => { triggers.current[i] = node; }}
               aria-expanded={open === i} aria-controls={id} onClick={() => onTriggerClick(i)}>
-              {item.label}
+              <span className={css.label} data-label={item.label}>{item.label}</span>
               <Icon name="chevron" size={14} />
             </button>
             <Panel id={id} hidden={open !== i} item={item} locale={locale} />

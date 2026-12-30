@@ -35,7 +35,7 @@ export const disclosureStyles = [
       "details::details-content": {
         "block-size": "0",
         "overflow": "clip",
-        "transition": "block-size 460ms var(--mk-ease),\n        content-visibility 460ms allow-discrete",
+        "transition": "block-size 240ms var(--mk-ease),\n        content-visibility 240ms allow-discrete",
       },
       "details[open]::details-content": {
         "block-size": "auto",
@@ -43,12 +43,7 @@ export const disclosureStyles = [
     },
   } },
   { "@media (hover: hover) and (pointer: fine)": {
-    ".mk-faq-summary": {
-      "border-radius": "10px",
-    },
-    ".mk-faq-summary:hover:not(:focus-visible)": {
-      "outline": "1px solid var(--mk-line-strong)",
-      "outline-offset": "4px",
-    },
+    ".mk-faq-summary:hover > span:first-child": { "font-weight": "700" },
+    ".mk-faq-summary:hover > :last-child": { "color": "var(--mk-text-1)" },
   } },
 ];

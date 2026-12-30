@@ -4,10 +4,11 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
 const targets = [
-  "[data-reveal]", "[data-p52-reveal]", "[data-swap]",
-  "[data-preview-panel]", ".mk-hs-faq-list > *",
+  "[data-reveal]", "[data-p52-reveal]",
   ":is(.mk-hs-features,.mk-hs-who-grid,.mk-hs-plans,.mk-hs-resources) > *",
 ].join(",");
+
+const panels = "[data-preview-panel], [data-swap]";
 
 // Leave scrolling to the browser. Only animate a block the first time it enters,
 // and never hide server-rendered content while waiting for hydration.
@@ -17,6 +18,8 @@ export function MotionStage() {
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
     const calm = matchMedia("(prefers-reduced-motion: reduce)");
+    // Modern browsers scrub previews directly with the scroll position in CSS.
+    const selector = CSS.supports("animation-timeline: view()") ? targets : targets + "," + panels;
     const active = new Map<Element, Animation>();
     const observer = new IntersectionObserver(entries => {
       let delay = 0;
@@ -26,7 +29,7 @@ export function MotionStage() {
         observer.unobserve(el);
         // Fast jumps, back navigation and hash links should land on readable content.
         if (calm.matches || el.matches(":focus-within") || entry.boundingClientRect.top < innerHeight * .6) continue;
-        const panel = el.matches("[data-preview-panel], [data-swap]");
+        const panel = el.matches(panels);
         if (!panel && (el.matches("h1,h2") || el.querySelector("h1,h2"))) continue;
         const motion = el.animate(
           panel
@@ -48,13 +51,13 @@ export function MotionStage() {
     const start = () => {
       stop();
       if (calm.matches) return;
-      for (const el of document.querySelectorAll(targets)) {
+      for (const el of document.querySelectorAll(selector)) {
         if (el.getBoundingClientRect().top > innerHeight) observer.observe(el);
       }
     };
     const focus = (event: FocusEvent) => {
       if (!(event.target instanceof Element)) return;
-      const el = event.target.closest(targets);
+      const el = event.target.closest(selector);
       if (el) {
         observer.unobserve(el);
         active.get(el)?.cancel();

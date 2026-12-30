@@ -136,11 +136,11 @@
   padding-block: 2.5rem;
   border-bottom: var(--rim);
   position: relative;
-  transition: opacity 0.4s;
-  opacity: 0.68;
+  transition: color var(--mk-appear);
+  color: var(--mk-text-3);
 }
 .journey[data-sticky] article[data-current="true"] {
-  opacity: 1;
+  color: var(--mk-text-1);
 }
 .journey[data-sticky] article::after {
   content: "";
@@ -149,11 +149,14 @@
   inset-inline-start: 0;
   height: 2px;
   background: var(--mk-blue-deep);
-  width: 0;
-  transition: width 0.45s;
-}
-.journey[data-sticky] article[data-current="true"]::after {
   width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--mk-appear) var(--mk-ease);
+}
+.journey[data-sticky] article:dir(rtl)::after { transform-origin: right; }
+.journey[data-sticky] article[data-current="true"]::after {
+  transform: scaleX(1);
 }
 .journey[data-sticky] .scene {
   grid-column: 2;
@@ -162,20 +165,16 @@
   align-self: start;
   top: calc(50vh - min(28vh, 16rem) + 2rem);
   margin-block: 2.5rem;
-  transition:
-    opacity 0.38s,
-    transform 0.5s;
+  transition: opacity var(--mk-appear) var(--mk-ease);
   min-width: 0;
 }
 .journey[data-sticky] .scene[data-current="false"] {
   transition:
-    opacity 0.38s,
-    transform 0.5s,
-    visibility 0s linear 0.38s;
+    opacity 160ms,
+    visibility 0s linear 160ms;
   visibility: hidden;
   opacity: 0;
   pointer-events: none;
-  transform: translateY(1.25rem);
 }
 .journey[data-sticky] .exhibit {
   height: min(56vh, 32rem);
@@ -250,6 +249,7 @@
 }
 .topics {
   display: grid;
+  gap: 12px;
 }
 .topics button {
   cursor: pointer;
@@ -262,19 +262,25 @@
   color: var(--text-muted);
   position: relative;
 }
-.topics button:hover, .choices button:hover { box-shadow: var(--mk-hover-outline); }
+.topics button:hover strong, .choices button:hover { font-weight: 700; }
 .topics button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--mk-line-strong); }
 .topics button[aria-pressed="true"],
 .topics button:hover {
   color: var(--text);
 }
 .index {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
   font-size: var(--fs-ui);
   font-variant-numeric: tabular-nums;
   align-self: center;
 }
 .topics button[aria-pressed="true"] .index {
-  color: var(--mk-demo-pale);
+  color: var(--mk-solid-ink);
+  background: var(--mk-solid);
 }
 .topics strong {
   font-size: var(--fs-subhead);
@@ -306,14 +312,15 @@
   }
   .topics {
     display: flex;
-    gap: 0.8rem;
+    gap: 8px;
     flex-wrap: wrap;
   }
   .topics button {
     display: flex;
     flex: 1;
     justify-content: center;
-    padding-block: 0.9rem;
+    padding: 12px 8px;
+    min-height: 48px;
     align-items: center;
     text-align: center;
   }
@@ -402,9 +409,7 @@
 .accordion details[open] summary { color: var(--mk-text-1); }
 @media (hover: hover) {
   .accordion summary:hover:not(:focus-visible) {
-    border-radius: 10px;
-    outline: 1px solid var(--mk-line-strong);
-    outline-offset: 4px;
+    font-weight: 700;
   }
 }
 .accordion p {
@@ -507,12 +512,12 @@
   .answer > div:not([hidden]),
   .examples > div:not([hidden]),
   .accordion details[open] p {
-    animation: show 0.38s cubic-bezier(0.2, 0.65, 0.2, 1);
+    animation: show var(--mk-appear) var(--mk-ease);
   }
   @keyframes show {
     from {
       opacity: 0;
-      transform: translateY(0.75rem);
+      transform: translateY(5px);
     }
     to {
       opacity: 1;
@@ -522,10 +527,10 @@
   @supports (animation-timeline: view()) {
     @keyframes lift {
       from {
-        transform: perspective(1100px) rotateX(9deg) scale(0.94);
+        transform: translateY(18px);
       }
       to {
-        transform: perspective(1100px) rotateX(0) scale(1);
+        transform: none;
       }
     }
     .journey:not([data-sticky]) .exhibit > [role="img"],

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { choiceKeys } from "../pages/blocks/IdentityControls";
 import type {
   PricingAudience,
   PricingTab,
@@ -77,7 +78,6 @@ export function PricingExperience({
   };
 
   const audienceIndex = Math.max(0, AUDIENCE_IDS.indexOf(audience));
-  const billingIndex = billing === "yearly" ? 1 : 0;
   const activeCards = audience === "companies" ? model.cards.companies : model.cards.builders;
   const activeTable = audience === "companies" ? model.compare.companies : model.compare.builders;
   const activeAddOns = model.addOns.items.filter((a) =>
@@ -145,6 +145,7 @@ export function PricingExperience({
                   role="tab"
                   id={`pricing-tab-${item.id}`}
                   aria-selected={audience === item.id}
+                  {...choiceKeys(audience === item.id)}
                   aria-controls="pricing-cards-panel"
                   onClick={() => selectAudience(item.id)}
                   className="mk-switch-item mk-bidi"
@@ -161,17 +162,11 @@ export function PricingExperience({
                   aria-label={model.controls.billingLabel}
                   className="mk-bill-switch"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="mk-bill-knob"
-                    style={{
-                      transform: `translateX(calc(${billingIndex * 100}% * var(--mk-dir)))`,
-                    }}
-                  />
                   <button
                     type="button"
                     role="radio"
                     aria-checked={billing === "monthly"}
+                    {...choiceKeys(billing === "monthly")}
                     onClick={() => setBilling("monthly")}
                     className="mk-bill-item mk-bidi"
                   >
@@ -181,13 +176,15 @@ export function PricingExperience({
                     type="button"
                     role="radio"
                     aria-checked={billing === "yearly"}
+                    aria-describedby="annual-saving"
+                    {...choiceKeys(billing === "yearly")}
                     onClick={() => setBilling("yearly")}
                     className="mk-bill-item mk-bidi"
                   >
                     {model.controls.yearlyLabel}
                   </button>
                 </div>
-                <span className="mk-p52-save-pill mk-bidi" data-active={billing === "yearly" || undefined}>
+                <span id="annual-saving" className="mk-p52-save-pill mk-bidi" data-active={billing === "yearly" || undefined}>
                   {model.controls.yearlyBadge}
                 </span>
               </div>

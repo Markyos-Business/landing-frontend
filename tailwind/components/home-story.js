@@ -90,7 +90,7 @@ export const homeStoryStyles = [
     "background": "var(--canvas)",
     "box-shadow": "inset 0 0 0 1px var(--hairline-strong), var(--shadow-small)",
   } },
-  { ".mk-hs-card:hover": {
+  { "a.mk-hs-card:hover": {
     "box-shadow": "inset 0 0 0 1px var(--mk-blue-edge), var(--shadow-panel)",
   } },
   { ".mk-hs-card-title": {

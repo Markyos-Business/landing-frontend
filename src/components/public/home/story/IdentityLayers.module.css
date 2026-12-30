@@ -37,6 +37,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .home :global(.mk-hl) { animation: echo var(--period) linear infinite; }
+  .home, .about { content-visibility: auto; }
   .about :global(.mk-hl) { animation: turn 9s var(--mk-ease) infinite; }
 }
 .demo {
@@ -80,7 +81,7 @@
 }
 
 /* Scroll drives the outer group independently of the slow, continuous echo. */
-@keyframes unwind { from { transform: rotate(0deg); } to { transform: rotate(-28deg); } }
+@keyframes unwind { from { transform: rotate(0deg); } to { transform: rotate(-16deg); } }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .home { view-timeline-name: --echo; }
