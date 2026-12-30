@@ -21,7 +21,7 @@
   text-align: start;
   color: var(--mk-text-3);
 }
-.options button:hover { color: var(--mk-text-1); }
+.options button:hover { box-shadow: var(--mk-hover-outline); color: var(--mk-text-1); }
 .options small { font-weight: 400; font-size: 15px; }
 .topics { display: flex; flex-wrap: wrap; gap: 8px; margin-block-end: 18px; }
 .topics button, .orb button {
@@ -32,7 +32,7 @@
   font-weight: 500;
   font-size: 15.5px;
 }
-.topics button:hover, .orb button:hover { box-shadow: inset 0 0 0 1.5px var(--mk-line-strong); }
+.topics button:hover, .orb button:hover { box-shadow: var(--mk-hover-outline); }
 :is(.options,.topics,.orb) button[aria-selected="true"] {
   background: var(--mk-solid);
   color: white;
@@ -61,7 +61,7 @@
   font-size: 15px;
   border-radius: 9px;
 }
-.header button:hover { box-shadow: inset 0 0 0 1.5px var(--mk-line); }
+.header button:hover { box-shadow: var(--mk-hover-outline); }
 .log { flex: 1; display: flex; flex-direction: column; padding: 22px; gap: 16px; min-height: 320px; }
 .question {
   align-self: flex-start;
@@ -76,11 +76,6 @@
 .reply strong { display: block; font-size: 18px; line-height: 1.7; }
 .reply p { color: var(--mk-text-3); }
 .reply small { gap: 7px; margin-block-start: 8px; }
-.dots { display: inline-flex; gap: 5px; padding-block: 12px; }
-.dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-ring); animation: dot 1s infinite; }
-.dots i:nth-child(2) { animation-delay: .15s; }
-.dots i:nth-child(3) { animation-delay: .3s; }
-@keyframes dot { 0%,60%,100% { opacity: .35; } 30% { translate: 0 -4px; opacity: 1; } }
 .prompt {
   margin: 0 18px 18px;
   min-height: 56px;

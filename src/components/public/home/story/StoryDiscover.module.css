@@ -147,6 +147,5 @@
   background: var(--mk-solid);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .track li { transition: color .24s, background-color .24s; }
-  .track::after { transition: inset-inline-start .12s linear; }
+  .track li { transition: color var(--mk-press), background-color var(--mk-press); }
 }

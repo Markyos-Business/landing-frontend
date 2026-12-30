@@ -1,48 +1,15 @@
-import { Button, Icon } from "@/components/ui";
+import Image from "next/image";
+import css from "./IdentityLayers.module.css";
+import { Button } from "@/components/ui";
 import type { HomeCopy } from "@/content/home";
 import type { Locale } from "@/lib/i18n/locales";
 
-function Journey() {
-  return (
-    <div className="mk-hs-journey">
-      <span className="mk-hs-journey-track" />
-      <span className="mk-hs-journey-fill" />
-      <span className="mk-hs-journey-node mk-hs-journey-end" data-at="start">
-        <Icon name="form" size={16} />
-      </span>
-      <span className="mk-hs-journey-node" data-at="1" />
-      <span className="mk-hs-journey-node" data-at="2" />
-      <span className="mk-hs-journey-node mk-hs-journey-end" data-at="end">
-        <Icon name="check" size={16} />
-      </span>
-    </div>
-  );
-}
-
-function Langs() {
-  return (
-    <div className="mk-hs-langs">
-      <div className="mk-hs-lang" dir="rtl" lang="ar">
-        <b>ع</b>
-        <i />
-        <i />
-        <i data-short="true" />
-      </div>
-      <div className="mk-hs-lang" dir="ltr" lang="en">
-        <b>En</b>
-        <i />
-        <i />
-        <i data-short="true" />
-      </div>
-    </div>
-  );
-}
+const sequences = [
+  ["strategy", "approved", "hand-over"],
+  ["assets", "hub", "team"],
+];
 
 export function StoryWho({ copy, locale }: { copy: HomeCopy["who"]; locale: Locale }) {
-  // Two audiences, one picture each. The third card, "you decide", now sits
-  // beside the Nabeeh demo it describes (StoryNabeeh).
-  const pictures = [<Journey key="journey" />, <Langs key="langs" />];
-
   return (
     <section className="mk-hs-section">
       <div className="mk-container">
@@ -57,7 +24,12 @@ export function StoryWho({ copy, locale }: { copy: HomeCopy["who"]; locale: Loca
           {copy.cards.map((card, i) => (
             <li key={card.title} className="mk-hs-card mk-spot mk-hs-who-card">
               <div className="mk-hs-who-picture" aria-hidden="true">
-                {pictures[i]}
+                <div className={css.sequence}>
+                  {sequences[i].map(icon => (
+                    <Image key={icon} unoptimized alt="" width={32} height={32}
+                      src={`/brand/icons/markyos-icon-${icon}-ink-v1.svg`} />
+                  ))}
+                </div>
               </div>
               <h3 className="mk-hs-who-line mk-bidi">{card.title}</h3>
               <p className="mk-hs-card-body mk-page-dir">{card.body}</p>

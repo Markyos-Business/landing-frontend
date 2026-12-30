@@ -5,13 +5,6 @@ import type { Locale } from "@/lib/i18n/locales";
 import { StoryEyebrow } from "./parts";
 import css from "./NabeehPreview.module.css";
 
-/*
- * 6. MCP, after the assets: once the visitor has seen the brand that Markyos
- * holds, this shows the same brand reaching the AI tools they already use.
- * It was the second half of StoryNabeeh until 19 Dec 2026; the markup and
- * the diagram are unchanged, only the section around them is new.
- */
-
 export function StoryMcp({ copy, locale }: { copy: HomeCopy["nabeeh"]["mcpCard"]; locale: Locale }) {
   return (
     <section className="mk-hs-section" aria-labelledby="mcp-heading">

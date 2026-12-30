@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Icon, NabeehFace, type NabeehState } from "@/components/ui";
 import type { Locale } from "@/lib/i18n/locales";
@@ -53,7 +54,7 @@ export function NabeehChatPanel({ locale, label, turns, children, action }: {
         {!action && tabs}
         <div data-preview-panel className={css.chat} role="tabpanel" id={id} aria-labelledby={id + "-" + active}>
           <div className={css.header}>
-            <NabeehFace locale={locale} size={36} label="" />
+            <NabeehFace locale={locale} size={48} label="" />
             <strong>{ar ? "المساعد نبيه" : "Nabeeh"}</strong>
             <span>{ar ? "معاينة تفاعلية" : "Interactive preview"}</span>
             <button type="button" onClick={() => select(active)}>
@@ -63,8 +64,9 @@ export function NabeehChatPanel({ locale, label, turns, children, action }: {
           <div className={css.log} aria-live="polite" aria-atomic="true" aria-busy={thinking}>
             <p className={css.question}>{turn.question}</p>
             <div className={css.reply}>
-              <NabeehFace locale={locale} state={thinking ? "thinking" : turn.state} size={36} label="" />
-              {thinking ? <span className={css.dots}><i /><i /><i /></span> : (
+              <NabeehFace locale={locale} state={thinking ? "thinking" : turn.state} size={28} label="" />
+              {thinking ? <Image unoptimized width={28} height={28} src="/brand/motion/markyos-loader-star-ink-v1.svg"
+                alt={ar ? "نبيه يفكّر" : "Nabeeh is thinking"} /> : (
                 <div>
                   <strong>{turn.answer}</strong>
                   <p>{turn.detail}</p>

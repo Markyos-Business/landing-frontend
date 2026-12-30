@@ -27,7 +27,7 @@
   background: var(--mk-demo-core) url('/brand/markyos-mark-white.svg') center/64% no-repeat;
   box-shadow: var(--lift-blue);
 }
-.node {
+.node, .column button {
   position: relative;
   width: 48px;
   aspect-ratio: 1;
@@ -39,7 +39,7 @@
   background: var(--mk-demo-tile);
   color: var(--mk-demo-ink);
 }
-button.node { cursor: pointer; }
+.column button { cursor: pointer; }
 .caption {
   position: absolute;
   top: calc(100% + 5px);
@@ -48,12 +48,10 @@ button.node { cursor: pointer; }
   white-space: nowrap;
   color: var(--text-secondary);
 }
-.node:is(:hover, :focus-visible, [aria-pressed=true]) {
-  border-color: var(--mk-blue);
-  background-color: var(--mk-demo-tile-on);
-  color: var(--text);
-}
-.node[aria-pressed=true] .caption { color: var(--mk-blue-ink); }
+.column button:is(:hover, :focus-visible, [aria-selected=true]) { border-color: var(--mk-line-strong); }
+.column button[aria-selected=true] { background: var(--mk-solid); }
+.column button[aria-selected=true] img { filter: brightness(0) invert(1); }
+.column button[aria-selected=true] .caption { color: var(--mk-text-1); font-weight: 500; }
 .openai, .claude, .mcp {
   width: 52%;
   aspect-ratio: 1;
@@ -148,8 +146,6 @@ button.node { cursor: pointer; }
 .value { display: flex; margin-block: .375rem; }
 .answer small { color: var(--text-muted); }
 @media (prefers-reduced-motion: no-preference) {
-  .answer[data-waiting] { opacity: 0; }
-  .answer[data-playing] > div { animation: arrive .35s ease-out both; }
-  .node { transition: opacity .2s, background-color .2s, border-color .2s; }
+  .answer > div { animation: arrive var(--mk-appear) var(--mk-ease); }
 }
 @keyframes arrive { from { opacity: 0; transform: translateY(6px); } }

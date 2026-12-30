@@ -1,25 +1,26 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { usePreviewMotion } from "./usePreviewMotion";
-import { Icon } from "@/components/ui";
+import Image from "next/image";
+import { PreviewTabs } from "./PreviewTabs";
 import type { Locale } from "@/lib/i18n/locales";
 import css from "./BrandScenes.module.css";
 
 export function BrandConnections({ locale }: { locale: Locale }) {
   const diagram = usePreviewMotion();
-  const answer = usePreviewMotion(true);
+  const id = useId();
 
-  const ar = locale==="ar";
-  const [index,setIndex]=useState(0);
-  const examples=ar ? [
-    ["المصطلحات","كيف نكتب الاسم بالإنجليزية؟","Nakhla"],
-    ["النبرة","كيف نعتذر للعميل؟","نعتذر مباشرة، ونذكر موعد التوصيل المؤكد."],
-    ["الجمهور","لمن نكتب؟","لطلاب الجامعة، وقهوتهم اليومية."]
+  const ar = locale === "ar";
+  const [index, setIndex] = useState(0);
+  const examples = ar ? [
+    ["المصطلحات", "كيف نكتب الاسم بالإنجليزية؟", "Nakhla"],
+    ["النبرة", "كيف نعتذر للعميل؟", "نعتذر مباشرة، ونذكر موعد التوصيل المؤكد."],
+    ["الجمهور", "لمن نكتب؟", "لطلاب الجامعة، وقهوتهم اليومية."]
   ] : [
-    ["Terms","How do we write the brand name in Arabic?","نخلة"],
-    ["Voice","How do we handle a delay?","Apologize directly and give the confirmed delivery date."],
-    ["Audience","Who are we writing for?","University students looking for everyday coffee."]
+    ["Terms", "How do we write the brand name in Arabic?", "نخلة"],
+    ["Voice", "How do we handle a delay?", "Apologize directly and give the confirmed delivery date."],
+    ["Audience", "Who are we writing for?", "University students looking for everyday coffee."]
   ];
   /*
    * ChatGPT and Claude are the two apps the product documents step by step
@@ -33,7 +34,7 @@ export function BrandConnections({ locale }: { locale: Locale }) {
     { label: "Claude", logo: css.claude, latin: true },
     { label: ar ? "أدوات MCP أخرى" : "Other MCP apps", logo: css.mcp, latin: false },
   ];
-  const icons = ["book", "commentDots", "users"] as const;
+  const icons = ["guideline", "voice", "team"] as const;
 
   return (
     <div className={css.diagram}>
@@ -55,17 +56,17 @@ export function BrandConnections({ locale }: { locale: Locale }) {
           ))}
         </div>
         <div className={css.core} role="img" aria-label={ar ? "ماركيوس" : "Markyos"} />
-        <div className={css.column} role="group" aria-label={ar ? "أمثلة من دليل البراند" : "Brand guide examples"}>
-          {examples.map(([label], i) => (
-            <button key={label} type="button" className={css.node}
-              aria-pressed={index === i} onClick={() => setIndex(i)}>
-              <Icon name={icons[i]} size={22} />
+        <PreviewTabs id={id} active={index} vertical select={setIndex} locale={locale}
+          label={ar ? "أمثلة من دليل البراند" : "Brand guide examples"} className={css.column}
+          items={examples.map(([label], i) => (
+            <>
+              <Image unoptimized alt="" width={24} height={24} src={`/brand/icons/markyos-icon-${icons[i]}-ink-v1.svg`} />
               <span className={css.caption}>{label}</span>
-            </button>
-          ))}
-        </div>
+            </>
+          ))} />
       </div>
-      <div ref={answer} aria-live="polite" aria-atomic="true" className={css.answer}>
+      <div role="tabpanel" id={id} aria-labelledby={id + "-" + index}
+        aria-live="polite" aria-atomic="true" className={css.answer}>
         <div key={index}>
           <strong>{examples[index][1]}</strong>
           <div className={css.value}><bdi>{examples[index][2]}</bdi></div>
