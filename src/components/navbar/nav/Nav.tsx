@@ -13,7 +13,7 @@ import css from "../Header.module.css";
 
 export function Nav({ items, locale }: { items: NavItemCopy[]; locale: Locale }) {
   const { open, rootRef, triggers, baseId, onRootPointerEnter, onRootPointerLeave,
-    onRootBlur, closeNow, onMenuPointerEnter, onTriggerClick } = useNavMenus();
+    onRootBlur, closeNow, cancelHover, onMenuPointerEnter, onTriggerClick } = useNavMenus();
 
   useEffect(() => {
     const header = rootRef.current?.closest("header");
@@ -34,14 +34,14 @@ export function Nav({ items, locale }: { items: NavItemCopy[]; locale: Locale })
       onClick={event => { if (event.target instanceof Element && event.target.closest("a")) closeNow(); }}>
       {items.map((item, i) => {
         if (!item.groups?.length && !item.links?.length) {
-          return <Link key={item.href} href={localeHref(locale, item.href)} onPointerEnter={closeNow} onFocus={closeNow}>
+          return <Link key={item.href} href={localeHref(locale, item.href)} onPointerEnter={event => onMenuPointerEnter(null, event)} onPointerLeave={cancelHover} onFocus={closeNow}>
             {item.label}
           </Link>;
         }
         const Panel = item.groups?.length ? MegaPanel : ListPanel;
         const id = `${baseId}-panel-${i}`;
         return (
-          <div key={item.href} onPointerEnter={event => onMenuPointerEnter(i, event)}>
+          <div key={item.href} onPointerLeave={cancelHover} onPointerEnter={event => onMenuPointerEnter(i, event)}>
             <button type="button" ref={node => { triggers.current[i] = node; }}
               aria-expanded={open === i} aria-controls={id} onClick={() => onTriggerClick(i)}>
               {item.label}

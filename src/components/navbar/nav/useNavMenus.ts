@@ -44,33 +44,7 @@ export function useNavMenus() {
     [],
   );
 
-  /*
-   * Measure the open panel and hand the frame its geometry.
-   *
-   * Four custom properties on the nav root, which both the frame and the
-   * panels read: `--mk-nav-max` caps a panel before it is measured,
-   * `--mk-nav-w` / `--mk-nav-h` are what the frame draws, and `--mk-nav-x` is
-   * the horizontal offset both of them share.
-   *
-   * `--mk-nav-x` is a physical `translate`, not a logical inset, and that is
-   * deliberate in a file that otherwise uses logical properties throughout.
-   * It is the sum of two numbers — where the trigger sits inside the nav, and
-   * how far the panel has to come back to clear the gutter — and both are
-   * read off `getBoundingClientRect`, which only speaks in physical pixels.
-   * Resolving the direction once, here, is honest; carrying two sign
-   * conventions through the arithmetic to re-derive it in CSS would not be.
-   *
-   * ── Why a panel is anchored to its own trigger and then pulled back ──────
-   *
-   * A panel starts under the trigger that opened it, which is where the eye
-   * already is. A mega panel is far wider than its trigger, so that start
-   * position would push it through the page gutter; it is then shifted back
-   * until it clears. The two mega panels are both wide enough to end up
-   * clamped against the same edge, so they sit in the same place and the
-   * frame travels only the difference in their widths — while the Resources
-   * list, which is narrow enough to need no shift at all, stays under
-   * Resources instead of being dragged across the header to join them.
-   */
+
   useEffect(() => {
     if (open === null) return;
 
@@ -113,11 +87,11 @@ export function useNavMenus() {
     }
   };
 
-  const onMenuPointerEnter = (i: number, event: ReactPointerEvent<HTMLDivElement>) => {
+  const onMenuPointerEnter = (i: number | null, event: ReactPointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== "mouse") return;
     cancelHover();
     cancelClose();
-    timer.current = setTimeout(() => setOpen(i), HOVER_DELAY_MS);
+    timer.current = setTimeout(() => setOpen(i), open === null ? HOVER_DELAY_MS : CLOSE_DELAY_MS);
   };
 
   const onTriggerClick = (i: number) => {
@@ -135,6 +109,7 @@ export function useNavMenus() {
     onRootPointerLeave,
     onRootBlur,
     closeNow,
+    cancelHover,
     onMenuPointerEnter,
     onTriggerClick,
   };
