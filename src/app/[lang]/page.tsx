@@ -5,6 +5,7 @@ import { launchOfferLine, teaserPlans } from "@/content/current-pricing";
 import { getPlans } from "@/lib/billing/plans";
 import { JsonLd } from "@/components/public/seo/JsonLd";
 import { pageUrl } from "@/lib/seo";
+import { HomeIntro } from "@/components/public/intro/HomeIntro";
 import { StoryHero } from "@/components/public/home/story/StoryHero";
 import { StoryWho } from "@/components/public/home/story/StoryWho";
 import { StoryDiscover } from "@/components/public/home/story/StoryDiscover";
@@ -52,6 +53,7 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd graph={graph} />
+      <HomeIntro locale={locale} />
       <StoryHero copy={copy.hero} locale={locale} />
       {/* Order, pre-launch pass (19 Dec 2026): problem, then Nabeeh answering
           it, then the project workflow, the assets, and the same brand
