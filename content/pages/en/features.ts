@@ -440,28 +440,28 @@ export const featurePages: PageDoc[] = [
     shortTitle: "AI connections",
     title: "AI connections via MCP · Markyos",
     description:
-      "Give your compatible MCP AI assistant read access to approved brand context on paid plans.",
+      "Let your compatible MCP AI assistant work from your approved brand on paid plans.",
     breadcrumbs: PLATFORM_TRAIL,
     variant: "steps",
     hero: {
-      eyebrow: "MCP · Read-only access",
+      eyebrow: "MCP · It suggests, you decide",
       title: "Connect your AI tools to your brand hub",
       highlight: "brand hub",
       lead: "Let ChatGPT and Claude read your approved terms and voice guidelines through MCP. Choose a topic to see an example.",
       primary: { label: "Open connection settings", href: "/start" },
       secondary: { label: "Setup guide", href: "/guides" },
-      note: "Read-only connection on paid plans",
+      note: "Included on paid plans",
       captureId: "S28",
     },
     header: {
       title: "Verify the connection before rolling it out",
       leadStrong: "Test with a familiar brand term first.",
-      lead: "Connected tools only read what you allow and never modify your brand files.",
+      lead: "Connected tools read your written brand, and nothing in it changes without your approval.",
     },
     sections: [
       {
         title: "Check the connection with a familiar term",
-        body: "Ask for the approved English product name and compare the result with your glossary. The connection is read only. Save any changes yourself in Markyos.",
+        body: "Ask for the approved English product name and compare the result with your glossary. If the tool suggests a Strategy change, you'll find it in Drafts, waiting for your decision.",
         captureId: "S29",
         cta: { label: "Setup guide", href: "/guides" },
         secondaryCta: { label: "Troubleshoot a connection", href: "/help" },

@@ -53,7 +53,7 @@ const platform: PageDoc = {
           title: "AI connections (MCP)",
           body: "Let compatible AI assistants read your approved brand context without pasting docs.",
           visual: "toggles",
-          meta: ["Read-only MCP access", "Manual review before saving"],
+          meta: ["Reads your brand via MCP", "Your approval before any change"],
           link: { label: "Connection settings", href: "/platform/mcp" },
         },
         {
@@ -88,7 +88,7 @@ const platform: PageDoc = {
         {
           tag: "MCP connections",
           title: "Bring your brand into the tools you already use",
-          body: "Connect ChatGPT or Claude through read-only MCP access so your assistant checks approved terms and voice rules right while you write.",
+          body: "Connect ChatGPT or Claude through MCP so your assistant checks approved terms and voice rules right while you write. Any Strategy change it suggests waits for your approval.",
           captureId: "G1",
           cta: { label: "Explore AI connections", href: "/platform/mcp" },
         },
@@ -216,7 +216,7 @@ const security: PageDoc = {
         },
         {
           title: "Connected AI tools",
-          body: "Through MCP, tools can read the brand information you allow. They cannot edit the source. You can disconnect them in connection settings.",
+          body: "Through MCP, tools read your written brand, never drafts or questionnaire answers. A Strategy change they suggest waits in Drafts until you approve it. The brand's owner can disconnect them in settings.",
           cta: {
             label: "How MCP works",
             href: "/platform/mcp"

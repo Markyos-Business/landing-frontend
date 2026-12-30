@@ -168,7 +168,7 @@ export const copy: SiteCopy = {
               },
               {
                 title: "Connect your AI tools",
-                line: "Give compatible MCP clients read-only brand context.",
+                line: "Your tools read your brand through MCP and suggest. You decide.",
                 href: "/platform/mcp",
                 icon: "sync",
               },
@@ -874,7 +874,7 @@ export const copy: SiteCopy = {
         "Nabeeh suggests sourced drafts, changes nothing without approval, and never draws a logo.",
       ],
       connector: {
-        line: "On paid plans, ChatGPT and Claude can read your brand via the AI Connector (read only).",
+        line: "On paid plans, ChatGPT and Claude can read your brand via the AI Connector, and suggest Strategy changes that wait for your approval.",
       },
       cta: { label: "Meet Nabeeh", href: "/platform/nabeeh" },
     },
@@ -1393,7 +1393,7 @@ export const copy: SiteCopy = {
         },
         {
           question: "Can I connect ChatGPT or Claude to my brand?",
-          answer: "Yes, on every paid plan. Read only, controlled by the account owner.",
+          answer: "Yes, on every paid plan. The tool reads your brand and can suggest Strategy changes, which apply only when you approve them. Team members connect their own tools, and the brand's owner can disconnect any of them.",
         },
       ],
       link: { label: "All questions", href: "/pricing#faq" },

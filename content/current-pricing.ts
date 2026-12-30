@@ -1286,7 +1286,7 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
               items: [
                 { q: "هل يصمّم المساعد نبيه الشعارات؟", a: "أبداً. يقرأ ويكتب فقط، والموك اب يستخدم أصولك المعتمدة." },
                 { q: "إن انتهى حدّ ميزة؟", a: "تتوقف وحدها حتى الشهر التالي أو شراء حزمة. وتبقى البقية تعمل." },
-                { q: "هل أربط ChatGPT أو Claude؟", a: "نعم، في الباقات المدفوعة. قراءة فقط، ولا تُحتسب من حدودك." },
+                { q: "هل أربط ChatGPT أو Claude؟", a: "نعم، في الباقات المدفوعة. قراءة براندك لا تُحتسب من حدودك. أما ملء الاستراتيجية من مستند فيستخدم رسالة واحدة من رسائل نبيه." },
               ],
             },
           ]
@@ -1317,7 +1317,7 @@ export function buildPricingV52(locale: Locale, plans: BillingPlans | null): Pri
               items: [
                 { q: "Does Nabeeh design logos?", a: "Never. It reads and drafts only. Mockups use your approved assets." },
                 { q: "What if a feature hits its limit?", a: "Only that feature pauses until next month or a pack. The rest keep working." },
-                { q: "Can I connect ChatGPT or Claude?", a: "Yes, on paid plans. Read only, and it never counts against your limits." },
+                { q: "Can I connect ChatGPT or Claude?", a: "Yes, on paid plans. Reading your brand never counts against your limits. Filling Strategy from a document uses one Nabeeh message." },
               ],
             },
           ],

@@ -87,6 +87,29 @@ export function roadmapItems(locale: "ar" | "en"): RoadmapItem[] {
       ],
     },
     {
+      id: "ai-edits",
+      status: "done",
+      category: "improved",
+      title: t(
+        "تعديلات تقترحها أداتك وتعتمدها أنت",
+        "Edits your AI tool suggests and you approve",
+      ),
+      summary: t(
+        "يقترح ChatGPT أو Claude تعديلاً على الاستراتيجية، فيصل إلى المسودات وينتظر قرارك.",
+        "ChatGPT or Claude suggests a Strategy edit. It lands in Drafts and waits for you.",
+      ),
+      details: [
+        t(
+          "ترى النص قبل التعديل وبعده.",
+          "Compare the original text with the suggested edit.",
+        ),
+        t(
+          "لا يتغيّر البراند قبل موافقتك.",
+          "Nothing changes in your brand without your approval.",
+        ),
+      ],
+    },
+    {
       id: "strategy-draft",
       status: "current",
       category: "new",
@@ -126,29 +149,6 @@ export function roadmapItems(locale: "ar" | "en"): RoadmapItem[] {
         t(
           "هدفنا أن يكون النقل الذاتي جاهزاً مع الإطلاق العام.",
           "We aim to have self-service transfers ready for the public launch.",
-        ),
-      ],
-    },
-    {
-      id: "ai-edits",
-      status: "current",
-      category: "improved",
-      title: t(
-        "تعديلات تقترحها أداتك وتعتمدها أنت",
-        "Edits your AI tool suggests and you approve",
-      ),
-      summary: t(
-        "تقترح ChatGPT أو Claude تعديلاً، فيصل إلى المسودات وينتظر قرارك. نختبره الآن.",
-        "A suggested edit lands in Drafts and waits for you. We're testing it now.",
-      ),
-      details: [
-        t(
-          "ترى النص قبل التعديل وبعده.",
-          "Compare the original text with the suggested edit.",
-        ),
-        t(
-          "لا يتغيّر البراند قبل موافقتك.",
-          "Nothing changes in your brand without your approval.",
         ),
       ],
     },

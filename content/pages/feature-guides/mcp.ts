@@ -8,8 +8,8 @@ export const mcp = featurePage((t, screens) => ({
     "Connect ChatGPT and Claude to your brand with MCP · Markyos",
   ),
   description: t(
-    "تقرأ أداة الذكاء الاصطناعي نبرتك ومصطلحاتك من ماركيوس قبل أن تكتب. للقراءة فقط، في الباقات المدفوعة.",
-    "Let your AI tool read your voice and glossary in Markyos before writing. Read access is included on paid plans.",
+    "تقرأ أداة الذكاء الاصطناعي نبرتك ومصطلحاتك من ماركيوس قبل أن تكتب، وما تقترحه ينتظر موافقتك. في الباقات المدفوعة.",
+    "Let your AI tool read your voice and glossary in Markyos before writing. Changes it suggests wait for your approval. On paid plans.",
   ),
   opener: "prompt",
   headline: t("اربط أدوات الذكاء ببراندك", "Connect AI tools to your brand"),
@@ -38,10 +38,10 @@ export const mcp = featurePage((t, screens) => ({
         icon: "sync",
       },
       {
-        title: t("للقراءة فقط", "Read only"),
+        title: t("تقترح وأنت تقرر", "It suggests, you decide"),
         body: t(
-          "تقرأ الأداة ما تسمح به، وتبقى التعديلات بيدك في ماركيوس.",
-          "Tools read what you allow. You control edits in Markyos.",
+          "تستطيع الأداة أن تقترح تعديلاً على الاستراتيجية، فينتظر في المسودات حتى توافق عليه. وأداة المشاهد تقرأ فقط.",
+          "A tool can suggest a Strategy change, which waits in Drafts until you approve it. A viewer’s tool only reads.",
         ),
         icon: "lock",
       },
@@ -76,10 +76,10 @@ export const mcp = featurePage((t, screens) => ({
           title: t("صلاحيات الربط", "Connection permissions"),
           fields: [
             [t("الأداة", "Tool"), "ChatGPT"],
-            [t("نوع الوصول", "Access type"), t("للقراءة فقط", "Read only")],
+            [t("نوع الوصول", "Access type"), t("قراءة واقتراح", "Read and suggest")],
           ],
         },
-        title: t("امنح الأداة إذن القراءة", "Allow read access"),
+        title: t("اسمح بالربط", "Allow the connection"),
         body: t(
           "ألصق العنوان في إعدادات الأداة، واختر البراند ثم اضغط «اسمح».",
           "Paste the address into your tool’s settings, choose the brand and select Allow.",
@@ -189,8 +189,8 @@ export const mcp = featurePage((t, screens) => ({
         "Does it use my Nabeeh messages?",
       ),
       a: t(
-        "لا. القراءة عبر الربط لا تُحسب من أي حد.",
-        "No. Reading through the connection doesn’t count against any limit.",
+        "القراءة عبر الربط لا تُحسب من أي حد. أما ملء الاستراتيجية من مستند فيستخدم رسالة واحدة من رسائل نبيه.",
+        "Reading through the connection doesn’t count against any limit. Filling Strategy from a document uses one Nabeeh message.",
       ),
     },
     {

@@ -341,7 +341,7 @@ function BentoMicroUi({
       <div className="mk-hl-mini" aria-hidden="true">
         <div className="mk-hl-toggle-row">
           <span className="mk-bidi">
-            {m0 ?? (ar ? "قراءة المرجع عبر MCP" : "Read-only MCP access")}
+            {m0 ?? (ar ? "قراءة المرجع عبر MCP" : "Reads your brand via MCP")}
           </span>
           <span className="mk-hl-switch" data-on="true" />
         </div>
