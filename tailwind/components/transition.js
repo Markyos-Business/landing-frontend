@@ -234,39 +234,8 @@ export const transitionStyles = [
     { "details[open] > :not(summary)": {
       "animation": "mk-disclosure-reveal 260ms cubic-bezier(0.22, 1, 0.36, 1) backwards",
     } },
-    /* Progressive cross-browser scroll reveals (safe default visible without JS) */
-    { "html[data-motion-ready=\"true\"] :is([data-reveal], [data-p52-reveal])": {
-      "opacity": "0",
-      "translate": "0 1.5rem",
-      "filter": "blur(4px)",
-      "transition":
-        "opacity 640ms cubic-bezier(0.22, 1, 0.36, 1), translate 640ms cubic-bezier(0.22, 1, 0.36, 1), filter 640ms cubic-bezier(0.22, 1, 0.36, 1)",
-    } },
-    { "html[data-motion-ready=\"true\"] :is([data-reveal], [data-p52-reveal])[data-revealed=\"true\"]": {
-      "opacity": "1",
-      "translate": "0 0",
-      "filter": "blur(0px)",
-    } },
   ] },
-
-  /* ── Interactive Cobalt Cursor Spotlight on Dark Surfaces ──────────── */
   { ".mk-spot, .mk-plan, .mk-card, .mk-p52-addon, .mk-nabeeh-card, .mk-nabeeh-stage": {
     "position": "relative",
   } },
-  { "@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)": [
-    { ":where(.mk-spot, .mk-plan, .mk-card, .mk-p52-addon, .mk-nabeeh-card, .mk-nabeeh-stage)::before": {
-      "content": "\"\"",
-      "position": "absolute",
-      "inset": "0",
-      "border-radius": "inherit",
-      "pointer-events": "none",
-      "opacity": "0",
-      "background":
-        "radial-gradient(360px circle at var(--mx, 50%) var(--my, 20%), rgba(20,24,40,.04), transparent 72%)",
-      "transition": "opacity 280ms var(--ease-smooth)",
-    } },
-    { ":where(.mk-spot, .mk-plan, .mk-card, .mk-p52-addon, .mk-nabeeh-card, .mk-nabeeh-stage):hover::before": {
-      "opacity": "1",
-    } },
-  ] },
 ];

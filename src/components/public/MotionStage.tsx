@@ -2,137 +2,70 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { smoothWheel } from "./smoothWheel";
 
-/*
- * Site-wide progressive motion runtime:
- *   1. Arms cross-browser `[data-reveal]` scroll choreography via
- *      IntersectionObserver (re-synced on every route change). Elements stay
- *      100% visible without JS and under `prefers-reduced-motion: reduce`.
- *   2. Drives a subtle cobalt pointer spotlight (`--mx` / `--my`) across
- *      `.mk-spot`, `.mk-plan`, `.mk-card`, `.mk-p52-addon`, `.mk-nabeeh-card`
- *      and `.mk-nabeeh-stage` cards on fine-pointer devices.
- */
+const targets = [
+  "[data-reveal]", "[data-p52-reveal]", "[data-swap]",
+  ".mk-hs-section > .mk-container > :first-child",
+  ".mk-hs-faq-list > *", ".mk-hs-final > .mk-container",
+  ":is(.mk-hs-features,.mk-hs-who-grid,.mk-hs-plans,.mk-hs-resources) > *",
+].join(",");
 
-const SPOT_SELECTOR =
-  ".mk-spot, .mk-plan, .mk-card, .mk-p52-addon, .mk-nabeeh-card, .mk-nabeeh-stage";
-
+// Leave scrolling to the browser. Only animate a block the first time it enters,
+// and never hide server-rendered content while waiting for hydration.
 export function MotionStage() {
   const pathname = usePathname();
 
-  useEffect(smoothWheel, [pathname]);
-
   useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
-      document.documentElement.removeAttribute("data-motion-ready");
-      return;
-    }
+    if (!("IntersectionObserver" in window)) return;
+    const calm = matchMedia("(prefers-reduced-motion: reduce)");
+    const active = new Map<Element, Animation>();
+    const observer = new IntersectionObserver(entries => {
+      let delay = 0;
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const el = entry.target;
+        observer.unobserve(el);
+        if (calm.matches || el.matches(":focus-within") || entry.boundingClientRect.top < 0) continue;
+        const motion = el.animate(
+          [{ translate: "0 18px", opacity: .08 }, { translate: "0 0", opacity: 1 }],
+          { duration: 600, delay, easing: "cubic-bezier(.45,0,.15,1)", fill: "backwards" },
+        );
+        delay = Math.min(140, delay + 65);
+        active.set(el, motion);
+        motion.onfinish = motion.oncancel = () => active.delete(el);
+      }
+    }, { rootMargin: "0px 0px 12px 0px" });
 
-    let observer: IntersectionObserver | null = null;
-    let scrollRaf = 0;
-
-    const revealVisible = () => {
-      const vh = window.innerHeight || 900;
-      const pending = document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-revealed='true'])");
-      for (const el of pending) {
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= vh * 1.02) {
-          el.setAttribute("data-revealed", "true");
-          observer?.unobserve(el);
-        }
+    const stop = () => {
+      observer.disconnect();
+      for (const motion of active.values()) motion.cancel();
+      active.clear();
+    };
+    const start = () => {
+      stop();
+      if (calm.matches) return;
+      for (const el of document.querySelectorAll(targets)) {
+        if (el.getBoundingClientRect().top > innerHeight) observer.observe(el);
       }
     };
-
-    const onScroll = () => {
-      if (scrollRaf) return;
-      scrollRaf = window.requestAnimationFrame(() => {
-        scrollRaf = 0;
-        revealVisible();
-      });
+    const focus = (event: FocusEvent) => {
+      if (!(event.target instanceof Element)) return;
+      const el = event.target.closest(targets);
+      if (el) {
+        observer.unobserve(el);
+        active.get(el)?.cancel();
+      }
     };
-
-    // Defer arming past Suspense boundary hydration so SSR attributes never mismatch.
-    const timer = window.setTimeout(() => {
-      document.documentElement.setAttribute("data-motion-ready", "true");
-
-      const targets = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
-      const vh = window.innerHeight || 900;
-
-      for (const el of targets) {
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= vh * 1.02) {
-          el.setAttribute("data-revealed", "true");
-        } else {
-          el.removeAttribute("data-revealed");
-        }
-      }
-
-      observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting || entry.boundingClientRect.top <= (window.innerHeight || 900)) {
-              entry.target.setAttribute("data-revealed", "true");
-              observer?.unobserve(entry.target);
-            }
-          }
-        },
-        { rootMargin: "0px 0px 80px 0px", threshold: 0.01 },
-      );
-
-      for (const el of targets) {
-        if (el.getAttribute("data-revealed") !== "true") {
-          observer.observe(el);
-        }
-      }
-
-      window.addEventListener("scroll", onScroll, { passive: true });
-    }, 60);
-
+    const frame = requestAnimationFrame(start);
+    document.addEventListener("focusin", focus);
+    calm.addEventListener("change", start);
     return () => {
-      window.clearTimeout(timer);
-      if (scrollRaf) window.cancelAnimationFrame(scrollRaf);
-      window.removeEventListener("scroll", onScroll);
-      observer?.disconnect();
+      cancelAnimationFrame(frame);
+      document.removeEventListener("focusin", focus);
+      calm.removeEventListener("change", start);
+      stop();
     };
   }, [pathname]);
-
-  useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    if (reduced || !fine) return;
-
-    let raf = 0;
-    let activeEl: HTMLElement | null = null;
-    let lastX = 0;
-    let lastY = 0;
-
-    const flush = () => {
-      raf = 0;
-      if (!activeEl) return;
-      const rect = activeEl.getBoundingClientRect();
-      activeEl.style.setProperty("--mx", `${Math.round(lastX - rect.left)}px`);
-      activeEl.style.setProperty("--my", `${Math.round(lastY - rect.top)}px`);
-    };
-
-    const onMove = (event: PointerEvent) => {
-      const target = event.target instanceof Element ? event.target.closest<HTMLElement>(SPOT_SELECTOR) : null;
-      if (!target) {
-        activeEl = null;
-        return;
-      }
-      activeEl = target;
-      lastX = event.clientX;
-      lastY = event.clientY;
-      if (!raf) raf = window.requestAnimationFrame(flush);
-    };
-
-    window.addEventListener("pointermove", onMove, { passive: true });
-    return () => {
-      window.removeEventListener("pointermove", onMove);
-      if (raf) window.cancelAnimationFrame(raf);
-    };
-  }, []);
 
   return null;
 }

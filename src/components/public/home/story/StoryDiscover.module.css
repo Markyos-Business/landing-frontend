@@ -102,3 +102,51 @@
     mask-image: linear-gradient(black 85%, transparent);
   }
 }
+
+.timeline {
+  margin-block-start: clamp(40px, 5vw, 72px);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+.weeks, .track { min-width: 660px; }
+.weeks {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  font-size: 15px;
+  color: var(--mk-text-3);
+  padding-block-end: 12px;
+  border-block-end: 1px solid var(--mk-line);
+}
+.track {
+  position: relative;
+  padding-block: 22px;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(20% - 1px), var(--mk-line) calc(20% - 1px) 20%);
+}
+.track li {
+  margin-block: 7px 14px;
+  margin-inline-start: var(--start);
+  width: var(--width);
+  border-radius: 14px;
+  background: white;
+  color: var(--mk-text-1);
+  box-shadow: inset 0 0 0 1.5px var(--mk-line-strong);
+  display: flex;
+  align-items: center;
+  padding-inline: 16px;
+  min-height: 54px;
+  font-weight: 500;
+  font-size: 16px;
+}
+.track li[data-active] { background: var(--mk-solid); color: white; }
+.track::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--now, 62%);
+  width: 2px;
+  background: var(--mk-solid);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .track li { transition: color .24s, background-color .24s; }
+  .track::after { transition: inset-inline-start .12s linear; }
+}

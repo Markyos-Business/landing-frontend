@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import type {
   PricingAudience,
   PricingTab,
@@ -63,35 +63,6 @@ export function PricingExperience({
   const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
   const [highlightedId, setHighlightedId] = useState<string | null>(urlState?.focusCardId ?? null);
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
-  const rootRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const targets = Array.from(root.querySelectorAll<HTMLElement>("[data-p52-reveal]"));
-    const vh = window.innerHeight || 900;
-    for (const el of targets) {
-      if (el.getBoundingClientRect().top < vh * 0.94) {
-        el.setAttribute("data-revealed", "true");
-      }
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.setAttribute("data-revealed", "true");
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { rootMargin: "0px 0px -6% 0px", threshold: 0.04 },
-    );
-    for (const el of targets) {
-      if (el.getAttribute("data-revealed") !== "true") observer.observe(el);
-    }
-    return () => observer.disconnect();
-  }, []);
 
   const selectAudience = (next: PricingAudience, focusCardId?: string) => {
     setManualAudience(next);
@@ -129,7 +100,7 @@ export function PricingExperience({
   };
 
   return (
-    <div ref={rootRef} className="mk-pricing-v52">
+    <div className="mk-pricing-v52">
       {/* ── Hero + Two-Tier Controls + 3 Plan Cards (above the fold) ────── */}
       <section className="mk-p52-hero" aria-labelledby="pricing-h1">
         <div className="mk-aurora mk-aurora-live" aria-hidden="true" />
