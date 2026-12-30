@@ -18,7 +18,7 @@
 .intro:focus { outline: none; }
 .intro::backdrop { background: transparent; }
 .intro video {
-  width: min(900px, 118vw);
+  width: min(710px, 100vw);
   max-width: none;
   max-height: 85dvh;
   object-fit: contain;

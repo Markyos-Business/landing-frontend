@@ -13,7 +13,7 @@ export function HomeIntro({ locale }: { locale: Locale }) {
     const calm = matchMedia("(prefers-reduced-motion: reduce)");
     if (!layer || !video || !layer.showModal || calm.matches || location.hash || scrollY > 0) return;
 
-    const key = "mk-home-intro-v5";
+    const key = "mk-home-mark-v5";
     try {
       if (sessionStorage.getItem(key)) return;
     } catch {
@@ -45,10 +45,10 @@ export function HomeIntro({ locale }: { locale: Locale }) {
     window.addEventListener("pagehide", dismiss, { signal });
     calm.addEventListener("change", dismiss, { signal });
 
-    const timer = window.setTimeout(dismiss, 3000);
+    const timer = window.setTimeout(dismiss, 2300);
     layer.showModal();
     layer.focus({ preventScroll: true });
-    video.src = "/brand/motion/intro-" + locale + ".mp4";
+    video.src = "/brand/motion/intro-mark.mp4";
     video.play().catch(() => { if (!signal.aborted) dismiss(); });
     return dismiss;
   }, [locale]);

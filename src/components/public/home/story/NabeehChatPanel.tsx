@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Icon, NabeehFace, type NabeehState } from "@/components/ui";
 import type { Locale } from "@/lib/i18n/locales";
 import { localeHref } from "@/lib/i18n/href";
+import { NabeehMotion } from "./NabeehMotion";
 import { PreviewTabs } from "./PreviewTabs";
 import css from "./NabeehPreview.module.css";
 
@@ -54,12 +55,14 @@ export function NabeehChatPanel({ locale, label, turns, children, action }: {
         {!action && tabs}
         <div data-preview-panel className={css.chat} role="tabpanel" id={id} aria-labelledby={id + "-" + active}>
           <div className={css.header}>
-            <NabeehFace locale={locale} size={48} label="" />
-            <strong>{ar ? "المساعد نبيه" : "Nabeeh"}</strong>
-            <span>{ar ? "معاينة تفاعلية" : "Interactive preview"}</span>
-            <button type="button" onClick={() => select(active)}>
-              <Icon name="history" size={16} />{ar ? "إعادة" : "Replay"}
-            </button>
+            <div>
+              <strong>{ar ? "المساعد نبيه" : "Nabeeh"}</strong>
+              <span>{ar ? "معاينة تفاعلية" : "Interactive preview"}</span>
+              <button type="button" onClick={() => select(active)}>
+                <Icon name="history" size={16} />{ar ? "إعادة" : "Replay"}
+              </button>
+            </div>
+            <NabeehMotion locale={locale} scene={action ? "asks" : "notices"} paused={thinking} />
           </div>
           <div className={css.log} aria-live="polite" aria-atomic="true" aria-busy={thinking}>
             <p className={css.question}>{turn.question}</p>

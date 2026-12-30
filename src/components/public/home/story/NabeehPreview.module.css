@@ -9,7 +9,7 @@
 .layout { font-size: 17px; line-height: 1.75; color: var(--mk-text-1); }
 .layout button { cursor: pointer; transition: box-shadow var(--mk-press), color var(--mk-press); }
 .layout strong, .orb strong { font-weight: 500; }
-.options { display: grid; margin-block-start: 32px; }
+.options { display: grid; gap: 5px; margin-block-start: 32px; }
 .options button {
   display: flex;
   align-items: center;
@@ -21,7 +21,7 @@
   text-align: start;
   color: var(--mk-text-3);
 }
-.options button:hover { box-shadow: var(--mk-hover-outline); color: var(--mk-text-1); }
+.options button:hover { font-weight: 700; color: var(--mk-text-1); }
 .options small { font-weight: 400; font-size: 15px; }
 .topics { display: flex; flex-wrap: wrap; gap: 8px; margin-block-end: 18px; }
 .topics button, .orb button {
@@ -32,7 +32,7 @@
   font-weight: 500;
   font-size: 15.5px;
 }
-.topics button:hover, .orb button:hover { box-shadow: var(--mk-hover-outline); }
+.topics button:hover, .orb button:hover { font-weight: 700; }
 :is(.options,.topics,.orb) button[aria-selected="true"] {
   background: var(--mk-solid);
   color: white;
@@ -51,17 +51,44 @@
   gap: 10px;
   align-items: center;
 }
-.header { padding: 14px 20px; border-block-end: 1px solid var(--mk-line); }
+.header {
+  padding: 14px 20px 0;
+  border-block-end: 1px solid var(--mk-line);
+  justify-content: space-between;
+}
+.header > div:first-child { padding-block-end: 8px; }
+.header strong, .header span { display: block; }
+.character {
+  position: relative;
+  align-self: flex-end;
+  width: clamp(106px, 12vw, 140px);
+  flex: none;
+  aspect-ratio: 148 / 128;
+}
+.character img, .character video {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.character video { opacity: 0; }
+.character:dir(ltr) video { transform: scaleX(-1); }
+@media (prefers-reduced-motion: no-preference) {
+  .character video[data-playing] { opacity: 1; }
+  .character:has(video[data-playing]) img { visibility: hidden; }
+}
 .header span, .reply small, .footer { color: var(--mk-text-3); font-size: 15px; }
 .header button {
-  margin-inline-start: auto;
+  margin-inline-start: -10px;
   gap: 6px;
   min-height: 44px;
   padding-inline: 10px;
   font-size: 15px;
   border-radius: 9px;
 }
-.header button:hover { box-shadow: var(--mk-hover-outline); }
+.header button:hover { font-weight: 700; }
 .log { flex: 1; display: flex; flex-direction: column; padding: 22px; gap: 16px; min-height: 320px; }
 .question {
   align-self: flex-start;
