@@ -46,7 +46,7 @@ import type { Locale } from "@/lib/i18n/locales";
  */
 export const LOCKUP = {
   /* w/h from each file's own viewBox, so the box is never the wrong shape. */
-  ar: { file: "markyos-lockup-ar", ratio: 1698.77 / 412.51 },
+  ar: { file: "markyos-lockup-ar", ratio: 1667.43 / 350.1 },
   en: { file: "markyos-lockup", ratio: 2110.07 / 401.4 },
 } as const;
 

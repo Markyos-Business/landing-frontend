@@ -120,6 +120,7 @@
     align-items: center;
     justify-content: space-between;
     min-height: 58px;
+    font-weight: 500;
     font-size: 19px;
     color: var(--mk-text-1);
     list-style: none;
@@ -131,11 +132,12 @@
   .drawer li a { display: flex; gap: 12px; align-items: center; min-height: 44px; padding-block: 9px; font-weight: 400; }
   .drawer :global(.mk-btn) { width: 100%; margin-block-start: 24px; }
 }
-@media (max-width: 375px) {
+@media (max-width: 380px) {
   .row { gap: 6px; }
   .actions { gap: 4px; }
   .actions > :global(.mk-btn) { padding-inline: 10px; font-size: 15px; }
   .brand > span { max-width: 120px; }
+  .row { width: calc(100% - 24px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .header, .panel, .toggle i, .navigation button i { transition: none; }

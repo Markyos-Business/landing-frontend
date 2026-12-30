@@ -87,7 +87,7 @@ export function useNavMenus() {
     }
   };
 
-  const onMenuPointerEnter = (i: number | null, event: ReactPointerEvent<HTMLDivElement>) => {
+  const onMenuPointerEnter = (i: number | null, event: ReactPointerEvent<HTMLElement>) => {
     if (event.pointerType !== "mouse") return;
     cancelHover();
     cancelClose();
