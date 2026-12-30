@@ -78,7 +78,7 @@ const COPY: Record<Locale, NabeehPageCopy> = {
           title: "ضوابط واضحة والقرار بيدك",
           body: "لا يغيّر شيئاً في البراند من تلقاء نفسه، ولا ينشر، ومحادثاتك الخاصة معه لا تظهر لعميلك أبداً.",
           visual: "toggles",
-          meta: ["مسودات فقط حتى الموافقة", "صلاحية قراءة فقط عبر MCP"],
+          meta: ["مسودات فقط حتى الموافقة", "قراءة المرجع عبر MCP"],
         },
         {
           title: "للاستوديو وفريق الشركة",
@@ -150,7 +150,7 @@ const COPY: Record<Locale, NabeehPageCopy> = {
           title: "Strict human-in-the-loop guardrails",
           body: "Never edits your brand automatically, never publishes, and keeps private studio conversations invisible to clients.",
           visual: "toggles",
-          meta: ["Drafts only until approved", "Read-only MCP access"],
+          meta: ["Drafts only until approved", "Reads your brand via MCP"],
         },
         {
           title: "Built for studios and company teams",

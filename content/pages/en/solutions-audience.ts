@@ -291,10 +291,10 @@ const companies = v7CapturePage({
         meta: ["Voice", "Glossary", "Clarity"],
       },
       {
-        title: "Read-only AI connections",
-        body: "Connect ChatGPT or Claude via MCP so external tools read your approved terms without editing files.",
+        title: "AI tools suggest, you decide",
+        body: "Connect ChatGPT or Claude via MCP so external tools read your approved terms. A change they suggest applies only when you approve it.",
         visual: "toggles",
-        meta: ["Read-only MCP access", "Manual save in Markyos"],
+        meta: ["Reads your brand via MCP", "Your approval before any change"],
       },
       {
         title: "Access across the company",
