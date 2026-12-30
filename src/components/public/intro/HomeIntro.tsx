@@ -56,7 +56,6 @@ export function HomeIntro({ locale }: { locale: Locale }) {
   return (
     <dialog ref={dialog} className={css.intro} aria-label={locale === "ar" ? "ماركيوس" : "Markyos"}>
       <video muted playsInline aria-hidden="true" />
-      <button type="button">{locale === "ar" ? "تخطّي" : "Skip"}</button>
     </dialog>
   );
 }

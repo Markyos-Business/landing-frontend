@@ -25,14 +25,3 @@
   /* Bring the video white point up to the surrounding canvas. */
   filter: contrast(1.03);
 }
-.intro button {
-  position: absolute;
-  inset-block-end: max(32px, env(safe-area-inset-bottom));
-  min-height: 44px;
-  padding-inline: 20px;
-  border-radius: 10px;
-  border: 1px solid var(--mk-line);
-  font-size: 16px;
-  cursor: pointer;
-}
-.intro button:hover { border-color: currentColor; }
