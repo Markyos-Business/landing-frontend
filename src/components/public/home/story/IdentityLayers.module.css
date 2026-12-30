@@ -18,8 +18,7 @@
 .actions { gap: 12px; margin-block-start: 32px; }
 .actions button { cursor: pointer; }
 .note { gap: 8px 24px; margin-block-start: 20px; font-size: 15px; color: var(--mk-text-3); }
-.note a { color: var(--mk-text-1); font-weight: 500; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1.5px; }
-.note a:hover { text-decoration-thickness: 2px; }
+.note a { color: var(--mk-text-1); font-weight: 500; }
 .home, .about { pointer-events: none; color: var(--mk-text-1); }
 .home {
   position: absolute;
@@ -31,12 +30,14 @@
 .about { aspect-ratio: 1; }
 .home svg, .about svg { width: 100%; height: 100%; display: block; }
 .home:dir(ltr) { transform: scaleX(-1); }
+@keyframes echo { to { transform: rotate(1turn); } }
 @keyframes turn {
   0%,18%,84%,100% { transform: rotate(0); }
   42%,58% { transform: rotate(var(--a)); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  :is(.home,.about) :global(.mk-hl) { animation: turn 9s var(--mk-ease) infinite; }
+  .home :global(.mk-hl) { animation: echo var(--period) linear infinite; }
+  .about :global(.mk-hl) { animation: turn 9s var(--mk-ease) infinite; }
 }
 .demo {
   grid-template-columns: 210px 300px minmax(0, 1fr);
@@ -70,8 +71,9 @@
 .demo .actions { margin-block-start: 18px; }
 @media (max-width: 980px) {
   .wrap, .demo { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .wrap { padding-block: 44px 28px; }
-  .home { position: relative; width: 100%; height: 320px; margin-block-start: -20px; mask-image: none; }
+  .wrap { padding-block: 44px 32px; }
+  .demo { margin-block-start: 40px; }
+  .home { position: relative; width: 100%; height: clamp(270px, 80vw, 420px); mask-image: none; }
   .demo > div:not(:last-child) { display: none; }
   .demo > div + div { border: none; }
   .note a { display: inline-flex; align-items: center; min-height: 44px; }

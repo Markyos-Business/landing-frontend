@@ -11,7 +11,6 @@ export function StoryHero({ copy, locale }: { copy: HomeCopy["hero"]; locale: Lo
   return (
     <section aria-labelledby="hero-heading">
       <div className={css.hero}>
-        <HomeLines variant="home" />
         <div className={css.wrap}>
           <div>
             <h1 id="hero-heading">
@@ -24,10 +23,11 @@ export function StoryHero({ copy, locale }: { copy: HomeCopy["hero"]; locale: Lo
             </div>
             <div className={css.note}>
               {copy.reassurance}
-              <a href={copy.demoLink.href}>{copy.demoLink.label}</a>
+              <a className="mk-text-action" href={copy.demoLink.href}>{copy.demoLink.label}</a>
             </div>
           </div>
         </div>
+        <HomeLines variant="home" />
       </div>
       <div className={css.demo}>
         <div>

@@ -78,7 +78,7 @@ export function NabeehChatPanel({ locale, label, turns, children, action }: {
           </button>}
           <div className={css.footer}>
             <span>{turn.caption ?? turn.topic}</span>
-            <a href={localeHref(locale, turn.href)}>{ar ? "استكشف الميزة" : "Explore feature"}</a>
+            <a className="mk-text-action" href={localeHref(locale, turn.href)}>{ar ? "استكشف الميزة" : "Explore feature"}</a>
           </div>
         </div>
       </div>

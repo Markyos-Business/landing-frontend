@@ -640,14 +640,14 @@ body:has(.mk-announce) .ct-workspace {
   margin-block-end: 0.42em;
   background: linear-gradient(
     to right,
-    color-mix(in srgb, var(--ct-blue) 38%, black) 0 12.5%,
-    color-mix(in srgb, var(--ct-blue) 70%, black) 12.5% 25%,
-    var(--ct-blue) 25% 37.5%,
-    var(--mk-blue-deep) 37.5% 50%,
-    var(--mk-blue) 50% 62.5%,
-    var(--mk-blue-edge) 62.5% 75%,
-    color-mix(in srgb, var(--mk-blue-edge) 64%, white) 75% 87.5%,
-    color-mix(in srgb, var(--mk-blue-edge) 28%, white) 87.5% 100%
+    #35245d 0 12.5%,
+    #6741bd 12.5% 25%,
+    #4968e5 25% 37.5%,
+    #20a6c6 37.5% 50%,
+    #3dc7a0 50% 62.5%,
+    #f6ce59 62.5% 75%,
+    #fa894d 75% 87.5%,
+    #e74d70 87.5% 100%
   );
 }
 .ct-top h1::before {
