@@ -5,8 +5,7 @@ import { usePathname } from "next/navigation";
 
 const targets = [
   "[data-reveal]", "[data-p52-reveal]", "[data-swap]",
-  ".mk-hs-section > .mk-container > :first-child",
-  ".mk-hs-faq-list > *", ".mk-hs-final > .mk-container",
+  "[data-preview-panel]", ".mk-hs-faq-list > *",
   ":is(.mk-hs-features,.mk-hs-who-grid,.mk-hs-plans,.mk-hs-resources) > *",
 ].join(",");
 
@@ -25,16 +24,21 @@ export function MotionStage() {
         if (!entry.isIntersecting) continue;
         const el = entry.target;
         observer.unobserve(el);
-        if (calm.matches || el.matches(":focus-within") || entry.boundingClientRect.top < 0) continue;
+        // Fast jumps, back navigation and hash links should land on readable content.
+        if (calm.matches || el.matches(":focus-within") || entry.boundingClientRect.top < innerHeight * .6) continue;
+        const panel = el.matches("[data-preview-panel], [data-swap]");
+        if (!panel && (el.matches("h1,h2") || el.querySelector("h1,h2"))) continue;
         const motion = el.animate(
-          [{ translate: "0 18px", opacity: .08 }, { translate: "0 0", opacity: 1 }],
-          { duration: 600, delay, easing: "cubic-bezier(.45,0,.15,1)", fill: "backwards" },
+          panel
+            ? [{ translate: "0 14px", opacity: .45 }, { translate: "0 0", opacity: 1 }]
+            : [{ opacity: .6 }, { opacity: 1 }],
+          { duration: panel ? 560 : 240, delay, easing: "cubic-bezier(.45,0,.15,1)", fill: "backwards" },
         );
-        delay = Math.min(140, delay + 65);
+        delay = Math.min(90, delay + 45);
         active.set(el, motion);
         motion.onfinish = motion.oncancel = () => active.delete(el);
       }
-    }, { rootMargin: "0px 0px 12px 0px" });
+    }, { rootMargin: "0px 0px -12px 0px" });
 
     const stop = () => {
       observer.disconnect();

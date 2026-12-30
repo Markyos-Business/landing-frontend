@@ -262,7 +262,7 @@
   color: var(--text-muted);
   position: relative;
 }
-.topics button:hover { box-shadow: inset 0 0 0 1.5px var(--mk-line); }
+.topics button:hover, .choices button:hover { box-shadow: var(--mk-hover-outline); }
 .topics button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--mk-line-strong); }
 .topics button[aria-pressed="true"],
 .topics button:hover {
@@ -399,9 +399,13 @@
 .accordion i {
   transition: rotate 0.24s;
 }
-.accordion details[open] summary,
-.accordion summary:hover {
-  color: var(--blue);
+.accordion details[open] summary { color: var(--mk-text-1); }
+@media (hover: hover) {
+  .accordion summary:hover:not(:focus-visible) {
+    border-radius: 10px;
+    outline: 1px solid var(--mk-line-strong);
+    outline-offset: 4px;
+  }
 }
 .accordion p {
   margin-block: -0.4rem 1.4rem;

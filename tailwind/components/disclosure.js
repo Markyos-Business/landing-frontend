@@ -42,30 +42,13 @@ export const disclosureStyles = [
       },
     },
   } },
-  /*
-   * A question, before it is pressed.
-   *
-   * The disclosure animated and the plus turned, and both of those are
-   * answers to a *click* — so a reader running their eye down nine questions
-   * still had nothing telling them the rows were controls at all. This is the
-   * before: the row takes a trace of the brand's own light as the pointer
-   * crosses it, and the plus goes blue with it.
-   *
-   * Ground and ink only, no movement. A card may rise toward the pointer
-   * because it is an object; a row of text is not one, and lifting a line of a
-   * list off the list is how a hover state becomes a layout bug. It is outside
-   * the reduced-motion guard above for the reason the pointer-states block
-   * gives: a state change is information, and only travel is decoration.
-   *
-   * `(hover: hover) and (pointer: fine)`, so a touchscreen — where `:hover`
-   * sticks to whatever was tapped last — never leaves a question lit.
-   */
   { "@media (hover: hover) and (pointer: fine)": {
     ".mk-faq-summary": {
-      "transition": "background-color var(--mk-dur-fast) var(--mk-ease)",
+      "border-radius": "10px",
     },
-    ".mk-faq-summary:hover": {
-      "background": "rgba(20, 24, 40, 0.04)",
+    ".mk-faq-summary:hover:not(:focus-visible)": {
+      "outline": "1px solid var(--mk-line-strong)",
+      "outline-offset": "4px",
     },
   } },
 ];
