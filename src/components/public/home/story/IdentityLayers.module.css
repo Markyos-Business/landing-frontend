@@ -135,9 +135,9 @@
   align-items: center;
   gap: clamp(32px, 5vw, 72px);
 }
-.founder h2 { font-size: var(--mk-h2); font-weight: 500; }
-.founder p { font-size: var(--mk-lead); line-height: 1.8; }
-.founder footer { color: var(--mk-text-1); }
+.founder h2 { font-size: calc(var(--mk-h2) * 1.1); font-weight: 500; }
+.founder p { font-size: calc(var(--mk-lead) + clamp(1px, .14vw, 2px)); line-height: 1.8; }
+.founder footer { font-size: clamp(15px, 1.2vw, 16px); color: var(--mk-text-1); }
 .art, .echo {
   display: block;
   overflow: clip;
