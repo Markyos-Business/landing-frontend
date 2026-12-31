@@ -90,7 +90,7 @@ export const brandHub = featurePage((t, screens) => ({
             ],
             [
               t("النطاق", "Scope"),
-              t("شراكات مقهى نجد", "Najd Roastery partnerships"),
+              t("شراكات زاروك", "Zarook partnerships"),
             ],
           ],
         },

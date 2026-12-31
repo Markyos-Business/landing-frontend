@@ -14,234 +14,36 @@
 }
 
 .sample {
-  --rim: 1px solid var(--hairline-strong);
-  --ink: rgb(26 81 62);
-  --clay: rgb(30 61 184);
-  --cream: rgb(160 64 34);
-  --main: var(--clay);
-  --letter: rgb(255 246 222);
   width: 100%;
   max-inline-size: 35rem;
+  margin: 0;
   justify-self: center;
   container-type: inline-size;
-  border: var(--rim);
+  border: 1px solid var(--hairline-strong);
   border-radius: 1.45rem;
   background: var(--surface-0);
   overflow: clip;
   box-shadow: var(--shadow-panel);
 }
-.sample[data-color="0"] {
-  --main: var(--ink);
-}
-.sample[data-color="2"] {
-  --main: var(--cream);
-}
 .desk {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-  aspect-ratio: 1.35;
+  aspect-ratio: 650 / 476;
   background: var(--mk-canvas);
 }
-.shadow {
-  position: absolute;
-  inset: 0;
-  background:
-    var(--mk-grain),
-    radial-gradient(ellipse 66% 78% at 28% 73%, color-mix(in srgb, var(--main) 34%, white), transparent),
-    radial-gradient(ellipse 78% 84% at 85% 28%, rgb(255 225 188), white);
-  background-blend-mode: soft-light, normal, normal;
-}
-.bag {
-  position: absolute;
-  inset: 13% auto auto 13%;
-  width: 43%;
-  height: 76%;
-  transform: rotate(-10deg);
-}
-.front {
-  position: absolute;
-  inset: 0;
-  color: var(--letter);
-  background-color: var(--main);
-  clip-path: polygon(
-    3% 0,
-    96% 0,
-    95% 9%,
-    99% 26%,
-    100% 92%,
-    96% 99%,
-    6% 100%,
-    0 93%,
-    1% 25%,
-    4% 10%
-  );
-  border-radius: 3% 4% 12% 10%;
-  background-image:
-    linear-gradient(
-      170deg,
-      transparent 78%,
-      rgb(0 0 0 / 0.15) 93%,
-      transparent
-    ),
-    linear-gradient(
-      90deg,
-      rgb(0 0 0 / 0.3),
-      rgb(255 255 255 / 0.13) 6%,
-      transparent 13%,
-      transparent 78%,
-      rgb(0 0 0 / 0.25) 94%,
-      rgb(255 255 255 / 0.25)
-    );
-  display: grid;
-  justify-items: center;
-  grid-template-rows: 1fr 2.2fr 1fr;
-  padding: 10cqw 4.5cqw 6cqw;
-}
-.front::before,
-.front::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 9%;
-  border-bottom: 1px solid rgb(0 0 0 / 0.4);
-  box-shadow:
-    0 0.45cqw 0.32cqw rgb(255 255 255 / 0.22),
-    0 0.9cqw 0.4cqw rgb(0 0 0 / 0.2);
-  background: repeating-linear-gradient(
-    90deg,
-    rgb(0 0 0 / 0.2) 0 0.16cqw,
-    transparent 0.22cqw 0.54cqw
-  );
-}
-.front::after {
-  inset: auto 0 0;
-  height: 8%;
-  background: linear-gradient(
-    155deg,
-    transparent 10%,
-    rgb(0 0 0 / 0.21) 14%,
-    rgb(0 0 0 / 0.3) 83%,
-    transparent 86%
-  );
-  box-shadow: none;
-}
-.wordmark {
-  display: grid;
-  justify-items: center;
-  align-self: center;
-  line-height: 1.2;
-  font-size: 9cqw;
-}
-.wordmark strong {
-  font-weight: 700;
-}
-.wordmark small,
-.stamp,
-.roast span:last-child {
-  font-weight: 600;
-  letter-spacing: 0.2em;
-}
-.wordmark small {
-  font-size: 0.18em;
-}
-.stamp {
-  display: flex;
-  justify-content: space-between;
+.desk img {
+  display: block;
   width: 100%;
-  border-top: 1px solid currentColor;
-  padding-top: 1cqw;
-  font-size: 1.35cqw;
-}
-.roast {
-  display: grid;
-  text-align: center;
-  align-self: end;
-  font-size: 2.5cqw;
-  gap: 0.4cqw;
-}
-.roast span:last-child {
-  font-size: 1.2cqw;
-}
-.cup {
-  position: absolute;
-  inset: 0;
-  transform: translate(-1%, 2%) rotate(2deg);
-  --paint: rgb(249 236 212);
-}
-.sleeve {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 57%;
-  background-color: var(--main);
-  background-image: linear-gradient(
-    90deg,
-    rgb(0 0 0 / 0.5),
-    transparent 40%,
-    rgb(255 255 255 / 0.14) 67%,
-    rgb(0 0 0 / 0.4)
-  );
-  box-shadow: 0 0.35cqw 0.5cqw rgb(0 0 0 / 0.25);
-}
-.sleeve .wordmark {
-  font-size: 5.75cqw;
+  height: auto;
 }
 .tools {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.25rem;
+  gap: 0.5rem;
+  flex-wrap: wrap;
   padding: 0.75rem 1.15rem;
   font-size: var(--fs-ui);
   font-weight: var(--mk-weight-text-medium);
 }
 @container (max-width: 335px) {
-  .tools {
-    padding: 0.5rem;
-    flex-wrap: wrap;
-    justify-content: center;
-    column-gap: 0.85rem;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .sleeve,
-  .front {
-    transition: background-color 0.42s ease;
-  }
-  .bag,
-  .cup {
-    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  @media (hover: hover) {
-    .sample:hover .bag {
-      transform: translate(-3%, -1%) rotate(-7deg);
-    }
-    .sample:hover .cup {
-      transform: translate(1%, 0) rotate(-2deg);
-    }
-  }
-}
-
-/* The cup and the bag settle separately. The pointer can still rotate them. */
-@keyframes unpack {
-  from { translate: var(--start-x) 14%; rotate: var(--angle); }
-  to { translate: 0 0; rotate: 0deg; }
-}
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .desk { view-timeline-name: --unpack; }
-    .bag, .cup {
-      --start-x: 17%;
-      --angle: 12deg;
-      animation: unpack cubic-bezier(.18,.5,.28,1) backwards;
-      animation-timeline: --unpack;
-      animation-range: entry 0% cover 49%;
-    }
-    .cup {
-      --start-x: -6%;
-      --angle: -9deg;
-      animation-range: cover 6% cover 55%;
-    }
-  }
+  .tools { justify-content: center; }
 }

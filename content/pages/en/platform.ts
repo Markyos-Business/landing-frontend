@@ -39,7 +39,7 @@ const platform: PageDoc = {
           title: "Brand strategy",
           body: "Record positioning and audience, and review drafts beside the client's answers.",
           visual: "filter",
-          meta: ["position: approved", "source: Q7", "nakhla · strategy"],
+          meta: ["position: approved", "source: Q7", "zarook · strategy"],
           link: { label: "Open strategy hub", href: "/platform/strategy-hub" },
         },
         {
@@ -107,7 +107,7 @@ const platform: PageDoc = {
           title: "Visual identity",
           body: "Test color palettes and pair Arabic and Latin typography before documenting choices.",
           visual: "filter",
-          meta: ["palette: synced", "type: AR / Latin", "nakhla · identity"],
+          meta: ["palette: synced", "type: AR / Latin", "zarook · identity"],
           link: { label: "Explore visual identity", href: "/platform/visual-identity" },
         },
         {

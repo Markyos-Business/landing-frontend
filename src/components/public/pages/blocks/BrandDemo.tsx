@@ -2,7 +2,9 @@
 
 import { localize, type Translate } from "@/content/pages/localize";
 import type { Locale } from "@/lib/i18n/locales";
-import { useId, useState } from "react";
+import { zarookColors, zarookExample } from "@/content/zarook";
+import { ZarookLogo } from "@/components/ui/brand/ZarookLogo";
+import { useId, useState, type CSSProperties } from "react";
 import { Icon, NabeehFace } from "@/components/ui";
 import type { FeatureDemo, FeatureOverview } from "@/content/pages/types";
 import s from "./BrandDemo.module.css";
@@ -11,34 +13,25 @@ import { choiceKeys, Cup, Swatches } from "./IdentityControls";
 
 type Sample = FeatureOverview["example"];
 
-function Mark() {
-  return (
-    <div className={s.mark}>
-      <strong lang="ar">مقهى نجد</strong>
-      <small dir="ltr">NAJD ROASTERY</small>
-    </div>
-  );
-}
-
 function Identity({
   t,
   kind,
+  locale,
 }: {
   t: Translate;
+  locale: Locale;
   kind: "identity" | "mockup" | "sync";
 }) {
-  const colors = [
-    [t("حبر نجد", "Najd Ink"), "111318"],
-    [t("تيراكوتا نجد", "Najd Terracotta"), "8C4A27"],
-    [t("رمادي السطح", "Surface Gray"), "EFEFF1"],
-  ];
   const [choice, setChoice] = useState(1);
   const [view, setView] = useState(0);
+  const color = zarookColors[choice];
+  const mark = <ZarookLogo className={s.mark} locale={locale} ground={color.ground} />;
   const sync = kind === "sync";
   const mock = kind === "mockup";
   const id = useId();
   return (
-    <div className={s.lab} data-ink={choice} data-kind={kind}>
+    <div className={s.lab} data-ink={choice} data-kind={kind}
+      style={{ "--paint": color.hex } as CSSProperties}>
       {sync ? (
         <div className={s.network} id={id}>
           <div className={s.source}>
@@ -47,8 +40,8 @@ function Identity({
               {t("الهوية البصرية", "Visual identity")}
             </div>
             <strong aria-live="polite">
-              <span>{colors[choice][0]}</span>{" "}
-              <bdi dir="ltr">#{colors[choice][1]}</bdi>
+              <span>{color[locale]}</span>{" "}
+              <bdi dir="ltr">{color.hex}</bdi>
             </strong>
           </div>
           <div className={s.branch} key={choice} aria-hidden="true">
@@ -58,7 +51,7 @@ function Identity({
           <div className={s.targets}>
             <div>
               <span>{t("موقع الدليل", "Guideline site")}</span>
-              <Mark />
+              <span className={s.logoPlate}>{mark}</span>
             </div>
             <div>
               <span>{t("صفحة الفريق", "Team page")}</span>
@@ -76,19 +69,16 @@ function Identity({
           className={s.table}
           data-view={mock ? view : "both"}
           role="img"
-          aria-label={`${mock ? [t("كوب", "Cup"), t("بطاقة عمل", "Business card"), t("لافتة", "Sign")][view] : t("هوية مقهى نجد", "Najd Roastery identity")} ${t("بلون", "in")} ${colors[choice][0]}`}
+          aria-label={`${mock ? [t("كوب", "Cup"), t("بطاقة عمل", "Business card"), t("لافتة", "Sign")][view] : t("هوية زاروك", "Zarook identity")} ${t("بلون", "in")} ${color[locale]}`}
         >
           <div className={s.card}>
-            <small dir="ltr">RIYADH</small>
-            <Mark />
+            {mark}
             <i />
           </div>
-          <Cup>
-            <Mark />
-          </Cup>
+          <Cup>{mark}</Cup>
           {mock && (
             <div className={s.sign}>
-              <Mark />
+              {mark}
             </div>
           )}
         </div>
@@ -121,12 +111,13 @@ function Identity({
               : t("جرّب ألوان الهوية", "Try the brand colors")}
           </span>
         )}
+        <small className={s.example}>{zarookExample[locale]}</small>
         <Swatches
           label={t("أثر تغيير اللون", "Preview a color")}
           id={id}
           choice={choice}
           setChoice={setChoice}
-          colors={colors.map(([name]) => name)}
+          locale={locale}
         />
       </div>
     </div>
@@ -200,7 +191,7 @@ function Projects({ t, studio }: { t: Translate; studio: boolean }) {
   ];
   const projects = [
     {
-      name: t("نخلة للتمور", "Nakhla Dates"),
+      name: t("متجر تمور", "Date shop"),
       stage: 0,
       task: t(
         "أرسل استبيان الاكتشاف للعميل.",
@@ -208,7 +199,7 @@ function Projects({ t, studio }: { t: Translate; studio: boolean }) {
       ),
     },
     {
-      name: t("مقهى نجد", "Najd Roastery"),
+      name: t("زاروك", "Zarook"),
       stage: 1,
       task: t(
         "راجع التموضع مع الفريق قبل بدء التصميم.",
@@ -216,7 +207,7 @@ function Projects({ t, studio }: { t: Translate; studio: boolean }) {
       ),
     },
     {
-      name: t("مناحل سدر", "Sidr Honey"),
+      name: t("متجر عسل", "Honey shop"),
       stage: 3,
       task: t(
         "تابع اعتماد العميل للهوية قبل التسليم.",
@@ -286,8 +277,8 @@ function Ask({ t, locale }: { t: Translate; locale: Locale }) {
       t("الألوان", "Colors"),
       t("وش لوننا الأساسي؟", "What’s our primary color?"),
       t(
-        "حبر نجد هو اللون الأساسي. تيراكوتا نجد هو اللون المساند.",
-        "Najd Ink is primary. Najd Terracotta is the accent.",
+        `«صباح» (${zarookColors[1].hex}) هو اللون الأساسي للعبوات، و«بن» (${zarookColors[0].hex}) للنصوص.`,
+        `Morning (${zarookColors[1].hex}) leads on packaging. Coffee (${zarookColors[0].hex}) is for text.`,
       ),
       t("الهوية البصرية", "Visual identity"),
     ],
@@ -298,8 +289,8 @@ function Ask({ t, locale }: { t: Translate; locale: Locale }) {
         "How do I tell a customer their order is ready?",
       ),
       t(
-        "قل له «طلبك جاهز، نشوفك بعد شوي». نخاطب العميل بكلمات بسيطة وقريبة.",
-        "Say “Your order’s ready. See you soon.” Keep it simple and friendly.",
+        "قل له «طلبك جاهز. خذه من الشباك الثاني.»",
+        "Say “Your order is ready. Second window.”",
       ),
       t("نبرة البراند", "Brand voice"),
     ],
@@ -312,7 +303,7 @@ function Ask({ t, locale }: { t: Translate; locale: Locale }) {
       <div className={s.subject}>
         <Icon name="book" size={21} />
         {t("اسأل براندك", "Ask your brand")}{" "}
-        <small>{t("مقهى نجد", "Najd Roastery")}</small>
+        <small>{zarookExample[locale]}</small>
       </div>
       <div className={s.thread} id={id} aria-live="polite">
         {questions.map(([label, q, a, source], i) => (
@@ -500,7 +491,7 @@ export function BrandDemo({
   if (kind === "projects" || kind === "studio")
     return <Projects t={t} studio={kind === "studio"} />;
   if (kind === "identity" || kind === "sync" || kind === "mockup")
-    return <Identity t={t} kind={kind} />;
+    return <Identity t={t} locale={locale} kind={kind} />;
   if (kind === "reply" || kind === "language" || kind === "prompt")
     return sample ? <Message t={t} sample={sample} kind={kind} /> : null;
   return <SolutionDemo locale={locale} t={t} kind={kind} />;

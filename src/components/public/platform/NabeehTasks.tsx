@@ -21,7 +21,7 @@ export function NabeehTasks({ items, locale }: {
   const draft = morning
     ? t("قهوتك على طريقك. اطلبها الآن وخذها قبل الدوام.", "Coffee on your way to work. Order now and pick it up before your shift.")
     : t("خذ وقتك. قهوتك وركنك الهادئ بانتظارك بعد العمل.", "Take your time. Your coffee and a quiet corner are waiting after work.");
-  const label = t("مثال من مقهى نجد", "Najd Café example");
+  const label = t("مثال من زاروك", "Zarook example");
   const advance = (index: number) => {
     setActive(index);
     document.getElementById(id + "-" + index)?.focus({ preventScroll: true });

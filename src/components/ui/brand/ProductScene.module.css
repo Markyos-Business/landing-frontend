@@ -39,23 +39,8 @@
   gap: 0.4em;
   font-size: 0.8em;
 }
-.samples strong {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 3.8em;
-  background: var(--surface-2);
-  border: var(--edge);
-  border-radius: 0.5em;
-}
-.samples > span:nth-child(2n) strong {
-  width: 3.3em;
-  background: var(--canvas);
-}
-.samples > span:nth-child(3) strong {
-  border-radius: 50% 50% 40% 40%;
-  width: 4em;
-}
+.mockupImage { position: relative; width: 100%; aspect-ratio: 1.65; overflow: hidden; border-radius: 0.4em; }
+.mockupImage img { object-fit: cover; }
 .cup {
   width: 8em;
   height: 10em;
@@ -245,23 +230,15 @@
   height: 6.4em;
   border-radius: 0.45em;
 }
-.brand strong,
-.cover strong,
-.business strong {
-  font-size: 1.6em;
-  line-height: 1.4;
-}
-.brand bdi,
-.cover bdi,
+.demoLogo { max-inline-size: 68%; max-block-size: 5em; }
 .business bdi {
   font-size: 0.75rem;
   letter-spacing: 0.08em;
 }
 .logos > span:nth-child(2) .brand {
-  background: var(--mk-solid);
+  background: rgb(79 17 48);
   color: var(--mk-solid-ink);
 }
-.scene .logos > span:nth-child(3) strong,
 .project > span {
   display: grid;
   place-items: center;
@@ -495,11 +472,11 @@
   gap: 0.25em;
   transform: rotate(-5deg);
   padding: 1.5em;
-  background: var(--sheet);
+  background: rgb(255 100 18);
 }
 .business bdi:last-child {
-  margin-top: 3.5em;
-  color: var(--low);
+  margin-top: 2em;
+  color: rgb(79 17 48);
 }
 @container (min-width: 720px) {
   .scene {
@@ -897,3 +874,8 @@
   .phaseGrid { gap: 8px; }
   .phaseGrid > div > div { padding: 8px; }
 }
+
+.cover { background: rgb(255 100 18); }
+.brand .demoLogo { width: auto; }
+.logos > span:nth-child(3) .demoLogo { max-inline-size: 38%; }
+.project > span img, .projectHeading > span img { max-inline-size: 65%; }

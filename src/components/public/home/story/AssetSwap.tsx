@@ -1,5 +1,7 @@
 "use client";
 
+import { ZarookLogo } from "@/components/ui/brand/ZarookLogo";
+import { zarookExample } from "@/content/zarook";
 import { useEffect, useRef, useState } from "react";
 import type { HomeCopy } from "@/content/home";
 import type { Locale } from "@/lib/i18n/locales";
@@ -7,11 +9,11 @@ import css from "./AssetSwap.module.css";
 
 type Guide = HomeCopy["build"]["guide"];
 
-function SampleLogo({ brand }: { brand: string }) {
+function SampleLogo({ locale, changed }: { locale: Locale; changed: boolean }) {
   return (
     <div className={css.logo}>
-      <span>{brand}</span>
-      <span aria-hidden="true">{brand}</span>
+      <span><ZarookLogo locale={locale} ground="maroon" decorative={changed} /></span>
+      <span aria-hidden={!changed}><ZarookLogo locale={locale} ground="orange" decorative={!changed} /></span>
     </div>
   );
 }
@@ -38,7 +40,7 @@ export function AssetSwap({ guide, locale }: { guide: Guide; locale: Locale }) {
       <div className={css.window}>
         <div className={css.bar}>{asset.library}</div>
         <div className={css.body}>
-          <SampleLogo brand={guide.brand} />
+          <SampleLogo locale={locale} changed={changed} />
           <div className={css.meta}>
             <strong>{asset.name}</strong>
             <button type="button" className="mk-btn mk-btn-sm mk-outline"
@@ -52,11 +54,11 @@ export function AssetSwap({ guide, locale }: { guide: Guide; locale: Locale }) {
       <div className={css.window}>
         <div className={css.bar} dir="ltr">
           <bdi>{guide.domain}</bdi>
-          <span className={css.badge} dir="auto">{guide.badge}</span>
+          <span className={css.badge} dir="auto">{zarookExample[locale]}</span>
         </div>
         <div className={css.body}>
           <div className={css.palette}>
-            <SampleLogo brand={guide.brand} />
+            <SampleLogo locale={locale} changed={changed} />
             <i /><i />
           </div>
           <div className={css.meta}>

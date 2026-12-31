@@ -112,11 +112,9 @@ export type HomeCopy = {
     guide: {
       domain: string;
       tabs: string[];
-      badge: string;
       /* The asset-update loop: a logo replaced in the library (the product's
          own "Replace" action on a logo slot) and the guide that references
          it. No version numbers: the product does not show any. */
-      brand: string;
       asset: { library: string; name: string; action: string; updated: string };
     };
     features: HomeFeature[];
@@ -152,8 +150,8 @@ export const HOME: Record<Locale, HomeCopy> = {
         studio: "استوديو نقش",
         nav: ["المشاريع", "الاستبيانات", "مسودات المساعد", "التسليمات"],
         brandsLabel: "البراندات النشطة",
-        brands: ["نخلة", "بيت السدو", "مدار"],
-        stagesLabel: "نخلة · المراحل",
+        brands: ["زاروك", "متجر أثاث", "تطبيق مواعيد"],
+        stagesLabel: "زاروك · المراحل",
         stages: [
           { name: "استبيان الاكتشاف", state: "done" },
           { name: "تحليل الإجابات", state: "done" },
@@ -202,7 +200,7 @@ export const HOME: Record<Locale, HomeCopy> = {
       workflowCard: {
         title: "الخطوة التالية لكل مشروع",
         body: "ترى من ينتظر مراجعتك ومن ينتظر رد العميل، من الاستبيان حتى اعتماد الدليل.",
-        projects: [["نخلة", "مراجعة الموجز"], ["بيت السدو", "اختيار الخطوط"], ["مدار", "اعتماد الدليل"]],
+        projects: [["زاروك", "مراجعة الموجز"], ["متجر أثاث", "اختيار الخطوط"], ["تطبيق مواعيد", "اعتماد الدليل"]],
         link: { label: "شاهد مراحل المشروع", href: "/solutions/client-projects" },
       },
       bilingualCard: {
@@ -259,7 +257,7 @@ export const HOME: Record<Locale, HomeCopy> = {
     build: {
       identity: {
         title: "جرّب ألوان الهوية قبل الطباعة",
-        body: "اختر لوناً لهوية نخلة وشاهد كيف يظهر الشعار على عبوة البن والكوب معاً.",
+        body: "اختر لوناً لهوية زاروك وشاهد كيف يظهر الشعار على عبوة البن والكوب معاً.",
         link: { label: "استكشف الهوية البصرية", href: "/platform/visual-identity" },
       },
       eyebrow: "مكتبة الأصول وموقع الدليل",
@@ -268,10 +266,8 @@ export const HOME: Record<Locale, HomeCopy> = {
       line: "يجد فريقك النسخة المعتمدة على رابط الدليل نفسه.",
       link: { label: "استكشف المنصة", href: "/platform" },
       guide: {
-        domain: "nakhla.markyos.com",
+        domain: "zarook.markyos.com",
         tabs: ["الاستراتيجية", "الشعارات", "الخطوط", "الدليل"],
-        badge: "مرجع حيّ",
-        brand: "نخلة",
         asset: { library: "مكتبة الأصول", name: "الشعار الأساسي", action: "استبدال", updated: "تحدّث الدليل" },
       },
       features: [
@@ -334,8 +330,8 @@ export const HOME: Record<Locale, HomeCopy> = {
         studio: "Naqsh Studio",
         nav: ["Projects", "Forms", "Nabeeh drafts", "Handoffs"],
         brandsLabel: "Active brands",
-        brands: ["Nakhla", "Bait Al Sadu", "Madar"],
-        stagesLabel: "Nakhla · Stages",
+        brands: ["Zarook", "Furniture shop", "Scheduling app"],
+        stagesLabel: "Zarook · Stages",
         stages: [
           { name: "Discovery form", state: "done" },
           { name: "Answer analysis", state: "done" },
@@ -384,7 +380,7 @@ export const HOME: Record<Locale, HomeCopy> = {
       workflowCard: {
         title: "The next step for each project",
         body: "See what’s waiting for your review or a client reply, from questionnaire to guideline approval.",
-        projects: [["Nakhla", "Brief review"], ["Bait Al Sadu", "Type selection"], ["Madar", "Guide approval"]],
+        projects: [["Zarook", "Brief review"], ["Furniture shop", "Type selection"], ["Scheduling app", "Guide approval"]],
         link: { label: "Explore the workflow", href: "/solutions/client-projects" },
       },
       bilingualCard: {
@@ -441,7 +437,7 @@ export const HOME: Record<Locale, HomeCopy> = {
     build: {
       identity: {
         title: "Preview your colors before you print",
-        body: "Pick a color for Nakhla and see how the logo looks on the coffee bag and cup together.",
+        body: "Pick a color for Zarook and see how the logo looks on the coffee bag and cup together.",
         link: { label: "Explore visual identity", href: "/platform/visual-identity" },
       },
       eyebrow: "Asset library and guidelines",
@@ -450,10 +446,8 @@ export const HOME: Record<Locale, HomeCopy> = {
       line: "Your team finds the approved version at the same link.",
       link: { label: "Explore Markyos", href: "/platform" },
       guide: {
-        domain: "nakhla.markyos.com",
+        domain: "zarook.markyos.com",
         tabs: ["Strategy", "Logos", "Type", "Guide"],
-        badge: "Live hub",
-        brand: "Nakhla",
         asset: { library: "Asset library", name: "Primary logo", action: "Replace", updated: "Guide updated" },
       },
       features: [

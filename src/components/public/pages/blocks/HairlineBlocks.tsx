@@ -309,7 +309,7 @@ function BentoMicroUi({
         </div>
         <div className="mk-hl-mini-meta">
           <strong className="mk-bidi">
-            {m2 ?? (ar ? "نخلة · مكتبة الأصول" : "nakhla · asset-library")}
+            {m2 ?? (ar ? "زاروك · مكتبة الأصول" : "zarook · asset-library")}
           </strong>
           <span>{ar ? "مرجع واحد" : "Synced"}</span>
         </div>

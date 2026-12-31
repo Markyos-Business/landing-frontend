@@ -1,6 +1,8 @@
 "use client";
 
-import type { KeyboardEvent, ReactNode } from "react";
+import { zarookColors } from "@/content/zarook";
+import type { Locale } from "@/lib/i18n/locales";
+import type { CSSProperties, KeyboardEvent, ReactNode } from "react";
 import s from "./BrandDemo.module.css";
 
 export function Cup({ children }: { children: ReactNode }) {
@@ -14,25 +16,26 @@ export function Cup({ children }: { children: ReactNode }) {
 
 export function Swatches({
   label,
-  colors,
+  locale,
   choice,
   setChoice,
   id,
 }: {
   label: string;
-  colors: string[];
+  locale: Locale;
   choice: number;
   setChoice: (i: number) => void;
   id: string;
 }) {
   return (
     <div role="group" aria-label={label} className={s.swatches}>
-      {colors.map((name, i) => (
+      {zarookColors.map((color, i) => (
         <button
           type="button"
-          key={name}
-          aria-label={name}
-          title={name}
+          key={color.ground}
+          style={{ "--swatch": color.hex } as CSSProperties}
+          aria-label={color[locale]}
+          title={color[locale]}
           aria-controls={id}
           aria-pressed={choice === i}
           {...choiceKeys(choice === i)}

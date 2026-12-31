@@ -14,11 +14,11 @@ export function BrandConnections({ locale }: { locale: Locale }) {
   const ar = locale === "ar";
   const [index, setIndex] = useState(0);
   const examples = ar ? [
-    ["المصطلحات", "كيف نكتب الاسم بالإنجليزية؟", "Nakhla"],
+    ["المصطلحات", "كيف نكتب الاسم بالإنجليزية؟", "Zarook"],
     ["النبرة", "كيف نعتذر للعميل؟", "نعتذر مباشرة، ونذكر موعد التوصيل المؤكد."],
     ["الجمهور", "لمن نكتب؟", "لطلاب الجامعة، وقهوتهم اليومية."]
   ] : [
-    ["Terms", "How do we write the brand name in Arabic?", "نخلة"],
+    ["Terms", "How do we write the brand name in Arabic?", "زاروك"],
     ["Voice", "How do we handle a delay?", "Apologize directly and give the confirmed delivery date."],
     ["Audience", "Who are we writing for?", "University students looking for everyday coffee."]
   ];
@@ -70,7 +70,7 @@ export function BrandConnections({ locale }: { locale: Locale }) {
         <div key={index}>
           <strong>{examples[index][1]}</strong>
           <div className={css.value}><bdi>{examples[index][2]}</bdi></div>
-          <small>{ar ? "مثال توضيحي من دليل نخلة · قراءة فقط" : "Illustration from Nakhla’s guide · Read only"}</small>
+          <small>{ar ? "مثال توضيحي من دليل زاروك · قراءة فقط" : "Illustration from Zarook’s guide · Read only"}</small>
         </div>
       </div>
     </div>

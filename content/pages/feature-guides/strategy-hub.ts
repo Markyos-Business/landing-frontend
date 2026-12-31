@@ -55,15 +55,15 @@ export const strategyHub = featurePage((t, screens) => ({
     layout: "journey",
     title: t("من جملة عامة إلى قرار", "From a broad statement to a decision"),
     lead: t(
-      "كيف يختار مقهى نجد جمهوره ويشرح اختياره للفريق؟",
-      "How does Najd Roastery choose its audience and explain the choice to the team?",
+      "كيف يختار زاروك جمهوره ويشرح اختياره للفريق؟",
+      "How does Zarook choose its audience and explain the choice to the team?",
     ),
     items: [
       {
         title: t("حدّد شخصاً", "Picture one person"),
         body: t(
-          "«موظف مكتب يمرّ قبل الدوام» أوضح من «من 22 إلى 40 سنة».",
-          "“An office worker stopping by before work” is clearer than “ages 22 to 40.”",
+          "«طالب يشتري قهوته قبل المحاضرة» أوضح من «من 18 إلى 24 سنة».",
+          "“A student picking up coffee before class” is clearer than “ages 18 to 24.”",
         ),
         screen: screens["strategy-personas"],
       },
@@ -131,7 +131,7 @@ export const strategyHub = featurePage((t, screens) => ({
     ],
   },
   example: {
-    title: t("تموضع مقهى نجد", "Najd Roastery’s positioning"),
+    title: t("تموضع زاروك", "Zarook’s positioning"),
     items: [
       {
         title: t("قبل", "Before"),

@@ -1,3 +1,6 @@
+import { ZarookLogo } from "@/components/ui/brand/ZarookLogo";
+import { zarookExample } from "@/content/zarook";
+import type { Locale } from "@/lib/i18n/locales";
 import type { Translate } from "@/content/pages/localize";
 
 import { useId, useState } from "react";
@@ -6,34 +9,29 @@ import { Icon } from "@/components/ui";
 import { Cup } from "./IdentityControls";
 import s from "./SolutionDemo.module.css";
 
-function Name({ english = false }: { english?: boolean }) {
-  return (
-    <div className={s.mark}>
-      <strong>{english ? "Najd" : "مقهى نجد"}</strong>
-      <small dir="ltr">NAJD ROASTERY</small>
-    </div>
-  );
+function Name({ locale, ground }: { locale: Locale; ground?: "maroon" }) {
+  return <ZarookLogo className={s.mark} locale={locale} ground={ground} />;
 }
 
-function Asset({ index }: { index: number }) {
-  const file = ["najd-logo.svg", "najd-print.pdf", "najd-icon.png"][index];
+function Asset({ index, locale }: { index: number; locale: Locale }) {
+  const file = [`zarook-logo-${locale}-on-maroon.svg`, "zarook-print.pdf", "zarook-symbol-cream.svg"][index];
   return (
     <>
       <div className={s.asset} key={file}>
         {index === 0 ? (
           <div className={s.display}>
             <div className={s.screen}>
-              <Name />
+              <Name locale={locale} ground="maroon" />
             </div>
           </div>
         ) : index === 1 ? (
           <div className={s.stationery}>
             <div>
-              <Name />
+              <Name locale={locale} />
             </div>
           </div>
         ) : (
-          <div className={s.appIcon}>{"ن"}</div>
+          <div className={s.appIcon}><ZarookLogo className={s.mark} locale={locale} ground="maroon" symbol /></div>
         )}
       </div>
       <div className={s.filename}>
@@ -44,7 +42,7 @@ function Asset({ index }: { index: number }) {
   );
 }
 
-function Folder({ t, index }: { t: Translate; index: number }) {
+function Folder({ t, index, locale }: { t: Translate; index: number; locale: Locale }) {
   const files = [
     t("دليل الهوية", "Brand guidelines"),
     t("ملفات الشعار", "Logo files"),
@@ -55,25 +53,25 @@ function Folder({ t, index }: { t: Translate; index: number }) {
       <div className={s.sheet} key={index}>
         <small>{files[index]}</small>
         {index === 0 ? (
-          <Name />
+          <Name locale={locale} />
         ) : index === 1 ? (
           <div className={s.variants}>
-            <strong>{"ن"}</strong>
-            <strong>{"ن"}</strong>
-            <strong>{"ن"}</strong>
+            {(["light", "maroon", "orange"] as const).map(ground => (
+              <span key={ground}><ZarookLogo locale={locale} ground={ground} symbol /></span>
+            ))}
           </div>
         ) : (
           <strong>
             {t(
-              "قهوة مختصة تواكب إيقاع الرياض.",
-              "Specialty coffee at the pace of Riyadh.",
+              "قهوة يومية لطلاب الجامعة، بسعر الطالب.",
+              "Everyday coffee for university students, at a student price.",
             )}
           </strong>
         )}
       </div>
       <div className={s.pocket}>
         <Icon name="folder" size={22} />
-        {t("مقهى نجد", "Najd Roastery")}
+        {t("زاروك", "Zarook")}
       </div>
     </div>
   );
@@ -84,7 +82,7 @@ function Department({ t, index }: { t: Translate; index: number }) {
     <div className={s.department} key={index}>
       {index === 0 ? (
         <div className={s.deck}>
-          <span>{t("مقهى نجد", "Najd Roastery")}</span>
+          <span>{t("زاروك", "Zarook")}</span>
           <strong>
             {t("ضيافة سعودية", "Saudi hospitality")}
             <br />
@@ -94,7 +92,7 @@ function Department({ t, index }: { t: Translate; index: number }) {
         </div>
       ) : index === 1 ? (
         <div className={s.badge}>
-          <strong>{t("انضم لفريق نجد", "Join the Najd team")}</strong>
+          <strong>{t("انضم لفريق زاروك", "Join the Zarook team")}</strong>
           <span>{t("باريستا", "Barista")}</span>
           <small>{t("الرياض · دوام كامل", "Riyadh · Full time")}</small>
         </div>
@@ -114,26 +112,26 @@ function Department({ t, index }: { t: Translate; index: number }) {
   );
 }
 
-function Audience({ t, index }: { t: Translate; index: number }) {
+function Audience({ t, index, locale }: { t: Translate; index: number; locale: Locale }) {
   return (
     <div className={s.ad}>
       <div key={index} className={s.headline}>
         <small>
           {index
-            ? t("بعد العمل", "After work")
-            : t("قبل الدوام", "Before work")}
+            ? t("بين المحاضرات", "Between classes")
+            : t("قبل المحاضرة", "Before class")}
         </small>
         <strong>
           {index
-            ? t("خذ وقتك، قهوتك معنا.", "Take your time. We’ve got the coffee.")
+            ? t("قهوتك اليومية بسعر الطالب.", "Your everyday cup at a student price.")
             : t(
-                "قهوتك جاهزة في دقيقتين.",
-                "Your coffee’s ready in two minutes.",
+                "تلحق قبل المحاضرة.",
+                "Get there before class.",
               )}
         </strong>
       </div>
       <Cup>
-        <Name />
+        <Name locale={locale} ground={index ? undefined : "maroon"} />
       </Cup>
     </div>
   );
@@ -144,11 +142,11 @@ function Guidelines({ index }: { index: number }) {
     <div className={s.browser}>
       <div dir="ltr">
         <Icon name="lock" size={16} />
-        najd.coffee
+        zarook.markyos.com
       </div>
       <div key={index} lang={index ? "en" : "ar"} dir={index ? "ltr" : "rtl"}>
         <strong>{index ? "Brand guidelines" : "دليل الهوية"}</strong>
-        <Name english={!!index} />
+        <Name locale={index ? "en" : "ar"} ground="maroon" />
         <small>{index ? "Brand colors" : "ألوان الهوية"}</small>
         <span className={s.palette}>
           <i />
@@ -284,9 +282,10 @@ export function SolutionDemo({
   return (
     <div className={s.demo} data-kind={kind} data-option={index}>
       <div className={s.scene} id={id} aria-live="polite" aria-atomic="true">
-        <Illustration t={t} index={index} />
+        <Illustration t={t} index={index} locale={locale} />
       </div>
       <div className={s.tools}>
+        <small>{zarookExample[locale]}</small>
         <span>{label}</span>
         <div role="group" aria-label={label}>
           {options.map((title, i) => (

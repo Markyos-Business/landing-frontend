@@ -1,3 +1,5 @@
+import { ZarookLogo } from "@/components/ui/brand/ZarookLogo";
+import { zarookColors, zarookExample, zarookFoam } from "@/content/zarook";
 import type { Locale } from "@/lib/i18n/locales";
 import { mockCopy } from "@/content/mocks";
 /*
@@ -24,7 +26,7 @@ import { mockCopy } from "@/content/mocks";
  * and in the hero, where this is the first picture of the product anyone
  * sees, a screen the reader cannot read is the worse trade.
  *
- * It is the same brand either way. Nakhla is a coffee roaster in both
+ * It is the same brand either way. Zarook is a coffee roaster in both
  * editions; only the script it writes in changes, which is the product's
  * own claim demonstrated rather than stated.
  *
@@ -33,16 +35,7 @@ import { mockCopy } from "@/content/mocks";
  * literal is a word that never gets translated.
  */
 
-/* The client's palette, sampled from the reference. Local to the mock on
-   purpose: these are one fictional brand's colours, not the site's, and
-   nothing outside this file should be able to reach them. They do not
-   change with the language — a brand's colours are not words. */
-const BRAND = {
-  cream: "#f3e9dc",
-  green: "#2f5d50",
-  gold: "#c9a227",
-  brown: "#6b3e26",
-};
+const BRAND = { cream: zarookFoam, coffee: zarookColors[0].hex };
 
 export function BrandHub({ locale }: { locale: Locale }) {
   const { t, dir, lang } = mockCopy(locale);
@@ -66,7 +59,7 @@ export function BrandHub({ locale }: { locale: Locale }) {
         </div>
 
         <span className="mx-auto rounded-[var(--mk-r-status)] bg-[var(--surface-2)] px-3 py-1 text-[length:var(--fs-eyebrow)] text-[var(--text-muted)]">
-          {h.url}
+          {h.url} · {zarookExample[locale]}
         </span>
 
         {/* The product's own language toggle, inert — it is part of the
@@ -94,7 +87,7 @@ export function BrandHub({ locale }: { locale: Locale }) {
             {h.name}
             <span
               className="grid size-5 place-items-center rounded-full text-[length:var(--fs-eyebrow)] font-medium"
-              style={{ background: BRAND.brown, color: BRAND.cream }}
+              style={{ background: BRAND.coffee, color: BRAND.cream }}
             >
               {h.initial}
             </span>
@@ -138,32 +131,22 @@ export function BrandHub({ locale }: { locale: Locale }) {
                 className="grid h-full w-full place-items-center"
                 style={{ background: BRAND.cream }}
               >
-                <span
-                  className="border border-dashed px-3 py-1 text-[0.875rem] font-medium"
-                  style={{ color: BRAND.brown, borderColor: `${BRAND.brown}66` }}
-                >
-                  {h.name}
-                </span>
+                <span className="w-3/4"><ZarookLogo locale={locale} /></span>
               </div>
             </Specimen>
 
             <Specimen caption={h.captions.symbol}>
               <div
                 className="grid h-full w-full place-items-center"
-                style={{ background: BRAND.brown }}
+                style={{ background: BRAND.coffee }}
               >
-                <span
-                  className="grid size-7 place-items-center rounded-full text-[0.75rem] font-medium"
-                  style={{ background: BRAND.cream, color: BRAND.brown }}
-                >
-                  {h.initial}
-                </span>
+                <span className="w-1/3"><ZarookLogo locale={locale} ground="maroon" symbol /></span>
               </div>
             </Specimen>
 
             <Specimen caption={h.captions.colour}>
               <div className="flex h-full w-full">
-                {[BRAND.cream, BRAND.green, BRAND.gold, BRAND.brown].map((c) => (
+                {[BRAND.cream, ...zarookColors.map(color => color.hex)].map((c) => (
                   <span key={c} className="flex-1" style={{ background: c }} />
                 ))}
               </div>

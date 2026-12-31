@@ -7,17 +7,17 @@ function projects(locale: Locale): [string, string, string][] {
   const t = localize(locale);
   return [
     [
-      t("نخلة", "Nakhla"),
+      t("زاروك", "Zarook"),
       t("مراجعة الموجز", "Review brief"),
       t("الاكتشاف", "Discovery"),
     ],
     [
-      t("بيت السدو", "Sadu House"),
+      t("متجر أثاث", "Furniture shop"),
       t("اختيار الخطوط", "Choose fonts"),
       t("الهوية", "Identity"),
     ],
     [
-      t("مدار", "Madar"),
+      t("تطبيق مواعيد", "Scheduling app"),
       t("اعتماد الدليل", "Approve guide"),
       t("التسليم", "Handoff"),
     ],
@@ -64,7 +64,7 @@ export function capturePanel(id: string, locale: Locale): Panel | undefined {
           ],
           [
             t("دليل الهوية", "Brand guidelines"),
-            "nakhla.markyos.com",
+            "zarook.markyos.com",
             t("منشور", "Published"),
           ],
         ],
@@ -102,7 +102,7 @@ export function capturePanel(id: string, locale: Locale): Panel | undefined {
             t("السؤال", "Question"),
             t("كيف ننادي العميل؟", "What do we call our customers?"),
           ],
-          [t("الإجابة", "Answer"), t("ضيوفنا", "Our guests")],
+          [t("الإجابة", "Answer"), t("طلاب", "Students")],
           [t("المصدر", "Source"), t("قاموس البراند", "Brand glossary")],
         ],
       };
