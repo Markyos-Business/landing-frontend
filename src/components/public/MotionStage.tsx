@@ -16,7 +16,11 @@ const panels = "[data-preview-panel], [data-swap]";
 export function MotionStage() {
   const pathname = usePathname();
 
-  useEffect(smoothWheel, [pathname]);
+  useEffect(() => {
+    // Keep the home intro and animated hero on the browser's native scroll path.
+    if (pathname === "/" || pathname === "/en" || pathname === "/ar") return;
+    return smoothWheel();
+  }, [pathname]);
 
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
