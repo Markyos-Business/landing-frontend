@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { content, type Article, type Collection } from "@/lib/content";
+import { withZarookNamingExample } from "@/content/editorial/zarook-naming-example";
 import { publishedLinks } from "./published-links";
 import { localeHref } from "@/lib/i18n/href";
 import type { Locale } from "@/lib/i18n/locales";
@@ -45,7 +46,10 @@ export async function ArticleView({
   locale: Locale;
   post: Article;
 }) {
-  const body = await publishedLinks(post.body, async (target) => Boolean(await content.getArticle(target)));
+  const articleBody = collection === "blog" && post.slug === "bilingual-brand-naming"
+    ? withZarookNamingExample(post.body, locale)
+    : post.body;
+  const body = await publishedLinks(articleBody, async (target) => Boolean(await content.getArticle(target)));
   const copy = COLLECTIONS[collection][locale];
   const features = collection === "blog" ? featureLinks[post.slug] : undefined;
   const ui = UI[locale];
