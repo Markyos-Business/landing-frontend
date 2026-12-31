@@ -63,8 +63,10 @@
   white-space: nowrap;
   color: var(--text-secondary);
 }
-.column button:is(:hover, :focus-visible, [aria-selected=true]) { border-color: var(--mk-line-strong); }
-.column button[aria-selected=true] { background: var(--mk-solid); }
+@media (hover: hover) {
+  .column button[aria-selected=false]:hover { background-color: var(--mk-hover); }
+}
+.column button[aria-selected=true] { border-color: var(--mk-line-strong); background: var(--mk-solid); }
 .column button[aria-selected=true] img { filter: brightness(0) invert(1); }
 .column button[aria-selected=true] .caption { color: var(--mk-text-1); font-weight: 500; }
 .openai, .claude, .mcp {

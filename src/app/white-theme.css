@@ -216,7 +216,7 @@ html, body {
   --mk-chatgpt: #10A37F;
   --mk-claude: #D97757;
   --mk-grain: url("/brand/patterns/grain.webp");
-  --mk-hover-outline: inset 0 0 0 1px var(--mk-line-strong);
+  --mk-hover: #F1F2F4;
   --mk-ease: cubic-bezier(.45, 0, .15, 1);
   --mk-h1: clamp(34px, 4.35vw, 58px);
   --mk-h2: clamp(27px, 3.05vw, 40px);
@@ -234,14 +234,19 @@ html, body {
   align-items: center;
   padding-block: 4px;
 }
+.mk-announce-link, .mk-footer nav a, .mk-footer a[lang], main a.mk-text-action {
+  padding-inline: 7px;
+  margin-inline: -7px;
+  border-radius: 7px;
+  transition: background-color var(--mk-press);
+}
 @media (hover: hover) {
   .mk-announce-link:hover, .mk-footer nav a:hover, .mk-footer a[lang]:hover,
-  main nav a.mk-tap:hover, main a.mk-text-action:hover {
+  main a.mk-text-action:hover {
     opacity: 1;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 5px;
+    background-color: var(--mk-hover);
   }
+  main nav a.mk-tap:hover { color: var(--mk-text-1); }
   .mk-prose a:hover { text-decoration-thickness: 2px; }
 }
 @media (pointer: coarse) {
@@ -280,8 +285,8 @@ html, body {
   color: var(--mk-text-1);
   box-shadow: inset 0 0 0 1px var(--mk-line);
 }
-.mk-btn:is(.mk-outline,.mk-deep-outline):hover {
-  box-shadow: var(--mk-hover-outline);
+@media (hover: hover) {
+  .mk-btn:is(.mk-outline,.mk-deep-outline):hover { background-color: var(--mk-hover); }
 }
 .mk-btn::after { content: none; }
 @media (prefers-reduced-motion: no-preference) {

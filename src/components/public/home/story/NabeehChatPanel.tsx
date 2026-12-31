@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Icon, NabeehFace, type NabeehState } from "@/components/ui";
 import type { Locale } from "@/lib/i18n/locales";
 import { localeHref } from "@/lib/i18n/href";
+import { AnimatedNabeeh } from "@/components/ui/brand/AnimatedNabeeh";
 import { NabeehMotion } from "./NabeehMotion";
 import { PreviewTabs } from "./PreviewTabs";
 import css from "./NabeehPreview.module.css";
@@ -57,12 +58,17 @@ export function NabeehChatPanel({ locale, label, turns, children, action }: {
           <div className={css.header}>
             <div>
               <strong>{ar ? "المساعد نبيه" : "Nabeeh"}</strong>
-              <span>{ar ? "معاينة تفاعلية" : "Interactive preview"}</span>
-              <button type="button" onClick={() => select(active)}>
+              {action ? <span>{ar ? "معاينة تفاعلية" : "Interactive preview"}</span> :
+                <span className={css.hint}>{ar ? "اضغط على نبيه لسؤال آخر" : "Tap Nabeeh for another question"}</span>}
+              <button className={css.replay} type="button" onClick={() => select(active)}>
                 <Icon name="history" size={16} />{ar ? "إعادة" : "Replay"}
               </button>
             </div>
-            <NabeehMotion locale={locale} scene={action ? "asks" : "notices"} paused={thinking} />
+            {action ? <NabeehMotion locale={locale} scene="asks" paused={thinking} /> : (
+              <AnimatedNabeeh className={css.ask} locale={locale} state={thinking ? "thinking" : turn.state}
+                label={ar ? "سؤال آخر لنبيه" : "Ask Nabeeh another question"}
+                onNext={() => select(next)} />
+            )}
           </div>
           <div className={css.log} aria-live="polite" aria-atomic="true" aria-busy={thinking}>
             <p className={css.question}>{turn.question}</p>

@@ -236,8 +236,11 @@
     color 0.2s,
     background-color 0.2s;
 }
-.choices button:hover {
-  background: var(--surface-2);
+@media (hover: hover) {
+  .choices button[aria-pressed="false"]:hover, .topics button[aria-pressed="false"]:hover {
+    background-color: var(--mk-hover);
+    color: var(--mk-text-1);
+  }
 }
 .choices button[aria-pressed="true"] {
   color: var(--surface-0);
@@ -264,10 +267,8 @@
   color: var(--text-muted);
   position: relative;
 }
-.topics button:hover strong, .choices button:hover { font-weight: 700; }
 .topics button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--mk-line-strong); }
-.topics button[aria-pressed="true"],
-.topics button:hover {
+.topics button[aria-pressed="true"] {
   color: var(--text);
 }
 .index {
@@ -406,12 +407,14 @@
   rotate: 45deg;
 }
 .accordion i {
-  transition: rotate 0.24s;
+  transition: rotate 0.24s, background-color var(--mk-press);
+  border-radius: 50%;
+  padding: 6px;
 }
 .accordion details[open] summary { color: var(--mk-text-1); }
 @media (hover: hover) {
-  .accordion summary:hover:not(:focus-visible) {
-    font-weight: 700;
+  .accordion summary:hover i {
+    background-color: var(--mk-hover);
   }
 }
 .accordion p {

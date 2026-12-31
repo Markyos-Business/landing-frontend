@@ -588,7 +588,9 @@ export const pricingStyles = [
     "white-space": "nowrap",
     "cursor": "pointer",
   } },
-  { ".mk-bill-item:hover": { "font-weight": "700" } },
+  { "@media (hover: hover)": {
+    ".mk-bill-item[aria-checked=\"false\"]:hover": { "background-color": "var(--mk-hover)", "color": "var(--mk-text-1)" },
+  } },
   { ".mk-bill-item[aria-checked=\"true\"]": {
     "background": "var(--mk-solid)",
     "color": "var(--mk-solid-ink)",

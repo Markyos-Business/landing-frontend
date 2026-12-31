@@ -35,14 +35,15 @@
   border-radius: 10px;
   cursor: pointer;
 }
-.navigation button[aria-expanded="true"] { box-shadow: var(--mk-hover-outline); }
+.navigation > a, .navigation button, .actions > a:not(:global(.mk-btn)), .columns a {
+  transition: background-color var(--mk-press);
+}
+.navigation button[aria-expanded="true"] { background: var(--mk-hover); }
 @media (hover: hover) {
-  .navigation > a:hover, .navigation button:hover { box-shadow: inset 0 0 0 1px var(--hairline-strong); }
-  .actions > a:not(:global(.mk-btn)):hover {
-    text-decoration: underline;
-    text-underline-offset: 6px;
+  .navigation > a:hover, .navigation button:hover,
+  .actions > a:not(:global(.mk-btn)):hover, .columns a:hover {
+    background-color: var(--mk-hover);
   }
-  .columns a:hover { box-shadow: var(--mk-hover-outline); }
 }
 .navigation button i { transition: transform var(--mk-appear) var(--mk-ease); }
 .navigation button[aria-expanded="true"] i { transform: rotate(180deg); }
@@ -147,24 +148,4 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .header, .panel, .toggle i, .navigation button i { transition: none; }
-}
-
-@keyframes reading { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .header::after {
-      content: "";
-      position: absolute;
-      pointer-events: none;
-      inset-inline: 0;
-      inset-block-end: -1px;
-      height: 2px;
-      background: var(--mk-text-1);
-      transform: scaleX(0);
-      transform-origin: left;
-      animation: reading linear both;
-      animation-timeline: scroll(root block);
-    }
-    .header:dir(rtl)::after { transform-origin: right; }
-  }
 }

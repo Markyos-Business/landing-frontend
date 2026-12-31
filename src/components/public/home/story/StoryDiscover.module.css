@@ -123,7 +123,9 @@
   margin-inline: 4px;
   border-radius: 10px;
 }
-.weeks button:hover { font-weight: 700; }
+@media (hover: hover) {
+  .weeks button[aria-pressed="false"]:hover { background-color: var(--mk-hover); color: var(--mk-text-1); }
+}
 .weeks button[aria-pressed="true"] {
   background: var(--mk-solid);
   color: var(--mk-solid-ink);

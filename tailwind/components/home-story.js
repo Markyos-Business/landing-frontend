@@ -90,8 +90,8 @@ export const homeStoryStyles = [
     "background": "var(--canvas)",
     "box-shadow": "inset 0 0 0 1px var(--hairline-strong), var(--shadow-small)",
   } },
-  { "a.mk-hs-card:hover": {
-    "box-shadow": "inset 0 0 0 1px var(--mk-blue-edge), var(--shadow-panel)",
+  { "@media (hover: hover)": {
+    "a.mk-hs-card:hover": { "background-color": "var(--mk-hover)" },
   } },
   { ".mk-hs-card-title": {
     "margin": "0",

@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { NabeehFace } from "@/components/ui";
+import { AnimatedNabeeh } from "@/components/ui/brand/AnimatedNabeeh";
 import type { Locale } from "@/lib/i18n/locales";
 import { PreviewTabs } from "../home/story/PreviewTabs";
 import css from "../home/story/NabeehPreview.module.css";
@@ -29,7 +29,7 @@ export function NabeehHubStage({
   const current = rows[active];
   const moods = ["asking", "flagging", "listening", "thinking", "resting", "asking"] as const;
   return (
-    <div className={css.orb}>
+    <div className={css.orb} data-preview>
       <PreviewTabs id={id} locale={locale} active={active} select={setActive}
         className="mk-page-dir" label={locale === "ar" ? "المساعد نبيه" : "Nabeeh"}
         items={rows.map(row => <>{row.where} {row.comingSoon && <small>{comingLabel}</small>}</>)} />
@@ -39,7 +39,9 @@ export function NabeehHubStage({
           {current.forWho && <small>{forLabel} {current.forWho} </small>}
           {current.what}
         </p>
-        <NabeehFace locale={locale} boxed={false} state={moods[active]} size={300} label="" />
+        <AnimatedNabeeh className={css.explore} locale={locale} state={moods[active] ?? "resting"}
+          label={locale === "ar" ? "استكشف دور نبيه التالي" : "Explore Nabeeh’s next role"}
+          onNext={() => setActive((active + 1) % rows.length)} />
       </div>
     </div>
   );

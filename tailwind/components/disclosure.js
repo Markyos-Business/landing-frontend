@@ -43,7 +43,11 @@ export const disclosureStyles = [
     },
   } },
   { "@media (hover: hover) and (pointer: fine)": {
-    ".mk-faq-summary:hover > span:first-child": { "font-weight": "700" },
-    ".mk-faq-summary:hover > :last-child": { "color": "var(--mk-text-1)" },
+    ".mk-faq-summary:hover > :last-child": {
+      "color": "var(--mk-text-1)",
+      "background-color": "var(--mk-hover)",
+      "border-radius": "50%",
+      "box-shadow": "0 0 0 6px var(--mk-hover)",
+    },
   } },
 ];

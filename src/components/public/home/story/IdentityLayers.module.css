@@ -30,25 +30,6 @@
 .about { aspect-ratio: 1; position: relative; }
 .home svg, .about svg { width: 100%; height: 100%; display: block; }
 .home:dir(ltr) { transform: scaleX(-1); }
-.home::before, .about::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    var(--mk-grain) repeat,
-    radial-gradient(ellipse 39% 39% at 33% 28%, rgb(255 190 118 / .95), transparent 91%),
-    radial-gradient(ellipse 30% 48% at 15% 51%, rgb(255 128 105 / .9), transparent),
-    radial-gradient(ellipse 49% 50% at 32% 74%, rgb(148 128 248 / .9), transparent),
-    radial-gradient(ellipse 38% 42% at 66% 61%, rgb(146 208 216 / .7), transparent);
-  background-blend-mode: soft-light, normal, normal, normal, normal;
-  background-color: white;
-  mask-image: radial-gradient(ellipse 54% 51% at 42% 50%, transparent 31%, black 56%, transparent 100%);
-}
-.about::before {
-  mask-image: radial-gradient(closest-side, transparent 25%, black 63%, transparent);
-}
-.home svg, .about svg { position: relative; }
-.home :global(.mk-contours) { opacity: .78; }
 
 @keyframes echo { to { transform: rotate(1turn); } }
 @keyframes turn {
@@ -105,19 +86,9 @@
   from { transform: rotate(0) scale(1); }
   to { transform: rotate(-24deg) scale(1.2); }
 }
-@keyframes orbit {
-  from { transform: rotate(0); }
-  to { transform: rotate(65deg); }
-}
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .home { view-timeline-name: --echo; }
-    .home::before {
-      transform-origin: 42% 50%;
-      animation: orbit ease-in-out both;
-      animation-timeline: --echo;
-      animation-range: exit 0% exit 100%;
-    }
     .home :global(.mk-contours) {
       animation: unwind ease-in-out both;
       animation-timeline: --echo;
