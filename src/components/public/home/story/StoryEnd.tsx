@@ -16,7 +16,7 @@ export function StoryFounder({ copy }: { copy: HomeCopy["founder"] }) {
           </footer>
         </blockquote>
         <div className={css.echo} aria-hidden="true">
-          <Image unoptimized src="/brand/patterns/markyos-pattern-echo-ink-v1.svg" width={1920} height={1080} alt="" />
+          <Image unoptimized src="/brand/patterns/markyos-pattern-echo-founder.svg" width={1920} height={1080} alt="" />
         </div>
       </div>
     </section>
