@@ -1,27 +1,21 @@
-.intro[open] {
+.intro {
   position: fixed;
   inset: 0;
-  margin: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  max-height: none;
-  border: 0;
-  padding: 0;
+  z-index: 100;
   display: grid;
   place-items: center;
   grid-template-columns: minmax(0, 1fr);
-  color: var(--mk-text-1);
   background: white;
-  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
 }
-.intro:focus { outline: none; }
-.intro::backdrop { background: transparent; }
+.intro[data-active] { opacity: 1; }
 .intro video {
   width: min(710px, 100vw);
   max-width: none;
   max-height: 85dvh;
   object-fit: contain;
-  /* Bring the video white point up to the surrounding canvas. */
-  filter: contrast(1.03);
+}
+@media (prefers-reduced-motion: reduce), print {
+  .intro { display: none; }
 }

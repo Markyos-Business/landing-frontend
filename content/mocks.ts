@@ -158,7 +158,7 @@ export type MockCopy = {
    * Four of one studio's projects, each at a different stage, which is the
    * whole claim of /solutions/client-projects in one picture: you can see
    * where everything stands without opening anything. The client names are
-   * invented and stay as they are in both editions — a Gulf studio's book
+   * illustrative and localized in both editions — a Gulf studio's book
    * has Arabic and Latin names in it either way.
    */
   board: {
@@ -499,9 +499,9 @@ const EN: MockCopy = {
     columns: { client: "Client", stage: "Stage", waiting: "Waiting on", moved: "Moved" },
     rows: [
       { client: "Zarook", stage: "Design", tone: "live", waiting: "You", moved: "2d" },
-      { client: "مجموعة الواحة", clientAr: true, stage: "Discovery", tone: "waiting", waiting: "Client", moved: "6d" },
-      { client: "Harbour Dental", stage: "Guideline", tone: "review", waiting: "Client sign-off", moved: "1d" },
-      { client: "Tilal Realty", stage: "Handed over", tone: "done", waiting: "Nobody", moved: "12 Sep" },
+      { client: "Retail group", stage: "Discovery", tone: "waiting", waiting: "Client", moved: "6d" },
+      { client: "Dental clinic", stage: "Guideline", tone: "review", waiting: "Client sign-off", moved: "1d" },
+      { client: "Real estate office", stage: "Handed over", tone: "done", waiting: "Nobody", moved: "12 Sep" },
     ],
   },
 
@@ -510,7 +510,7 @@ const EN: MockCopy = {
     hub: "Zarook",
     hubUrl: "zarook.markyos.com",
     ownerLabel: "Owner",
-    ownerFrom: "Mirkaz Studio",
+    ownerFrom: "Design studio",
     ownerTo: "Zarook",
     rows: [
       { label: "Your role after handover", value: "Editor" },
@@ -818,9 +818,9 @@ const AR: MockCopy = {
     columns: { client: "العميل", stage: "المرحلة", waiting: "بانتظار", moved: "آخر تحديث" },
     rows: [
       { client: "زاروك", clientAr: true, stage: "التصميم", tone: "live", waiting: "أنت", moved: "يومان" },
-      { client: "مجموعة الواحة", clientAr: true, stage: "الاكتشاف", tone: "waiting", waiting: "العميل", moved: "6 أيام" },
-      { client: "Harbour Dental", stage: "الدليل", tone: "review", waiting: "اعتماد العميل", moved: "يوم" },
-      { client: "عقارات تلال", clientAr: true, stage: "سُلّم", tone: "done", waiting: "لا أحد", moved: "12 سبتمبر" },
+      { client: "مجموعة متاجر", clientAr: true, stage: "الاكتشاف", tone: "waiting", waiting: "العميل", moved: "6 أيام" },
+      { client: "عيادة أسنان", clientAr: true, stage: "الدليل", tone: "review", waiting: "اعتماد العميل", moved: "يوم" },
+      { client: "مكتب عقاري", clientAr: true, stage: "سُلّم", tone: "done", waiting: "لا أحد", moved: "12 سبتمبر" },
     ],
   },
 
@@ -829,7 +829,7 @@ const AR: MockCopy = {
     hub: "زاروك",
     hubUrl: "zarook.markyos.com",
     ownerLabel: "المالك",
-    ownerFrom: "استوديو مركز",
+    ownerFrom: "استوديو تصميم",
     ownerTo: "زاروك",
     rows: [
       { label: "دورك بعد التسليم", value: "محرّر" },

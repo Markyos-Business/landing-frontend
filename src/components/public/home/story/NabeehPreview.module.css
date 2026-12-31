@@ -21,6 +21,9 @@
   text-align: start;
   color: var(--mk-text-3);
 }
+.chooser { border-block-start: 1px solid var(--mk-line); margin-block-start: 24px; padding-block-start: 16px; }
+.chooser .options { display: flex; flex-wrap: wrap; gap: 6px; margin-block-start: 12px; }
+.chooser .options button { min-height: 44px; padding-inline: 14px; font-size: 15px; }
 .options small { font-weight: 400; font-size: 15px; }
 .orb [role="tab"] {
   min-height: 44px;
@@ -60,8 +63,10 @@
   justify-content: space-between;
 }
 .header > div:first-child { padding-block-end: 8px; }
-.header strong, .header span { display: block; }
+.header strong, .header > div:first-child > span { display: block; }
+.characterButton { display: block; align-self: flex-end; border-start-start-radius: 50%; border-start-end-radius: 50%; }
 .character {
+  display: block;
   position: relative;
   align-self: flex-end;
   width: clamp(106px, 12vw, 140px);
@@ -82,7 +87,7 @@
   .character video[data-playing] { opacity: 1; }
   .character:has(video[data-playing]) img { visibility: hidden; }
 }
-.header span, .reply small, .footer { color: var(--mk-text-3); font-size: 15px; }
+.header > div:first-child > span, .reply small, .footer { color: var(--mk-text-3); font-size: 15px; }
 .replay {
   margin-inline-start: -10px;
   gap: 6px;
@@ -105,6 +110,19 @@
 .reply { align-self: flex-end; max-width: 92%; gap: 12px; align-items: flex-start; }
 .reply strong { display: block; font-size: 18px; line-height: 1.7; }
 .reply p { color: var(--mk-text-3); }
+.source { margin-block-start: 6px; font-size: 15px; color: var(--mk-text-3); }
+.source summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-height: 44px;
+  list-style: none;
+  cursor: pointer;
+}
+.source summary::-webkit-details-marker { display: none; }
+.source[open] summary i:last-child { rotate: 180deg; }
+.source p { border-inline-start: 1px solid var(--mk-line-strong); padding-inline-start: 11px; }
 .reply small { gap: 7px; margin-block-start: 8px; }
 .prompt {
   margin: 0 18px 18px;
@@ -133,9 +151,13 @@
   .explore { margin-block-start: 12px; width: min(220px, 100%); }
   .orb [role="tab"] { padding-inline: 12px; font-size: 16px; }
 }
+@media (max-width: 600px) {
+  .layout[data-inline-topics] :global(.mk-chat-copy) { gap: 16px; }
+  .layout[data-inline-topics] :global(.mk-chat-copy) h1:dir(rtl) { max-inline-size: none; }
+}
 @media (max-width: 480px) {
   .header { padding-inline: 14px; gap: 6px; }
-  .header span { display: none; }
+  .header > div:first-child > span { display: none; }
   .log { padding: 18px; }
   .layout { font-size: 16px; }
   .footer a { display: inline-flex; align-items: center; min-height: 44px; }

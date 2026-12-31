@@ -29,7 +29,7 @@ export function StoryHero({ copy, locale }: { copy: HomeCopy["hero"]; locale: Lo
         </div>
         <HomeLines variant="home" />
       </div>
-      <div className={css.demo} data-preview-panel>
+      <div className={css.demo}>
         <div>
           <strong className={css.owner}><span>{m.studio.split(" ").at(-1)?.[0]}</span>{m.studio}</strong>
           <ul>{m.nav.map(item => <li key={item}>{item}</li>)}</ul>

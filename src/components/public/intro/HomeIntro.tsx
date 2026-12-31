@@ -1,17 +1,16 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
-import type { Locale } from "@/lib/i18n/locales";
+import { useEffect, useRef } from "react";
 import css from "./HomeIntro.module.css";
 
-export function HomeIntro({ locale }: { locale: Locale }) {
-  const dialog = useRef<HTMLDialogElement>(null);
+export function HomeIntro() {
+  const intro = useRef<HTMLDivElement>(null);
 
-  useLayoutEffect(() => {
-    const layer = dialog.current;
+  useEffect(() => {
+    const layer = intro.current;
     const video = layer?.querySelector("video");
     const calm = matchMedia("(prefers-reduced-motion: reduce)");
-    if (!layer || !video || !layer.showModal || calm.matches || location.hash || scrollY > 0) return;
+    if (!layer || !video || calm.matches || location.hash || scrollY > 0) return;
 
     const key = "mk-home-mark-v5";
     try {
@@ -22,40 +21,35 @@ export function HomeIntro({ locale }: { locale: Locale }) {
 
     const controller = new AbortController();
     const { signal } = controller;
-    function dismiss() {
+    const dismiss = () => {
       controller.abort();
       window.clearTimeout(timer);
-      video?.pause();
-      if (layer?.open) layer.close();
-    }
+      delete layer.dataset.active;
+      video.pause();
+    };
 
     video.addEventListener("playing", () => {
+      layer.dataset.active = "";
       try { sessionStorage.setItem(key, "1"); } catch { /* Storage may be blocked. */ }
     }, { once: true, signal });
-    video.addEventListener("ended", () => {
-      const fade = layer.animate({ opacity: [1, 0] }, { duration: 160, fill: "forwards" });
-      fade.onfinish = dismiss;
-    }, { signal });
+    video.addEventListener("ended", dismiss, { signal });
     video.addEventListener("error", dismiss, { signal });
-    layer.addEventListener("cancel", dismiss, { signal });
-    layer.addEventListener("click", dismiss, { signal });
     window.addEventListener("wheel", dismiss, { passive: true, signal });
-    window.addEventListener("touchmove", dismiss, { passive: true, signal });
+    window.addEventListener("pointerdown", dismiss, { passive: true, signal });
+    window.addEventListener("scroll", dismiss, { passive: true, signal });
     window.addEventListener("keydown", dismiss, { signal });
     window.addEventListener("pagehide", dismiss, { signal });
     calm.addEventListener("change", dismiss, { signal });
 
     const timer = window.setTimeout(dismiss, 2300);
-    layer.showModal();
-    layer.focus({ preventScroll: true });
     video.src = "/brand/motion/intro-mark.mp4";
     video.play().catch(() => { if (!signal.aborted) dismiss(); });
     return dismiss;
-  }, [locale]);
+  }, []);
 
   return (
-    <dialog ref={dialog} className={css.intro} aria-label={locale === "ar" ? "ماركيوس" : "Markyos"}>
-      <video muted playsInline aria-hidden="true" />
-    </dialog>
+    <div ref={intro} className={css.intro} aria-hidden="true">
+      <video muted playsInline preload="none" />
+    </div>
   );
 }

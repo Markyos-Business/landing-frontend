@@ -53,7 +53,7 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd graph={graph} />
-      <HomeIntro locale={locale} />
+      <HomeIntro />
       <StoryHero copy={copy.hero} locale={locale} />
       {/* Order, pre-launch pass (19 Dec 2026): problem, then Nabeeh answering
           it, then the project workflow, the assets, and the same brand

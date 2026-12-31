@@ -43,12 +43,12 @@ export function NabeehMotion({ locale, scene, paused }: {
   }, [scene, paused]);
 
   return (
-    <div className={css.character} aria-hidden="true">
+    <span className={css.character} aria-hidden="true">
       <NabeehFace locale={locale} state={scene === "asks" ? "asking" : "flagging"}
         boxed={false} size={140} label="" />
       <video ref={ref} muted playsInline preload="none"
         onPlaying={event => event.currentTarget.setAttribute("data-playing", "")}
         onError={event => event.currentTarget.removeAttribute("data-playing")} />
-    </div>
+    </span>
   );
 }

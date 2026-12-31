@@ -64,7 +64,7 @@ try {
         actions++;
       }
       if (path.endsWith("/platform/nabeeh")) {
-        const face = page.locator("main svg[data-state]").first().locator("..");
+        const face = page.getByRole("button", { name: /اسأل نبيه سؤالًا آخر|Ask Nabeeh another question/u }).first();
         await face.press("Enter");
         const source = page.locator("main [role=tabpanel] summary").first();
         await source.click();

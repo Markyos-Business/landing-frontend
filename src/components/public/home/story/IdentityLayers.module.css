@@ -1,7 +1,7 @@
 .hero { display: grid; grid-template-columns: minmax(0,1fr); overflow: clip; }
 @media (min-width: 981px) {
   .hero > * { grid-area: 1 / 1; }
-  .home { contain: size; justify-self: end; }
+  .home { contain: size paint; justify-self: end; }
 }
 .wrap, .demo {
   width: min(1120px, 100% - 2 * var(--mk-gutter));
@@ -25,21 +25,23 @@
 .note a { color: var(--mk-text-1); font-weight: 500; }
 .home, .about { pointer-events: none; color: var(--mk-text-1); }
 .home {
+  position: relative;
   width: 54%;
+  overflow: clip;
   mask-image: linear-gradient(to left, transparent 12%, black 34%);
 }
 .about { aspect-ratio: 1; position: relative; }
-.home svg, .about svg { width: 100%; height: 100%; display: block; }
+.homeCore { position: absolute; inset: 0; }
+.homeCore svg, .about svg { width: 100%; height: 100%; display: block; }
+.homeContours { object-fit: cover; }
 .home:dir(ltr) { transform: scaleX(-1); }
 
-@keyframes echo { to { transform: rotate(1turn); } }
 @keyframes turn {
   0%,18%,84%,100% { transform: rotate(0); }
   42%,58% { transform: rotate(var(--a)); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .home :global(.mk-hl) { animation: echo var(--period) linear infinite; }
-  .home, .about { content-visibility: auto; }
+  .about { content-visibility: auto; }
   .about :global(.mk-hl) { animation: turn 9s var(--mk-ease) infinite; }
 }
 .demo {
@@ -82,22 +84,13 @@
   .note a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
-/* Scroll drives the outer group independently of the slow, continuous echo. */
-@keyframes unwind {
-  from { transform: rotate(0) scale(1); }
-  to { transform: rotate(-24deg) scale(1.2); }
+@keyframes driftContours {
+  from { transform: scale(1.04) translateX(-0.8%); }
+  to { transform: scale(1.04) translateX(0.8%); }
 }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .home { view-timeline-name: --echo; }
-    .home :global(.mk-contours) {
-      animation: unwind ease-in-out both;
-      animation-timeline: --echo;
-      animation-range: exit 0% exit 100%;
-    }
-  }
+@media (max-width: 980px) and (prefers-reduced-motion: no-preference) {
+  .homeContours { animation: driftContours 18s ease-in-out infinite alternate; }
 }
-
 
 .sequence {
   position: relative;
