@@ -638,17 +638,7 @@ body:has(.mk-announce) .ct-workspace {
   display: block;
   block-size: 0.8em;
   margin-block-end: 0.42em;
-  background: linear-gradient(
-    to right,
-    #35245d 0 12.5%,
-    #6741bd 12.5% 25%,
-    #4968e5 25% 37.5%,
-    #20a6c6 37.5% 50%,
-    #3dc7a0 50% 62.5%,
-    #f6ce59 62.5% 75%,
-    #fa894d 75% 87.5%,
-    #e74d70 87.5% 100%
-  );
+  background: var(--mk-palette-strip);
 }
 .ct-top h1::before {
   block-size: 6px;

@@ -63,11 +63,13 @@ export function Footer({ copy, locale, hidden }: { copy: FooterCopy; locale: Loc
                   `.mk-tap`'s 44px hit area overlapped its neighbour by 8px
                   on the desktop pitch (A11Y-4). */}
               <ul className="space-y-0">
-                {/* Pages with nothing published yet are left out (emptySections). */}
+                {/* A short page exposes the whole link directory on load. Fetch
+                    each destination on navigation to avoid speculative request bursts. */}
                 {column.links.filter((link) => !hidden?.has(link.href)).map((link) => (
                   <li key={`${column.heading}-${link.label}`}>
                     <Link
                       href={localeHref(locale, link.href)}
+                      prefetch={false}
                       className="mk-bidi mk-tap block py-[0.4375rem] [@media(pointer:coarse)]:py-3 text-[length:var(--fs-ui)] text-[var(--text-muted)] transition-colors hover:text-[var(--mk-blue-ink)]"
                     >
                       {link.label}

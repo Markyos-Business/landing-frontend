@@ -1,12 +1,12 @@
 export const transitionStyles = [
-  /* One crossfade per navigation. Keep headings and sticky chrome still. */
+  /* Keep the header still while the next page eases into place. */
   { "@keyframes mk-page-leave": { "to": { "opacity": "0" } } },
-  { "@keyframes mk-page-enter": { "from": { "opacity": "0" } } },
+  { "@keyframes mk-page-enter": { "from": { "opacity": "0", "translate": "0 8px" } } },
   { "::view-transition-old(.mk-page-out)": {
-    "animation": "160ms var(--mk-ease) both mk-page-leave",
+    "animation": "160ms ease-in both mk-page-leave",
   } },
   { "::view-transition-new(.mk-page-in)": {
-    "animation": "var(--mk-appear) var(--mk-ease) both mk-page-enter",
+    "animation": "320ms 35ms var(--mk-ease) both mk-page-enter",
   } },
   { "::view-transition": {
     "pointer-events": "none",
@@ -66,7 +66,7 @@ export const transitionStyles = [
     } },
     /* Above-the-fold clock cascades work in every browser, not only view() engines */
     { ".mk-load, .mk-seq-load > *": {
-      "animation": "mk-stagger-up var(--mk-rise) var(--mk-ease) backwards",
+      "animation": "mk-stagger-up 540ms ease-out backwards",
     } },
     { ".mk-seq-load > :nth-child(2)": {
       "animation-delay": "90ms",

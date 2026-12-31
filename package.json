@@ -19,6 +19,7 @@
     "check:colors": "node scripts/check-colors.mjs",
     "check:locales": "node --experimental-strip-types --no-warnings scripts/check-locale-parity.mjs",
     "check:design": "node scripts/check-design-rules.mjs",
+    "check:demos": "node scripts/check-demos.mjs",
     "check:pages": "node scripts/check-pages.mjs",
     "check:waitlist": "node scripts/check-waitlist.mjs",
     "check:contact": "node scripts/check-contact.mjs",

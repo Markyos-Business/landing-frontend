@@ -1,4 +1,8 @@
-.hero { position: relative; overflow: clip; }
+.hero { display: grid; grid-template-columns: minmax(0,1fr); overflow: clip; }
+@media (min-width: 981px) {
+  .hero > * { grid-area: 1 / 1; }
+  .home { contain: size; justify-self: end; }
+}
 .wrap, .demo {
   width: min(1120px, 100% - 2 * var(--mk-gutter));
   margin-inline: auto;
@@ -21,9 +25,6 @@
 .note a { color: var(--mk-text-1); font-weight: 500; }
 .home, .about { pointer-events: none; color: var(--mk-text-1); }
 .home {
-  position: absolute;
-  inset-block: 0;
-  inset-inline-end: 0;
   width: 54%;
   mask-image: linear-gradient(to left, transparent 12%, black 34%);
 }

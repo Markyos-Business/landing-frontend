@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { smoothWheel } from "./smoothWheel";
 import { usePathname } from "next/navigation";
 
 const targets = [
@@ -10,10 +11,12 @@ const targets = [
 
 const panels = "[data-preview-panel], [data-swap]";
 
-// Leave scrolling to the browser. Only animate a block the first time it enters,
+// Only animate a block the first time it enters,
 // and never hide server-rendered content while waiting for hydration.
 export function MotionStage() {
   const pathname = usePathname();
+
+  useEffect(smoothWheel, [pathname]);
 
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
@@ -30,16 +33,16 @@ export function MotionStage() {
         // Fast jumps, back navigation and hash links should land on readable content.
         if (calm.matches || el.matches(":focus-within") || entry.boundingClientRect.top < innerHeight * .6) continue;
         const panel = el.matches(panels);
-        if (!panel && (el.matches("h1,h2") || el.querySelector("h1,h2"))) continue;
+        if (!panel && (el.matches("h1,h2") || el.querySelector("h1,h2," + panels))) continue;
         // Stagger adjacent cards, but never displace the page's reading column.
         const card = el.parentElement?.matches(".mk-hs-plans,.mk-hs-resources,.mk-hs-who-grid");
         const motion = el.animate(
           panel || card
-            ? [{ translate: "0 32px", opacity: .4 }, { translate: "0 0", opacity: 1 }]
+            ? [{ translate: "0 20px", opacity: .68 }, { translate: "0 0", opacity: 1 }]
             : [{ opacity: .62 }, { opacity: 1 }],
           { duration: panel || card ? 940 : 620, delay, easing: "cubic-bezier(.2,.65,.26,1)", fill: "backwards" },
         );
-        delay = Math.min(200, delay + 100);
+        delay = Math.min(150, delay + 75);
         active.set(el, motion);
         motion.onfinish = motion.oncancel = () => active.delete(el);
       }
@@ -54,7 +57,7 @@ export function MotionStage() {
       stop();
       if (calm.matches) return;
       for (const el of document.querySelectorAll(selector)) {
-        if (el.getBoundingClientRect().top > innerHeight) observer.observe(el);
+        observer.observe(el);
       }
     };
     const focus = (event: FocusEvent) => {

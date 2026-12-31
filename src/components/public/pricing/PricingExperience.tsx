@@ -292,11 +292,11 @@ export function PricingExperience({
                   onClick={() => {
                     if (row.cardId === "bigger-team") {
                       selectAudience("builders", "studio");
-                      document.getElementById("extras")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                      document.getElementById("extras")?.scrollIntoView({ block: "start" });
                       return;
                     }
                     selectAudience(targetAudience, targetCard);
-                    document.getElementById("plans")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                    document.getElementById("plans")?.scrollIntoView({ block: "start" });
                   }}
                   className="mk-p52-match-row"
                 >

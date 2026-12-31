@@ -215,6 +215,17 @@ html, body {
   --mk-rise: .8s;
   --mk-chatgpt: #10A37F;
   --mk-claude: #D97757;
+  --mk-palette-strip: linear-gradient(
+    to right,
+    #35245d 0 12.5%,
+    #6741bd 12.5% 25%,
+    #4968e5 25% 37.5%,
+    #20a6c6 37.5% 50%,
+    #3dc7a0 50% 62.5%,
+    #f6ce59 62.5% 75%,
+    #fa894d 75% 87.5%,
+    #e74d70 87.5% 100%
+  );
   --mk-grain: url("/brand/patterns/grain.webp");
   --mk-hover: #F1F2F4;
   --mk-ease: cubic-bezier(.45, 0, .15, 1);
@@ -363,13 +374,15 @@ main :is([data-branded],.mk-chat-hero) h1 + p {
   .mk-solutions-grid { grid-template-columns: minmax(0,1fr); gap: 44px; }
 }
 
-main .mk-chat-hero h1:dir(rtl) { max-inline-size: 7.1em; }
+main .mk-chat-hero > .mk-container { padding-block: clamp(28px,4vw,60px) clamp(48px,6vw,88px); }
+main .mk-chat-hero .mk-sh-actions { margin-block-start: 0; }
+main .mk-chat-hero h1:dir(rtl) { max-inline-size: 8em; }
 main :is([data-branded],.mk-chat-hero) nav ol { font-size: 15px; }
 
 /* Tie previews to the first part of their entrance, including when reversing.
    Keep focused content still and leave text and anchor destinations in place. */
 @keyframes mk-preview-enter {
-  from { translate: 0 52px; scale: .954; opacity: .55; }
+  from { translate: 0 26px; scale: .986; opacity: .76; }
   to { translate: 0 0; scale: 1; opacity: 1; }
 }
 @supports (animation-timeline: view()) {
@@ -377,7 +390,7 @@ main :is([data-branded],.mk-chat-hero) nav ol { font-size: 15px; }
     main :is([data-preview-panel],[data-swap]):not(:focus-within) {
       animation: mk-preview-enter cubic-bezier(.24,.44,.3,1) backwards;
       animation-timeline: view(block);
-      animation-range: entry 0% cover 48%;
+      animation-range: entry 0% entry 85%;
     }
   }
 }

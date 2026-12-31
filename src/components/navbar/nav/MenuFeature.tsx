@@ -11,12 +11,15 @@ export function MenuFeature({ feature, locale }: {
 }) {
   const nabeeh = feature.kind === "nabeeh";
   return (
-    <Link className={nabeeh ? css.nabeeh : undefined} href={localeHref(locale, feature.href)}>
-      {nabeeh && <NabeehFace locale={locale} state="listening" size={56} label="" />}
+    <Link className={css.feature} href={localeHref(locale, feature.href)}>
+      {nabeeh ? <NabeehFace locale={locale} state="listening" size={56} label="" /> :
+        <span className={css.palette} aria-hidden="true" />}
       <div>
+        {!nabeeh && <span>{feature.eyebrow}</span>}
         <b>{feature.title}{nabeeh && (locale === "ar" ? "، " : ", ") + feature.eyebrow}</b>
-        <span>{feature.line}</span>
+        <span className={css.description}>{feature.line}</span>
       </div>
+      {!nabeeh && feature.badge && <small>{feature.badge}</small>}
     </Link>
   );
 }

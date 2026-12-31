@@ -45,21 +45,8 @@ function routes() {
   // Internal and non-HTML entries are not pages.
   const pages = all.filter((r) => !r.startsWith("/_") && !path.extname(r));
 
-  const article = /^\/(ar|en)\/(blog|guides|help)\/./;
-  const seen = new Map();
   const out = [];
-
   for (const route of pages) {
-    // Articles share one template, so a handful per collection per locale
-    // tells us what all thirty-two would. check-articles.mjs asks for every
-    // one of them; this one is about layout, and would otherwise spend most
-    // of its time re-checking the same component.
-    if (article.test(route)) {
-      const key = route.split("/").slice(0, 3).join("/");
-      const n = (seen.get(key) ?? 0) + 1;
-      seen.set(key, n);
-      if (n > 2) continue;
-    }
     // Arabic is served unprefixed; /ar/... 301s to it, so check the real URL.
     out.push(route.startsWith("/ar") ? route.slice(3) || "/" : route);
   }
@@ -78,7 +65,7 @@ const PAGES = routes();
 const browser = await launch();
 const problems = [];
 
-for (const vp of VIEWPORTS) {
+await Promise.all(VIEWPORTS.map(async vp => {
   const layouts = new Map();
   const page = await browser.newPage({ viewport: { width: vp.width, height: vp.height } });
   const errors = [];
@@ -143,7 +130,7 @@ for (const vp of VIEWPORTS) {
   }
   await page.close();
   console.log(`  ${vp.name}: ${PAGES.length} pages`);
-}
+}));
 
 await browser.close();
 

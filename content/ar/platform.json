@@ -52,7 +52,7 @@
           {
             "title": "موقع الدليل",
             "text": "دليلٌ يُفتح، لا ملفٌ يُنسى.",
-            "href": "/platform/guideline-sites",
+            "href": "/solutions/guideline-sites",
             "brain": true
           },
           {
@@ -84,12 +84,12 @@
           {
             "title": "صوت العلامة",
             "text": "لغتان، وصوتٌ واحد.",
-            "href": "/platform/brand-voice"
+            "href": "/solutions/brand-voice"
           },
           {
             "title": "فحص النبرة",
             "text": "علامتك، حرفاً بحرف.",
-            "href": "/platform/tone-checker",
+            "href": "/solutions/tone-checker",
             "brain": true
           },
           {

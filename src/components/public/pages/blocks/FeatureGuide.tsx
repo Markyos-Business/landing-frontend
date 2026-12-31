@@ -6,7 +6,8 @@ import type {
 } from "@/content/pages/types";
 import type { Cta } from "@/content/types";
 import type { Locale } from "@/lib/i18n/locales";
-import { Button, Icon, NabeehFace } from "@/components/ui";
+import { NabeehTasks } from "@/components/public/platform/NabeehTasks";
+import { Button, Icon } from "@/components/ui";
 import { BrandConnections } from "../../home/story/BrandScenes";
 import { NabeehHubStage } from "@/components/public/platform/NabeehHubStage";
 import { FeatureRows, RowMedia } from "./HairlineBlocks";
@@ -116,18 +117,19 @@ export function FeatureSection({
         data-plain-list={plainList || undefined}
       >
         <h2 className="mk-h2">{benefits.title}</h2>
-        <ul className={styles.benefits} data-nabeeh={details?.layout === "nabeehHub" || undefined}>
-          {benefits.items.map(({ title, body, icon }, i) => (
-            <li key={title} className="mk-page-dir">
-              {details?.layout === "nabeehHub" ? (
-                <div className={styles.expression}><NabeehFace boxed={false} size={150} locale={locale} label=""
-                  state={(["listening", "flagging", "asking"] as const)[i]} /></div>
-              ) : !plainList && <Icon name={icon} size={30} />}
-              <h3>{title}</h3>
-              <p>{body}</p>
-            </li>
-          ))}
-        </ul>
+        {details?.layout === "nabeehHub" ? (
+          <NabeehTasks items={benefits.items} locale={locale} />
+        ) : (
+          <ul className={styles.benefits}>
+            {benefits.items.map(({ title, body, icon }) => (
+              <li key={title} className="mk-page-dir">
+                {!plainList && <Icon name={icon} size={30} />}
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </li>
+            ))}
+          </ul>
+        )}
         {illustrated && (
           <div className={story.product}>
             {plainList ? (

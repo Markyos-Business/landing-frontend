@@ -9,8 +9,8 @@ export function MegaPanel({ id, hidden, item, locale }: PanelProps) {
   return (
     <div id={id} className={css.panel} inert={hidden} aria-hidden={hidden}>
       <div className={css.columns}>
-        {feature?.kind === "nabeeh" && <MenuFeature feature={feature} locale={locale} />}
-        {item.groups?.map((group, index) => (
+        {feature && <MenuFeature feature={feature} locale={locale} />}
+        {item.groups?.map(group => (
           <div key={group.heading}>
             <h2>{group.heading}</h2>
             <ul>
@@ -22,9 +22,6 @@ export function MegaPanel({ id, hidden, item, locale }: PanelProps) {
                   </Link>
                 </li>
               ))}
-              {index === 1 && feature?.kind === "colors" && (
-                <li><MenuFeature feature={feature} locale={locale} /></li>
-              )}
               {group.more && <li><Link href={localeHref(locale, group.more.href)}>{group.more.label}</Link></li>}
             </ul>
           </div>

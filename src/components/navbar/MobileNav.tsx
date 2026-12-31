@@ -5,7 +5,8 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { NavCopy } from "@/content/types";
 import { localeHref } from "@/lib/i18n/href";
 import type { Locale } from "@/lib/i18n/locales";
-import { Icon, NabeehFace } from "@/components/ui";
+import { Icon } from "@/components/ui";
+import { MenuFeature } from "./nav/MenuFeature";
 import css from "./Header.module.css";
 import { LangSwitch } from "./LangSwitch";
 
@@ -106,10 +107,7 @@ export function MobileNav({ copy, locale }: { copy: NavCopy; locale: Locale }) {
             <ul>
               {item.featured && (
                 <li>
-                  <Link href={localeHref(locale, item.featured.href)}>
-                    {item.featured.kind === "nabeeh" && <NabeehFace locale={locale} size={32} label="" />}
-                    {item.featured.title}
-                  </Link>
+                  <MenuFeature feature={item.featured} locale={locale} />
                 </li>
               )}
               {item.groups?.map(group => (

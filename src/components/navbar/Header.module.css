@@ -86,7 +86,7 @@
 .columns li a { display: block; border-radius: 14px; padding: 10px 14px 12px; margin-inline: -14px; }
 .columns b, .columns span { display: block; line-height: 1.6; }
 .columns span { font-weight: 400; font-size: 15px; color: var(--mk-text-3); }
-.nabeeh {
+.feature {
   grid-column: 1 / -1;
   display: flex;
   align-items: center;
@@ -95,6 +95,14 @@
   border-radius: 18px;
   box-shadow: inset 0 0 0 1px var(--mk-line);
 }
+.palette {
+  flex: none;
+  width: 72px;
+  height: 46px;
+  border-radius: 9px;
+  background: var(--mk-palette-strip);
+}
+.feature small { margin-inline-start: auto; color: var(--mk-text-3); font-size: 15px; }
 .toggle, .drawer { display: none; }
 @media (max-width: 980px) {
   .row > nav, .actions > a:not(:global(.mk-btn)) { display: none; }
@@ -137,6 +145,10 @@
   .drawer details[open] summary i { transform: rotate(180deg); }
   .drawer ul { padding-block-end: 16px; }
   .drawer li a { display: flex; gap: 12px; align-items: center; min-height: 44px; padding-block: 9px; font-weight: 400; }
+  .drawer .feature { padding: 12px; margin-block-end: 8px; }
+  .drawer .feature span { display: block; color: var(--mk-text-3); font-size: 14px; }
+  .drawer .feature .description, .drawer .feature small { display: none; }
+  .drawer .feature :is(img,.palette) { width: 44px; height: 44px; }
   .drawer :global(.mk-btn) { width: 100%; margin-block-start: 24px; }
 }
 @media (max-width: 380px) {
