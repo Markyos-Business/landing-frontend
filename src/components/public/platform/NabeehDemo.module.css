@@ -1,0 +1,63 @@
+@keyframes showAnswer { from { opacity: 0; translate: 0 6px; } }
+
+.tasks { font-size: 17px; line-height: 1.75; }
+.modes, .priority { display: flex; gap: 8px; flex-wrap: wrap; }
+.modes { margin-block-end: 24px; }
+.tasks button {
+  min-height: 44px;
+  padding: 6px 20px 8px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--mk-press), color var(--mk-press);
+}
+.modes button { background-color: var(--mk-fill-2-hover); }
+.modes button[aria-selected=true] { background: var(--mk-solid); color: white; }
+.task { display: grid; grid-template-columns: 1fr 1.35fr; gap: clamp(28px, 5vw, 80px); align-items: center; }
+.task h3 { font-size: 32px; font-weight: 500; margin-block: 16px 4px; }
+.task p { font-size: 18px; color: var(--mk-text-3); }
+.example {
+  min-height: 410px;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 16px;
+  padding: clamp(26px, 4.4vw, 54px);
+  border-radius: 24px;
+  background: var(--mk-solid);
+  color: white;
+}
+.example small, .example p { font-size: 16px; color: var(--mk-line); }
+.example strong { font-size: clamp(21px, 1.8vw, 26px); line-height: 1.6; font-weight: 500; }
+.example button { color: var(--mk-solid); background: white; }
+.example > button { margin-block-start: auto; }
+.priority { padding: 4px; background: var(--mk-solid-hover); border-radius: 15px; gap: 4px; }
+.priority button[aria-pressed=false] { background: transparent; color: white; }
+@media (hover: hover) {
+  .modes button[aria-selected=false]:hover, .example > button:hover { background: var(--mk-hover); }
+  .priority button[aria-pressed=false]:hover { background: var(--mk-text-3); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .example > * { animation: showAnswer 360ms var(--mk-ease); }
+}
+@media (min-width: 761px) {
+  .tasks {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    column-gap: clamp(28px, 5vw, 80px);
+    grid-template-rows: 1fr auto 1fr;
+  }
+  .modes { grid-area: 1 / 1; align-self: end; }
+  .task { display: contents; }
+  .task > div:first-child { grid-area: 2 / 1; }
+  .example { grid-area: 1 / 2 / -1; }
+}
+@media (max-width: 760px) {
+  .task { grid-template-columns: minmax(0,1fr); gap: 22px; }
+  .task h3 { font-size: 24px; margin-block-start: 0; }
+  .task > div:first-child { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-items: center; }
+  .task p { font-size: 16px; grid-column: 1 / -1; margin-block-start: 8px; }
+  .tasks button { padding-inline: 12px; font-size: 15px; }
+  .example { min-height: 360px; gap: 10px; padding: 22px; }
+}

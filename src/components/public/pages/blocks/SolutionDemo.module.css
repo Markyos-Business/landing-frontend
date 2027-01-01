@@ -1,8 +1,7 @@
 .demo {
-  --paper: rgb(248 238 216);
-  --coffee: rgb(125 59 33);
+  --paper: rgb(255 243 226);
+  --coffee: rgb(79 17 48);
   --ink: rgb(22 23 29);
-  --shade: 0 1cqw 1.3cqw rgb(0 0 0/0.28), -3cqw 6cqw 6cqw rgb(10 13 27/0.32);
   container-type: inline-size;
   max-inline-size: 38rem;
   margin: auto;
@@ -20,21 +19,8 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
-  background:
-    radial-gradient(ellipse at 74% 11%, rgb(188 209 254), transparent 68%),
-    linear-gradient(140deg, rgb(123 149 204), rgb(52 70 123));
-}
-.scene::before {
-  content: "";
-  position: absolute;
-  inset: -24%;
-  z-index: -1;
-  background: repeating-linear-gradient(
-    135deg,
-    transparent 0 18cqw,
-    rgb(248 249 255 / 0.22) 19cqw 30cqw
-  );
-  filter: blur(2.5cqw);
+  background: var(--mk-canvas);
+  border-block-end: var(--line);
 }
 .tools,
 .tools > div,
@@ -83,21 +69,7 @@
     padding-inline: 0.7rem;
   }
 }
-.mark {
-  display: grid;
-  justify-items: center;
-  line-height: 1.25;
-}
-.mark strong {
-  font-weight: 700;
-  white-space: nowrap;
-  font-size: 1em;
-}
-.mark small {
-  letter-spacing: 0.22em;
-  font-size: 0.24em;
-  margin-top: 0.6em;
-}
+.mark { display: block; max-inline-size: 68%; margin-inline: auto; }
 .asset {
   display: grid;
   place-items: center;
@@ -110,7 +82,7 @@
   padding: 0.46em 1.15em;
   border-radius: 5rem;
   font-size: clamp(0.8rem, 2.6cqw, 1rem);
-  background: rgb(12 18 38/0.78);
+  background: var(--mk-solid);
   border: 1px solid var(--hairline-strong);
   color: white;
 }
@@ -121,18 +93,12 @@
   width: 65%;
   position: relative;
   transform: perspective(110cqw) rotateY(-9deg) rotateX(5deg);
-  filter: drop-shadow(-2cqw 4.5cqw 2.1cqw rgb(18 21 48/0.38));
 }
 .screen {
   display: grid;
   place-items: center;
   aspect-ratio: 1.61;
-  background: linear-gradient(
-    137deg,
-    rgb(59 68 91),
-    var(--ink) 45%,
-    rgb(13 14 18)
-  );
+  background: var(--coffee);
   color: var(--paper);
   border: 1.4cqw solid rgb(12 13 15);
   border-radius: 2.5cqw;
@@ -161,7 +127,6 @@
   transform: rotate(-11deg);
   background: var(--paper);
   color: var(--coffee);
-  box-shadow: var(--shade);
 }
 .stationery::before {
   position: absolute;
@@ -169,7 +134,6 @@
   inset: -1.5cqw -1.5cqw 1cqw 1cqw;
   background: var(--coffee);
   transform: rotate(25deg);
-  box-shadow: var(--shade);
 }
 .stationery > div {
   position: absolute;
@@ -178,7 +142,6 @@
   font-size: 7.5cqw;
   display: grid;
   place-items: center;
-  box-shadow: var(--shade);
 }
 .appIcon {
   width: 35cqw;
@@ -188,24 +151,17 @@
   color: var(--paper);
   font-size: 19cqw;
   font-weight: 700;
-  background: linear-gradient(135deg, rgb(53 55 65), var(--ink));
-  box-shadow:
-    inset 1px 1px 3px var(--hairline-strong),
-    var(--shade);
+  background: var(--coffee);
   border-radius: 8.1cqw;
   transform: rotate(-9deg);
-}
-.demo[data-kind="handoff"] .scene {
-  background: linear-gradient(145deg, rgb(228 224 204), rgb(135 145 159));
 }
 .folder {
   width: 64%;
   aspect-ratio: 1.52;
   position: relative;
-  background: rgb(21 43 123);
+  background: var(--mk-solid);
   border-radius: 2.8cqw;
   margin-top: 12%;
-  box-shadow: var(--shade);
   transform: rotate(-7deg);
 }
 .folder::before {
@@ -257,7 +213,7 @@
   gap: 1cqw;
   justify-content: center;
 }
-.variants strong {
+.variants > span {
   display: grid;
   place-items: center;
   width: 10cqw;
@@ -266,10 +222,10 @@
   color: var(--paper);
   border-radius: 2cqw;
 }
-.variants strong:nth-child(2) {
+.variants > span:nth-child(2) {
   background: var(--coffee);
 }
-.variants strong:nth-child(3) {
+.variants > span:nth-child(3) {
   background: white;
   color: var(--coffee);
 }
@@ -279,24 +235,15 @@
   align-items: end;
   padding: 4cqw;
   border-radius: 2.5cqw;
-  background: linear-gradient(140deg, rgb(71 114 250), rgb(11 53 199));
+  background: var(--mk-solid-hover);
   border-top: 1px solid var(--hairline-strong);
-  box-shadow: 0 -1cqw 3cqw rgb(11 13 22/0.18);
   font-size: max(0.85rem, 3.2cqw);
   color: white;
-}
-.demo[data-kind="departments"] .scene {
-  background: linear-gradient(140deg, rgb(224 222 209), rgb(153 164 156));
 }
 .department {
   width: 100%;
   display: grid;
   place-items: center;
-}
-.deck,
-.badge,
-.chat {
-  box-shadow: var(--shade);
 }
 .deck {
   position: relative;
@@ -369,7 +316,6 @@
   gap: 2.6cqw;
   font-size: clamp(0.875rem, 3.3cqw, 1.2rem);
   width: 76%;
-  box-shadow: var(--shade);
 }
 .chat small,
 .responses small {
@@ -389,10 +335,10 @@
   max-width: 86%;
 }
 .demo[data-kind="audience"] .scene {
-  background: linear-gradient(152deg, rgb(245 204 148), rgb(162 88 55));
+  background: rgb(255 100 18);
 }
 .demo[data-kind="audience"][data-option="1"] .scene {
-  background: linear-gradient(150deg, rgb(82 97 144), rgb(21 28 49));
+  background: var(--coffee);
 }
 .ad {
   position: absolute;
@@ -408,7 +354,7 @@
   width: 46%;
   display: grid;
   gap: 1em;
-  color: rgb(44 23 13);
+  color: var(--coffee);
 }
 .headline small {
   font-size: max(0.85rem, 3cqw);
@@ -426,21 +372,17 @@
   --letter: var(--ink);
 }
 .demo[data-option="1"] .headline {
-  color: white;
+  color: var(--paper);
 }
 .demo[data-option="1"] .ad > div:last-child {
   transform: rotate(6deg);
 }
-.demo[data-kind="guidelines"] .scene,
-.demo[data-kind="alignment"] .scene {
-  background: linear-gradient(150deg, rgb(156 178 217), rgb(49 72 121));
-}
 .browser {
+  border: var(--line);
   width: 79%;
   border-radius: 2.6cqw;
   background: var(--surface-1);
   overflow: clip;
-  box-shadow: var(--shade);
 }
 .browser > div:first-child {
   background: var(--surface-2);
@@ -473,14 +415,12 @@
 .palette i {
   flex: 1;
   height: 4cqw;
-  background: var(--ink);
-}
-.palette i:nth-child(2) {
   background: var(--coffee);
 }
-.palette i:nth-child(3) {
+.palette i:nth-child(2) {
   background: var(--paper);
 }
+.palette i:nth-child(3) { background: rgb(255 100 18); }
 .responses {
   width: 84%;
   gap: 1.4cqw;
@@ -492,10 +432,10 @@
 }
 .responses b {
   font-weight: 500;
-  color: rgb(149 215 186);
+  color: var(--success);
 }
 .responses b[data-different="true"] {
-  color: rgb(255 201 142);
+  color: var(--warning);
 }
 @media (prefers-reduced-motion: no-preference) {
   .asset,

@@ -1,3 +1,5 @@
+import { zarookColors, zarookFoam } from "@/content/zarook";
+import { ZarookLogo } from "@/components/ui/brand/ZarookLogo";
 import type { Locale } from "@/lib/i18n/locales";
 import { mockCopy } from "@/content/mocks";
 import { Mark } from "@/components/ui";
@@ -23,7 +25,7 @@ import { Mark } from "@/components/ui";
  * Pinned to Arabic until copy v3, with the same argument the hub carried
  * and the same answer: Part A §3 asks for the English window in English,
  * and a picture of the product the reader cannot read makes its point at
- * the cost of the point. Same client either way — Nakhla is a coffee
+ * the cost of the point. Same client either way — Zarook is a coffee
  * roaster in both editions. The strings are in `content/mocks.ts`.
  *
  * ── Why `Cover` is exported ───────────────────────────────────────────────
@@ -39,8 +41,8 @@ import { Mark } from "@/components/ui";
 /* The client's palette. Colours are not words and do not change with the
    language; the brand's name does, and lives in `content/mocks.ts`. */
 const BRAND = {
-  cream: "#f3e9dc",
-  brown: "#6b3e26",
+  cream: zarookFoam,
+  brown: zarookColors[0].hex,
 };
 
 export type TemplateKind = "vault" | "docs" | "studio";
@@ -141,10 +143,10 @@ export function Cover({
           <span className="flex items-center gap-1.5 text-[0.75rem]" style={{ color: g.quiet }}>
             <span
               aria-hidden="true"
-              className="grid size-4 place-items-center rounded-full text-[0.75rem]"
+              className="grid size-4 place-items-center rounded-full p-0.5"
               style={{ background: BRAND.brown, color: BRAND.cream }}
             >
-              {b.initial}
+              <ZarookLogo locale={locale} ground="maroon" symbol decorative />
             </span>
             {b.name}
           </span>

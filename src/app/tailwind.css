@@ -1,7 +1,6 @@
-/* The only CSS entry: load Tailwind and hand it the config, which holds the
-   theme, the tokens and every style the markup relies on (see
-   tailwind.config.js). The tailwind/ modules are configuration, not markup,
-   so they are not scanned for class names. */
+/* Both the locale layout and the standalone 404 load this entry. The white
+   theme is unlayered so it takes precedence over Tailwind's base tokens. */
 @import "tailwindcss";
+@import "./white-theme.css";
 @config "../../tailwind.config.js";
 @source not "../../tailwind";

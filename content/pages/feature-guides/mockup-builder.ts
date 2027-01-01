@@ -54,8 +54,8 @@ export const mockupBuilder = featurePage((t, screens) => ({
     layout: "gallery",
     title: t("من الهوية إلى العرض", "From identity to presentation"),
     lead: t(
-      "جرّب هوية مقهى نجد على بطاقة عمل باللغتين.",
-      "Try Najd Roastery’s identity on a bilingual business card.",
+      "جرّب هوية زاروك على بطاقة عمل باللغتين.",
+      "Try Zarook’s identity on a bilingual business card.",
     ),
     items: [
       {
@@ -63,12 +63,12 @@ export const mockupBuilder = featurePage((t, screens) => ({
           icon: "layers",
           title: t("بطاقة عمل", "Business card"),
           fields: [
-            [t("الاسم", "Name"), t("مقهى نجد", "Najd Roastery")],
+            [t("الاسم", "Name"), t("زاروك", "Zarook")],
             [t("المدينة", "City"), t("الرياض", "Riyadh")],
           ],
         },
         title: t("اختر النموذج", "Choose a mockup"),
-        body: t("واكتب البيانات الحقيقية.", "Fill it with real details."),
+        body: t("وأضف البيانات التي ستظهر عليه.", "Add the details you want to appear on it."),
       },
       {
         illustration: {
@@ -76,8 +76,8 @@ export const mockupBuilder = featurePage((t, screens) => ({
           title: t("معاينة الاسم", "Name preview"),
           display: "comparison",
           fields: [
-            [t("العربية", "Arabic"), "مقهى نجد"],
-            ["English", "NAJD ROASTERY"],
+            [t("العربية", "Arabic"), "زاروك"],
+            ["English", "Zarook"],
           ],
         },
         title: t("قارن اللغتين", "Compare both languages"),

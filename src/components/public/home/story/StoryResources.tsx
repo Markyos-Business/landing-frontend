@@ -1,10 +1,12 @@
 import Link from "next/link";
-import { Cover } from "@/components/public/editorial/shared";
+import Image from "next/image";
+import css from "./IdentityLayers.module.css";
 import { Button } from "@/components/ui";
 import { content } from "@/lib/content";
 import { localeHref } from "@/lib/i18n/href";
 import type { Locale } from "@/lib/i18n/locales";
 
+const patterns = ["home", "meeting", "drift"];
 const featured = [
   "visual-identity-components",
   "bilingual-brand-naming",
@@ -40,14 +42,15 @@ export async function StoryResources({ locale }: { locale: Locale }) {
         </div>
         {articles.length > 0 && (
           <ul className="mk-hs-resources mt-8 grid gap-4 md:grid-cols-3">
-            {articles.map((post) => (
+            {articles.map((post, index) => (
               <li key={post.slug}>
                 <Link
                   href={localeHref(locale, `/blog/${post.slug}`)}
                   className="mk-hs-card mk-spot group flex h-full flex-col"
                 >
-                  <span className="mk-post-card-art">
-                    <Cover post={post} word={ar ? "المدونة" : "Blog"} />
+                  <span className={css.art} data-pattern={patterns[index]}>
+                    <Image unoptimized src={`/brand/patterns/markyos-pattern-${patterns[index]}-ink-v1.svg`}
+                      width={1920} height={1080} alt="" />
                   </span>
                   <div className="flex flex-col gap-3 p-5">
                     <span className="text-sm text-[var(--text-muted)]">

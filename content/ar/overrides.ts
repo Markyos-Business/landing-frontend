@@ -1159,7 +1159,7 @@ export const overrides: DeepPartial<SiteCopy> = {
             },
             { name: "نصّك لا يُحفظ", line: "نحفظ الدرجة، لا الكلمات." },
           ],
-          link: { label: "صوت البراند", href: "/platform/brand-voice" },
+          link: { label: "صوت البراند", href: "/solutions/brand-voice" },
           link2: { label: "فحص النبرة", href: "/solutions/tone-checker" },
         },
         {

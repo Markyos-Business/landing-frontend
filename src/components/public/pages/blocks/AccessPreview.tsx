@@ -7,7 +7,7 @@ import s from "./AccessPreview.module.css";
 
 const example = {
   ar: {
-    title: "فريق نخلة",
+    title: "فريق زاروك",
     hint: "اختر عضواً لاستعراض صلاحياته",
     members: [
       ["سارة", "مالكة", "تعتمد سارة قرارات البراند وتراجع أدوار الفريق."],
@@ -21,7 +21,7 @@ const example = {
     label: "مثال على صلاحيات الفريق",
   },
   en: {
-    title: "Nakhla team",
+    title: "Zarook team",
     hint: "Choose a member to see their access",
     members: [
       [

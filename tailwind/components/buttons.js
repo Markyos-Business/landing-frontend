@@ -74,63 +74,25 @@ export const buttonsStyles = [
       "scale": "1",
     },
   } },
-  /*
-   * Hover and press, for every filled variant at once.
-   *
-   * One 35% black scrim over whatever the resting fill is. That is the whole
-   * state model: no lift, no shrink, no nudge, and no variant needing its own
-   * hover colour — which is what kept the white CTA and the grey one in step
-   * when the white one stopped being a gradient.
-   */
   { ".mk-btn::after": {
     "content": "\"\"",
     "position": "absolute",
     "inset": "0",
     "border-radius": "inherit",
-    "background": "rgba(255, 255, 255, 0.14)",
+    "background": "transparent",
     "opacity": "0",
     "pointer-events": "none",
     "transition": "opacity var(--mk-dur-fast) var(--mk-ease)",
   } },
-  /*
-   * The scrim is now the *secondary* hover only.
-   *
-   * The brief gives the primary button `filter: brightness(1.1)`, and laying a
-   * white scrim over a brightened blue as well was visibly two effects. So the
-   * solid fill brightens and everything else keeps the scrim, which on this
-   * ground is what makes an 8%-white ghost button visibly answer the pointer.
-   */
   { ".mk-btn:not(.mk-solid):hover::after, .mk-btn:not(.mk-solid):active::after": {
     "opacity": "1",
   } },
-  /*
-   * The primary's hover: brighter, and lit.
-   *
-   * The brief gives it `filter: brightness(1.1)` and nothing else, which on a
-   * near-black page is a change you have to look for. The accent is already
-   * the page's one light source, so the hover says so: the fill brightens and
-   * the button casts a little of its own colour onto the ground under it.
-   *
-   * `drop-shadow` rather than a second `box-shadow`, so the inset lip that
-   * `.mk-solid` carries is left alone rather than replaced.
-   */
   { ".mk-btn.mk-solid:hover": {
-    "filter": "brightness(1.12) drop-shadow(0 6px 18px var(--glow))",
+    "background-color": "var(--solid-hover)",
   } },
-  /*
-   * The secondary's hover gains an edge.
-   *
-   * The scrim alone lifts an 8%-white fill to about 20%, which reads as "a
-   * bit lighter" rather than as "this is a control". A hairline at the same
-   * time gives it a shape, which is what the primary gets from its lip.
-   */
+  { ".mk-btn.mk-outline:hover": { "background-color": "var(--border)" } },
   { ".mk-btn:not(.mk-solid):hover": {
-    "box-shadow": "inset 0 0 0 1px oklch(0.975 0.002 286 / 0.14)",
-  } },
-  { "@media (prefers-reduced-motion: reduce)": {
-    ".mk-btn.mk-solid:hover": {
-      "filter": "brightness(1.12)",
-    },
+    "box-shadow": "inset 0 0 0 1px var(--hairline-strong)",
   } },
   /* Inside a card or the header. Same type size — 14px is the UI size and there
    is nothing below it but meta. */
@@ -201,7 +163,7 @@ export const buttonsStyles = [
         "translate var(--mk-dur-base) var(--mk-ease),\n      filter var(--mk-dur-base) var(--mk-ease),\n      box-shadow var(--mk-dur-base) var(--mk-ease)",
     } },
     { ":where(.mk-reach, a.mk-card):hover, :where(.mk-reach, a.mk-card):focus-within": {
-      "filter": "drop-shadow(0 18px 30px rgba(0, 0, 0, 0.6))",
+      "filter": "drop-shadow(0 18px 30px rgba(20,24,40,.08))",
     } },
     { "a.mk-card:hover, a.mk-card:focus-within": {
       "box-shadow": "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 32%, var(--hairline-strong))",
@@ -231,7 +193,7 @@ export const buttonsStyles = [
      * looking alike is not a reason to break it.
      */
     { ".mk-help-row:hover, .mk-help-row:focus-within": {
-      "filter": "drop-shadow(0 14px 22px rgba(0, 0, 0, 0.6))",
+      "filter": "drop-shadow(0 14px 22px rgba(20,24,40,.08))",
     } },
     { "@media (prefers-reduced-motion: no-preference)": {
       ".mk-help-row:hover, .mk-help-row:focus-within": {

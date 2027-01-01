@@ -1,7 +1,10 @@
+import { ZarookLogo } from "@/components/ui/brand/ZarookLogo";
+import { offPaletteSample, zarookAssets, zarookColors, zarookExample, zarookFoam } from "@/content/zarook";
+import Image from "next/image";
 import type { makeScreens } from "@/content/pages/feature-guides/screens";
 import type { Locale } from "@/lib/i18n/locales";
 import { localize, type Translate } from "@/content/pages/localize";
-import { Icon } from "@/components/ui";
+import { Icon } from "@/components/ui/primitives/Icon";
 import {
   PreviewSurface,
   Tiles,
@@ -30,17 +33,14 @@ function Logos({
           t("الشعار المعكوس", "Reversed logo"),
           t("الرمز", "Symbol"),
         ]
-      : ["01_najd-logo-ar.svg", "02_najd-logo-dark.svg", "03_najd-icon.png"];
+      : ["zarook-logo-ar-on-light.svg", "zarook-logo-ar-on-maroon.svg", "zarook-symbol-maroon.svg"];
   return (
     <span className={s.logos}>
       {files.map((name, i) => (
         <span key={name}>
           <span className={s.brand}>
-            {identity && i === 1 ? (
-              <bdi>NAJD ROASTERY</bdi>
-            ) : (
-              <strong>{i === 2 ? "ن" : "مقهى نجد"}</strong>
-            )}
+            <ZarookLogo className={s.demoLogo} locale={i === 1 && identity ? "en" : "ar"}
+              ground={i === 1 ? "maroon" : "light"} symbol={i === 2} />
           </span>
           <span className={s.filename}>
             <bdi>{name}</bdi>
@@ -53,40 +53,44 @@ function Logos({
   );
 }
 
-function Board({ t }: { t: Translate }) {
-  const phases = [
+function projectPhases(t: Translate) {
+  return [
     {
       label: t("الاكتشاف", "Discovery"),
-      project: t("نخلة للتمور", "Nakhla Dates"),
+      project: t("متجر تمور", "Date shop"),
       detail: t("مسودة", "Draft"),
       progress: 0,
     },
     {
       label: t("الاستراتيجية", "Strategy"),
-      project: t("مقهى نجد", "Najd Roastery"),
+      project: t("زاروك", "Zarook"),
       detail: t("٢ من ٥", "2 of 5"),
       progress: 40,
     },
     {
       label: t("التصميم", "Design"),
-      project: t("بيت السدو", "Sadu House"),
+      project: t("متجر أثاث", "Furniture shop"),
       detail: t("٣ من ٥", "3 of 5"),
       progress: 60,
     },
     {
       label: t("المراجعة", "Review"),
-      project: t("مناحل سدر", "Sidr Honey"),
+      project: t("متجر عسل", "Honey shop"),
       detail: t("بانتظار العميل", "Awaiting client"),
       progress: 80,
     },
     { label: t("التسليم", "Handoff"), project: "", detail: "", progress: 0 },
     {
       label: t("منشور", "Published"),
-      project: t("مدار اللوجستية", "Madar Logistics"),
+      project: t("شركة شحن", "Shipping company"),
       detail: t("٥ من ٥", "5 of 5"),
       progress: 100,
     },
   ];
+}
+
+function Board({ t }: { t: Translate }) {
+  const phases = projectPhases(t);
   return (
     <span className={s.board}>
       {phases.map(({ label, project, detail, progress }) => (
@@ -114,10 +118,10 @@ function Board({ t }: { t: Translate }) {
 function Swatches() {
   return (
     <span className={s.swatches}>
-      {["111318", "8C4A27", "EFEFF1", "FFFFFF"].map((value) => (
+      {[...zarookColors.map(color => color.hex), zarookFoam].map((value) => (
         <span key={value}>
-          <span style={{ backgroundColor: "#" + value }} />
-          <bdi>#{value}</bdi>
+          <span style={{ backgroundColor: value }} />
+          <bdi>{value}</bdi>
         </span>
       ))}
     </span>
@@ -154,14 +158,13 @@ function DocumentPage({ t, cover = false }: { t: Translate; cover?: boolean }) {
     <span className={s.document}>
       {cover ? (
         <span className={s.cover}>
-          <strong lang="ar">مقهى نجد</strong>
-          <bdi>NAJD ROASTERY</bdi>
+          <ZarookLogo locale="bilingual" ground="orange" className={s.demoLogo} />
         </span>
       ) : (
         <strong>
           {t(
-            "قهوة سعودية مختصة تجمع بين وضوح النكهة وسرعة الخدمة.",
-            "Saudi specialty coffee with distinct flavor and fast service.",
+            "قهوة يومية لطلاب الجامعة، بسعر الطالب.",
+            "Everyday coffee for university students, at a student price.",
           )}
         </strong>
       )}
@@ -189,7 +192,7 @@ function Access({ t, invite = false }: { t: Translate; invite?: boolean }) {
       <strong>
         {invite
           ? t("دعوة عضو للفريق", "Invite a teammate")
-          : t("دليل هوية مقهى نجد محمي", "Najd Roastery’s guide is protected")}
+          : t("دليل هوية زاروك محمي", "Zarook’s guide is protected")}
       </strong>
       <span className={s.field}>
         {invite ? (
@@ -254,18 +257,18 @@ function makePanels(t: Translate): Record<string, Panel> {
       title: t("كل الملفات", "All files"),
       icon: "folder",
       rows: [
-        ["01_najd-logo-ar.svg", "42 KB", t("معتمد", "Approved")],
-        ["02_najd-logo-dark.svg", "38 KB", t("معتمد", "Approved")],
-        ["IBM Plex Sans Arabic", "1.8 MB", t("معتمد", "Approved")],
-        ["Najd Brand Guidelines", "4.2 MB", t("معتمد", "Approved")],
+        ["zarook-logo-ar-on-light.svg", "42 KB", t("معتمد", "Approved")],
+        ["zarook-logo-ar-on-maroon.svg", "38 KB", t("معتمد", "Approved")],
+        ["Rubik", "1.8 MB", t("معتمد", "Approved")],
+        ["Zarook Brand Guidelines", "4.2 MB", t("معتمد", "Approved")],
       ],
     },
     "kit-fonts-tokens": {
       title: t("حزمة البراند", "Brand kit"),
       icon: "package",
       rows: [
-        ["IBM Plex Sans Arabic", "OTF", t("تنزيل", "Download")],
-        ["IBM Plex Mono", "OTF", t("تنزيل", "Download")],
+        ["Rubik", "TTF", t("تنزيل", "Download")],
+        ["Reem Kufi", "TTF", t("تنزيل", "Download")],
         [
           t("رموز الألوان", "Color tokens"),
           "CSS · JSON",
@@ -380,7 +383,7 @@ function makePanels(t: Translate): Record<string, Panel> {
       title: t("الاستبيانات", "Questionnaires"),
       icon: "form",
       rows: [
-        [t("مقهى نجد", "Najd Roastery"), "33 / 33", t("مكتمل", "Complete")],
+        [t("زاروك", "Zarook"), "33 / 33", t("مكتمل", "Complete")],
         [
           t("إعادة بناء الهوية", "Rebranding"),
           "14 / 23",
@@ -393,7 +396,7 @@ function makePanels(t: Translate): Record<string, Panel> {
       title: t("أساسيات المشروع", "Project basics"),
       icon: "form",
       rows: [
-        ["ما قصة تأسيس مقهى نجد؟", "What is the story behind Najd Roastery?"],
+        ["ما قصة تأسيس زاروك؟", "What is the story behind Zarook?"],
         ["ما المشكلة التي يحلها المقهى؟", "What problem does the café solve?"],
         ["ما القيم التي تؤمن بها؟", "What values do you believe in?"],
       ],
@@ -443,7 +446,7 @@ function makePanels(t: Translate): Record<string, Panel> {
               t("فجوة بيانات", "Data gap"),
             ],
             [
-              t("الضيافة النجدية", "Najdi hospitality"),
+              t("قهوة قبل المحاضرة", "Coffee before class"),
               t("تجربة سعودية معاصرة", "Modern Saudi experience"),
               t("توجه مقترح", "Suggested direction"),
             ],
@@ -475,8 +478,8 @@ function makePanels(t: Translate): Record<string, Panel> {
       view: (
         <Editor
           text={t(
-            "تقديم قهوة مختصة محمّصة محلياً بضيافة نجدية سريعة ودافئة تواكب إيقاع الرياض اليومي.",
-            "Locally roasted specialty coffee with warm, quick Najdi hospitality at the pace of everyday Riyadh.",
+            "قهوة يومية لطلاب الجامعة، بسعر الطالب.",
+            "Everyday coffee for university students, at a student price.",
           )}
           action={t("معتمد", "Approved")}
         />
@@ -489,20 +492,20 @@ function makePanels(t: Translate): Record<string, Panel> {
         <Tiles
           items={[
             [
-              t("سارة، ٢٩ سنة", "Sarah, 29"),
+              t("سارة، ٢٠ سنة", "Sarah, 20"),
               t(
-                "قهوة سريعة في طريقها إلى العمل.",
-                "Quick coffee on her way to work.",
+                "تأخذ قهوتها في طريقها إلى أول محاضرة.",
+                "Picks up coffee on her way to her first lecture.",
               ),
               t("شريحة صباحية", "Mornings"),
             ],
             [
-              t("فيصل، ٣٤ سنة", "Faisal, 34"),
+              t("فيصل، ٢٢ سنة", "Faisal, 22"),
               t(
-                "جلسة هادئة للعمل في المساء.",
-                "A quiet place to work in the evening.",
+                "يطلب قهوة بسعر يناسب ميزانيته بين المحاضرات.",
+                "Buys an affordable cup between lectures.",
               ),
-              t("شريحة مسائية", "Evenings"),
+              t("بين المحاضرات", "Between classes"),
             ],
           ]}
         />
@@ -523,7 +526,7 @@ function makePanels(t: Translate): Record<string, Panel> {
               t("معتمد", "Approved"),
             ],
             [
-              t("محمصة نجدية معاصرة", "Modern Najdi roastery"),
+              t("قهوة يومية بسعر الطالب", "Everyday coffee at a student price"),
               t(
                 "تجربة هادئة لمحبي القهوة.",
                 "A quiet space for coffee lovers.",
@@ -535,23 +538,23 @@ function makePanels(t: Translate): Record<string, Panel> {
       ),
     },
     "strategy-read-mode": {
-      title: t("استراتيجية مقهى نجد", "Najd Roastery strategy"),
+      title: t("استراتيجية زاروك", "Zarook strategy"),
       icon: "book",
       rows: [
         [
           t("الغرض", "Purpose"),
           t(
-            "قهوة محلية تواكب إيقاع الرياض.",
-            "Local coffee at the pace of Riyadh.",
+            "كل طالب يبدأ يومه بقهوة جيدة بسعر يقدر عليه.",
+            "Every student starts the day with good coffee at a price they can afford.",
           ),
         ],
         [
           t("التموضع", "Positioning"),
-          t("مقهى الحي السريع.", "A quick neighborhood café."),
+          t("قهوة يومية لطلاب الجامعة، بسعر الطالب.", "Everyday coffee for university students, at a student price."),
         ],
         [
           t("الجمهور", "Audience"),
-          t("الموظفون في طريقهم للعمل.", "Commuters on their way to work."),
+          t("طلاب الجامعة الذين يشترون قهوتهم قبل المحاضرة.", "University students who buy coffee on the way to class."),
         ],
       ],
     },
@@ -561,7 +564,7 @@ function makePanels(t: Translate): Record<string, Panel> {
       view: <Access t={t} />,
     },
     "guide-visitor-view": {
-      title: t("دليل هوية مقهى نجد", "Najd Roastery guidelines"),
+      title: t("دليل هوية زاروك", "Zarook guidelines"),
       icon: "book",
       view: <DocumentPage t={t} cover />,
     },
@@ -585,9 +588,9 @@ function makePanels(t: Translate): Record<string, Panel> {
       icon: "font",
       view: (
         <span className={s.typeLab}>
-          <bdi>IBM Plex Sans Arabic</bdi>
+          <bdi>Rubik</bdi>
           <strong>{"قهوتك جاهزة في دقيقتين."}</strong>
-          <bdi>Freshly roasted in Riyadh.</bdi>
+          <bdi>Roasted this week. Yours before class.</bdi>
         </span>
       ),
     },
@@ -596,11 +599,11 @@ function makePanels(t: Translate): Record<string, Panel> {
       icon: "scan",
       view: (
         <span className={s.rows}>
-          {["111318", "F7F7F8", "A67C52"].map((value, i) => (
+          {[zarookColors[0].hex, zarookFoam, offPaletteSample].map((value, i) => (
             <span key={value}>
               <span className={s.checkColor}>
-                <span style={{ backgroundColor: "#" + value }} />
-                <bdi>#{value}</bdi>
+                <span style={{ backgroundColor: value }} />
+                <bdi>{value}</bdi>
               </span>
               <span
                 className={s.status}
@@ -682,6 +685,18 @@ function makePanels(t: Translate): Record<string, Panel> {
         ["Claude Desktop", "MCP", t("متصل", "Connected")],
       ],
     },
+    "mcp-answer": {
+      title: t("إجابة من دليل زاروك", "Answer from Zarook’s guide"),
+      icon: "comments",
+      rows: [
+        [
+          t("السؤال", "Question"),
+          t("كيف نكتب اسم البراند بالإنجليزية؟", "How do we spell the brand name in English?"),
+        ],
+        [t("الاسم المعتمد", "Approved name"), "Zarook"],
+        [t("المصدر", "Source"), t("قاموس البراند · قراءة فقط", "Brand glossary · Read only")],
+      ],
+    },
     "nabeeh-draft-review": {
       title: t("مراجعة مسودة التموضع", "Review positioning draft"),
       icon: "magic",
@@ -698,8 +713,8 @@ function makePanels(t: Translate): Record<string, Panel> {
             [
               t("مقترح المساعد نبيه", "Nabeeh’s suggestion"),
               t(
-                "قهوة محمصة محلياً بضيافة نجدية سريعة.",
-                "Locally roasted coffee with fast Najdi hospitality.",
+                "قهوة محمصة هذا الأسبوع، في يدك قبل المحاضرة.",
+                "Coffee roasted this week, in your hand before class.",
               ),
             ],
           ]}
@@ -754,9 +769,9 @@ function makePanels(t: Translate): Record<string, Panel> {
       title: t("قاموس البراند", "Brand glossary"),
       icon: "book",
       rows: [
-        ["ضيوفنا", "Our guests"],
-        ["محمّص في الرياض", "Riyadh roasted"],
-        ["مقهى نجد", "Najd Café"],
+        ["طلاب", "Students"],
+        ["محمّص هذا الأسبوع", "Roasted this week"],
+        ["زاروك", "Zarook"],
       ],
     },
     "voice-scale-examples": {
@@ -768,8 +783,8 @@ function makePanels(t: Translate): Record<string, Panel> {
             [
               t("نقول", "We say"),
               t(
-                "قهوتك جاهزة، نشوفك بعد شوي.",
-                "Your coffee’s ready. See you soon.",
+                "طلبك جاهز. خذه من الشباك الثاني.",
+                "Your order is ready. Second window.",
               ),
               t("ودّية", "Friendly"),
             ],
@@ -803,8 +818,8 @@ function makePanels(t: Translate): Record<string, Panel> {
       title: t("سؤال باللغتين", "Bilingual question"),
       icon: "languages",
       rows: [
-        [t("العربية", "Arabic"), "ما قصة تأسيس مقهى نجد؟"],
-        ["English", "What is the story behind Najd Roastery?"],
+        [t("العربية", "Arabic"), "ما قصة تأسيس زاروك؟"],
+        ["English", "What is the story behind Zarook?"],
       ],
     },
     "mockup-business-card": {
@@ -812,9 +827,8 @@ function makePanels(t: Translate): Record<string, Panel> {
       icon: "creditCard",
       view: (
         <span className={s.business}>
-          <strong lang="ar">مقهى نجد</strong>
-          <bdi>NAJD ROASTERY</bdi>
-          <bdi>najd.coffee</bdi>
+          <ZarookLogo locale="bilingual" ground="orange" className={s.demoLogo} />
+          <bdi>zarook.markyos.com</bdi>
         </span>
       ),
     },
@@ -824,30 +838,33 @@ function makePanels(t: Translate): Record<string, Panel> {
       view: (
         <span className={s.samples}>
           {[
-            t("بطاقة عمل", "Business card"),
-            t("منشور إنستقرام", "Instagram post"),
-            t("كوب قهوة", "Coffee cup"),
-            t("لوحة متجر", "Store sign"),
-            t("ورق مراسلات", "Letterhead"),
-            t("قصة هاتف", "Mobile story"),
-          ].map((name) => (
-            <span key={name}>
-              <strong>{t("نجد", "Najd")}</strong>
+            ["cup-handover", t("كوب قهوة", "Coffee cup")],
+            ["shopfront", t("واجهة المقهى", "Shopfront")],
+            ["pastry-bag", t("كيس المعجنات", "Pastry bag")],
+            ["apron-cap", t("مريول وقبعة", "Apron and cap")],
+            ["tote", t("حقيبة قماشية", "Tote bag")],
+            ["squares", t("مربعات الهوية", "Illustration squares")],
+          ].map(([file, name]) => (
+            <span key={file}>
+              <span className={s.mockupImage}>
+                <Image fill sizes="(max-width: 640px) 45vw, 240px"
+                  src={zarookAssets + "/zarook-" + file + ".webp"} alt="" />
+              </span>
               {name}
             </span>
           ))}
         </span>
       ),
     },
-  } satisfies Record<keyof ReturnType<typeof makeScreens>, Panel>;
+  } satisfies Record<keyof ReturnType<typeof makeScreens> | "mcp-answer", Panel>;
 }
 const panels = {
   ar: makePanels(localize("ar")),
   en: makePanels(localize("en")),
 };
 
-function Sidebar({ t, name }: { t: Translate; name: string }) {
-  const sections = [
+function projectSections(t: Translate) {
+  return [
     ["project", "layers", t("نظرة عامة", "Overview")],
     ["discovery", "form", t("الاكتشاف", "Discovery")],
     ["strategy", "bullseye", t("الاستراتيجية", "Strategy")],
@@ -857,12 +874,16 @@ function Sidebar({ t, name }: { t: Translate; name: string }) {
     ["team", "users", t("الفريق", "Team")],
   ] as const;
 
+}
+
+function Sidebar({ t, name }: { t: Translate; name: string }) {
+  const sections = projectSections(t);
   const area = name.split("-")[0];
   return (
     <span className={s.sidebar}>
       <span className={s.project}>
-        <span>{"ن"}</span>
-        {t("مقهى نجد", "Najd Roastery")}
+        <span><ZarookLogo locale="ar" symbol decorative /></span>
+        {t(zarookExample.ar, zarookExample.en)}
       </span>
       {sections.map(([id, icon, label]) => (
         <span
@@ -879,6 +900,39 @@ function Sidebar({ t, name }: { t: Translate; name: string }) {
         </span>
       ))}
     </span>
+  );
+}
+
+export function ProjectWindow({ name, locale }: { name: string; locale: Locale }) {
+  const t = localize(locale);
+  const phases = projectPhases(t);
+  return (
+    <div className={s.projectWindow}>
+      <div className={s.projectHeading}>
+        <span aria-hidden="true"><ZarookLogo locale={locale} ground="maroon" symbol decorative /></span>
+        {zarookExample[locale]}
+      </div>
+      <div className={s.projectBody}>
+        <ul>{projectSections(t).map(([id, , label]) => <li key={id}>{label}</li>)}</ul>
+        <div>
+          <strong>{panels[locale][name].title}</strong>
+          {name === "project-board" ? (
+            <div className={s.phaseGrid}>
+              {phases.filter(phase => phase.project).map(({ label, project, detail, progress }) => (
+                <div key={project}>
+                  <small>{progress === 100 ? t("التسليم", "Handoff") : label}</small>
+                  <div>
+                    <strong>{project}</strong>
+                    <small>{detail.replace(/[٠-٩]/g, n => String("٠١٢٣٤٥٦٧٨٩".indexOf(n)))}
+                      {progress === 100 && (locale === "ar" ? "، " : ", ") + label}</small>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : <DocumentPage t={t} />}
+        </div>
+      </div>
+    </div>
   );
 }
 

@@ -1,138 +1,87 @@
 "use client";
 
 import { useEffect } from "react";
-import { usePathname } from "next/navigation";
 import { smoothWheel } from "./smoothWheel";
+import { usePathname } from "next/navigation";
 
-/*
- * Site-wide progressive motion runtime:
- *   1. Arms cross-browser `[data-reveal]` scroll choreography via
- *      IntersectionObserver (re-synced on every route change). Elements stay
- *      100% visible without JS and under `prefers-reduced-motion: reduce`.
- *   2. Drives a subtle cobalt pointer spotlight (`--mx` / `--my`) across
- *      `.mk-spot`, `.mk-plan`, `.mk-card`, `.mk-p52-addon`, `.mk-nabeeh-card`
- *      and `.mk-nabeeh-stage` cards on fine-pointer devices.
- */
+const targets = [
+  "[data-reveal]", "[data-p52-reveal]",
+  ":is(.mk-hs-features,.mk-hs-who-grid,.mk-hs-plans,.mk-hs-resources) > *",
+].join(",");
 
-const SPOT_SELECTOR =
-  ".mk-spot, .mk-plan, .mk-card, .mk-p52-addon, .mk-nabeeh-card, .mk-nabeeh-stage";
+const panels = "[data-preview-panel], [data-swap]";
 
+// Only animate a block the first time it enters,
+// and never hide server-rendered content while waiting for hydration.
 export function MotionStage() {
   const pathname = usePathname();
 
-  useEffect(smoothWheel, [pathname]);
-
   useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
-      document.documentElement.removeAttribute("data-motion-ready");
-      return;
-    }
-
-    let observer: IntersectionObserver | null = null;
-    let scrollRaf = 0;
-
-    const revealVisible = () => {
-      const vh = window.innerHeight || 900;
-      const pending = document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-revealed='true'])");
-      for (const el of pending) {
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= vh * 1.02) {
-          el.setAttribute("data-revealed", "true");
-          observer?.unobserve(el);
-        }
-      }
-    };
-
-    const onScroll = () => {
-      if (scrollRaf) return;
-      scrollRaf = window.requestAnimationFrame(() => {
-        scrollRaf = 0;
-        revealVisible();
-      });
-    };
-
-    // Defer arming past Suspense boundary hydration so SSR attributes never mismatch.
-    const timer = window.setTimeout(() => {
-      document.documentElement.setAttribute("data-motion-ready", "true");
-
-      const targets = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
-      const vh = window.innerHeight || 900;
-
-      for (const el of targets) {
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= vh * 1.02) {
-          el.setAttribute("data-revealed", "true");
-        } else {
-          el.removeAttribute("data-revealed");
-        }
-      }
-
-      observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting || entry.boundingClientRect.top <= (window.innerHeight || 900)) {
-              entry.target.setAttribute("data-revealed", "true");
-              observer?.unobserve(entry.target);
-            }
-          }
-        },
-        { rootMargin: "0px 0px 80px 0px", threshold: 0.01 },
-      );
-
-      for (const el of targets) {
-        if (el.getAttribute("data-revealed") !== "true") {
-          observer.observe(el);
-        }
-      }
-
-      window.addEventListener("scroll", onScroll, { passive: true });
-    }, 60);
-
-    return () => {
-      window.clearTimeout(timer);
-      if (scrollRaf) window.cancelAnimationFrame(scrollRaf);
-      window.removeEventListener("scroll", onScroll);
-      observer?.disconnect();
-    };
+    // Keep the home intro and animated hero on the browser's native scroll path.
+    if (pathname === "/" || pathname === "/en" || pathname === "/ar") return;
+    return smoothWheel();
   }, [pathname]);
 
   useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    if (reduced || !fine) return;
-
-    let raf = 0;
-    let activeEl: HTMLElement | null = null;
-    let lastX = 0;
-    let lastY = 0;
-
-    const flush = () => {
-      raf = 0;
-      if (!activeEl) return;
-      const rect = activeEl.getBoundingClientRect();
-      activeEl.style.setProperty("--mx", `${Math.round(lastX - rect.left)}px`);
-      activeEl.style.setProperty("--my", `${Math.round(lastY - rect.top)}px`);
-    };
-
-    const onMove = (event: PointerEvent) => {
-      const target = event.target instanceof Element ? event.target.closest<HTMLElement>(SPOT_SELECTOR) : null;
-      if (!target) {
-        activeEl = null;
-        return;
+    if (!("IntersectionObserver" in window)) return;
+    const calm = matchMedia("(prefers-reduced-motion: reduce)");
+    // Modern browsers scrub previews directly with the scroll position in CSS.
+    const selector = CSS.supports("animation-timeline: view()") ? targets : targets + "," + panels;
+    const active = new Map<Element, Animation>();
+    const observer = new IntersectionObserver(entries => {
+      let delay = 0;
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const el = entry.target;
+        observer.unobserve(el);
+        // Fast jumps, back navigation and hash links should land on readable content.
+        if (calm.matches || el.matches(":focus-within") || entry.boundingClientRect.top < innerHeight * .6) continue;
+        const panel = el.matches(panels);
+        if (!panel && (el.matches("h1,h2") || el.querySelector("h1,h2," + panels))) continue;
+        // Stagger adjacent cards, but never displace the page's reading column.
+        const card = el.parentElement?.matches(".mk-hs-plans,.mk-hs-resources,.mk-hs-who-grid");
+        const motion = el.animate(
+          panel || card
+            ? [{ translate: "0 20px", opacity: .68 }, { translate: "0 0", opacity: 1 }]
+            : [{ opacity: .62 }, { opacity: 1 }],
+          { duration: panel || card ? 940 : 620, delay, easing: "cubic-bezier(.2,.65,.26,1)", fill: "backwards" },
+        );
+        delay = Math.min(150, delay + 75);
+        active.set(el, motion);
+        motion.onfinish = motion.oncancel = () => active.delete(el);
       }
-      activeEl = target;
-      lastX = event.clientX;
-      lastY = event.clientY;
-      if (!raf) raf = window.requestAnimationFrame(flush);
-    };
+    }, { rootMargin: "0px 0px -12px 0px" });
 
-    window.addEventListener("pointermove", onMove, { passive: true });
-    return () => {
-      window.removeEventListener("pointermove", onMove);
-      if (raf) window.cancelAnimationFrame(raf);
+    const stop = () => {
+      observer.disconnect();
+      for (const motion of active.values()) motion.cancel();
+      active.clear();
     };
-  }, []);
+    const start = () => {
+      stop();
+      if (calm.matches) return;
+      for (const el of document.querySelectorAll(selector)) {
+        observer.observe(el);
+      }
+    };
+    const focus = (event: FocusEvent) => {
+      if (!(event.target instanceof Element)) return;
+      const el = event.target.closest(selector);
+      if (el) {
+        observer.unobserve(el);
+        active.get(el)?.cancel();
+      }
+    };
+    const frame = requestAnimationFrame(start);
+    document.addEventListener("focusin", focus);
+    calm.addEventListener("change", start);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener("focusin", focus);
+      calm.removeEventListener("change", start);
+      stop();
+    };
+  }, [pathname]);
 
   return null;
 }

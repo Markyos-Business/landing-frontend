@@ -1,9 +1,9 @@
 .ct-page {
-  --ct-bg: rgb(9 9 11);
-  --ct-panel: rgb(13 13 14);
-  --ct-edge: rgb(255 255 255 / 0.105);
-  --ct-dim: rgb(174 175 186);
-  --ct-blue: rgb(0 51 255);
+  --ct-bg: var(--canvas);
+  --ct-panel: var(--surface-2);
+  --ct-edge: var(--border);
+  --ct-dim: var(--text-muted);
+  --ct-blue: var(--solid);
   color: var(--text);
   background: var(--ct-bg);
   padding-block: 0 100px;
@@ -34,7 +34,7 @@
   min-inline-size: 44px;
   border: 1px solid var(--ct-edge);
   border-radius: 10px;
-  background: rgb(26 26 29);
+  background: var(--secondary);
   color: inherit;
   padding-inline: 16px;
   cursor: pointer;
@@ -54,12 +54,12 @@
 }
 .ct-tool :is(button, select, input, summary):focus-visible,
 .ct-faq summary:focus-visible {
-  outline: 2px solid rgb(119 174 255);
+  outline: 3px solid var(--mk-focus);
   outline-offset: 3px;
 }
 .ct-tool button:not(:disabled):hover,
 .ct-tool select:hover {
-  border-color: rgb(255 255 255 / 0.38);
+  border-color: var(--hairline-strong);
 }
 .ct-tool .ct-primary {
   background: var(--ct-blue);
@@ -68,7 +68,7 @@
   color: white;
 }
 .ct-tool .ct-primary:hover {
-  background: rgb(27 76 255);
+  background: var(--solid-hover);
 }
 .ct-form legend,
 .ct-fields label {
@@ -85,7 +85,7 @@
   margin-block-start: 6px;
 }
 .ct-tool .ct-error {
-  color: rgb(255 158 158);
+  color: var(--danger);
 }
 .ct-traits {
   display: grid;
@@ -107,8 +107,8 @@
   color: var(--ct-dim);
 }
 .ct-traits button[aria-pressed="true"] {
-  background: rgb(0 51 255 / 0.17);
-  border-color: rgb(66 108 255);
+  background: var(--secondary);
+  border-color: var(--solid);
 }
 .ct-traits button[aria-pressed="true"] span {
   background: var(--ct-blue);
@@ -138,7 +138,7 @@
   isolation: isolate;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  background: rgb(20 20 23);
+  background: var(--secondary);
   border: 1px solid var(--ct-edge);
   border-radius: 12px;
   padding: 3px;
@@ -149,11 +149,8 @@
   inset-block: 3px;
   inset-inline-start: 3px;
   inline-size: calc((100% - 6px) / 3);
-  background: #323238;
+  background: var(--ct-blue);
   border-radius: 8px;
-  box-shadow:
-    inset 0 1px 0 #ffffff17,
-    0 2px 5px #0004;
   z-index: -1;
   transform: translateX(var(--shift, 0%));
 }
@@ -174,7 +171,7 @@
   font-size: 0.88rem;
 }
 .ct-price button[aria-pressed="true"] {
-  color: white;
+  color: var(--mk-solid-ink);
 }
 .ct-industry,
 .ct-format {
@@ -192,8 +189,8 @@
 .ct-industry select,
 .ct-format select {
   appearance: none;
-  color-scheme: dark;
-  background: #141417;
+  color-scheme: light;
+  background: var(--canvas);
   padding-inline-end: 44px;
   border-radius: 12px;
 }
@@ -205,11 +202,10 @@
 .ct-format select:open,
 .ct-harmony select:open {
   border-color: var(--mk-blue-deep);
-  box-shadow: 0 0 0 3px var(--mk-blue-soft);
 }
 :is(.ct-industry, .ct-format, .ct-harmony) select:open + i {
   transform: rotate(180deg);
-  color: white;
+  color: var(--text);
 }
 @supports (appearance: base-select) {
   :is(.ct-industry, .ct-format, .ct-harmony) select,
@@ -223,13 +219,13 @@
     display: none;
   }
   :is(.ct-industry, .ct-format, .ct-harmony) select::picker(select) {
-    background: #18181c;
-    border: 1px solid #ffffff26;
+    background: var(--canvas);
+    border: 1px solid var(--border);
     padding: 5px;
     border-radius: 14px;
     margin-block: 6px;
     max-height: min(360px, 44svh);
-    box-shadow: 0 14px 36px #0007;
+    box-shadow: var(--shadow-pop);
     color: var(--text);
     overscroll-behavior: contain;
     scrollbar-width: thin;
@@ -251,7 +247,7 @@
     background: var(--mk-blue-soft);
   }
   :is(.ct-industry, .ct-format, .ct-harmony) option:is(:hover, :focus-visible) {
-    background: #ffffff17;
+    background: var(--secondary);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -316,7 +312,7 @@
   font-size: 1.05rem;
 }
 .ct-choices button:is(:hover, :focus-visible) {
-  background: #18181d;
+  background: var(--secondary);
   border-color: var(--mk-blue);
 }
 @media (max-width: 700px) {
@@ -467,7 +463,7 @@
   color: black;
   border-radius: 14px;
   z-index: 100;
-  box-shadow: 0 8px 36px rgb(0 0 0 / 0.28);
+  border: 1px solid var(--ct-edge);
 }
 [dir="rtl"] .ct-toast:not(:empty) {
   transform: translateX(50%);
@@ -631,7 +627,7 @@ body:has(.mk-announce) .ct-workspace {
 .ct-top h1 {
   margin-inline-end: auto;
   font-size: clamp(1.18rem, 1.7vw, 1.5rem);
-  font-weight: 600;
+  font-weight: 500;
 }
 .ct-tool h1 {
   inline-size: fit-content;
@@ -642,17 +638,7 @@ body:has(.mk-announce) .ct-workspace {
   display: block;
   block-size: 0.8em;
   margin-block-end: 0.42em;
-  background: linear-gradient(
-    to right,
-    color-mix(in srgb, var(--ct-blue) 38%, black) 0 12.5%,
-    color-mix(in srgb, var(--ct-blue) 70%, black) 12.5% 25%,
-    var(--ct-blue) 25% 37.5%,
-    var(--mk-blue-deep) 37.5% 50%,
-    var(--mk-blue) 50% 62.5%,
-    var(--mk-blue-edge) 62.5% 75%,
-    color-mix(in srgb, var(--mk-blue-edge) 64%, white) 75% 87.5%,
-    color-mix(in srgb, var(--mk-blue-edge) 28%, white) 87.5% 100%
-  );
+  background: var(--mk-palette-strip);
 }
 .ct-top h1::before {
   block-size: 6px;
@@ -747,16 +733,16 @@ body:has(.mk-announce) .ct-workspace {
 .ct-top button:hover,
 .ct-history button:enabled:hover,
 .ct-dialog header button:hover {
-  background: rgb(255 255 255 / 0.1);
+  background: var(--border);
 }
 .ct-top .ct-openExport {
-  background: white;
-  color: black;
+  background: var(--solid);
+  color: var(--solid-ink);
   padding-inline: 20px;
   margin-inline-start: 8px;
 }
 .ct-top .ct-openExport:hover {
-  background: #ddd;
+  background: var(--solid-hover);
 }
 .ct-openExport i {
   transform: rotate(45deg);
@@ -794,7 +780,7 @@ body:has(.mk-announce) .ct-workspace {
   background: color-mix(in srgb, currentColor 12%, transparent);
 }
 .ct-top .ct-add {
-  background: #202025;
+  background: var(--secondary);
   white-space: nowrap;
 }
 .ct-tile .ct-insert {
@@ -806,11 +792,11 @@ body:has(.mk-announce) .ct-workspace {
   min-height: 34px;
   border-radius: 50%;
   background: white;
-  color: #131318;
-  box-shadow: 0 2px 12px #0003;
+  color: var(--mk-text-1);
+  border: 1px solid var(--ct-edge);
 }
 .ct-tile .ct-insert:hover {
-  background: #141418;
+  background: var(--mk-solid);
   color: white;
 }
 .ct-swatches[data-dragging="true"] .ct-insert {
@@ -818,7 +804,7 @@ body:has(.mk-announce) .ct-workspace {
 }
 .ct-tool .ct-delete {
   margin-top: 12px;
-  color: #ffb3b3;
+  color: var(--danger);
 }
 @media (hover: hover) and (pointer: fine) and (min-width: 761px) {
   .ct-tile:not(:hover, :focus-within) .ct-insert {
@@ -916,7 +902,7 @@ body:has(.mk-announce) .ct-workspace {
 .ct-swatches .ct-tile[data-lifted="true"] {
   position: relative;
   z-index: 2;
-  box-shadow: 0 0 32px rgb(0 0 0 / 0.32);
+  outline: 2px solid var(--mk-line-strong);
   cursor: grabbing;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -1003,7 +989,7 @@ body:has(.mk-announce) .ct-workspace {
   font: inherit;
   font-size: 0.8rem;
   border: 1px solid #ffffff59;
-  background: #ffffff21;
+  background: var(--hairline-strong);
   border-radius: 5px;
   padding: 1px 8px;
   margin-inline-start: 8px;
@@ -1026,7 +1012,7 @@ body:has(.mk-announce) .ct-workspace {
 .ct-harmony > span,
 .ct-harmony option::before {
   background: var(--ct-sample);
-  box-shadow: inset 0 0 0 1px #ffffff21;
+  box-shadow: inset 0 0 0 1px var(--hairline-strong);
 }
 .ct-harmony > span {
   inset-inline-start: 12px;
@@ -1039,15 +1025,15 @@ body:has(.mk-announce) .ct-workspace {
 }
 .ct-harmony select {
   appearance: none;
-  color-scheme: dark;
-  background: #141417;
+  color-scheme: light;
+  background: var(--canvas);
   padding-inline: 78px 38px;
   width: 300px;
   border-radius: 12px;
 }
 .ct-harmony option {
   color: var(--text);
-  background: #18181c;
+  background: var(--canvas);
 }
 @media (min-width: 1001px) {
   .ct-harmony:lang(ar) select {
@@ -1066,7 +1052,7 @@ body:has(.mk-announce) .ct-workspace {
     padding: 6px;
     border-radius: 16px;
     margin-block: 10px;
-    box-shadow: 0 14px 54px #0006;
+    box-shadow: var(--shadow-pop);
   }
   .ct-tool .ct-harmony option {
     min-height: 48px;
@@ -1113,7 +1099,7 @@ body:has(.ct-dialog[open]) {
   overflow: hidden;
 }
 .ct-dialog {
-  background: #101013;
+  background: var(--canvas);
   color: var(--text);
   margin: auto;
   border-radius: 22px;
@@ -1123,11 +1109,9 @@ body:has(.ct-dialog[open]) {
   max-height: 92dvh;
   padding: 0;
   overscroll-behavior: contain;
-  box-shadow: 0 24px 100px #0007;
 }
 .ct-dialog::backdrop {
-  background: #0008;
-  backdrop-filter: blur(5px);
+  background: var(--mk-scrim);
 }
 .ct-dialog > div {
   padding: 0 clamp(16px, 3vw, 28px) 26px;
@@ -1139,12 +1123,12 @@ body:has(.ct-dialog[open]) {
   padding-block: 14px;
   position: sticky;
   top: 0;
-  background: #101013;
+  background: var(--canvas);
   z-index: 1;
 }
 .ct-dialog h2 {
   font-size: 1.38rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 .ct-dialog header button {
   margin-inline-end: -10px;

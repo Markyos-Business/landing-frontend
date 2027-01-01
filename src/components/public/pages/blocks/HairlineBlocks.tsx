@@ -5,7 +5,7 @@ import type {
   FeatureRow,
   PageBlock,
 } from "@/content/pages/types";
-import { Button, CaptureFrame, Icon } from "@/components/ui";
+import { Button, CaptureFrame, Icon, ProjectBoard } from "@/components/ui";
 import { localeHref } from "@/lib/i18n/href";
 import type { Locale } from "@/lib/i18n/locales";
 import { BrandConnections } from "../../home/story/BrandScenes";
@@ -49,14 +49,16 @@ export function SplitHeroBlock({
   headingId: string;
   breadcrumbs?: ReactNode;
 }) {
+  const solutions = ctx.path === "/solutions";
   return (
-    <section id={block.id} aria-labelledby={headingId} className="mk-sh-hero">
-      {breadcrumbs ? (
+    <section id={block.id} aria-labelledby={headingId} data-branded={solutions || undefined} className={solutions ? undefined : "mk-sh-hero"}>
+      {!solutions && breadcrumbs ? (
         <div className="pb-[clamp(1.25rem,2.5vw,2rem)]">{breadcrumbs}</div>
       ) : null}
       <div className="mk-container">
-        <div className="mk-sh-grid">
-          <div className="mk-sh-copy mk-seq-load">
+        <div className={solutions ? "mk-solutions-grid" : "mk-sh-grid"}>
+          <div className={solutions ? "mk-chat-copy" : "mk-sh-copy mk-seq-load"}>
+            {solutions && breadcrumbs}
             {block.eyebrow ? (
               <span className="mk-hl-pill mk-bidi">{block.eyebrow}</span>
             ) : null}
@@ -83,7 +85,7 @@ export function SplitHeroBlock({
           </div>
 
           <div className="mk-load min-w-0">
-            {"accessDemo" in block ? (
+            {solutions ? <ProjectBoard locale={ctx.locale} /> : "accessDemo" in block ? (
               <AccessPreview locale={ctx.locale} />
             ) : block.captureId === "S28" ? (
               <div className="mk-hs-card mk-hs-pair-card">
@@ -307,7 +309,7 @@ function BentoMicroUi({
         </div>
         <div className="mk-hl-mini-meta">
           <strong className="mk-bidi">
-            {m2 ?? (ar ? "نخلة · مكتبة الأصول" : "nakhla · asset-library")}
+            {m2 ?? (ar ? "زاروك · مكتبة الأصول" : "zarook · asset-library")}
           </strong>
           <span>{ar ? "مرجع واحد" : "Synced"}</span>
         </div>
