@@ -1,3 +1,4 @@
+import { ProjectTimeline } from "./ProjectTimeline";
 import s from "./StoryDiscover.module.css";
 import { Button } from "@/components/ui";
 import type { HomeCopy } from "@/content/home";
@@ -32,24 +33,7 @@ export function StoryDiscover({
           />
         </div>
 
-        <div className="mk-hs-timeline-wrap" aria-hidden="true">
-          <div className="mk-hs-timeline">
-            <ol className="mk-hs-weeks">
-              {copy.timeline.weeks.map((week) => (
-                <li key={week}>{week}</li>
-              ))}
-            </ol>
-
-            <div className="mk-hs-bars">
-              {copy.timeline.bars.map((bar, i) => (
-                <span key={bar} className="mk-hs-bar" data-bar={i + 1}>
-                  {bar}
-                </span>
-              ))}
-              <span className="mk-hs-today" />
-            </div>
-          </div>
-        </div>
+        <ProjectTimeline timeline={copy.timeline} />
 
         <div className={s.panels}>
           <article>

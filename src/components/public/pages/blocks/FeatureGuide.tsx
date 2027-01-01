@@ -6,11 +6,13 @@ import type {
 } from "@/content/pages/types";
 import type { Cta } from "@/content/types";
 import type { Locale } from "@/lib/i18n/locales";
+import { NabeehTasks } from "@/components/public/platform/NabeehTasks";
 import { Button, Icon } from "@/components/ui";
 import { BrandConnections } from "../../home/story/BrandScenes";
 import { NabeehHubStage } from "@/components/public/platform/NabeehHubStage";
 import { FeatureRows, RowMedia } from "./HairlineBlocks";
 import { FeaturePreview, FeatureSteps } from "./FeaturePreview";
+import { ProjectWindow } from "./ProductScene";
 import { BrandDemo } from "./BrandDemo";
 import { StoryWalk, StoryDirectory } from "./FeatureStory";
 import story from "./FeatureStory.module.css";
@@ -22,6 +24,7 @@ export function FeatureHero({
   cta,
   screen,
   opener,
+  branded,
   sample,
   locale,
   breadcrumbs,
@@ -30,6 +33,7 @@ export function FeatureHero({
   lead?: string;
   cta?: Cta;
   screen: FeatureScreen;
+  branded: boolean;
   opener?: FeatureDemo;
   sample?: FeatureOverview["example"];
   locale: Locale;
@@ -40,15 +44,16 @@ export function FeatureHero({
   return (
     <section
       className={`${styles.hero} ${story.hero}`}
-      data-opener={opener}
+      data-opener={opener} data-branded={branded || undefined}
       aria-labelledby="feature-title"
     >
-      {breadcrumbs}
+      {!branded && breadcrumbs}
       <div
         className={`mk-container ${styles.opener}`}
         data-split={split || undefined}
       >
         <div className={`mk-load ${styles.pitch}`}>
+          {branded && breadcrumbs}
           <h1 className="mk-display mk-page-dir" id="feature-title">
             {title}
           </h1>
@@ -68,10 +73,12 @@ export function FeatureHero({
 }
 
 export function FeatureSection({
+  path,
   block,
   locale,
   headingId,
 }: {
+  path?: string;
   block: FeatureOverview;
   locale: Locale;
   headingId: string;
@@ -97,6 +104,7 @@ export function FeatureSection({
       </div>
     </section>
   );
+  const plainList = path === "/solutions/studios" || path === "/solutions/companies";
   const illustrated = block.supportingScreen;
   const alternateIntro =
     steps.layout === "journey" || steps.layout === "explore";
@@ -106,20 +114,27 @@ export function FeatureSection({
       <section
         className={`mk-container ${styles.section} ${illustrated ? story.illustrated : alternateIntro ? story.outline : ""}`}
         data-reveal
+        data-plain-list={plainList || undefined}
       >
         <h2 className="mk-h2">{benefits.title}</h2>
-        <ul className={styles.benefits}>
-          {benefits.items.map(({ title, body, icon }) => (
-            <li key={title} className="mk-page-dir">
-              <Icon name={icon} size={30} />
-              <h3>{title}</h3>
-              <p>{body}</p>
-            </li>
-          ))}
-        </ul>
+        {details?.layout === "nabeehHub" ? (
+          <NabeehTasks items={benefits.items} locale={locale} />
+        ) : (
+          <ul className={styles.benefits}>
+            {benefits.items.map(({ title, body, icon }) => (
+              <li key={title} className="mk-page-dir">
+                {!plainList && <Icon name={icon} size={30} />}
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </li>
+            ))}
+          </ul>
+        )}
         {illustrated && (
           <div className={story.product}>
-            {illustrated.name === "mcp-connect" ? (
+            {plainList ? (
+              <ProjectWindow locale={locale} name={illustrated.name} />
+            ) : illustrated.name === "mcp-connect" ? (
               <BrandConnections locale={locale} />
             ) : (
               <FeaturePreview locale={locale} screen={illustrated} />

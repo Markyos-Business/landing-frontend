@@ -10,6 +10,7 @@ import type { Locale } from "@/lib/i18n/locales";
  */
 
 export type Ctx = {
+  path?: string;
   locale: Locale;
   chips: SiteCopy["chips"];
 };

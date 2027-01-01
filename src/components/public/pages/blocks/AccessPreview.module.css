@@ -1,12 +1,6 @@
 .stage {
   padding: clamp(0.8rem, 3.4vw, 3.25rem);
-  background:
-    radial-gradient(
-      ellipse at 50% 0%,
-      color-mix(in srgb, var(--mk-blue-deep) 16%, transparent),
-      transparent 65%
-    ),
-    radial-gradient(var(--hairline) 0.8px, transparent 1px) 0 0 / 16px 16px;
+  background: var(--mk-canvas);
   border: 1px solid var(--hairline);
   border-radius: 1.5rem;
   isolation: isolate;
@@ -17,8 +11,7 @@
   margin: auto;
   border: 1px solid var(--hairline-strong);
   border-radius: 1rem;
-  background: linear-gradient(155deg, var(--surface-1), var(--canvas));
-  box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.3);
+  background: var(--mk-panel-1);
   font-size: var(--fs-ui);
 }
 .heading,

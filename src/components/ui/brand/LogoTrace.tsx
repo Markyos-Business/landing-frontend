@@ -1100,7 +1100,7 @@ function readPalette(el: HTMLElement): Partial<Props> {
     const tok = (name: string) => flatten(cs.getPropertyValue(name)) ?? undefined
     return {
         glyphColor: tok("--text"),
-        accent: tok("--accent-edge") ?? tok("--accent"),
+        accent: tok("--mk-blue"),
         advanced: {
             strokeColor: tok("--text-muted"),
             nodeColor: tok("--text-muted"),

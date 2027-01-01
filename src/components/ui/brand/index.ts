@@ -4,3 +4,4 @@ export { NabeehFace, NABEEH_LABELS, NABEEH_STATES, type NabeehState } from "./Na
 export { NabeehDome } from "./NabeehDome";
 export { NabeehCharacter, type NabeehMood } from "./NabeehCharacter";
 export { CaptureFrame } from "./CaptureFrame";
+export { ProjectBoard } from "./CaptureScene";

@@ -90,16 +90,16 @@ export const webExplorerStyles = [
   { ".mk-web-line": {
     "flex": "1",
     "block-size": "1px",
-    "background": "linear-gradient(\n    to right,\n    transparent,\n    var(--hairline-strong) 45%,\n    rgba(0, 153, 255, 0.45)\n  )",
+    "background": "linear-gradient(\n    to right,\n    transparent,\n    var(--hairline-strong) 45%,\n    rgba(20, 24, 40, 0.45)\n  )",
   } },
   { ".mk-web-line:last-child": {
-    "background": "linear-gradient(\n    to left,\n    transparent,\n    var(--hairline-strong) 45%,\n    rgba(0, 153, 255, 0.45)\n  )",
+    "background": "linear-gradient(\n    to left,\n    transparent,\n    var(--hairline-strong) 45%,\n    rgba(20, 24, 40, 0.45)\n  )",
   } },
   { "[dir=\"rtl\"] .mk-web-line": {
-    "background": "linear-gradient(\n    to left,\n    transparent,\n    var(--hairline-strong) 45%,\n    rgba(0, 153, 255, 0.45)\n  )",
+    "background": "linear-gradient(\n    to left,\n    transparent,\n    var(--hairline-strong) 45%,\n    rgba(20, 24, 40, 0.45)\n  )",
   } },
   { "[dir=\"rtl\"] .mk-web-line:last-child": {
-    "background": "linear-gradient(\n    to right,\n    transparent,\n    var(--hairline-strong) 45%,\n    rgba(0, 153, 255, 0.45)\n  )",
+    "background": "linear-gradient(\n    to right,\n    transparent,\n    var(--hairline-strong) 45%,\n    rgba(20, 24, 40, 0.45)\n  )",
   } },
   /* The one lit object in the section (§8): the mark where the three runs
    meet, on the page's own blue. */
@@ -112,7 +112,7 @@ export const webExplorerStyles = [
     "border-radius": "50%",
     "background": "var(--surface-0)",
     "color": "var(--accent)",
-    "box-shadow": "0 0 0 1.5px var(--accent-edge),\n    0 0 0 7px rgba(0, 153, 255, 0.08),\n    0 18px 40px -22px rgba(0, 85, 255, 0.45)",
+    "box-shadow": "0 0 0 1.5px var(--accent-edge),\n    0 0 0 7px rgba(20, 24, 40, 0.08),\n    0 18px 40px -22px rgba(20, 24, 40, 0.45)",
   } },
   { ".mk-web-chip": {
     "display": "inline-flex",
@@ -188,7 +188,7 @@ export const webExplorerStyles = [
    */
   { ".mk-explorer-tab.is-active": {
     "background": "var(--surface-0)",
-    "box-shadow": "0 0 0 1.5px var(--accent-edge), 0 0 0 5px rgba(0, 153, 255, 0.08)",
+    "box-shadow": "0 0 0 1.5px var(--accent-edge), 0 0 0 5px rgba(20, 24, 40, 0.08)",
   } },
   /*
    * The selected tile's glyph inverts into the brand blue.

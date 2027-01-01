@@ -9,12 +9,7 @@ export const baseStyles = [
     "scroll-behavior": "smooth",
     "scroll-padding-block-start": "5rem",
     "-webkit-text-size-adjust": "100%",
-    /*
-     * The page is dark and only dark, so the UA is told once: form controls,
-     * scrollbars and the overscroll gutter all come back dark instead of
-     * being light rectangles on a near-black page.
-     */
-    "color-scheme": "dark",
+    "color-scheme": "light",
     /*
      * A gutter that is always there. The brief asks for it by name, and the
      * reason is that several sections are exactly tall enough to gain or lose
@@ -98,12 +93,7 @@ export const baseStyles = [
    * ancestor's overflow.
    */
   { ":where(a, button, input, textarea, select, summary, [tabindex]):focus-visible": {
-    /* Blue, because focus is light — not `--accent-text`, which is now white
-     and would be invisible as a ring against white type. */
-    // --mk-blue-ink, the accent solved for a dark ground: --accent itself is
-    // 2.76:1 on the canvas, under the 3:1 a focus indicator needs (WCAG
-    // 1.4.11, landing review A11Y-2).
-    "outline": "2px solid var(--mk-blue-ink)",
+    "outline": "2px solid var(--ring)",
     "outline-offset": "2px",
     "border-radius": "var(--mk-r-chip)",
   } },

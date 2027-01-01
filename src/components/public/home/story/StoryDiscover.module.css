@@ -6,6 +6,7 @@
   border: var(--edge);
   border-radius: 1.25rem;
   overflow: clip;
+  box-shadow: var(--shadow-small);
 }
 .panels article {
   display: grid;
@@ -14,11 +15,7 @@
   gap: 1.4rem;
   padding: clamp(1.25rem, 3vw, 2.5rem);
   min-width: 0;
-  background: radial-gradient(
-    ellipse at 50% 0%,
-    var(--surface-1),
-    transparent 66%
-  );
+  background: var(--mk-canvas);
 }
 .panels article + article {
   border-inline-start: var(--edge);
@@ -35,7 +32,7 @@
   border: var(--edge);
   background: var(--surface-0);
   border-radius: 1rem;
-  box-shadow: 0 1.75rem 3rem rgb(0 0 0 / 0.45);
+  box-shadow: var(--shadow-panel);
 }
 .projects {
   padding-inline: 1.25rem;
@@ -68,7 +65,7 @@
   background: var(--hairline-strong);
 }
 .projects i[data-done="true"] {
-  background: var(--mk-demo-pale);
+  background: var(--mk-blue);
 }
 .actions {
   display: flex;
@@ -103,5 +100,117 @@
   .preview {
     padding-block: 0.65rem 1.5rem;
     mask-image: linear-gradient(black 85%, transparent);
+  }
+}
+
+.timeline {
+  margin-block-start: clamp(40px, 5vw, 72px);
+  container-type: inline-size;
+}
+.weeks {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  font-size: 15px;
+  color: var(--mk-text-3);
+  padding-block-end: 12px;
+  border-block-end: 1px solid var(--mk-line);
+}
+.weeks button {
+  min-height: 44px;
+  cursor: pointer;
+  margin-inline: 4px;
+  border-radius: 10px;
+}
+@media (hover: hover) {
+  .weeks button[aria-pressed="false"]:hover { background-color: var(--mk-hover); color: var(--mk-text-1); }
+}
+.weeks button[aria-pressed="true"] {
+  background: var(--mk-solid);
+  color: var(--mk-solid-ink);
+  font-weight: 500;
+}
+.weeks button:focus-visible { outline-offset: -3px; }
+.track {
+  position: relative;
+  padding-block: 22px;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(20% - 1px), var(--mk-line) calc(20% - 1px) 20%);
+}
+.track li {
+  margin-block: 7px 14px;
+  margin-inline-start: var(--start);
+  width: var(--width);
+  border-radius: 14px;
+  background: white;
+  color: var(--mk-text-1);
+  box-shadow: inset 0 0 0 1.5px var(--mk-line-strong);
+  display: flex;
+  align-items: center;
+  padding-inline: 16px;
+  min-height: 54px;
+  font-weight: 500;
+  font-size: 16px;
+}
+.track li[data-active] { background: var(--mk-solid); color: white; }
+.track::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  transform: translateX(var(--now, 0px));
+  pointer-events: none;
+  width: 2px;
+  background: var(--mk-solid);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .track li { transition: color var(--mk-appear), background-color var(--mk-appear); }
+}
+
+@container (max-width: 660px) {
+  .weeks {
+    font-size: clamp(13px, 3.6cqi, 15px);
+    padding-block-end: 8px;
+  }
+  .weeks button {
+    margin-inline: 2px;
+    padding: 4px 2px;
+    line-height: 1.35;
+  }
+  .track {
+    padding-block: 12px;
+  }
+  .track li {
+    display: grid;
+    gap: 5px;
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 8px 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    font-size: 15px;
+  }
+  .track li[data-active] {
+    background: transparent;
+    color: var(--mk-text-1);
+    font-weight: 600;
+  }
+  .track li span {
+    position: relative;
+    z-index: 1;
+    justify-self: start;
+    padding-inline-end: 6px;
+    background: var(--surface-0);
+  }
+  .track li::after {
+    content: "";
+    width: var(--width);
+    height: 8px;
+    margin-inline-start: var(--start);
+    border-radius: 99px;
+    background: color-mix(in srgb, var(--mk-text-1) 45%, var(--surface-0));
+  }
+  .track li[data-active]::after {
+    background: var(--mk-solid);
   }
 }

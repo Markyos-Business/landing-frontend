@@ -8,6 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { choiceKeys } from "./IdentityControls";
 import s from "./FeatureStory.module.css";
 
 type Item = { title: string; body: string };
@@ -68,10 +69,7 @@ function Explorer({ items, panels, headingId }: Walk) {
             type="button"
             aria-controls={id}
             aria-pressed={active === i}
-            onPointerEnter={(event) => {
-              if (event.pointerType === "mouse") select(i);
-            }}
-            onFocus={() => select(i)}
+            {...choiceKeys(active === i)}
             onClick={() => select(i)}
           >
             <span className={s.index} dir="ltr" aria-hidden="true">
@@ -112,11 +110,17 @@ function Journey({ items, panels }: Walk) {
       if (!mq.matches || host.querySelector("dialog[open]")) return;
       const box = host.getBoundingClientRect();
       if (box.bottom < 0 || box.top > innerHeight) return;
-      const readingLine = innerHeight * 0.53;
+      // Switch halfway between consecutive captions, independent of their height.
+      const readingLine = innerHeight * .5 + 32;
       let index = 0;
-      chapters.forEach((chapter, i) => {
-        if (chapter.getBoundingClientRect().top <= readingLine) index = i;
-      });
+      let previous = 0;
+      for (const [i, chapter] of chapters.entries()) {
+        const rect = chapter.getBoundingClientRect();
+        const center = rect.top + rect.height / 2;
+        if (i && (previous + center) / 2 > readingLine) break;
+        previous = center;
+        index = i;
+      }
       select(index);
     };
     const request = () => {
@@ -128,10 +132,17 @@ function Journey({ items, panels }: Walk) {
     };
     change();
     mq.addEventListener("change", change);
-    window.addEventListener("scroll", request, { passive: true });
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        window.addEventListener("scroll", request, { passive: true });
+        request();
+      } else window.removeEventListener("scroll", request);
+    });
+    observer.observe(host);
     window.addEventListener("resize", request);
     host.addEventListener("close", request, true);
     return () => {
+      observer.disconnect();
       window.removeEventListener("scroll", request);
       window.removeEventListener("resize", request);
       host.removeEventListener("close", request, true);

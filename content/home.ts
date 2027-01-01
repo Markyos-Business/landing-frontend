@@ -112,11 +112,9 @@ export type HomeCopy = {
     guide: {
       domain: string;
       tabs: string[];
-      badge: string;
       /* The asset-update loop: a logo replaced in the library (the product's
          own "Replace" action on a logo slot) and the guide that references
          it. No version numbers: the product does not show any. */
-      brand: string;
       asset: { library: string; name: string; action: string; updated: string };
     };
     features: HomeFeature[];
@@ -149,11 +147,11 @@ export const HOME: Record<Locale, HomeCopy> = {
       reassurance: "جرّب 14 يوماً مجاناً، دون بطاقة بنكية.",
       demoLink: { label: "شاهد كيف يعمل المساعد نبيه", href: "#nabeeh" },
       mock: {
-        studio: "استوديو نقش",
+        studio: "استوديو تصميم",
         nav: ["المشاريع", "الاستبيانات", "مسودات المساعد", "التسليمات"],
         brandsLabel: "البراندات النشطة",
-        brands: ["نخلة", "بيت السدو", "مدار"],
-        stagesLabel: "نخلة · المراحل",
+        brands: ["زاروك", "متجر أثاث", "تطبيق مواعيد"],
+        stagesLabel: "زاروك · المراحل",
         stages: [
           { name: "استبيان الاكتشاف", state: "done" },
           { name: "تحليل الإجابات", state: "done" },
@@ -164,8 +162,8 @@ export const HOME: Record<Locale, HomeCopy> = {
         ],
         doneLabel: "مكتمل",
         nowLabel: "الآن",
-        panelTitle: "التموضع",
-        panelBody: "قهوة فاخرة لطلاب الجامعة، بسعر يقدر عليه الطالب.",
+        panelTitle: "مسودة التموضع",
+        panelBody: "قهوة فاخرة لطلاب الجامعة، بسعر يومي.",
         nabeehLabel: "المساعد نبيه:",
         suggestion: "كتبتَ «فاخرة» و«لطلاب الجامعة». كم يدفع الطالب في كوب القهوة كل يوم؟",
         actions: ["أرني مثالاً", "أحتفظ بقراري"],
@@ -202,7 +200,7 @@ export const HOME: Record<Locale, HomeCopy> = {
       workflowCard: {
         title: "الخطوة التالية لكل مشروع",
         body: "ترى من ينتظر مراجعتك ومن ينتظر رد العميل، من الاستبيان حتى اعتماد الدليل.",
-        projects: [["نخلة", "مراجعة الموجز"], ["بيت السدو", "اختيار الخطوط"], ["مدار", "اعتماد الدليل"]],
+        projects: [["زاروك", "مراجعة الموجز"], ["متجر أثاث", "اختيار الخطوط"], ["تطبيق مواعيد", "اعتماد الدليل"]],
         link: { label: "شاهد مراحل المشروع", href: "/solutions/client-projects" },
       },
       bilingualCard: {
@@ -259,7 +257,7 @@ export const HOME: Record<Locale, HomeCopy> = {
     build: {
       identity: {
         title: "جرّب ألوان الهوية قبل الطباعة",
-        body: "اختر لوناً لهوية نخلة وشاهد كيف يظهر الشعار على عبوة البن والكوب معاً.",
+        body: "اختر لوناً لهوية زاروك وشاهد كيف يظهر الشعار على عبوة البن والكوب معاً.",
         link: { label: "استكشف الهوية البصرية", href: "/platform/visual-identity" },
       },
       eyebrow: "مكتبة الأصول وموقع الدليل",
@@ -268,10 +266,8 @@ export const HOME: Record<Locale, HomeCopy> = {
       line: "يجد فريقك النسخة المعتمدة على رابط الدليل نفسه.",
       link: { label: "استكشف المنصة", href: "/platform" },
       guide: {
-        domain: "nakhla.markyos.com",
+        domain: "zarook.markyos.com",
         tabs: ["الاستراتيجية", "الشعارات", "الخطوط", "الدليل"],
-        badge: "مرجع حيّ",
-        brand: "نخلة",
         asset: { library: "مكتبة الأصول", name: "الشعار الأساسي", action: "استبدال", updated: "تحدّث الدليل" },
       },
       features: [
@@ -304,16 +300,10 @@ export const HOME: Record<Locale, HomeCopy> = {
       items: [
         { q: "هل أحتاج إلى مصمّم أو استوديو؟", a: "لا. ابدأ بنفسك، وادعُ الاستوديو متى احتجته." },
         { q: "عندي هوية جاهزة. هل أبدأ من الصفر؟", a: "لا. ارفع الشعار والألوان والخطوط، ويُبنى الدليل منها." },
-        { q: "هل أحتاج استراتيجية مكتملة؟", a: "لا. ابدأ بالجمهور والتموضع، وأكمل الباقي مع المساعد نبيه." },
-        { q: "هل يصمّم المساعد نبيه شعاري؟", a: "لا. التصميم لك، والمساعد يقترح ويكتب مسودات." },
         { q: "هل يغيّر المساعد نبيه شيئاً دون علمي؟", a: "لا. كل ما يكتبه مسودة، ولا يدخل البراند حتى تقبله." },
-        { q: "هل يرى العميل محادثاتي مع المساعد نبيه؟", a: "لا. يرى ما تشاركه معه فقط." },
         { q: "هل يعمل ماركيوس بالعربية؟", a: "نعم. الواجهة والاستبيان والدليل بالعربية والإنجليزية، ولكل لغة اتجاهها." },
-        { q: "هل يعدّل ChatGPT براندي بعد الربط؟", a: "ليس من تلقاء نفسه. يستطيع أن يقترح تعديلاً على الاستراتيجية، فينتظر في المسودات ولا يُطبَّق إلا بموافقتك." },
-        { q: "كيف أسلّم المشروع لعميلي؟", a: "يساعدك فريقنا في نقل الملكية خلال التجربة الخاصة." },
         { q: "هل أحتاج بطاقة بنكية؟", a: "لا. تبدأ التجربة دون بطاقة." },
         { q: "ماذا يحدث بعد 14 يوماً؟", a: "تختار باقة، أو تكمل على المجانية ويبقى عملك محفوظاً." },
-        { q: "هل أدفع عن كل موظف؟", a: "لا. المشاهدون بلا حد في باقة الشركة، والمجانية تشمل 25 مشاهداً." },
       ],
     },
     final: {
@@ -331,11 +321,11 @@ export const HOME: Record<Locale, HomeCopy> = {
       reassurance: "Try it free for 14 days. No card required.",
       demoLink: { label: "See Nabeeh in action", href: "#nabeeh" },
       mock: {
-        studio: "Naqsh Studio",
+        studio: "Design studio",
         nav: ["Projects", "Forms", "Nabeeh drafts", "Handoffs"],
         brandsLabel: "Active brands",
-        brands: ["Nakhla", "Bait Al Sadu", "Madar"],
-        stagesLabel: "Nakhla · Stages",
+        brands: ["Zarook", "Furniture shop", "Scheduling app"],
+        stagesLabel: "Zarook · Stages",
         stages: [
           { name: "Discovery form", state: "done" },
           { name: "Answer analysis", state: "done" },
@@ -346,10 +336,10 @@ export const HOME: Record<Locale, HomeCopy> = {
         ],
         doneLabel: "Done",
         nowLabel: "Now",
-        panelTitle: "Positioning",
-        panelBody: "Specialty coffee for university students: a refined experience at a price a student can manage.",
+        panelTitle: "Positioning draft",
+        panelBody: "Luxury coffee for university students, at an everyday price.",
         nabeehLabel: "Nabeeh:",
-        suggestion: "You wrote “premium” and “for students”. The student you have in mind, how much do they spend on a coffee?",
+        suggestion: "You wrote “luxury” and “an everyday price”. How much would a student pay for their daily cup?",
         actions: ["Show me an example", "Keep my call"],
       },
     },
@@ -384,7 +374,7 @@ export const HOME: Record<Locale, HomeCopy> = {
       workflowCard: {
         title: "The next step for each project",
         body: "See what’s waiting for your review or a client reply, from questionnaire to guideline approval.",
-        projects: [["Nakhla", "Brief review"], ["Bait Al Sadu", "Type selection"], ["Madar", "Guide approval"]],
+        projects: [["Zarook", "Brief review"], ["Furniture shop", "Type selection"], ["Scheduling app", "Guide approval"]],
         link: { label: "Explore the workflow", href: "/solutions/client-projects" },
       },
       bilingualCard: {
@@ -441,7 +431,7 @@ export const HOME: Record<Locale, HomeCopy> = {
     build: {
       identity: {
         title: "Preview your colors before you print",
-        body: "Pick a color for Nakhla and see how the logo looks on the coffee bag and cup together.",
+        body: "Pick a color for Zarook and see how the logo looks on the coffee bag and cup together.",
         link: { label: "Explore visual identity", href: "/platform/visual-identity" },
       },
       eyebrow: "Asset library and guidelines",
@@ -450,10 +440,8 @@ export const HOME: Record<Locale, HomeCopy> = {
       line: "Your team finds the approved version at the same link.",
       link: { label: "Explore Markyos", href: "/platform" },
       guide: {
-        domain: "nakhla.markyos.com",
+        domain: "zarook.markyos.com",
         tabs: ["Strategy", "Logos", "Type", "Guide"],
-        badge: "Live hub",
-        brand: "Nakhla",
         asset: { library: "Asset library", name: "Primary logo", action: "Replace", updated: "Guide updated" },
       },
       features: [
@@ -486,16 +474,10 @@ export const HOME: Record<Locale, HomeCopy> = {
       items: [
         { q: "Do I need a designer or studio?", a: "No. Start on your own and invite a studio when you need one." },
         { q: "I already have an identity. Do I start over?", a: "No. Upload your logo, colors and fonts to build the guidelines." },
-        { q: "Do I need a complete strategy?", a: "No. Start with audience and positioning and work through the rest with Nabeeh." },
-        { q: "Can Nabeeh design my logo?", a: "No. You do the design. Nabeeh makes suggestions and writes drafts." },
         { q: "Can Nabeeh change things without my knowledge?", a: "No. Everything stays a draft until you approve it." },
-        { q: "Can clients see my chats with Nabeeh?", a: "No. They see only what you share." },
         { q: "Does Markyos support Arabic?", a: "Yes. The interface, questionnaire and guidelines support Arabic and English, each with its own reading direction." },
-        { q: "Can ChatGPT edit my brand once connected?", a: "Not by itself. It can suggest a Strategy change, which waits in Drafts and applies only when you approve it." },
-        { q: "How do I hand a project over to my client?", a: "Our team helps transfer ownership during the private trial." },
         { q: "Do I need a credit card?", a: "No. You can start the trial without a card." },
         { q: "What happens after 14 days?", a: "Choose a paid plan or continue on Free." },
-        { q: "Do I pay for every employee?", a: "No. Company includes unlimited viewers and Free includes 25 viewers." },
       ],
     },
     final: {

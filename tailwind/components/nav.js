@@ -227,7 +227,7 @@ export const navStyles = [
     "transition": "color var(--mk-dur-fast) var(--mk-ease)",
   } },
   { ".mk-nav-link:hover, .mk-nav-trigger[data-open=\"true\"]": {
-    "color": "var(--text)",
+    "color": "var(--mk-blue-ink)",
   } },
   /*
    * The frame.

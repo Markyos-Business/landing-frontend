@@ -102,7 +102,7 @@ export const widgetsStyles = [
     "inset": "-4.5px",
     "border": "1px solid transparent",
     "border-radius": "var(--radius-pill)",
-    "background": "linear-gradient(transparent, transparent) padding-box,\n    linear-gradient(\n        103.7deg,\n        rgba(0, 153, 255, 0.1) 38.66%,\n        rgba(51, 181, 255, 0.1) 68.55%,\n        #33b5ff 85.01%,\n        #ffffff 92.12%\n      )\n      border-box",
+    "background": "linear-gradient(transparent, transparent) padding-box,\n    linear-gradient(\n        103.7deg,\n        rgba(20, 24, 40, 0.1) 38.66%,\n        rgba(20, 24, 40, 0.1) 68.55%,\n        var(--solid) 85.01%,\n        #ffffff 92.12%\n      )\n      border-box",
     "pointer-events": "none",
   } },
   /* The bloom: the widest, softest layer, and the only one visible from far. */
@@ -112,7 +112,7 @@ export const widgetsStyles = [
     "inset": "-3px",
     "border": "3px solid transparent",
     "border-radius": "inherit",
-    "background": "linear-gradient(transparent, transparent) padding-box,\n    linear-gradient(91.88deg, rgba(0, 153, 255, 0.2) 46.45%, #0055ff 98.59%) border-box",
+    "background": "linear-gradient(transparent, transparent) padding-box,\n    linear-gradient(91.88deg, rgba(20, 24, 40, 0.2) 46.45%, var(--solid) 98.59%) border-box",
     "filter": "blur(15px)",
   } },
   /* The body, between the bloom and the filament. */
@@ -122,7 +122,7 @@ export const widgetsStyles = [
     "inset": "-2px",
     "border": "2px solid transparent",
     "border-radius": "inherit",
-    "background": "linear-gradient(transparent, transparent) padding-box,\n    linear-gradient(\n        91.96deg,\n        rgba(51, 181, 255, 0) 6.11%,\n        rgba(51, 181, 255, 0.2) 53.57%,\n        #0099ff 93.6%\n      )\n      border-box",
+    "background": "linear-gradient(transparent, transparent) padding-box,\n    linear-gradient(\n        91.96deg,\n        rgba(20, 24, 40, 0) 6.11%,\n        rgba(20, 24, 40, 0.2) 53.57%,\n        var(--solid) 93.6%\n      )\n      border-box",
     "filter": "blur(7px)",
   } },
   { ".mk-spark-edge-plus": {
@@ -186,7 +186,7 @@ export const widgetsStyles = [
      * on it, where the 215px hero pills were fine. A percentage keeps the dark
      * ends of a small pill dark.
      */
-    "background": "radial-gradient(\n      42% 135% at calc(50% + var(--mk-spark-x)) 50%,\n      rgba(0, 85, 255, 0.52) 3.5%,\n      rgba(0, 85, 255, 0.26) 49%,\n      rgba(0, 85, 255, 0) 92.5%\n    ),\n    radial-gradient(\n      72% 190% at calc(50% + var(--mk-spark-x)) 50%,\n      rgba(0, 68, 204, 0.34) 29%,\n      rgba(0, 85, 255, 0.13) 60.71%,\n      rgba(0, 85, 255, 0) 100%\n    )",
+    "background": "radial-gradient(\n      42% 135% at calc(50% + var(--mk-spark-x)) 50%,\n      rgba(20, 24, 40, 0.52) 3.5%,\n      rgba(20, 24, 40, 0.26) 49%,\n      rgba(20, 24, 40, 0) 92.5%\n    ),\n    radial-gradient(\n      72% 190% at calc(50% + var(--mk-spark-x)) 50%,\n      rgba(20, 24, 40, 0.34) 29%,\n      rgba(20, 24, 40, 0.13) 60.71%,\n      rgba(20, 24, 40, 0) 100%\n    )",
     "pointer-events": "none",
   } },
   /*
@@ -458,13 +458,13 @@ export const widgetsStyles = [
    * which is what gives the edge back.
    */
   { ".mk-spark-deep .mk-spark-edge": {
-    "background-image": "linear-gradient(transparent, transparent),\n    linear-gradient(\n      103.7deg,\n      rgba(153, 214, 255, 0.1) 38.66%,\n      rgba(153, 214, 255, 0.2) 68.55%,\n      rgba(230, 244, 255, 0.75) 85.01%,\n      #ffffff 92.12%\n    )",
+    "background-image": "linear-gradient(transparent, transparent),\n    linear-gradient(\n      103.7deg,\n      rgba(20, 24, 40, 0.1) 38.66%,\n      rgba(20, 24, 40, 0.2) 68.55%,\n      rgba(20, 24, 40, 0.75) 85.01%,\n      #ffffff 92.12%\n    )",
   } },
   { ".mk-spark-deep .mk-spark-edge::before": {
-    "background-image": "linear-gradient(transparent, transparent),\n    linear-gradient(91.88deg, rgba(153, 214, 255, 0.12) 46.45%, rgba(153, 214, 255, 0.5) 98.59%)",
+    "background-image": "linear-gradient(transparent, transparent),\n    linear-gradient(91.88deg, rgba(20, 24, 40, 0.12) 46.45%, rgba(20, 24, 40, 0.5) 98.59%)",
   } },
   { ".mk-spark-deep .mk-spark-edge::after": {
-    "background-image": "linear-gradient(transparent, transparent),\n    linear-gradient(\n      91.96deg,\n      rgba(153, 214, 255, 0) 6.11%,\n      rgba(153, 214, 255, 0.18) 53.57%,\n      rgba(230, 244, 255, 0.65) 93.6%\n    )",
+    "background-image": "linear-gradient(transparent, transparent),\n    linear-gradient(\n      91.96deg,\n      rgba(20, 24, 40, 0) 6.11%,\n      rgba(20, 24, 40, 0.18) 53.57%,\n      rgba(20, 24, 40, 0.65) 93.6%\n    )",
   } },
   /*
    * Nothing moves for a reader who asked for stillness.
@@ -507,7 +507,7 @@ export const widgetsStyles = [
     "inset-inline-start": "4px",
     "border-radius": "var(--radius-pill)",
     "background": "var(--surface-1)",
-    "box-shadow": "0 1px 2px rgba(255, 255, 255, 0.128),\n    0 6px 14px -6px rgba(0, 0, 0, 0.6)",
+    "box-shadow": "0 1px 2px rgba(255, 255, 255, 0.128),\n    0 6px 14px -6px rgba(20,24,40,.22)",
     "transition": "transform 420ms cubic-bezier(0.32, 0.72, 0, 1)",
   } },
   { "@media (prefers-reduced-motion: reduce)": {

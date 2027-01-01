@@ -92,7 +92,7 @@ export const designLanguageStyles = [
      * was a 32%-blue disc under a 40px blur, tuned for a black ground, where it
      * read as a light source; on #F7F8FA the same disc reads as a blue stain.
      */
-    "background": "radial-gradient(\n    50% 50% at 50% 50%,\n    rgba(0, 153, 255, 0.11),\n    rgba(0, 153, 255, 0) 70%\n  )",
+    "background": "radial-gradient(\n    50% 50% at 50% 50%,\n    rgba(20, 24, 40, 0.11),\n    rgba(20, 24, 40, 0) 70%\n  )",
     /*
      * A pool is as tall as it is wide unless a caller says otherwise.
      *
@@ -119,6 +119,6 @@ export const designLanguageStyles = [
      * neighbour. Outer rather than inset, so it reads as light around the card
      * rather than as a border drawn inside it.
      */
-    "box-shadow": "0 0 0 1.5px var(--mk-blue),\n    0 0 0 6px rgba(0, 153, 255, 0.08)",
+    "box-shadow": "0 0 0 1.5px var(--mk-blue),\n    0 0 0 6px rgba(20, 24, 40, 0.08)",
   } },
 ];

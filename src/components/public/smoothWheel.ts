@@ -1,5 +1,12 @@
-const distanceScale = 0.78;
-const decayMs = 95;
+const decayMs = 84;
+
+// Smooth discrete wheel detents, never a precision trackpad's own momentum.
+function isWheelStep(event: WheelEvent) {
+  if (event.deltaMode === WheelEvent.DOM_DELTA_LINE) return true;
+  const pixels = Math.abs(event.deltaY);
+  return event.deltaMode === WheelEvent.DOM_DELTA_PIXEL && pixels > 0 &&
+    (pixels % 100 === 0 || pixels % 120 === 0);
+}
 
 // Menus, form controls and zoomed previews manage their own scrolling.
 function usesNativeScroll(event: WheelEvent) {
@@ -59,19 +66,14 @@ export function smoothWheel() {
       event.shiftKey ||
       event.altKey ||
       Math.abs(event.deltaX) >= Math.abs(event.deltaY) ||
+      !isWheelStep(event) ||
       usesNativeScroll(event)
     ) {
       stop();
       return;
     }
 
-    const unit =
-      event.deltaMode === WheelEvent.DOM_DELTA_LINE
-        ? 16
-        : event.deltaMode === WheelEvent.DOM_DELTA_PAGE
-          ? window.innerHeight
-          : 1;
-    const delta = event.deltaY * unit * distanceScale;
+    const delta = event.deltaY * (event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16 : 1);
     const y = window.scrollY;
     // Reverse immediately instead of making the user fight the previous impulse.
     if (!frame || lastScroll !== y || (target - position) * delta < 0) {
@@ -99,6 +101,8 @@ export function smoothWheel() {
     "pointerdown",
     "touchstart",
     "pagehide",
+    "hashchange",
+    "popstate",
     "blur",
   ]) {
     window.addEventListener(type, stop, {

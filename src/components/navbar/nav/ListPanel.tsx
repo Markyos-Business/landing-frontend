@@ -4,9 +4,9 @@ import type { PanelProps } from "./types";
 
 /* ── A plain list dropdown ───────────────────────────────────────────────── */
 
-export function ListPanel({ id, hidden, item, locale, panelRef }: PanelProps) {
+export function ListPanel({ id, hidden, item, locale }: PanelProps) {
   return (
-    <div id={id} hidden={hidden} ref={panelRef} data-open={!hidden} className="mk-nav-panel">
+    <div id={id} hidden={hidden} data-open={!hidden} className="mk-nav-panel">
       <ul className="mk-nav-list">
         {item.links?.map((link) => (
           <li key={link.href}>

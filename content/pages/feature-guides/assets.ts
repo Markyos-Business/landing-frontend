@@ -66,8 +66,8 @@ export const assets = featurePage((t, screens) => ({
       {
         title: t("سمِّ", "Name each file"),
         body: t(
-          "«شعار نجد عربي للخلفية الفاتحة» يغني عن سؤال.",
-          "“Najd Arabic logo for light backgrounds” answers the question up front.",
+          "«شعار زاروك عربي للخلفية الفاتحة» يغني عن سؤال.",
+          "“Zarook Arabic logo for light backgrounds” answers the question up front.",
         ),
         screen: screens["assets-list"],
       },

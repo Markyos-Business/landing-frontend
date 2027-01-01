@@ -92,7 +92,7 @@ export function PageView({
   locale: Locale;
   chips: SiteCopy["chips"];
 }) {
-  const ctx = { locale, chips };
+  const ctx = { locale, chips, path: doc.path };
   const bands = bandRhythm(doc.blocks);
   const breadcrumbs = doc.breadcrumbs?.length ? <Breadcrumbs doc={doc} locale={locale} /> : null;
   const startsWithHero = doc.blocks[0]?.kind === "hero" || doc.blocks[0]?.kind === "splitHero";

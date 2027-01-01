@@ -62,7 +62,7 @@ export const brandVoice = featurePage((t, screens) => ({
       {
         illustration: {
           icon: "book",
-          title: t("من استراتيجية مقهى نجد", "From Najd Roastery’s strategy"),
+          title: t("من استراتيجية زاروك", "From Zarook’s strategy"),
           fields: [
             [
               t("الجمهور", "Audience"),

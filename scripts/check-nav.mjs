@@ -51,6 +51,8 @@ try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await page.goto(BASE + path, { waitUntil: "networkidle" });
     await page.waitForTimeout(400);
+    // The first-visit intro is modal. The header becomes interactive when it closes.
+    await page.locator("dialog:has(video)").waitFor({ state: "hidden", timeout: 3000 });
 
     const triggers = await page.$$("header button[aria-controls]");
     let checked = 0;
@@ -167,6 +169,8 @@ try {
     const page = await context.newPage();
     await page.goto(BASE + path, { waitUntil: "networkidle" });
     await page.waitForTimeout(300);
+    // The first-visit intro is modal. The header becomes interactive when it closes.
+    await page.locator("dialog:has(video)").waitFor({ state: "hidden", timeout: 3000 });
 
     const toggle = page.locator("header button[aria-controls]:visible").first();
     if ((await toggle.count()) === 0) {

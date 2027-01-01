@@ -39,19 +39,16 @@ export const pricingStyles = [
     "flex-direction": "column",
     "border-radius": "22px",
     "background": "var(--surface-1)",
-    "box-shadow": "inset 0 0 0 1px var(--hairline-strong)",
+    "box-shadow": "var(--lift-card)",
     "transition":
       "box-shadow var(--mk-dur-base) var(--mk-ease), background-color var(--mk-dur-base) var(--mk-ease), translate var(--mk-dur-base) var(--mk-ease), filter var(--mk-dur-base) var(--mk-ease)",
   } },
   { "@media (hover: hover) and (pointer: fine)": [
     { ".mk-plan:hover": {
-      "box-shadow": "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 32%, var(--hairline-strong))",
+      "box-shadow": "inset 0 0 0 1px var(--mk-blue-edge), var(--shadow-panel)",
     } },
     { ".mk-plan-lit:hover": {
-      "box-shadow":
-        "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 52%, transparent)," +
-        "0 0 0 5px color-mix(in oklab, var(--accent-edge) 11%, transparent)," +
-        "0 36px 84px -24px color-mix(in oklab, var(--accent-edge) 52%, transparent)",
+      "box-shadow": "inset 0 0 0 2px var(--mk-blue), var(--shadow-panel)",
     } },
   ] },
 
@@ -84,10 +81,7 @@ export const pricingStyles = [
       "linear-gradient(to bottom," +
       " color-mix(in oklab, var(--accent-edge) 9%, transparent)," +
       " transparent 44%), var(--surface-1)",
-    "box-shadow":
-      "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 38%, transparent)," +
-      "0 0 0 5px color-mix(in oklab, var(--accent-edge) 8%, transparent)," +
-      "0 34px 80px -26px color-mix(in oklab, var(--accent-edge) 45%, transparent)",
+    "box-shadow": "inset 0 0 0 1px var(--mk-blue-edge), var(--shadow-panel)",
   } },
 
   /* -- The badge on the recommended card ----------------------------------
@@ -533,7 +527,7 @@ export const pricingStyles = [
     "padding-block": "clamp(2.5rem, 5vw, 4rem) clamp(3.5rem, 6vw, 5rem)",
   } },
   { ".mk-p52-hero > .mk-aurora": {
-    "background": "linear-gradient(180deg,var(--canvas),rgb(7 10 23 / .66) 45%,var(--canvas) 98%), url(/brand/mk-cobalt.webp) center/cover",
+    "background": "linear-gradient(180deg, white, rgb(221 233 255 / .83) 45%, white 98%), url(/brand/mk-cobalt.webp) center/cover",
     "animation": "none",
     "filter": "none",
     "inset": "0",
@@ -581,59 +575,34 @@ export const pricingStyles = [
     "box-shadow": "inset 0 0 0 1px var(--hairline-strong)",
     "min-inline-size": "11.5rem",
   } },
-  { ".mk-bill-knob": {
-    "position": "absolute",
-    "inset-block": "3px",
-    "inset-inline-start": "3px",
-    "inline-size": "calc((100% - 6px) / 2)",
-    "border-radius": "var(--radius-pill)",
-    "background": "var(--surface-1)",
-    "box-shadow": "0 1px 2px oklch(1 0 0 / 0.12), 0 4px 10px -4px oklch(0 0 0 / 0.65)",
-    "transition": "transform 360ms cubic-bezier(0.32, 0.72, 0, 1)",
-  } },
-  { "@media (prefers-reduced-motion: reduce)": {
-    ".mk-bill-knob": {
-      "transition": "none",
-    },
-  } },
   { ".mk-bill-item": {
-    "position": "relative",
-    "z-index": "1",
     "display": "inline-flex",
     "align-items": "center",
     "justify-content": "center",
-    "min-block-size": "2rem",
-    "padding-inline": "0.875rem",
-    "border": "0",
+    "min-block-size": "44px",
+    "padding-inline": "1rem",
     "border-radius": "var(--radius-pill)",
-    "background": "transparent",
-    "font-size": "var(--fs-eyebrow)",
+    "font-size": "var(--fs-ui)",
     "font-weight": "500",
     "color": "var(--text-muted)",
     "white-space": "nowrap",
     "cursor": "pointer",
-    "transition": "color var(--mk-dur-fast) var(--mk-ease)",
   } },
-  { ".mk-bill-item[aria-checked=\"true\"], .mk-bill-item:hover": {
-    "color": "var(--text)",
+  { "@media (hover: hover)": {
+    ".mk-bill-item[aria-checked=\"false\"]:hover": { "background-color": "var(--mk-hover)", "color": "var(--mk-text-1)" },
+  } },
+  { ".mk-bill-item[aria-checked=\"true\"]": {
+    "background": "var(--mk-solid)",
+    "color": "var(--mk-solid-ink)",
   } },
   { ".mk-p52-save-pill": {
-    "display": "inline-flex",
-    "align-items": "center",
-    "padding-block": "0.22rem",
-    "padding-inline": "0.625rem",
-    "border-radius": "var(--radius-pill)",
-    "background": "var(--accent-soft)",
-    "color": "var(--accent-on-soft)",
-    "box-shadow": "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 28%, transparent)",
     "font-size": "var(--fs-eyebrow)",
-    "font-weight": "500",
-    "line-height": "1.2",
-    "transition": "box-shadow var(--mk-dur-fast) var(--mk-ease), background-color var(--mk-dur-fast) var(--mk-ease)",
+    "color": "var(--text-muted)",
+    "font-weight": "400",
   } },
   { ".mk-p52-save-pill[data-active=\"true\"]": {
-    "background": "color-mix(in oklab, var(--accent) 26%, var(--surface-2))",
-    "box-shadow": "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 60%, transparent)",
+    "font-weight": "500",
+    "color": "var(--mk-text-1)",
   } },
   { ".mk-p52-scale-bar": {
     "display": "flex",
@@ -911,7 +880,7 @@ export const pricingStyles = [
       " transparent 52%), var(--surface-1)",
     "box-shadow":
       "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 28%, var(--hairline-strong))," +
-      "0 28px 64px -26px oklch(0.485 0.291 264.1 / 0.28)",
+      "0 28px 64px -26px rgba(20,24,40,.22)",
   } },
   { ".mk-nabeeh-card-head": {
     "display": "flex",
@@ -1025,7 +994,7 @@ export const pricingStyles = [
     "background": "linear-gradient(180deg, var(--accent-edge) 0%, var(--accent) 100%)",
     "box-shadow":
       "inset 0 1px 0 oklch(1 0 0 / 0.28)," +
-      "0 18px 48px -14px oklch(0.485 0.291 264.1 / 0.65)",
+      "0 18px 48px -14px rgba(20,24,40,.22)",
   } },
   { ".mk-nabeeh-eyes": {
     "animation": "mk-nabeeh-blink 4.4s ease-in-out infinite",
@@ -1053,7 +1022,7 @@ export const pricingStyles = [
       " transparent 58%), var(--surface-1)",
     "box-shadow":
       "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 30%, var(--hairline-strong))," +
-      "0 32px 72px -28px oklch(0.485 0.291 264.1 / 0.35)",
+      "0 32px 72px -28px rgba(20,24,40,.22)",
   } },
   { ".mk-nabeeh-arena": {
     "position": "relative",
@@ -1067,7 +1036,7 @@ export const pricingStyles = [
     "inline-size": "15rem",
     "block-size": "15rem",
     "border-radius": "50%",
-    "background": "radial-gradient(50% 50% at 50% 50%, oklch(0.485 0.291 264.1 / 0.32), transparent 72%)",
+    "background": "none",
     "pointer-events": "none",
     "animation": "mk-nabeeh-pulse 4.8s ease-in-out infinite",
   } },
@@ -1127,7 +1096,7 @@ export const pricingStyles = [
     "inline-size": "11rem",
     "block-size": "11rem",
     "border-radius": "50%",
-    "background": "radial-gradient(50% 50% at 50% 50%, oklch(0.485 0.291 264.1 / 0.28), transparent 72%)",
+    "background": "none",
     "pointer-events": "none",
   } },
   { ".mk-nabeeh-node": {
@@ -1155,7 +1124,7 @@ export const pricingStyles = [
     "color": "var(--text)",
     "box-shadow":
       "inset 0 0 0 1px color-mix(in oklab, var(--accent-edge) 52%, transparent)," +
-      "0 8px 24px -12px oklch(0.485 0.291 264.1 / 0.45)",
+      "0 8px 24px -12px rgba(20,24,40,.22)",
   } },
   { ".mk-nabeeh-node-dot": {
     "inline-size": "0.45rem",

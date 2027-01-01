@@ -1,0 +1,163 @@
+.header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 50;
+  background: white;
+  border-block-end: 1px solid transparent;
+  transition: border-color var(--mk-appear);
+  font-size: 17px;
+  line-height: 1.75;
+}
+.header[data-scrolled], .header:has(.panel[aria-hidden="false"]) {
+  border-color: var(--mk-line);
+}
+.row, .columns {
+  width: min(1120px, 100% - 2 * var(--mk-gutter));
+  margin-inline: auto;
+}
+.row, .actions, .navigation, .brand, .navigation > div {
+  display: flex;
+  align-items: center;
+}
+.row { height: var(--mk-header-h); gap: 20px; }
+.brand { padding-block: 8px; }
+.row > nav { margin-inline: auto; }
+.navigation { gap: 4px; }
+.navigation > div { height: var(--mk-header-h); }
+.navigation > a, .navigation button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding-inline: 14px;
+  font-size: 16.5px;
+  font-weight: 500;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.navigation > a, .navigation button, .actions > a:not(:global(.mk-btn)), .columns a {
+  transition: background-color var(--mk-press);
+}
+.navigation button[aria-expanded="true"] { background: var(--mk-hover); }
+@media (hover: hover) {
+  .navigation > a:hover, .navigation button:hover,
+  .actions > a:not(:global(.mk-btn)):hover, .columns a:hover {
+    background-color: var(--mk-hover);
+  }
+}
+.navigation button i { transition: transform var(--mk-appear) var(--mk-ease); }
+.navigation button[aria-expanded="true"] i { transform: rotate(180deg); }
+.actions { gap: 20px; font-size: 16px; font-weight: 500; }
+.actions > a:not(:global(.mk-btn)) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-radius: 10px;
+  padding-inline: 8px;
+  margin-inline: -8px;
+  color: inherit;
+  font-size: inherit;
+}
+.panel {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 100%;
+  background: white;
+  border-block-end: 1px solid var(--mk-line);
+  max-height: calc(100dvh - var(--mk-header-h) - 48px);
+  overflow: auto;
+  transition: opacity var(--mk-appear), translate var(--mk-appear) var(--mk-ease), visibility 0s;
+}
+.panel[aria-hidden="true"] {
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 -8px;
+  pointer-events: none;
+  transition-delay: 0s, 0s, var(--mk-appear);
+}
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  padding-block: 36px 40px;
+  align-items: start;
+}
+.columns h2 { font-size: 15px; font-weight: 400; color: var(--mk-text-3); margin-block-end: 8px; }
+.columns li a { display: block; border-radius: 14px; padding: 10px 14px 12px; margin-inline: -14px; }
+.columns b, .columns span { display: block; line-height: 1.6; }
+.columns span { font-weight: 400; font-size: 15px; color: var(--mk-text-3); }
+.feature {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 20px;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1px var(--mk-line);
+}
+.palette {
+  flex: none;
+  width: 72px;
+  height: 46px;
+  border-radius: 9px;
+  background: var(--mk-palette-strip);
+}
+.feature small { margin-inline-start: auto; color: var(--mk-text-3); font-size: 15px; }
+.toggle, .drawer { display: none; }
+@media (max-width: 980px) {
+  .row > nav, .actions > a:not(:global(.mk-btn)) { display: none; }
+  .actions { margin-inline-start: auto; gap: 10px; }
+  .toggle {
+    display: grid;
+    place-content: center;
+    width: 44px;
+    height: 44px;
+    margin-inline-end: -10px;
+    gap: 7px;
+    cursor: pointer;
+  }
+  .toggle i { display: block; width: 22px; height: 2px; background: var(--mk-text-1); transition: transform var(--mk-appear) var(--mk-ease); }
+  .toggle[aria-expanded="true"] i:first-child { transform: translateY(4.5px) rotate(45deg); }
+  .toggle[aria-expanded="true"] i:last-child { transform: translateY(-4.5px) rotate(-45deg); }
+  .drawer:not([hidden]) {
+    display: block;
+    position: fixed;
+    inset: var(--mk-header-h) 0 0;
+    background: white;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 12px var(--mk-gutter) 40px;
+    border-block-start: 1px solid var(--mk-line);
+  }
+  .drawer details, .drawer > a:not(:global(.mk-btn)) { border-block-end: 1px solid var(--mk-line); }
+  .drawer summary, .drawer > a:not(:global(.mk-btn)) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 58px;
+    font-weight: 500;
+    font-size: 19px;
+    color: var(--mk-text-1);
+    list-style: none;
+    cursor: pointer;
+  }
+  .drawer summary::-webkit-details-marker { display: none; }
+  .drawer details[open] summary i { transform: rotate(180deg); }
+  .drawer ul { padding-block-end: 16px; }
+  .drawer li a { display: flex; gap: 12px; align-items: center; min-height: 44px; padding-block: 9px; font-weight: 400; }
+  .drawer .feature { padding: 12px; margin-block-end: 8px; }
+  .drawer .feature span { display: block; color: var(--mk-text-3); font-size: 14px; }
+  .drawer .feature .description, .drawer .feature small { display: none; }
+  .drawer .feature :is(img,.palette) { width: 44px; height: 44px; }
+  .drawer :global(.mk-btn) { width: 100%; margin-block-start: 24px; }
+}
+@media (max-width: 380px) {
+  .row { gap: 6px; }
+  .actions { gap: 4px; }
+  .actions > :global(.mk-btn) { padding-inline: 10px; font-size: 15px; }
+  .brand > span { max-width: 120px; }
+  .row { width: calc(100% - 24px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header, .panel, .toggle i, .navigation button i { transition: none; }
+}

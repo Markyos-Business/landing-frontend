@@ -1,6 +1,42 @@
 import { localize } from "@/content/pages/localize";
 import type { Locale } from "@/lib/i18n/locales";
 import { Tiles, type Panel } from "./PreviewSurface";
+import css from "./ProductScene.module.css";
+
+function projects(locale: Locale): [string, string, string][] {
+  const t = localize(locale);
+  return [
+    [
+      t("زاروك", "Zarook"),
+      t("مراجعة الموجز", "Review brief"),
+      t("الاكتشاف", "Discovery"),
+    ],
+    [
+      t("متجر أثاث", "Furniture shop"),
+      t("اختيار الخطوط", "Choose fonts"),
+      t("الهوية", "Identity"),
+    ],
+    [
+      t("تطبيق مواعيد", "Scheduling app"),
+      t("اعتماد الدليل", "Approve guide"),
+      t("التسليم", "Handoff"),
+    ],
+  ];
+}
+
+export function ProjectBoard({ locale }: { locale: Locale }) {
+  return (
+    <figure className={css.projectBoard}>
+      <figcaption>{locale === "ar" ? "لوحة المشاريع" : "Project board"}</figcaption>
+      {projects(locale).map(([name, task, stage]) => (
+        <div key={name}>
+          <div><small>{stage}</small><strong>{name}</strong></div>
+          <span>{task}</span>
+        </div>
+      ))}
+    </figure>
+  );
+}
 
 export function capturePanel(id: string, locale: Locale): Panel | undefined {
   const t = localize(locale);
@@ -9,27 +45,7 @@ export function capturePanel(id: string, locale: Locale): Panel | undefined {
       return {
         title: t("لوحة المشاريع", "Project board"),
         icon: "grid",
-        view: (
-          <Tiles
-            items={[
-              [
-                t("نخلة", "Nakhla"),
-                t("مراجعة الموجز", "Review brief"),
-                t("الاكتشاف", "Discovery"),
-              ],
-              [
-                t("بيت السدو", "Sadu House"),
-                t("اختيار الخطوط", "Choose fonts"),
-                t("الهوية", "Identity"),
-              ],
-              [
-                t("مدار", "Madar"),
-                t("اعتماد الدليل", "Approve guide"),
-                t("التسليم", "Handoff"),
-              ],
-            ]}
-          />
-        ),
+        view: <Tiles items={projects(locale)} />,
       };
     case "S05":
       return {
@@ -48,7 +64,7 @@ export function capturePanel(id: string, locale: Locale): Panel | undefined {
           ],
           [
             t("دليل الهوية", "Brand guidelines"),
-            "nakhla.markyos.com",
+            "zarook.markyos.com",
             t("منشور", "Published"),
           ],
         ],
@@ -86,7 +102,7 @@ export function capturePanel(id: string, locale: Locale): Panel | undefined {
             t("السؤال", "Question"),
             t("كيف ننادي العميل؟", "What do we call our customers?"),
           ],
-          [t("الإجابة", "Answer"), t("ضيوفنا", "Our guests")],
+          [t("الإجابة", "Answer"), t("طلاب", "Students")],
           [t("المصدر", "Source"), t("قاموس البراند", "Brand glossary")],
         ],
       };

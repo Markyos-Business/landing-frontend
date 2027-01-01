@@ -45,28 +45,6 @@ import { usePathname } from "next/navigation";
  * server-rendered and arrives here as a prop, so no page becomes a client
  * page.
  *
- * ── Why it crossfades upward instead of sliding sideways ───────────────────
- *
- * The guide's headline pattern is a directional slide: forward one way, back
- * the other, with `transitionTypes` on each `<Link>` saying which is which.
- * Two reasons that is the wrong pattern here.
- *
- * This site has no forward. The guide is careful that the type "is not
- * automatic — you decide which links are forward and which are back based on
- * your app's navigation hierarchy", and this hierarchy is flat: a header of
- * nine destinations, any of which reaches any other. There is no depth for a
- * direction to encode, so every slide would be a direction invented to have
- * something to animate.
- *
- * And a slide is physical. `::view-transition-old/new` are pseudo-elements on
- * the document root, outside the element tree, so they cannot be written with
- * a logical property and CSS has no logical translate to reach for — the site
- * would need the sign of its own slide flipped for Arabic, the pairing that
- * has already caused three bugs on the homepage (see `--mk-dir` in
- * tailwind/). The block axis has no such problem: up is up in both locales.
- * So a page arrives the way everything on it now arrives, which also means
- * one motion idea on the site rather than two.
- *
  * `default="none"` keeps this from animating on transitions it is not the
  * subject of. The paint is `::view-transition-*(.mk-page-in|out)` in
  * tailwind/.
@@ -77,7 +55,6 @@ export default function Template({ children }: { children: React.ReactNode }) {
   return (
     <ViewTransition key={pathname} enter="mk-page-in" exit="mk-page-out" default="none">
       <div key={pathname} className="mk-page-stage">
-        <span aria-hidden="true" className="mk-route-beam" />
         {children}
       </div>
     </ViewTransition>

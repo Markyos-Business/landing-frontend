@@ -1,3 +1,4 @@
+import { zarookColors, zarookFoam } from "../../zarook";
 import { featurePage } from "./page";
 
 export const mcp = featurePage((t, screens) => ({
@@ -32,8 +33,8 @@ export const mcp = featurePage((t, screens) => ({
       {
         title: t("المعلومات المعتمدة", "Approved information"),
         body: t(
-          "جرّب اختيار المصطلحات أو النبرة أو الجمهور في المخطط وشاهد مثالاً من دليل نخلة.",
-          "Select terms, voice or audience in the diagram to see an example from Nakhla’s guide.",
+          "جرّب اختيار المصطلحات أو النبرة أو الجمهور في المخطط وشاهد مثالاً من دليل زاروك.",
+          "Select terms, voice or audience in the diagram to see an example from Zarook’s guide.",
         ),
         icon: "sync",
       },
@@ -60,7 +61,7 @@ export const mcp = featurePage((t, screens) => ({
           icon: "copy",
           title: t("إعدادات البراند", "Brand settings"),
           fields: [
-            [t("البراند", "Brand"), t("مقهى نجد", "Najd Roastery")],
+            [t("البراند", "Brand"), t("زاروك", "Zarook")],
             [t("عنوان الربط", "Connection address"), "MCP Endpoint"],
           ],
         },
@@ -88,13 +89,13 @@ export const mcp = featurePage((t, screens) => ({
       {
         illustration: {
           icon: "palette",
-          title: t("ألوان مقهى نجد", "Najd Roastery colors"),
+          title: t("ألوان زاروك", "Zarook colors"),
           display: "swatches",
           fields: [
-            [t("حبر نجد", "Najd Ink"), "#111318"],
-            [t("تيراكوتا نجد", "Najd Terracotta"), "#8C4A27"],
+            [t("بن", "Coffee"), zarookColors[0].hex],
+            [t("صباح", "Morning"), zarookColors[1].hex],
             [t("رمادي السطح", "Surface Gray"), "#EFEFF1"],
-            [t("ورق أبيض نقي", "Pure White Paper"), "#FFFFFF"],
+            [t("رغوة", "Foam"), zarookFoam],
           ],
         },
         title: t("تحقّق من الإجابة", "Check the answer"),

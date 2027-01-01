@@ -1,0 +1,78 @@
+.nbh {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  --nbh-dur: 280ms;
+  --nbh-ease: cubic-bezier(.4, 0, .2, 1);
+}
+
+.nbh g, .nbh path {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.nbh-body,
+.nbh-face,
+.nbh-eye,
+.nbh-lid,
+.nbh-iris,
+.nbh-brow,
+.nbh-happy {
+  transition: transform var(--nbh-dur) var(--nbh-ease), opacity 160ms ease;
+}
+
+.nbh-happy { opacity: 0; transform: scaleY(.4); }
+
+/* Arabic and other right to left layouts: the face mirrors, so gaze and raised brows point the right way */
+.nbh[data-dir="rtl"] .nbh-face { transform: scaleX(-1); }
+
+/* Entrance: Nabeeh rises from the bottom edge of the panel */
+.nbh[data-arriving] .nbh-body { animation: nbh-rise 560ms cubic-bezier(.2, .8, .2, 1) backwards; }
+
+/* Blink, only in the calm states */
+.nbh[data-state="resting"] .nbh-lid,
+.nbh[data-state="listening"] .nbh-lid,
+.nbh[data-state="asking"] .nbh-lid { animation: nbh-blink 5.2s ease-in-out 1.2s infinite; }
+
+/* Listening: leans in, eyes a little wider, brows lifted */
+.nbh[data-state="listening"] .nbh-body { transform: translateY(-4px); }
+.nbh[data-state="listening"] .nbh-eye { transform: scale(1.12); }
+.nbh[data-state="listening"] .nbh-brow { transform: translateY(-7px); }
+
+/* Thinking: irises drift up and to the side, one brow lifts */
+.nbh[data-state="thinking"] .nbh-iris {
+  transform: translate(3px, -5px);
+  animation: nbh-drift 3.2s ease-in-out var(--nbh-dur) infinite alternate;
+}
+.nbh[data-state="thinking"] .nbh-brow--l { transform: translateY(2px) rotate(6deg); }
+.nbh[data-state="thinking"] .nbh-brow--r { transform: translateY(-4px) rotate(-10deg); }
+
+/* Asking: one brow raised */
+.nbh[data-state="asking"] .nbh-brow--l { transform: translateY(1px); }
+.nbh[data-state="asking"] .nbh-brow--r { transform: translateY(-8px) rotate(-12deg); }
+
+/* Pleased: happy closed eyes, brows up, a small lift that settles */
+.nbh[data-state="pleased"] .nbh-lid { transform: scaleY(.15); opacity: 0; }
+.nbh[data-state="pleased"] .nbh-happy { transform: none; opacity: 1; }
+.nbh[data-state="pleased"] .nbh-brow { transform: translateY(-5px); }
+.nbh[data-state="pleased"] .nbh-body { animation: nbh-lift 640ms var(--nbh-ease) 1; }
+
+/* Flagging: rises higher over the edge, glances aside, one brow raised */
+.nbh[data-state="flagging"] .nbh-body { transform: translateY(-10px); }
+.nbh[data-state="flagging"] .nbh-iris { transform: translate(-7px, 1px); }
+.nbh[data-state="flagging"] .nbh-brow--l { transform: translateY(3px) rotate(6deg); }
+.nbh[data-state="flagging"] .nbh-brow--r { transform: translateY(-7px) rotate(-12deg); }
+
+.nbh-iris { transform: translate(var(--look-x, 0px), var(--look-y, 0px)); }
+
+@keyframes nbh-rise { from { transform: translateY(72px); } }
+@keyframes nbh-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+@keyframes nbh-drift { from { transform: translate(3px, -5px); } to { transform: translate(6px, -3px); } }
+@keyframes nbh-lift { 0% { transform: translateY(0); } 40% { transform: translateY(-7px); } 100% { transform: translateY(0); } }
+
+/* Reduced motion: only the eyes and brows change, instantly. The dome never moves. */
+@media (prefers-reduced-motion: reduce) {
+  .nbh * { animation: none !important; transition: none !important; }
+  .nbh .nbh-body { transform: none !important; }
+}

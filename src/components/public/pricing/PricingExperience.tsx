@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import { choiceKeys } from "../pages/blocks/IdentityControls";
 import type {
   PricingAudience,
   PricingTab,
@@ -63,35 +64,6 @@ export function PricingExperience({
   const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
   const [highlightedId, setHighlightedId] = useState<string | null>(urlState?.focusCardId ?? null);
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
-  const rootRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const targets = Array.from(root.querySelectorAll<HTMLElement>("[data-p52-reveal]"));
-    const vh = window.innerHeight || 900;
-    for (const el of targets) {
-      if (el.getBoundingClientRect().top < vh * 0.94) {
-        el.setAttribute("data-revealed", "true");
-      }
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.setAttribute("data-revealed", "true");
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { rootMargin: "0px 0px -6% 0px", threshold: 0.04 },
-    );
-    for (const el of targets) {
-      if (el.getAttribute("data-revealed") !== "true") observer.observe(el);
-    }
-    return () => observer.disconnect();
-  }, []);
 
   const selectAudience = (next: PricingAudience, focusCardId?: string) => {
     setManualAudience(next);
@@ -106,7 +78,6 @@ export function PricingExperience({
   };
 
   const audienceIndex = Math.max(0, AUDIENCE_IDS.indexOf(audience));
-  const billingIndex = billing === "yearly" ? 1 : 0;
   const activeCards = audience === "companies" ? model.cards.companies : model.cards.builders;
   const activeTable = audience === "companies" ? model.compare.companies : model.compare.builders;
   const activeAddOns = model.addOns.items.filter((a) =>
@@ -129,7 +100,7 @@ export function PricingExperience({
   };
 
   return (
-    <div ref={rootRef} className="mk-pricing-v52">
+    <div className="mk-pricing-v52">
       {/* ── Hero + Two-Tier Controls + 3 Plan Cards (above the fold) ────── */}
       <section className="mk-p52-hero" aria-labelledby="pricing-h1">
         <div className="mk-aurora mk-aurora-live" aria-hidden="true" />
@@ -174,6 +145,7 @@ export function PricingExperience({
                   role="tab"
                   id={`pricing-tab-${item.id}`}
                   aria-selected={audience === item.id}
+                  {...choiceKeys(audience === item.id)}
                   aria-controls="pricing-cards-panel"
                   onClick={() => selectAudience(item.id)}
                   className="mk-switch-item mk-bidi"
@@ -190,17 +162,11 @@ export function PricingExperience({
                   aria-label={model.controls.billingLabel}
                   className="mk-bill-switch"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="mk-bill-knob"
-                    style={{
-                      transform: `translateX(calc(${billingIndex * 100}% * var(--mk-dir)))`,
-                    }}
-                  />
                   <button
                     type="button"
                     role="radio"
                     aria-checked={billing === "monthly"}
+                    {...choiceKeys(billing === "monthly")}
                     onClick={() => setBilling("monthly")}
                     className="mk-bill-item mk-bidi"
                   >
@@ -210,13 +176,15 @@ export function PricingExperience({
                     type="button"
                     role="radio"
                     aria-checked={billing === "yearly"}
+                    aria-describedby="annual-saving"
+                    {...choiceKeys(billing === "yearly")}
                     onClick={() => setBilling("yearly")}
                     className="mk-bill-item mk-bidi"
                   >
                     {model.controls.yearlyLabel}
                   </button>
                 </div>
-                <span className="mk-p52-save-pill mk-bidi" data-active={billing === "yearly" || undefined}>
+                <span id="annual-saving" className="mk-p52-save-pill mk-bidi" data-active={billing === "yearly" || undefined}>
                   {model.controls.yearlyBadge}
                 </span>
               </div>
@@ -324,11 +292,11 @@ export function PricingExperience({
                   onClick={() => {
                     if (row.cardId === "bigger-team") {
                       selectAudience("builders", "studio");
-                      document.getElementById("extras")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                      document.getElementById("extras")?.scrollIntoView({ block: "start" });
                       return;
                     }
                     selectAudience(targetAudience, targetCard);
-                    document.getElementById("plans")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                    document.getElementById("plans")?.scrollIntoView({ block: "start" });
                   }}
                   className="mk-p52-match-row"
                 >
@@ -442,7 +410,7 @@ export function PricingExperience({
           <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-start">
             <div>
               <div className="mb-3 inline-flex items-center gap-2.5">
-                <NabeehDome size={28} />
+                <NabeehDome locale={locale} size={28} />
                 <span className="mk-eyebrow mk-bidi text-[var(--mk-blue-ink)]">{model.limits.eyebrow}</span>
               </div>
               <h2 id="limits-h" className="mk-h2 mk-bidi">{model.limits.headline}</h2>

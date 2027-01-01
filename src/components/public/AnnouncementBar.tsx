@@ -62,7 +62,7 @@ function isHidden(key: string, closes: string | undefined): boolean {
   /* Private windows, cleared site data and blocked storage all throw or
      return null here. None of them is a reason to hide an offer. */
   try {
-    if (window.localStorage.getItem(key) === "1") return true;
+    if (window.sessionStorage.getItem(key) === "1") return true;
   } catch {
     /* ignore */
   }
@@ -99,7 +99,7 @@ export function AnnouncementBar({ copy, locale }: { copy: OfferBarCopy; locale: 
   const dismiss = () => {
     dismissedHere = key;
     try {
-      window.localStorage.setItem(key, "1");
+      window.sessionStorage.setItem(key, "1");
     } catch {
       /* Remembering is a convenience; not remembering is not a failure. */
     }

@@ -1,0 +1,21 @@
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  background: white;
+  opacity: 0;
+  pointer-events: none;
+}
+.intro[data-active] { opacity: 1; }
+.intro video {
+  width: min(710px, 100vw);
+  max-width: none;
+  max-height: 85dvh;
+  object-fit: contain;
+}
+@media (prefers-reduced-motion: reduce), print {
+  .intro { display: none; }
+}

@@ -93,8 +93,8 @@ export const studios = featurePage((t, screens) => ({
       {
         title: t("قبل", "Before"),
         body: t(
-          "«وين وصلنا مع مقهى نجد؟» في مجموعة الواتساب.",
-          "“How far along are we with Najd Roastery?” in the WhatsApp group.",
+          "«وين وصلنا مع زاروك؟» في مجموعة الواتساب.",
+          "“How far along are we with Zarook?” in the WhatsApp group.",
         ),
       },
       {

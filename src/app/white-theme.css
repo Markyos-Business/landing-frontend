@@ -1,0 +1,396 @@
+/* Markyos marketing site, white direction: theme only.
+   Load it AFTER the current global stylesheet, on the marketing site only (not app.markyos.com).
+   It gives the variables the site already uses new values, so every repeated page turns white with no redesign.
+   Blue belongs to Nabeeh and to the keyboard focus ring. The --mk-nabeeh-* variables are deliberately not touched. */
+:root {
+  color-scheme: light;
+  /* ground: white everywhere, no grey panels */
+  --mk-canvas: #FFFFFF;
+  --mk-panel-1: #FFFFFF;
+  --mk-panel-2: #FFFFFF;
+  --mk-panel-3: #FFFFFF;
+  --canvas: #FFFFFF;
+  --surface-0: #FFFFFF;
+  --surface-1: #FFFFFF;
+  --surface-2: #FFFFFF;
+  --surface-3: #FFFFFF;
+  /* text on white: ink 18.6 to 1, quiet 8.1 to 1 */
+  --mk-text-1: #111318;
+  --mk-text-2: #22252D;
+  --mk-text-3: #4B505B;
+  --mk-text-4: #4B505B;
+  --text: #111318;
+  --text-secondary: #22252D;
+  --text-muted: #4B505B;
+  --text-faint: #4B505B;
+  /* lines carry the structure, not fills */
+  --mk-line: #E5E7EB;
+  --mk-line-subtle: #E5E7EB;
+  --mk-line-strong: #111318;
+  --hairline: #E5E7EB;
+  --hairline-strong: #C9CDD4;
+  --chip-edge: #E5E7EB;
+  --mk-fill-2: #FFFFFF;
+  --mk-fill-2-hover: #F7F7F8;
+  --mk-data-bar: #111318;
+  --mk-glass: #FFFFFF;
+  --mk-scrim: #11131866;
+  --scrim: #11131866;
+  --scrim-ink: #FFFFFF;
+  /* the strong colour is ink */
+  --mk-solid: #111318;
+  --mk-solid-ink: #FFFFFF;
+  --mk-solid-hover: #22252D;
+  --solid: #111318;
+  --solid-ink: #FFFFFF;
+  --mk-blue: #111318;
+  --mk-blue-deep: #111318;
+  --mk-blue-edge: #111318;
+  --mk-blue-soft: #F7F7F8;
+  --accent: #111318;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #F7F7F8;
+  --accent-ring: #0055FF;
+  --accent-on-soft: #111318;
+  --accent-text: #111318;
+  --accent-edge: #111318;
+  --mk-focus: #0055FF;
+  /* states: small, always with a word */
+  --mk-state-approved: #157F3C;
+  --mk-state-approved-soft: #E4F7EA;
+  --mk-state-review: #6B38E8;
+  --mk-state-review-soft: #F1EAFE;
+  --mk-state-expiring: #8F5F00;
+  --mk-state-expiring-soft: #FFF6DB;
+  --mk-state-rejected: #BE1250;
+  --mk-state-rejected-soft: #FDE8EF;
+  --mk-state-info: #22252D;
+  --mk-state-info-soft: #F7F7F8;
+  --success: #157F3C;
+  --warning: #8F5F00;
+  --danger: #BE1250;
+  --danger-ink: #FFFFFF;
+  --status-ink: #FFFFFF;
+  /* no glow, no beam, no light pool. "0 0 #0000" stays valid inside a longer shadow list; "none" would not */
+  --mk-glow: 0 0 #0000;
+  --mk-glow-soft: 0 0 #0000;
+  --mk-glow-inset: 0 0 #0000;
+  --mk-glow-text: 0 0 #0000;
+  --mk-beam: 0 0 #0000;
+  --glow: transparent;
+  --mk-light-pool: linear-gradient(transparent,transparent);
+  --mk-shadow-raised: 0 0 #0000;
+  --shadow-pop: 0 12px 32px #1113181A;
+  --shadow-modal: 0 0 #0000;
+  --hover-shift: brightness(.96);
+  --chrome-mark-invert: none;
+  --scrollbar-thumb: #C9CDD4;
+  --scrollbar-thumb-hover: #9AA0AB;
+
+  /* Additional aliases used by the light-interface branch. Keep the thin
+     outlines in --lift-card and --lift-blue when removing elevation. */
+  --foreground: var(--mk-text-1);
+  --card-foreground: var(--mk-text-1);
+  --ring: var(--mk-focus);
+  --solid-hover: var(--mk-solid-hover);
+  --solid-lip: 0 0 #0000;
+  --shadow-small: 0 0 #0000;
+  --shadow-panel: 0 0 #0000;
+  --shadow-accent: 0 0 #0000;
+  --mk-demo-ink: var(--mk-text-1);
+  --mk-demo-pale: var(--mk-text-1);
+  --mk-demo-line: var(--mk-line-strong);
+  --mk-demo-wire: var(--hairline-strong);
+  --mk-demo-field: var(--mk-canvas);
+  --mk-deep-near: var(--mk-canvas);
+  --mk-deep-far: var(--mk-canvas);
+  --mk-on-deep: var(--mk-text-1);
+  --mk-weight-display: 500;
+  --mk-weight-card-title: 500;
+}
+
+html, body {
+  background: var(--mk-canvas);
+  color: var(--mk-text-1);
+}
+
+:focus-visible {
+  outline: 3px solid var(--mk-focus);
+  outline-offset: 3px;
+}
+
+:where(h1, h2, h3, h4, h5, h6, strong, b, th, .mk-plan-amount, .mk-hs-app-studio,
+  .mk-hs-app-panel-title, .mk-hs-feature-title, .mk-hs-card-title, .mk-hs-plan-name) {
+  font-weight: 500;
+}
+
+/* Keep the current navigation and home layout, with an opaque canvas. */
+.mk-site-header,
+.mk-announce {
+  background: var(--mk-canvas);
+  color: var(--mk-text-1);
+}
+
+.mk-announce {
+  border-block-end: 1px solid var(--mk-line);
+}
+
+.mk-announce :is(.mk-announce-close, .mk-offer-cell b, .mk-offer-cell small,
+  .mk-offer-clock-label, .mk-offer-window) {
+  color: var(--mk-text-1);
+}
+
+.mk-announce-cta {
+  font-weight: 500;
+}
+
+.mk-site-header::before,
+.mk-glow,
+.mk-aurora,
+.mk-deep::before,
+.mk-deep-wave,
+.mk-hs-hero-glow,
+.mk-hs-hero-shader,
+.mk-hs-final-glow {
+  display: none;
+}
+
+.mk-hs-app {
+  box-shadow: inset 0 0 0 1.5px var(--mk-line-strong);
+}
+
+.mk-deep,
+.mk-plan-lit,
+.mk-hs-app-nabeeh,
+.mk-hs-plan[data-lit="true"] {
+  background: var(--mk-canvas);
+}
+
+:is(.mk-reach, a.mk-card, .mk-help-row):is(:hover, :focus-within) {
+  filter: none;
+}
+
+.mk-cookie,
+.mk-note,
+.mk-help-search,
+.mk-btn.mk-deep-outline {
+  box-shadow: inset 0 0 0 1px var(--hairline-strong);
+}
+
+.mk-switch {
+  background: white;
+  box-shadow: inset 0 0 0 1px var(--mk-line);
+}
+.mk-switch-knob { box-shadow: inset 0 0 0 1.5px var(--mk-line-strong); }
+.mk-switch-item:is([aria-checked="true"],[aria-selected="true"]) { font-weight: 700; }
+@media (forced-colors: active) {
+  .mk-bill-item[aria-checked="true"], .mk-switch-item:is([aria-checked="true"],[aria-selected="true"]) {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+}
+
+.mk-help-search:focus-within {
+  box-shadow: inset 0 0 0 1.5px var(--mk-focus);
+}
+
+.mk-cover[data-tone] {
+  background: var(--mk-canvas);
+  --mk-cover-ink: var(--mk-text-1);
+}
+
+.mk-prose a {
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Dimensions for the new chrome and hero sections. */
+:root {
+  --mk-gutter: 24px;
+  --mk-header-h: 72px;
+  --mk-r-button: 10px;
+  --mk-press: .12s;
+  --mk-appear: .24s;
+  --mk-rise: .8s;
+  --mk-chatgpt: #10A37F;
+  --mk-claude: #D97757;
+  --mk-palette-strip: linear-gradient(
+    to right,
+    #35245d 0 12.5%,
+    #6741bd 12.5% 25%,
+    #4968e5 25% 37.5%,
+    #20a6c6 37.5% 50%,
+    #3dc7a0 50% 62.5%,
+    #f6ce59 62.5% 75%,
+    #fa894d 75% 87.5%,
+    #e74d70 87.5% 100%
+  );
+  --mk-grain: url("/brand/patterns/grain.webp");
+  --mk-hover: #F1F2F4;
+  --mk-ease: cubic-bezier(.45, 0, .15, 1);
+  --mk-h1: clamp(34px, 4.35vw, 58px);
+  --mk-h2: clamp(27px, 3.05vw, 40px);
+  --mk-lead: clamp(17px, 1.45vw, 19px);
+}
+.mk-announce {
+  min-block-size: 44px;
+  padding: 6px 56px;
+  font-size: 15px;
+  line-height: 1.75;
+}
+.mk-footer nav a { width: fit-content; }
+.mk-announce-link, main a.mk-text-action {
+  display: inline-flex;
+  align-items: center;
+  padding-block: 4px;
+}
+.mk-announce-link, .mk-footer nav a, .mk-footer a[lang], main a.mk-text-action {
+  padding-inline: 7px;
+  margin-inline: -7px;
+  border-radius: 7px;
+  transition: background-color var(--mk-press);
+}
+@media (hover: hover) {
+  .mk-announce-link:hover, .mk-footer nav a:hover, .mk-footer a[lang]:hover,
+  main a.mk-text-action:hover {
+    opacity: 1;
+    background-color: var(--mk-hover);
+  }
+  main nav a.mk-tap:hover { color: var(--mk-text-1); }
+  .mk-prose a:hover { text-decoration-thickness: 2px; }
+}
+@media (pointer: coarse) {
+  main a.mk-text-action { min-height: 44px; }
+}
+.mk-announce-close { width: 44px; height: 44px; }
+.mk-footer { border-block-start: 1px solid var(--mk-line); }
+.mk-footer .mk-container { max-inline-size: calc(1120px + 2 * var(--mk-gutter)); }
+.mk-footer nav h2 { font-size: 15px; color: var(--mk-text-3); font-weight: 400; }
+.mk-footer nav a { font-size: 16px; color: var(--mk-text-1); }
+.mk-footer a[target="_blank"]:hover { border-color: var(--mk-line-strong); }
+.mk-btn:is(.mk-solid,.mk-outline,.mk-deep-solid,.mk-deep-outline) {
+  min-block-size: 50px;
+  padding: 0 24px 2px;
+  border-radius: var(--mk-r-button);
+  font-size: 17px;
+  line-height: 1.4;
+  font-weight: 500;
+  scale: none;
+  filter: none;
+  transition: background-color var(--mk-press), transform var(--mk-press), box-shadow var(--mk-press);
+}
+.mk-btn.mk-btn-sm:is(.mk-solid,.mk-outline,.mk-deep-solid,.mk-deep-outline) {
+  min-block-size: 44px;
+  padding-inline: 18px;
+  font-size: 16px;
+}
+.mk-btn:is(.mk-solid,.mk-deep-solid) {
+  background: var(--mk-solid);
+  color: var(--mk-solid-ink);
+  box-shadow: none;
+}
+.mk-btn:is(.mk-solid,.mk-deep-solid):hover { background: var(--mk-solid-hover); }
+.mk-btn:is(.mk-outline,.mk-deep-outline) {
+  background: transparent;
+  color: var(--mk-text-1);
+  box-shadow: inset 0 0 0 1px var(--mk-line);
+}
+@media (hover: hover) {
+  .mk-btn:is(.mk-outline,.mk-deep-outline):hover { background-color: var(--mk-hover); }
+}
+.mk-btn::after { content: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .mk-btn:active { transform: translateY(2px); }
+}
+@media (max-width: 760px) {
+  :root { --mk-gutter: 20px; --mk-header-h: 64px; }
+  .mk-announce .mk-announce-long { display: inline; }
+  .mk-announce .mk-announce-short { display: none; }
+}
+@media (max-width: 380px) {
+  main .mk-btn:is(.mk-solid,.mk-outline) { padding-inline: 15px; font-size: 16px; }
+  main .mk-hs-who-card .mk-btn {
+    white-space: normal;
+    max-inline-size: 100%;
+    text-align: center;
+    padding-block: 7px;
+  }
+  header .mk-btn.mk-btn-sm.mk-solid { padding-inline: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-btn:is(.mk-solid,.mk-outline,.mk-deep-solid,.mk-deep-outline) { transition: none; }
+}
+
+/* Only the selected marketing heroes share this grid. */
+main section[data-branded], main .mk-chat-hero { padding: 0; border: none; }
+main section[data-branded] > .mk-container, main .mk-chat-hero > .mk-container {
+  width: min(1120px, 100% - 2 * var(--mk-gutter));
+  max-width: none;
+  margin-inline: auto;
+  min-height: 620px;
+  padding: 72px 0 88px;
+  display: grid;
+  align-items: center;
+}
+main section[data-branded] > .mk-container[data-split] {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 56px;
+}
+main :is([data-branded],.mk-chat-hero) nav.mk-container { padding: 0; margin: 0; }
+main :is([data-branded],.mk-chat-hero) nav a { min-inline-size: 0; }
+main :is([data-branded],.mk-chat-hero) h1 {
+  font-size: var(--mk-h1);
+  font-weight: 500;
+  line-height: 1.34;
+  text-wrap: balance;
+  letter-spacing: normal;
+}
+main :is([data-branded],.mk-chat-hero) h1 + p {
+  font-size: var(--mk-lead);
+  line-height: 1.85;
+  color: var(--mk-text-3);
+}
+.mk-chat-copy { display: grid; gap: 22px; justify-items: start; }
+@media (max-width: 980px) {
+  main section[data-branded] > .mk-container[data-split], main .mk-chat-hero > .mk-container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+    min-height: 0;
+    padding-block: 44px 64px;
+  }
+}
+
+.mk-solutions-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+}
+.mk-solutions-grid .mk-sh-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.mk-solutions-grid .mk-sh-note { flex-basis: 100%; color: var(--mk-text-3); }
+@media (max-width: 980px) {
+  main section[data-branded] > .mk-container { padding-block: 44px 64px; min-height: 0; grid-template-columns: minmax(0,1fr); }
+  .mk-solutions-grid { grid-template-columns: minmax(0,1fr); gap: 44px; }
+}
+
+main .mk-chat-hero > .mk-container { padding-block: clamp(28px,4vw,60px) clamp(48px,6vw,88px); }
+main .mk-chat-hero .mk-sh-actions { margin-block-start: 0; }
+main .mk-chat-hero h1:dir(rtl) { max-inline-size: 8em; }
+main :is([data-branded],.mk-chat-hero) nav ol { font-size: 15px; }
+
+/* Tie previews to the first part of their entrance, including when reversing.
+   Keep focused content still and leave text and anchor destinations in place. */
+@keyframes mk-preview-enter {
+  from { translate: 0 26px; scale: .986; opacity: .76; }
+  to { translate: 0 0; scale: 1; opacity: 1; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main :is([data-preview-panel],[data-swap]):not(:focus-within) {
+      animation: mk-preview-enter cubic-bezier(.24,.44,.3,1) backwards;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 85%;
+    }
+  }
+}

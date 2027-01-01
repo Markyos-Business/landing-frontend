@@ -158,7 +158,7 @@ export type MockCopy = {
    * Four of one studio's projects, each at a different stage, which is the
    * whole claim of /solutions/client-projects in one picture: you can see
    * where everything stands without opening anything. The client names are
-   * invented and stay as they are in both editions — a Gulf studio's book
+   * illustrative and localized in both editions — a Gulf studio's book
    * has Arabic and Latin names in it either way.
    */
   board: {
@@ -272,7 +272,7 @@ export type MockCopy = {
    * English reader sees. A picture of the product they cannot read is a
    * worse first impression than the point it was making.
    *
-   * The brand is the same brand in both editions. Nakhla is a coffee
+   * The brand is the same brand in both editions. Zarook is a coffee
    * roaster either way; only the script it writes in changes, which is
    * exactly what the product does.
    */
@@ -469,8 +469,8 @@ const EN: MockCopy = {
     handoff: {
       heading: "Ownership",
       rows: [
-        { name: "Studio Qamar", role: "Built", initial: "S" },
-        { name: "Nakhla Coffee", role: "Owner", initial: "N" },
+        { name: "Design studio", role: "Built", initial: "S" },
+        { name: "Zarook", role: "Owner", initial: "Z" },
         { name: "Marketing", role: "5 editors" },
         { name: "Everyone else", role: "Viewers" },
       ],
@@ -498,27 +498,27 @@ const EN: MockCopy = {
     filter: "Active projects · 4 of 10",
     columns: { client: "Client", stage: "Stage", waiting: "Waiting on", moved: "Moved" },
     rows: [
-      { client: "Nakhla Coffee", stage: "Design", tone: "live", waiting: "You", moved: "2d" },
-      { client: "مجموعة الواحة", clientAr: true, stage: "Discovery", tone: "waiting", waiting: "Client", moved: "6d" },
-      { client: "Harbour Dental", stage: "Guideline", tone: "review", waiting: "Client sign-off", moved: "1d" },
-      { client: "Tilal Realty", stage: "Handed over", tone: "done", waiting: "Nobody", moved: "12 Sep" },
+      { client: "Zarook", stage: "Design", tone: "live", waiting: "You", moved: "2d" },
+      { client: "Retail group", stage: "Discovery", tone: "waiting", waiting: "Client", moved: "6d" },
+      { client: "Dental clinic", stage: "Guideline", tone: "review", waiting: "Client sign-off", moved: "1d" },
+      { client: "Real estate office", stage: "Handed over", tone: "done", waiting: "Nobody", moved: "12 Sep" },
     ],
   },
 
   handoff: {
     heading: "Hand over",
-    hub: "Nakhla Coffee",
-    hubUrl: "brand.nakhla.sa",
+    hub: "Zarook",
+    hubUrl: "zarook.markyos.com",
     ownerLabel: "Owner",
-    ownerFrom: "Mirkaz Studio",
-    ownerTo: "Nakhla Coffee",
+    ownerFrom: "Design studio",
+    ownerTo: "Zarook",
     rows: [
       { label: "Your role after handover", value: "Editor" },
       { label: "Guideline site", value: "Live", good: true },
       { label: "Client account", value: "Company" },
     ],
     planLabel: "The brand's plan",
-    planValue: "Moves to Nakhla Coffee",
+    planValue: "Moves to Zarook",
     planNote: "They subscribe from their own account.",
   },
 
@@ -586,15 +586,15 @@ const EN: MockCopy = {
       checks: [
         { label: "Voice: warm and direct", state: "Matches" },
         { label: "Dialect: Gulf Arabic", state: "Matches" },
-        { label: "Key term: «قهوة نخلة»", state: "Fix" },
+        { label: "Key term: «زاروك»", state: "Fix" },
         { label: "Punctuation: one exclamation mark", state: "Fix" },
       ],
     },
   },
   hub: {
-    name: "Nakhla",
-    initial: "N",
-    url: "nakhla.markyos.com",
+    name: "Zarook",
+    initial: "Z",
+    url: "zarook.markyos.com",
     nav: ["Overview", "Strategy", "Logo", "Colour", "Type", "Voice"],
     activeNav: "Logo",
     breadcrumb: "Guidelines / Logo",
@@ -611,9 +611,9 @@ const EN: MockCopy = {
   },
 
   builder: {
-    name: "Nakhla",
-    initial: "N",
-    url: "nakhla.markyos.com/guidelines",
+    name: "Zarook",
+    initial: "Z",
+    url: "zarook.markyos.com/guidelines",
     coverTitle: ["Brand", "guidelines"],
     tabs: ["Layers", "Insert", "Template", "Site"],
     activeTab: "Template",
@@ -683,7 +683,7 @@ const EN: MockCopy = {
  * English or the row stops meaning anything. The tone check's sample reply
  * keeps its Egyptian slip, because that slip is the mistake being caught.
  * Locale codes (`ar-SA`, `en-US`), the client's web address, and the brand
- * word "Nakhla" in the exploration cards are not interface strings either.
+ * word "Zarook" in the exploration cards are not interface strings either.
  *
  * The leadership answers and the brief answers are the opposite case: they
  * are what four people typed, and an Arabic-speaking leadership team types
@@ -788,8 +788,8 @@ const AR: MockCopy = {
     handoff: {
       heading: "الملكية",
       rows: [
-        { name: "استوديو قمر", role: "نفّذ", initial: "ق" },
-        { name: "قهوة نخلة", role: "المالك", initial: "ن" },
+        { name: "استوديو تصميم", role: "نفّذ", initial: "ق" },
+        { name: "زاروك", role: "المالك", initial: "ز" },
         { name: "التسويق", role: "5 محررين" },
         { name: "الجميع", role: "مشاهدون" },
       ],
@@ -817,27 +817,27 @@ const AR: MockCopy = {
     filter: "المشاريع النشطة · 4 من 10",
     columns: { client: "العميل", stage: "المرحلة", waiting: "بانتظار", moved: "آخر تحديث" },
     rows: [
-      { client: "قهوة نخلة", clientAr: true, stage: "التصميم", tone: "live", waiting: "أنت", moved: "يومان" },
-      { client: "مجموعة الواحة", clientAr: true, stage: "الاكتشاف", tone: "waiting", waiting: "العميل", moved: "6 أيام" },
-      { client: "Harbour Dental", stage: "الدليل", tone: "review", waiting: "اعتماد العميل", moved: "يوم" },
-      { client: "عقارات تلال", clientAr: true, stage: "سُلّم", tone: "done", waiting: "لا أحد", moved: "12 سبتمبر" },
+      { client: "زاروك", clientAr: true, stage: "التصميم", tone: "live", waiting: "أنت", moved: "يومان" },
+      { client: "مجموعة متاجر", clientAr: true, stage: "الاكتشاف", tone: "waiting", waiting: "العميل", moved: "6 أيام" },
+      { client: "عيادة أسنان", clientAr: true, stage: "الدليل", tone: "review", waiting: "اعتماد العميل", moved: "يوم" },
+      { client: "مكتب عقاري", clientAr: true, stage: "سُلّم", tone: "done", waiting: "لا أحد", moved: "12 سبتمبر" },
     ],
   },
 
   handoff: {
     heading: "التسليم",
-    hub: "قهوة نخلة",
-    hubUrl: "brand.nakhla.sa",
+    hub: "زاروك",
+    hubUrl: "zarook.markyos.com",
     ownerLabel: "المالك",
-    ownerFrom: "استوديو مركز",
-    ownerTo: "قهوة نخلة",
+    ownerFrom: "استوديو تصميم",
+    ownerTo: "زاروك",
     rows: [
       { label: "دورك بعد التسليم", value: "محرّر" },
       { label: "موقع الدليل", value: "منشور", good: true },
       { label: "حساب العميل", value: "شركة" },
     ],
     planLabel: "اشتراك البراند",
-    planValue: "ينتقل إلى قهوة نخلة",
+    planValue: "ينتقل إلى زاروك",
     planNote: "ويشترك العميل من حسابه هو.",
   },
 
@@ -913,15 +913,15 @@ const AR: MockCopy = {
       checks: [
         { label: "الصوت: دافئ ومباشر", state: "مطابق" },
         { label: "اللهجة: خليجية", state: "مطابق" },
-        { label: "مصطلح أساسي: «قهوة نخلة»", state: "صحّح" },
+        { label: "مصطلح أساسي: «زاروك»", state: "صحّح" },
         { label: "الترقيم: علامة تعجب واحدة", state: "صحّح" },
       ],
     },
   },
   hub: {
-    name: "نخلة",
-    initial: "ن",
-    url: "nakhla.markyos.com",
+    name: "زاروك",
+    initial: "ز",
+    url: "zarook.markyos.com",
     nav: [
       "نظرة عامة",
       "الاستراتيجية",
@@ -945,9 +945,9 @@ const AR: MockCopy = {
   },
 
   builder: {
-    name: "نخلة",
-    initial: "ن",
-    url: "nakhla.markyos.com/guidelines",
+    name: "زاروك",
+    initial: "ز",
+    url: "zarook.markyos.com/guidelines",
     coverTitle: ["إرشادات", "البراند"],
     tabs: ["طبقات", "إدراج", "القالب", "الموقع"],
     activeTab: "القالب",

@@ -146,12 +146,11 @@ export type CardItem = {
   note?: string;
 };
 
-type ScreenSource = { src: string; width: number; height: number };
-
-export type FeatureScreen = ScreenSource & {
+export type FeatureScreen = {
   name: string;
+  width: number;
+  height: number;
   alt: string;
-  mobile?: ScreenSource;
 };
 
 type FeatureItem = { title: string; body: string };

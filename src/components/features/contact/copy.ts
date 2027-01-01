@@ -188,7 +188,7 @@ export const COPY: Record<Locale, ContactCopy> = {
       message: "Write your message.",
     },
     states: {
-      sent: "Got it.",
+      sent: "Your message arrived.",
       invalid: "It didn't send. Check the fields and try again.",
       limited: "That's a few messages in a row. Give it a minute and try again.",
       undelivered: "Your message was not sent. Write to us directly at ",

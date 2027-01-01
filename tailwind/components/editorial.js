@@ -340,10 +340,10 @@ export const editorialStyles = [
     "padding-block": "11px",
     "padding-inline": "18px",
     "background": "var(--surface-0)",
-    "box-shadow": "0 0 0 1px var(--hairline-strong),\n    0 14px 30px -22px rgba(0, 0, 0, 0.6)",
+    "box-shadow": "0 0 0 1px var(--hairline-strong),\n    0 14px 30px -22px rgba(20,24,40,.22)",
   } },
   { ".mk-help-search:focus-within": {
-    "box-shadow": "0 0 0 1.5px var(--accent),\n    0 0 0 5px rgba(0, 153, 255, 0.12)",
+    "box-shadow": "0 0 0 1.5px var(--accent),\n    0 0 0 5px rgba(20, 24, 40, 0.12)",
   } },
   { ".mk-help-search input": {
     "flex": "1",
@@ -472,7 +472,7 @@ export const editorialStyles = [
     "background": "var(--surface-2)",
   } },
   { ".mk-help-tile[aria-pressed=\"true\"]": {
-    "box-shadow": "0 0 0 1.5px var(--accent),\n    0 0 0 5px rgba(0, 153, 255, 0.08)",
+    "box-shadow": "0 0 0 1.5px var(--accent),\n    0 0 0 5px rgba(20, 24, 40, 0.08)",
   } },
   { ".mk-help-tile-icon": {
     "display": "grid",
@@ -661,7 +661,7 @@ export const editorialStyles = [
     "grid-template-columns": "1fr",
     "gap": "6px 20px",
     "padding-block": "0.875rem",
-    "box-shadow": "0 -1px 0 rgba(255, 255, 255, 0.096)",
+    "box-shadow": "0 -1px 0 var(--hairline)",
   } },
   /* The per-cell column name, shown only while the row is stacked. */
   { ".mk-effect-head": {
@@ -910,7 +910,7 @@ export const editorialStyles = [
   /* The result the arrow keys are on: the same ring as a focused control. */
   { ".mk-help-hit.is-active": {
     "background": "var(--surface-2)",
-    "box-shadow": "0 0 0 1.5px var(--accent), 0 0 0 5px rgba(0, 153, 255, 0.12)",
+    "box-shadow": "0 0 0 1.5px var(--accent), 0 0 0 5px rgba(20, 24, 40, 0.12)",
   } },
   /* Filter pills: the site's one pill-shaped control besides avatars (§7). */
   { ".mk-help-chip": {

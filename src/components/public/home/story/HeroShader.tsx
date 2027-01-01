@@ -9,13 +9,13 @@ import { useEffect, useRef } from "react";
  * Ported from a react-three-fiber component the owner supplied, to plain
  * WebGL: the shader is one full-screen quad, and three.js plus the fiber
  * renderer would have added about 150 KB to the homepage for it. The fragment
- * shader is the supplied one with four changes:
+ * shader adapts the supplied lighting for the landing page:
  *
  *   1. The green it was tinted with (#bbffcc) is the Markyos blue, the
  *      `--accent` oklch(0.485 0.291 264.1), and the teal inside its gradient
  *      is the `--accent-edge` blue.
- *   2. Its dark ground is the site canvas rather than a flat grey, so the
- *      hero has no seam against the page.
+ *   2. Its original dark base sets the zero point for the blue tint
+ *      on the white canvas.
  *   3. The rim's hue swept the whole wheel with distance, green included;
  *      it now swings a little either side of the blue.
  *   4. The light's core peaks at 0.62 of the blue, not 0.9: at full strength
@@ -171,7 +171,9 @@ void main() {
   color = clamp(color, 0.0, 1.0);
   color = pow(color, vec3(1.0 / 1.222));
 
-  gl_FragColor = vec4(color, 1.0);
+  // Preserve the refracted bands on white and cap the tint under the copy.
+  float light = clamp(color.b - 0.04, 0.0, 1.0);
+  gl_FragColor = vec4(mix(vec3(1.0), vec3(0.76, 0.85, 1.0), light), 1.0);
 }
 `;
 
