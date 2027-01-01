@@ -345,7 +345,7 @@ export function PricingExperience({
                         <Link
                           href={localeHref(locale, col.cta.href)}
                           prefetch={false}
-                          className={`mk-btn mk-btn-sm mt-2.5 hidden sm:inline-flex ${col.highlighted ? "mk-solid" : "mk-outline"}`}
+                          className={`mk-btn mk-btn-sm mt-2.5 hidden lg:inline-flex ${col.highlighted ? "mk-solid" : "mk-outline"}`}
                         >
                           <span className="mk-bidi">{col.cta.label}</span>
                         </Link>
